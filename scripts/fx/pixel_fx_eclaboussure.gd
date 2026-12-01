@@ -135,14 +135,19 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 		"pas":
 			rmax = 0.34 + 0.12 * (force - 1.0)
 			_src.append([0.0, 0.0, 0.0, 0.65, rmax])
-			var n := 4 + _rng.randi_range(0, 2)
+			# éventail : gouttes séparées, réparties régulièrement autour du pied, qui retombent à 0,25-0,6 m (pas d'amas central)
+			var n := 5 + _rng.randi_range(0, 1)
+			var a0 := _rng.randf() * TAU
 			for i in n:
-				_goutte_jet(Vector3.ZERO, _rng.randf_range(1.5, 2.3), _rng.randf_range(0.25, 0.8), _rng.randf_range(0.028, 0.040), 0.0, 0.0)
+				_goutte_jet(Vector3.ZERO, _rng.randf_range(1.5, 2.1), _rng.randf_range(0.75, 1.25), _rng.randf_range(0.03, 0.04), 0.0, 0.0, 0.0,
+					a0 + TAU * (float(i) + _rng.randf_range(-0.2, 0.2)) / float(n))
 		"course":
 			rmax = 0.55
 			_src.append([0.0, 0.0, 0.0, 0.75, rmax])
+			var a1 := _rng.randf() * TAU
 			for i in 8:
-				_goutte_jet(Vector3.ZERO, _rng.randf_range(1.7, 2.8), _rng.randf_range(0.4, 1.1), _rng.randf_range(0.03, 0.045), 0.0, 0.07)
+				_goutte_jet(Vector3.ZERO, _rng.randf_range(1.7, 2.6), _rng.randf_range(0.8, 1.5), _rng.randf_range(0.03, 0.045), 0.0, 0.0, 0.0,
+					a1 + TAU * (float(i) + _rng.randf_range(-0.2, 0.2)) / 8.0)
 		"plouf":
 			var s := clampf((force - 0.5) / 1.7, 0.0, 1.0)   # 0 = caillou / petit saut, 1 = grosse chute
 			rmax = lerpf(0.8, 2.3, s)
@@ -151,7 +156,7 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 			var nc := int(lerpf(3.0, 9.0, s))
 			for i in nc:
 				var v0 := _rng.randf_range(lerpf(2.8, 4.8, s), lerpf(3.8, 6.4, s))
-				_goutte_jet(Vector3.ZERO, v0, _rng.randf_range(0.0, lerpf(0.25, 0.5, s)), _rng.randf_range(0.04, lerpf(0.055, 0.09, s)), _rng.randf() * 0.04, 0.12)
+				_goutte_jet(Vector3.ZERO, v0, _rng.randf_range(lerpf(0.3, 0.1, s), lerpf(0.6, 0.5, s)), _rng.randf_range(0.04, lerpf(0.055, 0.09, s)), _rng.randf() * 0.04, 0.12)
 			# couronne : gouttes qui partent en cercle et retombent plus loin
 			var nk := int(lerpf(9.0, 26.0, s))
 			for i in nk:
@@ -190,9 +195,10 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 	_maj(0.0)
 
 ## Une goutte projetée depuis le point d'impact : vitesse verticale `vy`, vitesse horizontale `vh` dans une direction au hasard.
-func _goutte_jet(depart: Vector3, vy: float, vh: float, taille: float, delai: float, anneau: float, ton := 0.0) -> void:
-	var a := _rng.randf() * TAU
-	_ajouter(depart + Vector3(0, 0.02, 0), Vector3(cos(a) * vh, vy, sin(a) * vh), taille, ton, delai, anneau)
+func _goutte_jet(depart: Vector3, vy: float, vh: float, taille: float, delai: float, anneau: float, ton := 0.0, angle := -1.0) -> void:
+	var a := _rng.randf() * TAU if angle < 0.0 else angle
+	var ecart := Vector3(cos(a), 0.0, sin(a)) * (0.07 if angle >= 0.0 else 0.0)   # les gouttes en éventail partent déjà écartées
+	_ajouter(depart + Vector3(0, 0.02, 0) + ecart, Vector3(cos(a) * vh, vy, sin(a) * vh), taille, ton, delai, anneau)
 
 func _ajouter(p: Vector3, v: Vector3, taille: float, ton: float, delai: float, anneau: float) -> void:
 	if _gp.size() >= MAX_GOUTTES:

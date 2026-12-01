@@ -56,6 +56,9 @@ void fragment() {
 				continue;
 			}
 			float rk = R * (1.0 - (1.0 - tk) * (1.0 - tk)) * (k == 0 ? 1.0 : 0.62);
+			if (rk < 3.0 * cell) {
+				continue;   // pas de disque plein à la naissance : l'anneau n'apparaît qu'une fois ouvert
+			}
 			float epais = cell * (1.0 + (R > 1.2 ? 1.0 : 0.0));
 			float dr = r - rk;
 			float ext = vie + 0.25 * float(k);
@@ -72,7 +75,7 @@ void fragment() {
 		}
 		// plaque d'écume : nuage de texels blancs au point d'impact, qui s'effrite
 		float Rf = R * 0.34;
-		if (R > 0.3 && r < Rf) {
+		if (R > 1.1 && r < Rf) {   // seulement les grosses chutes ; sinon : anneaux + gouttes séparées, sans aplat central
 			float dens = (1.0 - r / Rf) * (1.0 - t) * 1.25;
 			if (hash21(tc * 1.9 + float(i)) < dens) {
 				float c = hash21(tc + 5.1);
