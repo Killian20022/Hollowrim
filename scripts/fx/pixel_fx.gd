@@ -37,7 +37,7 @@ const CATALOGUE := {
 	"explosion_obscure": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
 	"orbe_esprit": {"mode": "add", "m_px": 0.0055, "eclat": 1.1},
 	"flamme_esprit": {"mode": "add", "m_px": 0.0075, "eclat": 1.1},
-	"soin_zone": {"mode": "mix", "m_px": 0.014, "eclat": 0.7},
+	"soin_zone": {"mode": "mix", "m_px": 0.014, "eclat": 0.95},
 	"etincelles_lame": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"parade_lames": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"poussiere_sol": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
@@ -222,6 +222,8 @@ var _loin := Vector2.ZERO        # fondu de DISTANCE (v2) : invisible à moins d
 var _alpha := 1.0
 var _teinte_base := Color.WHITE
 var _alpha_pose := -1.0
+var _e0 := 1.0                   # échelle demandée
+var _reduit := Vector3.ZERO      # v3 passe 3 : (d0, d1, fmin) : de près l'effet est réduit (x fmin à d0, taille pleine à d1) pour ne pas masquer la visée
 
 func _init() -> void:
 	if _quad == null:
@@ -255,6 +257,8 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_alpha_pose = -1.0
 	_prec = Vector3.INF
 	var e := float(opts.get("echelle", 1.0))
+	_e0 = e
+	_reduit = opts.get("reduit_proche", Vector3.ZERO)
 	scale = Vector3.ONE * e
 	global_position = position + (_decalage if _suit == null else Vector3.ZERO)
 	set_instance_shader_parameter("geom", Vector4(p.taille.x, p.taille.y, p.pivot.x, p.pivot.y))
@@ -313,10 +317,14 @@ func _reveiller_couche() -> void:
 
 ## Fondu de distance : le jeu garde son effet près de l'œil, PixelFX prend le relais au-delà de _loin.x (plein à _loin.y).
 func _maj_loin() -> void:
-	if _loin == Vector2.ZERO:
+	if _loin == Vector2.ZERO and _reduit == Vector3.ZERO:
 		return
 	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
 	if cam == null:
+		return
+	if _reduit != Vector3.ZERO:
+		scale = Vector3.ONE * _e0 * lerpf(_reduit.z, 1.0, smoothstep(_reduit.x, _reduit.y, global_position.distance_to(cam.global_position)))
+	if _loin == Vector2.ZERO:
 		return
 	var k := smoothstep(_loin.x, _loin.y, global_position.distance_to(cam.global_position))
 	if absf(k - _alpha_pose) > 0.01:
