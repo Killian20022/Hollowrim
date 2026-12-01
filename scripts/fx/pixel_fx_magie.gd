@@ -58,10 +58,13 @@ static func reaction(nom: String, point: Vector3, rayon: float) -> float:
 		"vapeur":
 			PixelFx.jouer("poussiere_sol", point, {"echelle": e * 0.8, "loin": loin, "teinte": Color(0.8, 0.9, 1.0, 0.8)})
 		"decharge":
-			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e, "loin": loin})
+			PixelFx.jouer("foudre_frappe", point + Vector3(0, 0.05, 0), {"echelle": 1.1, "loin": loin})
+			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e * 1.5, "loin": loin, "retard": 0.1})
 		"decharge_incendiaire":
-			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e, "loin": loin})
-			PixelFx.jouer("feu_anneau", point + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 194, 0.02), "loin": loin, "retard": 0.15})
+			PixelFx.jouer("foudre_frappe", point + Vector3(0, 0.05, 0), {"echelle": 1.1, "loin": loin})
+			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e * 1.3, "loin": loin, "retard": 0.1})
+			PixelFx.jouer("feu_anneau", point + Vector3(0, 0.05, 0), {"echelle": maxf(_echelle(rayon, 194, 0.02), 1.4), "loin": loin, "retard": 0.2})
+			PixelFx.jouer("feu_pilier", point + Vector3(0, 0.05, 0), {"echelle": e * 1.2, "loin": loin, "retard": 0.25})
 		_:
 			return 0.0   # cristaux_corrompus, flammes_obscures, arcs_violets : ténèbres, gardés tels quels
 	return k
