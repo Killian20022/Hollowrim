@@ -53,10 +53,11 @@ const CATALOGUE := {
 	"eau_gouttes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_cascade": {"mode": "mix", "m_px": 0.03, "eclat": 1.1},
 	# v3 créatures (fx/pixelfx_creatures) : morts, réveils, souffle des bêtes, respawn, butin, voir pixel_fx_creatures.gd
-	"poussiere_os": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.0},
+	"poussiere_os": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.4},
 	"cendres": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.0},
-	"souffle": {"mode": "mix", "monde": true, "m_px": 0.012, "eclat": 1.0},
+	"souffle": {"mode": "mix", "monde": true, "m_px": 0.012, "eclat": 1.4},
 	"respawn_pilier": {"mode": "add", "monde": true, "m_px": 0.012, "eclat": 2.2},
+	"colonne_esprit": {"fichier": "flamme_esprit", "mode": "add", "monde": true, "m_px": 0.0075, "eclat": 1.8},   # même planche que flamme_esprit, dessinée par le monde (respawn, âme)
 	"butin_eclat": {"mode": "add", "monde": true, "m_px": 0.02, "eclat": 1.1},
 }
 
@@ -103,8 +104,9 @@ static func charger(nom: String) -> Planche:
 		push_warning("PixelFx : planche inconnue « %s »" % nom)
 		return null
 	var cfg: Dictionary = CATALOGUE[nom]
-	var f := FileAccess.open(DOSSIER + nom + ".json", FileAccess.READ)
-	var tex := load(DOSSIER + nom + ".png") as Texture2D
+	var fichier := String(cfg.get("fichier", nom))
+	var f := FileAccess.open(DOSSIER + fichier + ".json", FileAccess.READ)
+	var tex := load(DOSSIER + fichier + ".png") as Texture2D
 	if f == null or tex == null:
 		push_warning("PixelFx : planche illisible « %s » (JSON ou PNG manquant)" % nom)
 		return null

@@ -8,7 +8,7 @@ class_name PixelFxCreatures
 ## Coop : tout est posé là où l'événement du jeu se produit (mort : CombatEnnemi.effets_mort, aussi chez l'invité via les marionnettes ;
 ## bêtes : _process, marionnettes comprises). Aucun état à répliquer.
 
-const NEIGE := Color(0.6, 0.57, 0.56, 0.95)      # poussière SUR la neige : plus sombre qu'elle, sinon elle disparaît (contraste)
+const NEIGE := Color(0.9, 0.93, 1.0, 0.95)      # poussière / neige soulevée (la nuit la neige est sombre : une teinte claire reste lisible)
 const FROID := Color(0.85, 0.95, 1.1, 0.95)
 const MAX_FX := 22          # au-delà, les petits effets d'ambiance (souffle, course) s'abstiennent : la place reste aux morts et aux sorts
 
@@ -54,14 +54,14 @@ static func mort(corps: Node3D, profil: Object, mat: String, r: Dictionary, sort
 		_plus_tard(ref, retard, "eclat_glace", 0.55 * k, 0.5, Color.WHITE)
 		_plus_tard(ref, retard, "poussiere_os", echelle * 0.8, 0.0, NEIGE)
 	elif mat == "os":
-		_plus_tard(ref, retard, "poussiere_os", echelle * 1.1, 0.0, Color(0.78, 0.7, 0.58, 0.95))
+		_plus_tard(ref, retard, "poussiere_os", echelle * 1.1, 0.0, Color(1.0, 0.95, 0.85, 0.95))
 	elif troll:
 		_plus_tard(ref, retard, "poussiere_os", echelle, 0.0, FROID)
 	else:
 		_plus_tard(ref, retard, "poussiere_os", echelle * (0.8 if mat == "draugr" else 0.6), 0.0, NEIGE)
 	# l'âme du draugr : une lueur d'esprit monte du corps (pas si le feu le consume)
 	if mat == "draugr" and ecole != "feu":
-		_plus_tard(ref, retard + 0.1, "flamme_esprit", 3.4 * clampf(k, 0.8, 1.3), 0.7, Color(1, 1, 1, 0.9), 1.8)
+		_plus_tard(ref, retard + 0.1, "colonne_esprit", 3.4 * clampf(k, 0.8, 1.3), 0.7, Color(1, 1, 1, 0.9), 1.8)
 
 ## Pose (après `retard` s) un sprite sur le corps tombé : x/z du bassin, y du sol sous le modèle. `haut` > 0 : l'effet est à cette hauteur ;
 ## `monte` > 0 : il s'élève de `monte` m pendant sa durée.
@@ -126,12 +126,12 @@ static func bete(b: Node3D, dt: float) -> void:
 	if float(etat["course"]) <= 0.0 and float(etat["v"]) > 3.0:
 		etat["course"] = randf_range(0.22, 0.34)
 		_fx("poussiere_os", b.global_position - fwd * 0.35 * haut + Vector3(0, 0.04, 0),
-			{"echelle": 0.14 + 0.1 * minf(haut, 1.6), "teinte": Color(NEIGE.r, NEIGE.g, NEIGE.b, 0.55), "vitesse": 1.4})
+			{"echelle": 0.14 + 0.1 * minf(haut, 1.6), "teinte": Color(NEIGE.r, NEIGE.g, NEIGE.b, 0.85), "vitesse": 1.4})
 	if float(etat["souffle"]) <= 0.0:
 		etat["souffle"] = randf_range(3.5, 6.5)
 		if float(etat["v"]) < 2.0 or float(etat["v"]) > 3.0:   # à l'arrêt, ou à l'effort
 			_fx("souffle", b.global_position + fwd * 0.55 * haut + Vector3(0, 0.78 * haut, 0),
-				{"echelle": 0.22 + 0.12 * minf(haut, 1.6), "axe": fwd, "teinte": Color(FROID.r, FROID.g, FROID.b, 0.6)})
+				{"echelle": 0.22 + 0.12 * minf(haut, 1.6), "axe": fwd, "teinte": Color(FROID.r, FROID.g, FROID.b, 0.95)})
 
 # ------------------------------------------------------------------ joueur, butin, dragon
 
@@ -141,11 +141,11 @@ static func respawn(lieu: Vector3, lacet := NAN) -> void:
 	if not actif():
 		return
 	var p := lieu
-	var o := {"echelle": 2.4, "fondu_fin": 0.5, "teinte": Color(1, 1, 1, 1.0)}
+	var o := {"echelle": 6.0, "duree": 1.8, "teinte": Color(1, 1, 1, 1.0)}
 	if not is_nan(lacet):
 		p += Vector3(-sin(lacet), 0.0, -cos(lacet)) * 2.2
 		o["fondu_oeil"] = false
-	_fx("respawn_pilier", p, o)
+	_fx("colonne_esprit", p, o)
 
 ## Le butin jaillit du corps : éclat doré au point d'ouverture.
 static func butin(point: Vector3) -> void:

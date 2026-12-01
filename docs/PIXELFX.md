@@ -72,3 +72,10 @@ poussière, cendres, givre et âme, et remplace seulement le nuage de particules
 
 Planches : `outils/pixelfx/config_creatures.json` (dirt-explosion avec rampes os et cendres, frost-breath, respawn-beam, collect-burst). Lecteur : `fondu_fin` (fondu de sortie).
 Test / film / mesure : `outils/film_pixelfx_creatures.gd` (en-tête).
+
+### Créatures, passe 2
+
+- Perf : les planches `"monde": true` (shader `pixel_fx_monde`) sont dessinées dans la caméra du monde (calque 1) et ne réveillent jamais la couche fine magie. Écart FPS mesuré en A/B alterné : 7,5 %, -3,4 %, 4,4 % (machine bruitée).
+- Actif par défaut ; coupure : option `pixelfx_creatures` (menu Options) ou `--sans-pixelfx-creatures`.
+- `colonne_esprit` (âme du draugr, pilier de respawn, échelle 6) ; respawn aussi pour les avatars distants (mort → vivant).
+- Limites : souffle/poussière des bêtes peu lisibles de nuit sur la neige ; cadrage crypte non obtenu.
