@@ -1447,6 +1447,7 @@ func _neige() -> void:
 	add_child(neige)
 	neige.global_position = joueur.global_position + Vector3(0, 10, 0)
 	EnvEssais.installer(self)   # essais d'environnement (options --env-*, rien sans elles) : scripts/env/env_essais.gd
+	EnvMaison.installer(self)   # environnement v2 (--env-maison : vent visible, nuée de chauves-souris), rien sans l'option : scripts/env/env_maison.gd
 
 var inventaire_ui: InventaireMains
 var fenetre_butin: FenetreButin

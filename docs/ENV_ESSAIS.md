@@ -12,3 +12,17 @@ Tout est derrière des options de ligne de commande (arguments utilisateur aprè
 
 Outils : `outils/env_essais.sh <dossier> <poses> [options]` (lot de vues du jeu, `FILM=<f.avi>` pour un film), `--env-fps`, `--env-bench`
 (variantes permutées dans un seul lancement, écart apparié au « base » voisin). Rendus : `Jeux/rendus/env_2026-12-01/`.
+
+## Environnement v2 (env/maison_v2, 2026-12-01) : `--env-maison[=vent,chauves]`
+
+Code : `scripts/env/env_maison.gd` (vent visible) et `scripts/env/env_nuee.gd` (chauves-souris), crochet d'une ligne dans `monde.gd` (`EnvMaison.installer`),
+shaders `third_party/env_effets/shaders/neige_maison_part.gdshader` (particules) et `neige_maison_trait.gdshader` (dessin : carré étiré le long du déplacement).
+Rien d'actif par défaut. `--env-qualite=bas|moyen|haut` règle la densité (flocons / rideaux / bouffées / arbres émetteurs / chauves : 2600/450/300/8/6, 4200/950/600/14/9, 5200/1500/950/22/12).
+
+- **vent** : suit `FeuFixe.vent` (global shader `vent_monde`). Flocons inclinés (≈ 35° d'un petit vent, ≈ 70° d'une forte rafale) et étirés en traits ; rideaux de poudrerie au ras du sol
+  (bandes obliques qui avancent avec le vent, seulement sur la neige) ; bouffées blanches soufflées des couronnes des arbres proches quand la rafale dépasse ~0,5.
+  Contraste : ombre bleutée le jour sur la neige blanche, teinte claire la nuit. Remplace la chute de `monde.neige` (éteinte) ; coupé sous terre.
+- **chauves** : colonie accrochée la tête en bas à un plafond de la crypte, 6,5 à 10 m devant le regard ; s'envole si le joueur passe à < 5 m ou si un son non ambiant
+  (combat, sort) est joué à < 18 m, passe à 1,7 m ou plus de la caméra et se repose 8 à 16 m plus loin. Ailes ouvertes ~0,85 m, battement amplifié (x1,9 sur Bat_Flying),
+  lueur froide qui suit la nuée. Aucun son (aucun son de chauve-souris dans le projet).
+- Essais : `--env-vent=F|ramp`, `--env-rafale-film=1` (rafale déterministe), `--env-nuee-declenche=S`, `--env-nuee-boucle`, `--env-nuee-debug=1`. Outil : `outils/env_maison.sh`.
