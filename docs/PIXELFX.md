@@ -27,3 +27,28 @@ Le script recadre, ajoute une marge de lueur et retire les pixels sous le seuil 
 
 ## Verdicts
 Voir le rapport de session et `Jeux/rendus/pixelfx_2026-12-01/` (planches avant/après, film, mesures).
+
+---
+
+# PixelFX v2 : distance, statuts, neige, eau (branche fx/pixelfx_v2, 2026-12-01)
+
+Base : 79855b16 (sorts déjà en style Pixel) + cherry-pick de 4aaf3d73 (lecteur, planches, shaders, licence MIT). Le premier essai posait les sprites en gros plan
+devant la caméra : décevant (anneaux debout, aucune profondeur). v2 ne les met que là où un sprite 2D passe bien : **de loin et de face**, en **statut** sur un ennemi,
+et pour le **petit décor**. Tout est derrière `--pixelfx` (ou Options > Affichage > « Effets lointains PixelFX », défaut : coupé) ; `--sans-pixelfx` coupe,
+`--sans-pixelfx-neige` garde la neige du jeu avec le reste. Rien n'est supprimé : les effets du jeu restent ceux de près et ceux en main.
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/fx/pixel_fx_loin.gd` (`PixelFxLoin`) | choix par distance (6 m : jeu seul, 8 m : PixelFX seul, fondu entre), impact / projectile / statut |
+| `scripts/magie/effets_magie.gd` | 3 crochets : `impact`, `projectile_visuel`, `statut_cible` (donc sorts du joueur, des ennemis, du réseau) |
+| `scripts/fx/pixel_fx.gd` | + `loin` (fondu de distance par sprite), `joue`, `prolonger` ; catalogue + 9 planches |
+| `scripts/fx/pixel_fx_plat.gd` + `shaders/pixel_fx_plat.gdshader` | sprite d'eau POSÉ À PLAT sur la surface (le sprite écrasé de PixelFX remis à l'échelle en profondeur) |
+| `scripts/fx/pixel_fx_eau.gd` | clapotis lointains sur l'eau libre + gerbe quand un nœud des groupes surveillés tombe à l'eau ; posé par `monde.gd` |
+| `scripts/fx/pixel_fx_neige.gd` + `assets/fx/pixelfx/flocons.png` | flocons de `weather/snow` (atlas 9x9 extrait par `outils/pixelfx/glyphes_neige.mjs`) à la place de `Neige` |
+| `outils/pixelfx/config_v2.json` + `export_game.mjs` | export des planches v2 ; options `t_min`, `drop` (retire le mannequin des statuts), `dense` (retire les images où le corps est plein) |
+| `scenes/demo_pixel_fx_v2.tscn`, `scripts/fx/demo_pixel_fx_v2.gd` | démo AVANT/APRÈS : mêmes plans avec ou sans `--pixelfx` ; `--lieu=dehors|crypte --nuit --cible=15 --fps --sans-hud` |
+
+Palettes : rampes du projet (braise, glace, foudre = bible visuelle / DIRECTION_ARTISTIQUE.md), jamais de blanc ni de noir purs. Additif = `blend_premul_alpha`, `ALPHA = 0` ;
+les planches de statut passent en mélange (`mix`) quand l'additif se lave sur la neige de jour. Tout passe par `ps1_post` (grain PS1).
+
+Verdicts effet par effet : voir `Jeux/rendus/pixelfx_v2_2026-12-01/RAPPORT.md`.

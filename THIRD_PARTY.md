@@ -62,3 +62,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## PixelFX v2 : atlas de flocons (assets/fx/pixelfx/flocons.png)
+Formes de flocons extraites de l'effet `weather/snow` de https://github.com/patch-gg/pixelfx (licence MIT, Patch / Hugo Duprez ; voir `assets/fx/pixelfx/LICENSE_PIXELFX.txt`)
+par `outils/pixelfx/glyphes_neige.mjs`. Même licence et mêmes mentions que les planches PixelFX existantes.

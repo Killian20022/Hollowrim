@@ -1,0 +1,1118 @@
+{
+ "frames": [
+  {
+   "filename": "statut_choc 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 1",
+   "frame": {
+    "x": 51,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 2",
+   "frame": {
+    "x": 102,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 3",
+   "frame": {
+    "x": 153,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 4",
+   "frame": {
+    "x": 204,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 5",
+   "frame": {
+    "x": 255,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 6",
+   "frame": {
+    "x": 306,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 7",
+   "frame": {
+    "x": 357,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 8",
+   "frame": {
+    "x": 0,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 9",
+   "frame": {
+    "x": 51,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 10",
+   "frame": {
+    "x": 102,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 11",
+   "frame": {
+    "x": 153,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 12",
+   "frame": {
+    "x": 204,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 13",
+   "frame": {
+    "x": 255,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 14",
+   "frame": {
+    "x": 306,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 15",
+   "frame": {
+    "x": 357,
+    "y": 62,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 16",
+   "frame": {
+    "x": 0,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 17",
+   "frame": {
+    "x": 51,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 18",
+   "frame": {
+    "x": 102,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 19",
+   "frame": {
+    "x": 153,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 20",
+   "frame": {
+    "x": 204,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 21",
+   "frame": {
+    "x": 255,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 22",
+   "frame": {
+    "x": 306,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 23",
+   "frame": {
+    "x": 357,
+    "y": 124,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 24",
+   "frame": {
+    "x": 0,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 25",
+   "frame": {
+    "x": 51,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 26",
+   "frame": {
+    "x": 102,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 27",
+   "frame": {
+    "x": 153,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 28",
+   "frame": {
+    "x": 204,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 29",
+   "frame": {
+    "x": 255,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 30",
+   "frame": {
+    "x": 306,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 31",
+   "frame": {
+    "x": 357,
+    "y": 186,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 32",
+   "frame": {
+    "x": 0,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 33",
+   "frame": {
+    "x": 51,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 34",
+   "frame": {
+    "x": 102,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 35",
+   "frame": {
+    "x": 153,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 36",
+   "frame": {
+    "x": 204,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 37",
+   "frame": {
+    "x": 255,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 38",
+   "frame": {
+    "x": 306,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 39",
+   "frame": {
+    "x": 357,
+    "y": 248,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 40",
+   "frame": {
+    "x": 0,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 41",
+   "frame": {
+    "x": 51,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 42",
+   "frame": {
+    "x": 102,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 43",
+   "frame": {
+    "x": 153,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 44",
+   "frame": {
+    "x": 204,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 45",
+   "frame": {
+    "x": 255,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 46",
+   "frame": {
+    "x": 306,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 47",
+   "frame": {
+    "x": 357,
+    "y": 310,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_choc 48",
+   "frame": {
+    "x": 0,
+    "y": 372,
+    "w": 51,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 51,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 51,
+    "h": 62
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "statut_choc.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 408,
+   "h": 434
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "statut_choc",
+    "from": 0,
+    "to": 48,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "lightning/electrified",
+   "name": "Electrified",
+   "fps": 30,
+   "loop": true,
+   "frames": 49,
+   "frameSize": [
+    51,
+    62
+   ],
+   "pivot": [
+    25,
+    52
+   ],
+   "columns": 8,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "eau_gouttes 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 1",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 2",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 3",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 4",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 5",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 6",
+   "frame": {
+    "x": 0,
+    "y": 78,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 7",
+   "frame": {
+    "x": 180,
+    "y": 78,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 8",
+   "frame": {
+    "x": 360,
+    "y": 78,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 9",
+   "frame": {
+    "x": 540,
+    "y": 78,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 10",
+   "frame": {
+    "x": 720,
+    "y": 78,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 11",
+   "frame": {
+    "x": 900,
+    "y": 78,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 12",
+   "frame": {
+    "x": 0,
+    "y": 156,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 13",
+   "frame": {
+    "x": 180,
+    "y": 156,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 14",
+   "frame": {
+    "x": 360,
+    "y": 156,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 15",
+   "frame": {
+    "x": 540,
+    "y": 156,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 16",
+   "frame": {
+    "x": 720,
+    "y": 156,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 17",
+   "frame": {
+    "x": 900,
+    "y": 156,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 18",
+   "frame": {
+    "x": 0,
+    "y": 234,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 19",
+   "frame": {
+    "x": 180,
+    "y": 234,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 20",
+   "frame": {
+    "x": 360,
+    "y": 234,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 21",
+   "frame": {
+    "x": 540,
+    "y": 234,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 22",
+   "frame": {
+    "x": 720,
+    "y": 234,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 23",
+   "frame": {
+    "x": 900,
+    "y": 234,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 24",
+   "frame": {
+    "x": 0,
+    "y": 312,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 25",
+   "frame": {
+    "x": 180,
+    "y": 312,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 26",
+   "frame": {
+    "x": 360,
+    "y": 312,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 27",
+   "frame": {
+    "x": 540,
+    "y": 312,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 28",
+   "frame": {
+    "x": 720,
+    "y": 312,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 29",
+   "frame": {
+    "x": 900,
+    "y": 312,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 30",
+   "frame": {
+    "x": 0,
+    "y": 390,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 31",
+   "frame": {
+    "x": 180,
+    "y": 390,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 32",
+   "frame": {
+    "x": 360,
+    "y": 390,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 33",
+   "frame": {
+    "x": 540,
+    "y": 390,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 34",
+   "frame": {
+    "x": 720,
+    "y": 390,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 35",
+   "frame": {
+    "x": 900,
+    "y": 390,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 36",
+   "frame": {
+    "x": 0,
+    "y": 468,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 37",
+   "frame": {
+    "x": 180,
+    "y": 468,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 38",
+   "frame": {
+    "x": 360,
+    "y": 468,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 39",
+   "frame": {
+    "x": 540,
+    "y": 468,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 40",
+   "frame": {
+    "x": 720,
+    "y": 468,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 41",
+   "frame": {
+    "x": 900,
+    "y": 468,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 42",
+   "frame": {
+    "x": 0,
+    "y": 546,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 43",
+   "frame": {
+    "x": 180,
+    "y": 546,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 44",
+   "frame": {
+    "x": 360,
+    "y": 546,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 45",
+   "frame": {
+    "x": 540,
+    "y": 546,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 46",
+   "frame": {
+    "x": 720,
+    "y": 546,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 47",
+   "frame": {
+    "x": 900,
+    "y": 546,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 48",
+   "frame": {
+    "x": 0,
+    "y": 624,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 49",
+   "frame": {
+    "x": 180,
+    "y": 624,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 50",
+   "frame": {
+    "x": 360,
+    "y": 624,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 51",
+   "frame": {
+    "x": 540,
+    "y": 624,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 52",
+   "frame": {
+    "x": 720,
+    "y": 624,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 53",
+   "frame": {
+    "x": 900,
+    "y": 624,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 54",
+   "frame": {
+    "x": 0,
+    "y": 702,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 55",
+   "frame": {
+    "x": 180,
+    "y": 702,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 56",
+   "frame": {
+    "x": 360,
+    "y": 702,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 57",
+   "frame": {
+    "x": 540,
+    "y": 702,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 58",
+   "frame": {
+    "x": 720,
+    "y": 702,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 59",
+   "frame": {
+    "x": 900,
+    "y": 702,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 60",
+   "frame": {
+    "x": 0,
+    "y": 780,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 61",
+   "frame": {
+    "x": 180,
+    "y": 780,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 62",
+   "frame": {
+    "x": 360,
+    "y": 780,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 63",
+   "frame": {
+    "x": 540,
+    "y": 780,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 64",
+   "frame": {
+    "x": 720,
+    "y": 780,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 65",
+   "frame": {
+    "x": 900,
+    "y": 780,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 66",
+   "frame": {
+    "x": 0,
+    "y": 858,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 67",
+   "frame": {
+    "x": 180,
+    "y": 858,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 68",
+   "frame": {
+    "x": 360,
+    "y": 858,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 69",
+   "frame": {
+    "x": 540,
+    "y": 858,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 70",
+   "frame": {
+    "x": 720,
+    "y": 858,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gouttes 71",
+   "frame": {
+    "x": 900,
+    "y": 858,
+    "w": 180,
+    "h": 78
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 78
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 78
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "eau_gouttes.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1080,
+   "h": 936
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "eau_gouttes",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "water/rain-splash",
+   "name": "Rain splash",
+   "fps": 30,
+   "loop": true,
+   "frames": 72,
+   "frameSize": [
+    180,
+    78
+   ],
+   "pivot": [
+    90,
+    49
+   ],
+   "columns": 6,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

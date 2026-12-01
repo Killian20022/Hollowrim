@@ -41,6 +41,16 @@ const CATALOGUE := {
 	"etincelles_lame": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"parade_lames": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"poussiere_sol": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
+	# v2 (fx/pixelfx_v2) : effets de DISTANCE (impact / projectile / statut vus de loin, de face), eau, voir pixel_fx_loin.gd
+	"feu_gros": {"mode": "mix", "m_px": 0.011, "eclat": 1.2},
+	"statut_feu": {"mode": "add", "m_px": 0.05, "eclat": 1.2},
+	"statut_gel": {"mode": "add", "m_px": 0.05, "eclat": 1.1},
+	"statut_choc": {"mode": "mix", "m_px": 0.05, "eclat": 1.2},
+	"foudre_boule": {"mode": "mix", "m_px": 0.012, "eclat": 1.2},
+	"eau_gerbe": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
+	"eau_ondes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
+	"eau_gouttes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
+	"eau_cascade": {"mode": "mix", "m_px": 0.03, "eclat": 1.1},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -206,6 +216,10 @@ var _decalage := Vector3.ZERO
 var _oriente_vitesse := false
 var _prec := Vector3.INF
 var _axe_lisse := Vector3.ZERO
+var _loin := Vector2.ZERO        # fondu de DISTANCE (v2) : invisible à moins de x m de la caméra, plein au-delà de y m
+var _alpha := 1.0
+var _teinte_base := Color.WHITE
+var _alpha_pose := -1.0
 
 func _init() -> void:
 	if _quad == null:
@@ -233,6 +247,9 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_a_suivre = _suit != null
 	_decalage = opts.get("decalage", Vector3.ZERO)
 	_oriente_vitesse = bool(opts.get("orienter_vitesse", false))
+	_loin = opts.get("loin", Vector2.ZERO)
+	_alpha = 1.0
+	_alpha_pose = -1.0
 	_prec = Vector3.INF
 	var e := float(opts.get("echelle", 1.0))
 	scale = Vector3.ONE * e
@@ -242,11 +259,13 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	# fondu de proximité : effet collé à l'œil (main du joueur) -> {"fondu_oeil": false} ; sinon invisible à moins de 0,6 m
 	set_instance_shader_parameter("oeil", Vector2(0.6, 1.6) if bool(opts.get("fondu_oeil", true)) else Vector2.ZERO)
 	var c: Color = opts.get("teinte", Color.WHITE)
+	_teinte_base = c
 	set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a))
 	_axe_lisse = opts.get("axe", Vector3.ZERO)
 	set_instance_shader_parameter("axe", _axe_lisse)
 	visible = _retard <= 0.0
 	set_process(true)
+	_maj_loin()
 	if visible:
 		_poser_case(0)
 		_reveiller_couche()
@@ -254,6 +273,14 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 ## Fin anticipée (projectile arrivé, sort interrompu) : l'effet est rendu au pool.
 func arreter() -> void:
 	_liberer()
+
+## Vrai si ce nœud joue encore cette planche sur cette cible (le pool réutilise les nœuds : une référence ancienne peut mentir).
+func joue(nom: String, cible: Node3D) -> bool:
+	return _p != null and _p.nom == nom and _suit == cible and _en_cours.has(self)
+
+## Prolonge un effet à durée (statut renouvelé) : il s'arrêtera `d` s à partir de maintenant.
+func prolonger(d: float) -> void:
+	_duree = _t + d
 
 func _liberer() -> void:
 	set_process(false)
@@ -281,12 +308,33 @@ func _reveiller_couche() -> void:
 	if g != null and g.couche != null:
 		g.couche.demander()
 
+## Fondu de distance : le jeu garde son effet près de l'œil, PixelFX prend le relais au-delà de _loin.x (plein à _loin.y).
+func _maj_loin() -> void:
+	if _loin == Vector2.ZERO:
+		return
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam == null:
+		return
+	var k := smoothstep(_loin.x, _loin.y, global_position.distance_to(cam.global_position))
+	if absf(k - _alpha_pose) > 0.01:
+		_alpha_pose = k
+		var c: Color = _teinte_base
+		set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a * k))
+	if k <= 0.005 and _retard <= 0.0:
+		visible = false
+	elif _retard <= 0.0:
+		visible = true
+
 func _process(dt: float) -> void:
 	if _p == null:
 		return
+	_maj_loin()
 	if _a_suivre:
 		if not is_instance_valid(_suit):   # (un objet libéré n'est pas toujours == null : toujours is_instance_valid)
 			_liberer()
+			return
+		if not _suit.is_inside_tree():   # projectile pas encore posé dans la scène par la logique du sort
+			visible = false
 			return
 		global_position = _suit.global_position + _decalage
 	if _retard > 0.0:

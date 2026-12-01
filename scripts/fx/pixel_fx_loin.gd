@@ -1,0 +1,100 @@
+class_name PixelFxLoin
+## PixelFX v2 (branche fx/pixelfx_v2) : les effets PixelFX là où un sprite 2D passe bien en 3D, c'est-à-dire À DISTANCE (vus de face,
+## en petit), en STATUT au-dessus d'un ennemi, et pour le petit décor (eau : pixel_fx_eau.gd ; neige : pixel_fx_neige.gd).
+## Le premier essai (gros plan devant la caméra) avait été décevant : anneaux debout, aucune profondeur (docs/PIXELFX.md).
+##
+## Choix par DISTANCE : en dessous de PROCHE (6 m) l'effet actuel du jeu seul ; au-delà de LOIN (8 m) PixelFX remplace l'effet du jeu ;
+## entre les deux, fondu (PixelFX monte en opacité, l'effet du jeu rétrécit). Les effets tenus en main ne changent pas.
+## Branché en TROIS points de EffetsMagie (impact, projectile_visuel, statut_cible) : tous les sorts, du joueur, des ennemis et du réseau.
+## Activation : `--pixelfx` (ou le réglage Options > Affichage > « Effets lointains PixelFX »), `--sans-pixelfx` coupe. Défaut : coupé.
+
+const PROCHE := 6.0
+const LOIN := 8.0
+
+## école -> planche d'impact / de projectile (les autres écoles gardent l'effet du jeu).
+const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_impact"}
+const PROJECTILE := {"feu": "boule_feu", "glace": "lance_glace", "electricite": "foudre_boule"}
+## statut du jeu -> planche (« corruption » : pas d'équivalent retenu).
+const STATUT := {"brulure": "statut_feu", "choc": "statut_choc"}   # « gel » (statut_gel) REJETÉ : socle de damier blanc, corps invisible sur la neige de jour, rien de mieux que le gel du jeu
+## réglages par planche : echelle de base (1 = taille native de PixelFx.CATALOGUE).
+const ECHELLE_IMPACT := {"feu_gros": 0.4, "eclat_glace": 0.7, "foudre_impact": 0.9}
+
+static var _etat := -1
+static var _statuts := {}   # id de la cible -> PixelFx
+
+static func actif() -> bool:
+	if _etat < 0:
+		var args := OS.get_cmdline_user_args()
+		if args.has("--sans-pixelfx"):
+			_etat = 0
+		elif args.has("--pixelfx"):
+			_etat = 1
+		else:
+			_etat = 1 if bool(Jeu.option("affichage", "pixelfx")) else 0
+	return _etat == 1 and PixelFx.actif
+
+## Flocons PixelFX à la place de la neige du jeu (--sans-pixelfx-neige : garder la neige du jeu avec le reste).
+static func neige() -> bool:
+	return actif() and not OS.get_cmdline_user_args().has("--sans-pixelfx-neige")
+
+## Réglage du menu (Options) ; --pixelfx / --sans-pixelfx restent prioritaires au lancement seulement.
+static func regler(v: bool) -> void:
+	_etat = 1 if v else 0
+	Jeu.regler("affichage", "pixelfx", v)
+	if not v:
+		PixelFx.tout_arreter()
+
+## Distance de la caméra active (m) ; 0 si aucune.
+static func distance(p: Vector3) -> float:
+	var arbre := Engine.get_main_loop() as SceneTree
+	var cam := arbre.root.get_viewport().get_camera_3d() if arbre != null else null
+	return p.distance_to(cam.global_position) if cam != null else 0.0
+
+## Poids de PixelFX à cet endroit : 0 près (effet du jeu seul), 1 loin (PixelFX seul).
+static func poids(p: Vector3) -> float:
+	return smoothstep(PROCHE, LOIN, distance(p))
+
+## Impact d'un sort. Renvoie le poids de PixelFX : l'appelant réduit d'autant l'effet du jeu (EffetsMagie.impact).
+static func impact(ecole: String, point: Vector3, normale: Vector3, force: float) -> float:
+	if not IMPACT.has(ecole) or not actif():
+		return 0.0
+	var k := poids(point)
+	if k <= 0.005:
+		return 0.0
+	var nom: String = IMPACT[ecole]
+	var e := clampf(force, 0.5, 1.8) * float(ECHELLE_IMPACT.get(nom, 1.0))
+	PixelFx.jouer(nom, point + normale * 0.15, {"echelle": e, "loin": Vector2(PROCHE, LOIN)})
+	return k
+
+## Projectile vu de loin : un sprite PixelFX suit le visuel du jeu (qui garde la main et la proximité).
+static func projectile(visuel: Node3D, ecole: String, taille: float) -> void:
+	if visuel == null or not PROJECTILE.has(ecole) or not actif():
+		return
+	var nom: String = PROJECTILE[ecole]
+	var o := {"suit": visuel, "boucle": true, "echelle": clampf(taille, 0.7, 1.6) * (1.6 if nom == "foudre_boule" else 1.0),
+		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false, "orienter_vitesse": nom != "foudre_boule"}
+	PixelFx.jouer(nom, Vector3.ZERO, o)
+
+## Statut sur une cible (rappelé par EffetsMagie.statut_cible) : flammes, gel, arcs autour du corps, visibles de loin.
+## duree <= 0 : retire. Rappeler prolonge.
+static func statut(cible: Node3D, nom: String, duree: float) -> void:
+	if cible == null or not is_instance_valid(cible) or not STATUT.has(nom):
+		return
+	var planche: String = STATUT[nom]
+	var cle := "%d_%s" % [cible.get_instance_id(), nom]
+	var ex: PixelFx = _statuts.get(cle, null)
+	var vivant := ex != null and is_instance_valid(ex) and ex.joue(planche, cible)
+	if duree <= 0.0:
+		if vivant:
+			ex.arreter()
+		_statuts.erase(cle)
+		return
+	if not actif():
+		return
+	if vivant:
+		ex.prolonger(duree)
+		return
+	var p := PixelFx.jouer(planche, cible.global_position, {"suit": cible, "boucle": true, "duree": duree,
+		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false})
+	if p != null:
+		_statuts[cle] = p

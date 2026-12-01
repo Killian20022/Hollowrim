@@ -1,0 +1,175 @@
+extends "res://scripts/magie/galerie_magie.gd"
+## Démo PixelFX v2 (scenes/demo_pixel_fx_v2.tscn) : la galerie de la magie (vue FPS, VRAIE main du héros, draugrs figés) avec, par école,
+## le tir du joueur sur un ennemi lointain, un sort ennemi qui arrive sur le joueur et le statut sur les ennemis. Les MÊMES plans servent
+## à l'AVANT (sans --pixelfx : effets du jeu seuls) et à l'APRÈS (--pixelfx : branchement réel de PixelFxLoin dans EffetsMagie).
+##   godot --path . res://scenes/demo_pixel_fx_v2.tscn -- --lieu=crypte|dehors --cible=15 [--pixelfx] [--captures=<dossier> --instants=1.0,2.3,3.1]
+##   Vidéo : --write-movie f.avi --fixed-fps 30 --resolution 1280x720 -- --lieu=dehors --cible=15 [--pixelfx]
+## --neige=jeu|pixelfx : chute de neige (dehors) ; --eau : voir scripts/fx/pixel_fx_eau.gd (scène demo_eau).
+
+const PLANS_V2 := [
+	["v2_feu", 3.4, 1.0], ["v2_glace", 3.4, 1.0], ["v2_electricite", 3.4, 1.0], ["v2_neige", 3.0, 2.0], ["v2_eau", 3.6, 2.0],
+]
+const FORME := {"feu": "boule", "glace": "lance", "electricite": "eclat"}
+const STATUT := {"feu": "brulure", "glace": "gel", "electricite": "choc"}
+
+var _ecole_v2 := ""
+
+func _ready() -> void:
+	super._ready()
+	var filtre := _arg("plans")
+	_plans.clear()
+	for p in PLANS_V2:
+		if filtre == "" or filtre.split(",").has(p[0]):
+			_plans.append(p)
+	PixelFx.prechauffer()
+	if _arg("nuit") != "" and lieu == "dehors":
+		_nuit_dehors()
+	# marqueur de tir ennemi : à hauteur de poitrine du draugr du milieu (le sort ne part pas de ses pieds)
+	_source_ennemie = Node3D.new()
+	add_child(_source_ennemie)
+	_source_ennemie.global_position = cibles[1].global_position + Vector3(0, 1.4, 0)
+
+var _source_ennemie: Node3D
+var _neige_n: Node
+var _eau_demo: Node3D
+var _pixel_eau: PixelFxEau
+var _corps: Array = []
+
+## Dehors de NUIT : même décor, lumière du soleil coupée, ciel et ambiance sombres bleutés (lune froide).
+func _nuit_dehors() -> void:
+	for n in get_children():
+		if n is DirectionalLight3D:
+			n.light_energy = 0.12
+			n.light_color = Color(0.55, 0.65, 1.0)
+		if n is WorldEnvironment:
+			var env: Environment = n.environment
+			env.background_color = Color(0.02, 0.03, 0.07)
+			env.ambient_light_color = Color(0.16, 0.2, 0.34)
+			env.ambient_light_energy = 0.35
+			env.fog_light_color = env.background_color
+			env.fog_density = 0.03
+			env.glow_enabled = false
+
+# ---- FPS (--fps) : temps d'image réels de toute la suite (hors 1 s de chauffe), moyenne et 1 % pires, imprimés à la fin
+var _dts: Array = []
+var _chauffe := 1.0
+
+func _process(dt: float) -> void:
+	if _arg("fps") != "":
+		if _chauffe > 0.0:
+			_chauffe -= dt
+		else:
+			_dts.append(dt)
+	super._process(dt)
+
+func _terminer() -> void:
+	if _arg("fps") != "" and not _dts.is_empty():
+		var tri := _dts.duplicate()
+		tri.sort()
+		var somme := 0.0
+		for d in tri:
+			somme += float(d)
+		var pires := tri.slice(int(tri.size() * 0.99))
+		var sp := 0.0
+		for d in pires:
+			sp += float(d)
+		print("FPS_RESULTAT mode=%s lieu=%s images=%d moyenne=%.1f ips p1_bas=%.1f ips mediane=%.1f ips" % [
+			"pixelfx" if PixelFxLoin.actif() else "jeu", lieu, tri.size(), tri.size() / somme, pires.size() / maxf(sp, 0.0001), 1.0 / maxf(float(tri[tri.size() / 2]), 0.0001)])
+	super._terminer()
+
+func _mode_txt() -> String:
+	return "APRES  " if PixelFxLoin.actif() else "AVANT  "
+
+func _plan_neige() -> void:
+	_texte.text = _mode_txt() + "chute de neige (" + ("flocons PixelFX" if PixelFxLoin.neige() else "neige du jeu") + ")"
+	_neige_n = PixelFxNeige.creer(7) if PixelFxLoin.neige() else Neige.creer(7)
+	add_child(_neige_n)
+	_neige_n.position = Vector3(0, 8, -6)
+
+func _plan_eau() -> void:
+	_texte.text = _mode_txt() + "eau : clapotis et chute d'objets"
+	var niveau := 0.12
+	_eau_demo = Node3D.new()
+	add_child(_eau_demo)
+	var zone := Rect2(-26.0, -40.0, 52.0, 32.0)   # x -26..26, z -40..-8
+	var eau := Eau.creer(&"lac", zone, niveau, func(_x: float, _z: float) -> float: return -3.0, {"variante": Eau.Variante.LIQUIDE})
+	_eau_demo.add_child(eau)
+	var cand := PackedVector3Array()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for i in 80:
+		cand.append(Vector3(rng.randf_range(-24.0, 24.0), niveau, rng.randf_range(-38.0, -10.0)))
+	_pixel_eau = PixelFxEau.creer(self, func(x: float, z: float) -> float:
+		return niveau if zone.has_point(Vector2(x, z)) else NAN, cand)
+	# deux objets qui tombent dans l'eau : un rocher (0,3 s) et un tonneau (1,6 s)
+	for k in [[0.3, Vector3(-2.5, 6.0, -14.0), 0.35], [1.6, Vector3(3.0, 6.0, -19.0), 0.5]]:
+		get_tree().create_timer(float(k[0])).timeout.connect(func() -> void:
+			var rb := RigidBody3D.new()
+			var cs := CollisionShape3D.new()
+			var sh := SphereShape3D.new()
+			sh.radius = float(k[2])
+			cs.shape = sh
+			rb.add_child(cs)
+			var mi := MeshInstance3D.new()
+			var sm := SphereMesh.new()
+			sm.radius = float(k[2])
+			sm.height = float(k[2]) * 2.0
+			mi.mesh = sm
+			rb.add_child(mi)
+			rb.add_to_group("telekinesable")
+			rb.collision_layer = 0
+			rb.collision_mask = 0
+			add_child(rb)
+			rb.global_position = k[1]
+			_corps.append(rb))
+
+func _debut(nom: String) -> void:
+	if nom == "v2_neige":
+		_plan_neige()
+		return
+	if nom == "v2_eau":
+		_plan_eau()
+		return
+	if nom.begins_with("v2_"):
+		_ecole_v2 = nom.trim_prefix("v2_")
+		var e := _ecole_v2
+		_texte.text = ("APRES  " if PixelFxLoin.actif() else "AVANT  ") + e + " : tir, sort ennemi, statut"
+		# 0,1 s : tir du joueur sur l'ennemi du milieu ; 1,7 s : sort de l'ennemi sur le joueur ; statut sur les deux ennemis des côtés
+		get_tree().create_timer(0.1).timeout.connect(func() -> void:
+			EffetsMagie.aura_main(paume_g, e, 1.0)
+			_tirer(e, FORME[e], _vise(1), 0.8))
+		get_tree().create_timer(0.9).timeout.connect(func() -> void:
+			EffetsMagie.aura_main(paume_g, e, 0.0)
+			EffetsMagie.statut_cible(cibles[0], STATUT[e], 2.4)
+			EffetsMagie.statut_cible(cibles[2], STATUT[e], 2.4))
+		get_tree().create_timer(1.7).timeout.connect(func() -> void:
+			var cam: Vector3 = joueur.camera.global_position
+			var dir: Vector3 = (cam - cibles[1].global_position).normalized()
+			_tirer(e, FORME[e], cam - dir * 2.5 + Vector3(0.0, -0.1, 0.0), 0.95, _source_ennemie))
+		return
+	super._debut(nom)
+
+func _fin(nom: String) -> void:
+	if nom == "v2_neige" or nom == "v2_eau":
+		for n in [_neige_n, _eau_demo, _pixel_eau]:
+			if is_instance_valid(n):
+				n.queue_free()
+		for c in _corps:
+			if is_instance_valid(c):
+				c.queue_free()
+		_corps.clear()
+		PixelFx.tout_arreter()
+		return
+	if nom.begins_with("v2_"):
+		for c in cibles:
+			for s in ["brulure", "gel", "choc"]:
+				EffetsMagie.statut_cible(c, s, 0.0)
+		EffetsMagie.aura_main(paume_g, _ecole_v2, 0.0)
+		PixelFx.tout_arreter()
+		return
+	super._fin(nom)
+
+func _pendant(nom: String, t: float) -> void:
+	if nom.begins_with("v2_"):
+		return
+	super._pendant(nom, t)

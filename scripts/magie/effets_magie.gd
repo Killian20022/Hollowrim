@@ -148,9 +148,9 @@ static func projectile_visuel(ecole: String, forme: String, taille := 1.0) -> No
 		return Node3D.new()
 	# glace, électricité, ténèbres : le sort lancé NAÎT de l'effet au repos (scripts/magie/lancer_ecole.gd)
 	var lancer := LancerEcole.projectile(ecole, forme, taille)
-	if lancer != null:
-		return lancer
-	return _g().projectile_visuel(ecole, forme, taille)
+	var visuel: Node3D = lancer if lancer != null else _g().projectile_visuel(ecole, forme, taille)
+	PixelFxLoin.projectile(visuel, ecole, taille)   # PixelFX v2 : sprite lointain qui suit le visuel (--pixelfx)
+	return visuel
 
 ## Impact : explosion de feu, éclats de glace, onde électrique, éruption obscure, éclat doré, onde runique.
 ## `force` ~1 (0,3 à 3) règle taille et densité.
@@ -161,7 +161,10 @@ static func impact(ecole: String, position: Vector3, normale: Vector3, force: fl
 		ObjetsVivants.souffle_a(position, 0.9 + 0.5 * clampf(force, 0.3, 3.0), 1.8 + 1.4 * clampf(force, 0.3, 3.0))
 	if muet:
 		return
-	_g().impact(ecole, position, normale, force)
+	# PixelFX v2 (--pixelfx) : au-delà de ~6-8 m le sprite PixelFX remplace l'effet du jeu (fondu entre les deux)
+	var loin := PixelFxLoin.impact(ecole, position, normale, force)
+	if loin < 0.95:
+		_g().impact(ecole, position, normale, force * (1.0 - 0.6 * loin))
 	EffetsSol.sort_impact(ecole, position, normale, force)   # neige fondue, bloc de glace, brûlure, ombre
 
 ## Zone : explosion incendiaire (sol en feu), nova gelée (pics de glace), tempête statique (éclairs du ciel),
@@ -210,6 +213,7 @@ static func statut_cible(cible: Node3D, statut: String, duree: float) -> void:
 	if muet:
 		return
 	_g().statut_cible(cible, statut, duree)
+	PixelFxLoin.statut(cible, statut, duree)   # PixelFX v2 : flammes / gel / arcs visibles de loin (--pixelfx)
 
 ## Enchantement d'arme : flammes le long de la lame, givre, arcs, aura obscure. Couche ADDITIVE (material_overlay) :
 ## le modèle et sa texture restent visibles. La lame = moitié la plus longue de la boîte du modèle, loin de l'origine.

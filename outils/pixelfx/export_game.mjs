@@ -15,11 +15,24 @@ for (const c of cfgs) {
   const mg = c.marge ?? 12; const r = lib.renderFrames(fx, { fps, seed: c.seed, bg: "none", actor: false, options, margin: mg });
   let frames = r.frames;
   if (c.t_max) frames = frames.slice(0, Math.max(1, Math.round(c.t_max * fps)));
+  if (c.t_min) frames = frames.slice(Math.round(c.t_min * fps)); // v2 : saute le début (ex. la pierre qui tombe de water/splash)
   const { w, h } = r;
   // halo adouci de PixelFX : les pixels sous le seuil d'opacité (lueur diffuse) sont retirés, le reste est gardé tel quel
   // (pixel art net, pas de bulle pâle de jour ; la bible interdit les dégradés lissés)
   const T = Math.round(255 * (c.alpha_min ?? 0.3));
   for (const f of frames) for (let i = 3; i < f.clear.length; i += 4) if (f.clear[i] < T) { f.clear[i] = 0; }
+  // v2 : retire le mannequin des effets de statut (silhouette blanche, contour, corps brun) pour ne garder que flammes, éclairs, givre
+  if (c.drop) for (const f of frames) for (let i = 0; i < f.clear.length; i += 4) {
+    if (f.clear[i + 3] === 0) continue;
+    const r = f.clear[i], g = f.clear[i + 1], b = f.clear[i + 2], lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    if ((c.drop.lum_below && lum < c.drop.lum_below) || (c.drop.blanc && mn > c.drop.blanc && mx - mn < 40) || (c.drop.rouille && r < c.drop.rouille && r > g && g > b && lum < 0.5)) f.clear[i + 3] = 0;
+  }
+  // v2 : retire les images où le corps du mannequin est plein (masse opaque nettement plus dense que la médiane)
+  if (c.dense) {
+    const cnt = frames.map((f) => { let n = 0; for (let i = 3; i < f.clear.length; i += 4) if (f.clear[i] > 0) n++; return n; });
+    const med = [...cnt].sort((a, b) => a - b)[Math.floor(cnt.length / 2)];
+    frames = frames.filter((f, i) => cnt[i] <= c.dense * med);
+  }
   // boîte englobante de l'alpha sur toutes les images
   let x0 = w, y0 = h, x1 = -1, y1 = -1; const th = c.seuil ?? 3;
   for (const f of frames) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (f.clear[(y * w + x) * 4 + 3] > th) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }

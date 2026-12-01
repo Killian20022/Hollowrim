@@ -1,0 +1,1052 @@
+{
+ "frames": [
+  {
+   "filename": "feu_gros 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 1",
+   "frame": {
+    "x": 298,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 2",
+   "frame": {
+    "x": 596,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 3",
+   "frame": {
+    "x": 894,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 4",
+   "frame": {
+    "x": 1192,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 5",
+   "frame": {
+    "x": 1490,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 6",
+   "frame": {
+    "x": 1788,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 7",
+   "frame": {
+    "x": 0,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 8",
+   "frame": {
+    "x": 298,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 9",
+   "frame": {
+    "x": 596,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 10",
+   "frame": {
+    "x": 894,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 11",
+   "frame": {
+    "x": 1192,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 12",
+   "frame": {
+    "x": 1490,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 13",
+   "frame": {
+    "x": 1788,
+    "y": 234,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 14",
+   "frame": {
+    "x": 0,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 15",
+   "frame": {
+    "x": 298,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 16",
+   "frame": {
+    "x": 596,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 17",
+   "frame": {
+    "x": 894,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 18",
+   "frame": {
+    "x": 1192,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 19",
+   "frame": {
+    "x": 1490,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 20",
+   "frame": {
+    "x": 1788,
+    "y": 468,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 21",
+   "frame": {
+    "x": 0,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 22",
+   "frame": {
+    "x": 298,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 23",
+   "frame": {
+    "x": 596,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 24",
+   "frame": {
+    "x": 894,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 25",
+   "frame": {
+    "x": 1192,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 26",
+   "frame": {
+    "x": 1490,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 27",
+   "frame": {
+    "x": 1788,
+    "y": 702,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 28",
+   "frame": {
+    "x": 0,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 29",
+   "frame": {
+    "x": 298,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 30",
+   "frame": {
+    "x": 596,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 31",
+   "frame": {
+    "x": 894,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 32",
+   "frame": {
+    "x": 1192,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 33",
+   "frame": {
+    "x": 1490,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 34",
+   "frame": {
+    "x": 1788,
+    "y": 936,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 35",
+   "frame": {
+    "x": 0,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 36",
+   "frame": {
+    "x": 298,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 37",
+   "frame": {
+    "x": 596,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 38",
+   "frame": {
+    "x": 894,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 39",
+   "frame": {
+    "x": 1192,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 40",
+   "frame": {
+    "x": 1490,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 41",
+   "frame": {
+    "x": 1788,
+    "y": 1170,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 42",
+   "frame": {
+    "x": 0,
+    "y": 1404,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 43",
+   "frame": {
+    "x": 298,
+    "y": 1404,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 44",
+   "frame": {
+    "x": 596,
+    "y": 1404,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_gros 45",
+   "frame": {
+    "x": 894,
+    "y": 1404,
+    "w": 298,
+    "h": 234
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 298,
+    "h": 234
+   },
+   "sourceSize": {
+    "w": 298,
+    "h": 234
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "feu_gros.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2086,
+   "h": 1638
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "feu_gros",
+    "from": 0,
+    "to": 45,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "explosions/big-explosion",
+   "name": "Big explosion",
+   "fps": 24,
+   "loop": false,
+   "frames": 46,
+   "frameSize": [
+    298,
+    234
+   ],
+   "pivot": [
+    153,
+    205
+   ],
+   "columns": 7,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}
