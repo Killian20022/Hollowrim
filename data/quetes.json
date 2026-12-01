@@ -298,7 +298,7 @@
           "declencheur": "faction:veille_mine",
           "objectif": "Abattre le guetteur de l’entrée de la mine",
           "carte": "grotte",
-          "journal": "Haldor me confie une tâche de garde à garde : les guetteurs de Hrafn sonnent la corne dès qu’un convoi quitte la forêt. Il faut éteindre leurs yeux, le guetteur de l’entrée d’abord."
+          "journal": "Haldor me confie une tâche : les guetteurs de Hrafn sonnent la corne dès qu’un convoi quitte la forêt. Il faut éteindre leurs yeux, le guetteur de l’entrée d’abord."
         },
         {
           "id": "guetteur",

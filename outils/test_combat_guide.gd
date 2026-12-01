@@ -10,6 +10,7 @@ var d: CharacterBody3D
 var bon := true
 
 func _init() -> void:
+	Factions.ACTIVES = true   # fonction désactivée dans le jeu (2026-12-01, voir Factions.ACTIVES) : ce test vérifie le code dormant (retour en arrière possible)
 	_tester.call_deferred()
 
 func _verif(ok: bool, msg: String) -> void:
