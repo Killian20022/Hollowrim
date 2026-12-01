@@ -13,6 +13,8 @@ uniform float cadence = 8.0;
 uniform float opacite = 0.8;
 uniform float grille = 135.0;
 uniform float temps_force = -1.0;
+uniform bool pixel_eau = false;       // fx/eau_v2 : rideau pixel (paliers durs, contour, bords dissous en texels, jamais d'alpha)
+uniform float nuit_k = 0.0;
 uniform float echelle_y = 1.0;        // hauteur réelle / hauteur du modèle (étire le motif)
 
 varying vec3 couleur_s;
@@ -52,6 +54,28 @@ void fragment() {
 	vec3 col = c_moyen;
 	if (fil > 0.55) col = mix(c_moyen, c_clair, 0.6);
 	if (fil > 0.68) col = c_clair;
+	if (pixel_eau) {
+		// rideau pixel : même eau sombre que la surface, filets clairs épars, écume franche sur la lèvre et au pied, bords et trous dissous texel par texel
+		vec3 c_f = c_moyen * 0.55;
+		vec3 c_m = c_moyen * 0.85;
+		vec3 pc = c_moyen;
+		float e2 = edge + (fil - 0.5) * 0.18;
+		if (e2 < 0.30) {
+			discard;
+		}
+		pc = c_m;
+		if (fil > 0.60) pc = mix(c_moyen, c_clair, 0.55);
+		if (fil > 0.72) pc = c_clair;
+		if (e2 < 0.42) pc = c_f;   // contour : un texel sombre autour du rideau
+		float fmp = rn(vec2(tx.x * 1.1 + 13.0, floor(tx.y / 4.0))).b;
+		float s_e = mix(0.97, 0.80, smoothstep(0.55, 1.0, prog)) - levre * 0.6;
+		if (fmp > s_e || levre > 0.45) pc = fmp > 0.5 || levre > 0.45 ? c_ecume : mix(c_ecume, c_clair, 0.6);
+		pc = mix(pc, pc * vec3(0.62, 0.70, 0.95), nuit_k * 0.5);
+		ALBEDO = pc;
+		EMISSION = pc * mix(0.30, 0.20, nuit_k);
+		ALPHA = 1.0;
+		ROUGHNESS = 1.0;
+	} else {
 	// écume : amas allongés qui s'épaississent vers le pied et couvrent la lèvre
 	float fm = rn(vec2(tx.x * 1.1 + 13.0, floor(tx.y / 4.0))).b;
 	float seuil_e = mix(0.93, 0.66, prog) - levre * 0.5;
@@ -64,4 +88,5 @@ void fragment() {
 	ALPHA = alpha;
 	ALPHA_HASH_SCALE = 1.0;
 	ROUGHNESS = 0.5;
+	}
 }

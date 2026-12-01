@@ -182,6 +182,11 @@ func _process(dt: float) -> void:
 func _synchroniser() -> void:
 	if cycle == null or brume == null:
 		return
+	var pix := PixelFxLoin.eau_pixel()
+	var h_c: float = cycle.get("heure") if cycle.get("heure") != null else 12.0
+	var jour_k := smoothstep(6.5, 10.0, h_c) * (1.0 - smoothstep(16.0, 19.0, h_c))
+	materiau.set_shader_parameter("pixel_eau", pix)
+	materiau.set_shader_parameter("nuit_k", 1.0 - jour_k)
 	var fb: Color = cycle.call("couleur_brume")
 	var mb: StandardMaterial3D = brume.draw_pass_1.material
 	mb.albedo_color = Color(fb.r * 1.2 + 0.03, fb.g * 1.2 + 0.03, fb.b * 1.2 + 0.04, 1.0)

@@ -115,6 +115,9 @@ func _scenario(sc: String) -> void:
 		"sites":
 			await _sites()
 			return
+		"cascade", "cascade_clip":
+			await _cascade(sc == "cascade_clip")
+			return
 	await _stabiliser(120)
 	var rep := "%s/%s" % [dossier, sc]
 	DirAccess.make_dir_recursive_absolute(rep)
@@ -411,3 +414,41 @@ func _sites() -> void:
 				im.save_png("%s/%s_%s_%s.png" % [dossier, nom, h, "avant" if ancien else "apres"])
 	PixelFxLoin.eau_ancienne = false
 	print("SCENARIO_OK sites")
+
+
+## Cascade du moulin : près (4-5 m) et loin (~12 m), jour et nuit, ancienne (--avant) ou nouvelle. Une image fixe par vue, ou un clip de 100 images (--scenarios=cascade_clip).
+func _cascade(clip: bool) -> void:
+	var vues := {
+		"pres": [Vector2(15.2, 61.0), Vector2(1.0, 0.0), 6.0],
+		"pres_bas": [Vector2(15.6, 60.2), Vector2(1.0, 0.12), -8.0],
+		"loin": [Vector2(8.0, 59.0), Vector2(1.0, 0.17), 3.0],
+		"cote": [Vector2(16.5, 57.0), Vector2(0.3, 1.0), 2.0],
+	}
+	var ancien := OS.get_cmdline_user_args().has("--sans-pixelfx-eau")
+	PixelFxLoin.eau_ancienne = ancien
+	DirAccess.make_dir_recursive_absolute(dossier)
+	var seul := _arg("vue", "")
+	for h in {"jour": 12.0, "nuit": 23.0}:
+		_heure(12.0 if h == "jour" else 23.0)
+		for nom in vues:
+			if seul != "" and seul != nom:
+				continue
+			var st: Array = vues[nom]
+			_vers(st[0].x, st[0].y, st[1].x, st[1].y, st[2])
+			await _stabiliser(90)
+			if not clip:
+				await RenderingServer.frame_post_draw
+				var im := root.get_viewport().get_texture().get_image()
+				im.convert(Image.FORMAT_RGB8)
+				im.save_png("%s/%s_%s.png" % [dossier, nom, h])
+			else:
+				var rep := "%s/%s_%s" % [dossier, nom, h]
+				DirAccess.make_dir_recursive_absolute(rep)
+				for i in 100:
+					await process_frame
+					if i % pas == 0:
+						await RenderingServer.frame_post_draw
+						var im2 := root.get_viewport().get_texture().get_image()
+						im2.convert(Image.FORMAT_RGB8)
+						im2.save_png("%s/%03d.png" % [rep, i / pas])
+	print("SCENARIO_OK cascade")
