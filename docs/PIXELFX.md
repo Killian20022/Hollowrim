@@ -34,7 +34,7 @@ Voir le rapport de session et `Jeux/rendus/pixelfx_2026-12-01/` (planches avant/
 
 Base : 79855b16 (sorts déjà en style Pixel) + cherry-pick de 4aaf3d73 (lecteur, planches, shaders, licence MIT). Le premier essai posait les sprites en gros plan
 devant la caméra : décevant (anneaux debout, aucune profondeur). v2 ne les met que là où un sprite 2D passe bien : **de loin et de face**, en **statut** sur un ennemi,
-et pour le **petit décor**. Tout est derrière `--pixelfx` (ou Options > Affichage > « Effets lointains PixelFX », défaut : coupé) ; `--sans-pixelfx` coupe,
+et pour le **petit décor**. Tout est derrière `--pixelfx` (ou Options > Affichage > « Effets PixelFX », défaut : ACTIVÉ) ; `--sans-pixelfx` coupe,
 `--sans-pixelfx-neige` garde la neige du jeu avec le reste. Rien n'est supprimé : les effets du jeu restent ceux de près et ceux en main.
 
 | Fichier | Rôle |
@@ -69,7 +69,7 @@ soin : cercle), réactions (vapeur, décharge, décharge incendiaire), décharge
 Même règle de distance que v2 (jeu seul < 6 m, PixelFX seul > 8 m, fondu entre) ; à plus de 8 m l'effet du jeu de la zone / réaction n'est plus dessiné.
 **Exclusions (jamais d'appel)** : ténèbres (rayon noir, explosion obscure, corruption, réactions d'ombre), force (télékinésie, répulsion, attraction = « esprit »), protection (boucliers).
 Eau : l'éclaboussure d'un objet qui tombe est un geyser (`eau_geyser`) ~2,5 fois plus haut, avec deux ondes à plat plus larges.
-**Option** : Options > Affichage > « Effets lointains PixelFX » (défaut : activé) ; `--sans-pixelfx` coupe ; `--sans-pixelfx-neige` garde la neige du jeu.
+**Option** : Options > Affichage > « Effets PixelFX » (défaut : activé ; coupe toutes les familles) ; `--sans-pixelfx` coupe ; `--sans-pixelfx-neige` garde la neige du jeu.
 Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_magie.gd -- --pixelfx`.
 
 **Passe 3 : PixelFX à toutes les distances** (feu, glace, électricité, soin ; ombre / force / protection toujours exclus) : plus de « jeu seul sous 6 m ».
@@ -84,7 +84,7 @@ Démo : plans `v3_soin`, `v3_gel`, `v3_enchant` dans `demo_pixel_fx_v2.gd`.
 `scripts/fx/pixel_fx_combat.gd` (`PixelFxCombat`) : catalogue de 9 planches `assets/fx/pixelfx_combat/` (export `outils/pixelfx/config_combat.json`),
 choix de l'effet. Branché : `GerbePixels.emettre` (sang, chair, draugr, os, étincelles ; paramètre `sprite := false` pour les sorts/décor, utilisé par `effets_sol`),
 `mains.gd` (parade, garde brisée, épée et bouclier), `combat_ennemi.effets_blocage`, `RetourCoups.mur` (bois, pierre, coup de masse au sol), `projectile.gd` (flèche dans un mur).
-Le sprite s'ajoute à la gerbe, qui est allégée à 60 %. Coupure : `--sans-pixelfx-combat` / `--sans-pixelfx` ; `--pixelfx-combat` force ; sinon option Affichage « Effets de combat PixelFX » (défaut activé).
+Le sprite s'ajoute à la gerbe, qui est allégée à 60 %. Coupure : `--sans-pixelfx-combat` / `--sans-pixelfx` ; `--pixelfx-combat` force ; sinon option Affichage « Effets PixelFX : combat » (sous-option, active si l'option principale l'est) (défaut activé).
 Films : `outils/film_combat_pixelfx.gd` ; FPS : `outils/perf_pixelfx_combat.gd`. Modif de `pixel_fx.gd` : `existe` et `charger` seulement (catalogue/dossier combat).
 Passe 4 (2026-12-01) : os = gerbe de 9 pointes ocre/or (liseré sombre 2 px, tenue ~0,3 s), draugr = tache nuancée brun-sang/rouille/orange plus petite, masse au sol = disque de choc + anneau blanc épais + mottes anguleuses (échelle x1,9, lisible à 5-8 m) ; planches générées par `outils/pixelfx/gen_combat_pixel.mjs`. Film : `outils/film_combat_pixelfx.gd -- --plans=os,draugr,sol` (cas à 2,3 / 5 / 8 m).
 
@@ -136,3 +136,12 @@ Test / film / mesure : `outils/film_pixelfx_creatures.gd` (en-tête).
 ## Passe 3 (creatures)
 - Nouvelles planches (generees par outils/pixelfx/gen_creatures_v3.py) : neige_gerbe, buee_froide, butin_or, respawn_lueur (mode monde).
 - Correctif shader pixel_fx_monde.gdshaderinc : sprites inverses verticalement en camera monde (PROJECTION_MATRIX[1][1] < 0 sous Vulkan).
+
+---
+
+# Intégration des 5 branches (integ/playtest_1201)
+
+Interrupteur unique : Options > Affichage > « Effets PixelFX » (`affichage/pixelfx`, ACTIF par défaut) coupe magie, flocons, eau, monde, combat et créatures.
+Sous-options (actives par défaut) : « Effets PixelFX : combat » (`pixelfx_combat`) et « Effets PixelFX : créatures » (`pixelfx_creatures`).
+`--sans-pixelfx` coupe tout, `--pixelfx` force tout (combat : `--pixelfx-combat` / `--sans-pixelfx-combat` ; créatures : `--sans-pixelfx-creatures`).
+Un seul chargeur (`PixelFx.charger`) : catalogue du lecteur + `PixelFxMagie.CATALOGUE` + `PixelFxCombat.CATALOGUE` (dossier `assets/fx/pixelfx_combat/`), clé `fichier` pour réutiliser une planche.
