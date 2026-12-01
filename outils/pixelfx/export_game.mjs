@@ -39,6 +39,13 @@ for (const c of cfgs) {
     const med = [...cnt].sort((a, b) => a - b)[Math.floor(cnt.length / 2)];
     frames = frames.filter((f, i) => cnt[i] <= c.dense * med);
   }
+  // v4 passe 2/3 : `cut_haut` (0-1) = ne garde que la part basse de l'effet (retire les bulles de fumée qui flottent au-dessus des flammes)
+  if (c.cut_haut) {
+    let ya = h, yb = -1;
+    for (const f of frames) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (f.clear[(y * w + x) * 4 + 3] > 40) { if (y < ya) ya = y; if (y > yb) yb = y; }
+    const lim = Math.round(ya + (yb - ya) * (1 - c.cut_haut));
+    for (const f of frames) for (let y = 0; y < Math.min(lim, h); y++) for (let x = 0; x < w; x++) f.clear[(y * w + x) * 4 + 3] = 0;
+  }
   // combat (v3) : `thick` = épaissit d'un pixel (copie la couleur vers la droite et le bas), `outline` = liseré sombre d'un pixel
   // (lisible sur fond pâle : neige, ciel, squelette clair) ; les images sont traitées avant le recadrage.
   if (c.thick || c.outline) {

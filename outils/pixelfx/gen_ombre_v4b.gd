@@ -4,14 +4,14 @@ extends SceneTree
 ##  - ombre_fissures : fissures d'ombre qui s'ouvrent dans le sol (vue de dessus, posées à plat par PixelFxPlat), pivot au centre.
 ## Palette « ombre claire » (liseré violet clair pour lire sur sol sombre comme sur neige).
 ##   godot --headless --path . --script res://outils/pixelfx/gen_ombre_v4b.gd
-const C0 := Color("#1c0e38")
-const C1 := Color("#3c1f6e")
-const C2 := Color("#6a3ba8")
-const C3 := Color("#8c5ed2")
-const C4 := Color("#ab86f0")
-const C5 := Color("#c8abff")
-const C6 := Color("#e3d2ff")
-const C7 := Color("#f7f0ff")
+const C0 := Color("#12081f")
+const C1 := Color("#24103c")
+const C2 := Color("#3a1a5c")
+const C3 := Color("#5a2f8c")
+const C4 := Color("#7a4cb0")
+const C5 := Color("#a47ee0")
+const C6 := Color("#a47ee0")
+const C7 := Color("#b898ee")
 
 func _init() -> void:
 	_voile()

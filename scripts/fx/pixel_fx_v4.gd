@@ -163,9 +163,8 @@ static func impact_tenebres(point: Vector3, normale: Vector3, force: float) -> v
 	var e := clampf(force, 0.6, 1.6)
 	var b := minf(PixelFxLoin.boost(point), 1.5)
 	var p := point + normale * 0.05 - Vector3(0, 0.45 * e, 0)   # le pied de la flamme sous le point touché : la gerbe l'enveloppe au lieu de poser une étagère
-	PixelFx.jouer("ombre_flammes", p, {"echelle": 1.05 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
-	PixelFx.jouer("ombre_flammes", p + Vector3(0.4, 0.1, 0.15), {"echelle": 0.8 * e * b, "retard": 0.08, "reduit_proche": PixelFxLoin.REDUIT})
-	PixelFx.jouer("ombre_flammes", p + Vector3(-0.35, 0.15, -0.2), {"echelle": 0.7 * e * b, "retard": 0.16, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", p, {"echelle": 1.5 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", p + Vector3(0.55, 0.1, 0.2), {"echelle": 1.05 * e * b, "retard": 0.1, "reduit_proche": PixelFxLoin.REDUIT})   # écartée : deux flammes ne se superposent plus en tache
 	if normale.y > 0.7:   # au sol : touffe de tentacules ; sur un corps elle poserait une « étagère » à hauteur de poitrine
 		PixelFx.jouer("ombre_tentacules", point + normale * 0.05 + Vector3(0, 0.1 * e, 0), {"echelle": 0.6 * e * b, "retard": 0.05, "reduit_proche": PixelFxLoin.REDUIT})
 

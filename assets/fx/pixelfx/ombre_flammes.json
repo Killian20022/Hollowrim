@@ -6,7 +6,7 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -14,11 +14,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -28,7 +28,7 @@
     "x": 49,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -36,11 +36,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -50,7 +50,7 @@
     "x": 98,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -58,11 +58,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -72,7 +72,7 @@
     "x": 147,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -80,11 +80,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -94,7 +94,7 @@
     "x": 196,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -102,11 +102,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -116,7 +116,7 @@
     "x": 245,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -124,11 +124,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -138,7 +138,7 @@
     "x": 294,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -146,11 +146,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -160,7 +160,7 @@
     "x": 343,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -168,11 +168,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -182,7 +182,7 @@
     "x": 392,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -190,11 +190,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -204,7 +204,7 @@
     "x": 441,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -212,21 +212,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 10",
    "frame": {
-    "x": 490,
-    "y": 0,
+    "x": 0,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -234,21 +234,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 11",
    "frame": {
-    "x": 539,
-    "y": 0,
+    "x": 49,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -256,21 +256,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 12",
    "frame": {
-    "x": 0,
-    "y": 89,
+    "x": 98,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -278,21 +278,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 13",
    "frame": {
-    "x": 49,
-    "y": 89,
+    "x": 147,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -300,21 +300,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 14",
    "frame": {
-    "x": 98,
-    "y": 89,
+    "x": 196,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -322,21 +322,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 15",
    "frame": {
-    "x": 147,
-    "y": 89,
+    "x": 245,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -344,21 +344,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 16",
    "frame": {
-    "x": 196,
-    "y": 89,
+    "x": 294,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -366,21 +366,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 17",
    "frame": {
-    "x": 245,
-    "y": 89,
+    "x": 343,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -388,21 +388,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 18",
    "frame": {
-    "x": 294,
-    "y": 89,
+    "x": 392,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -410,21 +410,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 19",
    "frame": {
-    "x": 343,
-    "y": 89,
+    "x": 441,
+    "y": 58,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -432,21 +432,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 20",
    "frame": {
-    "x": 392,
-    "y": 89,
+    "x": 0,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -454,21 +454,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 21",
    "frame": {
-    "x": 441,
-    "y": 89,
+    "x": 49,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -476,21 +476,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 22",
    "frame": {
-    "x": 490,
-    "y": 89,
+    "x": 98,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -498,21 +498,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 23",
    "frame": {
-    "x": 539,
-    "y": 89,
+    "x": 147,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -520,21 +520,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 24",
    "frame": {
-    "x": 0,
-    "y": 178,
+    "x": 196,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -542,21 +542,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 25",
    "frame": {
-    "x": 49,
-    "y": 178,
+    "x": 245,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -564,21 +564,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 26",
    "frame": {
-    "x": 98,
-    "y": 178,
+    "x": 294,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -586,21 +586,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 27",
    "frame": {
-    "x": 147,
-    "y": 178,
+    "x": 343,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -608,21 +608,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 28",
    "frame": {
-    "x": 196,
-    "y": 178,
+    "x": 392,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -630,21 +630,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 29",
    "frame": {
-    "x": 245,
-    "y": 178,
+    "x": 441,
+    "y": 116,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -652,21 +652,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 30",
    "frame": {
-    "x": 294,
-    "y": 178,
+    "x": 0,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -674,21 +674,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 31",
    "frame": {
-    "x": 343,
-    "y": 178,
+    "x": 49,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -696,21 +696,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 32",
    "frame": {
-    "x": 392,
-    "y": 178,
+    "x": 98,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -718,21 +718,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 33",
    "frame": {
-    "x": 441,
-    "y": 178,
+    "x": 147,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -740,21 +740,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 34",
    "frame": {
-    "x": 490,
-    "y": 178,
+    "x": 196,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -762,21 +762,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 35",
    "frame": {
-    "x": 539,
-    "y": 178,
+    "x": 245,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -784,21 +784,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 36",
    "frame": {
-    "x": 0,
-    "y": 267,
+    "x": 294,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -806,21 +806,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 37",
    "frame": {
-    "x": 49,
-    "y": 267,
+    "x": 343,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -828,21 +828,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 38",
    "frame": {
-    "x": 98,
-    "y": 267,
+    "x": 392,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -850,21 +850,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 39",
    "frame": {
-    "x": 147,
-    "y": 267,
+    "x": 441,
+    "y": 174,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -872,21 +872,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 40",
    "frame": {
-    "x": 196,
-    "y": 267,
+    "x": 0,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -894,21 +894,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 41",
    "frame": {
-    "x": 245,
-    "y": 267,
+    "x": 49,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -916,21 +916,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 42",
    "frame": {
-    "x": 294,
-    "y": 267,
+    "x": 98,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -938,21 +938,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 43",
    "frame": {
-    "x": 343,
-    "y": 267,
+    "x": 147,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -960,21 +960,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 44",
    "frame": {
-    "x": 392,
-    "y": 267,
+    "x": 196,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -982,21 +982,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 45",
    "frame": {
-    "x": 441,
-    "y": 267,
+    "x": 245,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1004,21 +1004,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 46",
    "frame": {
-    "x": 490,
-    "y": 267,
+    "x": 294,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1026,21 +1026,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 47",
    "frame": {
-    "x": 539,
-    "y": 267,
+    "x": 343,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1048,21 +1048,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 48",
    "frame": {
-    "x": 0,
-    "y": 356,
+    "x": 392,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1070,21 +1070,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 49",
    "frame": {
-    "x": 49,
-    "y": 356,
+    "x": 441,
+    "y": 232,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1092,21 +1092,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 50",
    "frame": {
-    "x": 98,
-    "y": 356,
+    "x": 0,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1114,21 +1114,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 51",
    "frame": {
-    "x": 147,
-    "y": 356,
+    "x": 49,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1136,21 +1136,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 52",
    "frame": {
-    "x": 196,
-    "y": 356,
+    "x": 98,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1158,21 +1158,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 53",
    "frame": {
-    "x": 245,
-    "y": 356,
+    "x": 147,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1180,21 +1180,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 54",
    "frame": {
-    "x": 294,
-    "y": 356,
+    "x": 196,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1202,21 +1202,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 55",
    "frame": {
-    "x": 343,
-    "y": 356,
+    "x": 245,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1224,21 +1224,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 56",
    "frame": {
-    "x": 392,
-    "y": 356,
+    "x": 294,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1246,21 +1246,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 57",
    "frame": {
-    "x": 441,
-    "y": 356,
+    "x": 343,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1268,21 +1268,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 58",
    "frame": {
-    "x": 490,
-    "y": 356,
+    "x": 392,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1290,21 +1290,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 59",
    "frame": {
-    "x": 539,
-    "y": 356,
+    "x": 441,
+    "y": 290,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1312,11 +1312,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1324,9 +1324,9 @@
    "filename": "ombre_flammes 60",
    "frame": {
     "x": 0,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1334,11 +1334,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1346,9 +1346,9 @@
    "filename": "ombre_flammes 61",
    "frame": {
     "x": 49,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1356,11 +1356,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1368,9 +1368,9 @@
    "filename": "ombre_flammes 62",
    "frame": {
     "x": 98,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1378,11 +1378,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1390,9 +1390,9 @@
    "filename": "ombre_flammes 63",
    "frame": {
     "x": 147,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1400,11 +1400,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1412,9 +1412,9 @@
    "filename": "ombre_flammes 64",
    "frame": {
     "x": 196,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1422,11 +1422,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1434,9 +1434,9 @@
    "filename": "ombre_flammes 65",
    "frame": {
     "x": 245,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1444,11 +1444,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1456,9 +1456,9 @@
    "filename": "ombre_flammes 66",
    "frame": {
     "x": 294,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1466,11 +1466,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1478,9 +1478,9 @@
    "filename": "ombre_flammes 67",
    "frame": {
     "x": 343,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1488,11 +1488,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1500,9 +1500,9 @@
    "filename": "ombre_flammes 68",
    "frame": {
     "x": 392,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1510,11 +1510,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
@@ -1522,9 +1522,9 @@
    "filename": "ombre_flammes 69",
    "frame": {
     "x": 441,
-    "y": 445,
+    "y": 348,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1532,21 +1532,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 70",
    "frame": {
-    "x": 490,
-    "y": 445,
+    "x": 0,
+    "y": 406,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1554,21 +1554,21 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 71",
    "frame": {
-    "x": 539,
-    "y": 445,
+    "x": 49,
+    "y": 406,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "rotated": false,
    "trimmed": false,
@@ -1576,11 +1576,11 @@
     "x": 0,
     "y": 0,
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "sourceSize": {
     "w": 49,
-    "h": 89
+    "h": 58
    },
    "duration": 33
   }
@@ -1591,8 +1591,8 @@
   "image": "ombre_flammes.png",
   "format": "RGBA8888",
   "size": {
-   "w": 588,
-   "h": 534
+   "w": 490,
+   "h": 464
   },
   "scale": "1",
   "frameTags": [
@@ -1611,13 +1611,13 @@
    "frames": 72,
    "frameSize": [
     49,
-    89
+    58
    ],
    "pivot": [
     25,
-    82
+    51
    ],
-   "columns": 12,
+   "columns": 10,
    "licence": "MIT, patch-gg/pixelfx"
   }
  }
