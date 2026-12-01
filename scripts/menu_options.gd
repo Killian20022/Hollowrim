@@ -134,6 +134,9 @@ func _ready() -> void:
 	# bulles d'aide contextuelles (premier ennemi, sort, coffre, menu) : une seule fois chacune, désactivables ici
 	_case(g, "Bulles d'aide", Jeu.option("jeu", "aides"), func(v: bool) -> void:
 		Jeu.regler("jeu", "aides", v))
+	# repères des alliés en multijoueur (ReperesAllies) : losange + distance au-dessus de chaque allié, flèche au bord de l'écran
+	_case(g, "Repères des alliés", Jeu.option("jeu", "reperes_allies"), func(v: bool) -> void:
+		Jeu.regler("jeu", "reperes_allies", v))
 	# copie de secours de la sauvegarde dans un dossier choisi (Google Drive, OneDrive…)
 	g.add_child(MenuStyle.etiquette("Copie de secours"))
 	var h := HBoxContainer.new()
