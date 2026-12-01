@@ -216,6 +216,8 @@ func _melee() -> void:
 		_j.global_position = POS_HOTE
 	else:
 		_j.global_position = Vector3(0, 0.1, -1.3)
+	# la répulsion subie plus haut est un RAGDOLL : le relevé laisse le joueur orienté selon son corps couché -> on le remet face à l'autre
+	_j.rotation.y = 0.0 if _role == "hote" else PI
 	_j.velocity = Vector3.ZERO
 	await _pause(0.8)
 	_j.arc.ranger()   # arc équipé : plus d'épée (mains._peut_agir)
