@@ -78,6 +78,7 @@ class Planche:
 	var taille := Vector2.ONE       # cadre en pixels de sprite
 	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
 	var m_px := 0.012
+	var eclat0 := 1.0               # éclat de base (le gain de lieu : PixelFxLoin.gain_sur le multiplie)
 	var mat: ShaderMaterial
 	func duree() -> float:
 		return cadres.size() / cadence
@@ -85,16 +86,16 @@ class Planche:
 # ---------------------------------------------------------------- chargement
 
 static func existe(nom: String) -> bool:
-	return CATALOGUE.has(nom)
+	return CATALOGUE.has(nom) or PixelFxMagie.CATALOGUE.has(nom)
 
 ## Charge (une fois) la planche et son matériau ; null si inconnue ou illisible.
 static func charger(nom: String) -> Planche:
 	if _planches.has(nom):
 		return _planches[nom]
-	if not CATALOGUE.has(nom):
+	if not existe(nom):
 		push_warning("PixelFx : planche inconnue « %s »" % nom)
 		return null
-	var cfg: Dictionary = CATALOGUE[nom]
+	var cfg: Dictionary = CATALOGUE[nom] if CATALOGUE.has(nom) else PixelFxMagie.CATALOGUE[nom]   # v3 : les planches de la magie sont dans pixel_fx_magie.gd
 	var f := FileAccess.open(DOSSIER + nom + ".json", FileAccess.READ)
 	var tex := load(DOSSIER + nom + ".png") as Texture2D
 	if f == null or tex == null:
@@ -126,13 +127,14 @@ static func charger(nom: String) -> Planche:
 	p.mat = ShaderMaterial.new()
 	p.mat.shader = SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX
 	p.mat.set_shader_parameter("planche", tex)
-	p.mat.set_shader_parameter("eclat", float(cfg.get("eclat", 1.0)))
+	p.eclat0 = float(cfg.get("eclat", 1.0))
+	p.mat.set_shader_parameter("eclat", p.eclat0)
 	_planches[nom] = p
 	return p
 
 ## À appeler au chargement d'un niveau : charge les planches (textures, matériaux) pour que le premier effet ne saccade pas.
 static func prechauffer(noms: Array = []) -> void:
-	for n in (noms if not noms.is_empty() else CATALOGUE.keys()):
+	for n in (noms if not noms.is_empty() else CATALOGUE.keys() + PixelFxMagie.CATALOGUE.keys()):
 		charger(String(n))
 
 # ---------------------------------------------------------------- API statique
@@ -236,6 +238,7 @@ func _init() -> void:
 
 func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_p = p
+	PixelFxLoin.gain_sur(p)   # v3 : lieux sombres (crypte, nuit) plus lumineux, même lisibilité qu'en plein jour
 	material_override = p.mat
 	_t = 0.0
 	_i = -1

@@ -1,0 +1,136 @@
+[
+ {
+  "name": "eau_geyser",
+  "id": "water/geyser",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 3.1,
+  "t_min": 1.25
+ },
+ {
+  "name": "foudre_tonnerre",
+  "id": "lightning/thunderclap",
+  "palette": [
+   "#1b1740",
+   "#2e2670",
+   "#4a3aa0",
+   "#4275b8",
+   "#70b9ed",
+   "#b6e4f8",
+   "#dff2fc",
+   "#f2f8fc"
+  ],
+  "alpha_min": 0.15,
+  "t_max": 1.0
+ },
+ {
+  "name": "foudre_frappe",
+  "id": "lightning/lightning-strike",
+  "palette": [
+   "#1b1740",
+   "#2e2670",
+   "#4a3aa0",
+   "#4275b8",
+   "#70b9ed",
+   "#b6e4f8",
+   "#dff2fc",
+   "#f2f8fc"
+  ],
+  "alpha_min": 0.15,
+  "t_max": 2.0
+ },
+ {
+  "name": "feu_pilier",
+  "id": "fire/flame-pillar",
+  "palette": [
+   "#5a1a1c",
+   "#8a2a1c",
+   "#b3341f",
+   "#ec6a1f",
+   "#f58f2c",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8",
+   "#fff6cc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 3.0
+ },
+ {
+  "name": "feu_anneau",
+  "id": "fire/fire-ring",
+  "palette": [
+   "#5a1a1c",
+   "#8a2a1c",
+   "#b3341f",
+   "#ec6a1f",
+   "#f58f2c",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8",
+   "#fff6cc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.8
+ },
+ {
+  "name": "glace_nova",
+  "id": "ice/frost-nova",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.6
+ },
+ {
+  "name": "glace_pics",
+  "id": "ice/ice-spikes",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.4,
+  "pivot": [
+   130,
+   80
+  ]
+ },
+ {
+  "name": "glace_eclats",
+  "id": "ice/ice-shatter",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2
+ }
+]

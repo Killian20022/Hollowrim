@@ -1,0 +1,700 @@
+{
+ "frames": [
+  {
+   "filename": "foudre_tonnerre 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 1",
+   "frame": {
+    "x": 246,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 2",
+   "frame": {
+    "x": 492,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 3",
+   "frame": {
+    "x": 738,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 4",
+   "frame": {
+    "x": 0,
+    "y": 119,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 5",
+   "frame": {
+    "x": 246,
+    "y": 119,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 6",
+   "frame": {
+    "x": 492,
+    "y": 119,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 7",
+   "frame": {
+    "x": 738,
+    "y": 119,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 8",
+   "frame": {
+    "x": 0,
+    "y": 238,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 9",
+   "frame": {
+    "x": 246,
+    "y": 238,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 10",
+   "frame": {
+    "x": 492,
+    "y": 238,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 11",
+   "frame": {
+    "x": 738,
+    "y": 238,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 12",
+   "frame": {
+    "x": 0,
+    "y": 357,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 13",
+   "frame": {
+    "x": 246,
+    "y": 357,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 14",
+   "frame": {
+    "x": 492,
+    "y": 357,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 15",
+   "frame": {
+    "x": 738,
+    "y": 357,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 16",
+   "frame": {
+    "x": 0,
+    "y": 476,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 17",
+   "frame": {
+    "x": 246,
+    "y": 476,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 18",
+   "frame": {
+    "x": 492,
+    "y": 476,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 19",
+   "frame": {
+    "x": 738,
+    "y": 476,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 20",
+   "frame": {
+    "x": 0,
+    "y": 595,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 21",
+   "frame": {
+    "x": 246,
+    "y": 595,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 22",
+   "frame": {
+    "x": 492,
+    "y": 595,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 23",
+   "frame": {
+    "x": 738,
+    "y": 595,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 24",
+   "frame": {
+    "x": 0,
+    "y": 714,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 25",
+   "frame": {
+    "x": 246,
+    "y": 714,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 26",
+   "frame": {
+    "x": 492,
+    "y": 714,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 27",
+   "frame": {
+    "x": 738,
+    "y": 714,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 28",
+   "frame": {
+    "x": 0,
+    "y": 833,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_tonnerre 29",
+   "frame": {
+    "x": 246,
+    "y": 833,
+    "w": 246,
+    "h": 119
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 246,
+    "h": 119
+   },
+   "sourceSize": {
+    "w": 246,
+    "h": 119
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "foudre_tonnerre.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 984,
+   "h": 952
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "foudre_tonnerre",
+    "from": 0,
+    "to": 29,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "lightning/thunderclap",
+   "name": "Thunderclap",
+   "fps": 30,
+   "loop": false,
+   "frames": 30,
+   "frameSize": [
+    246,
+    119
+   ],
+   "pivot": [
+    124,
+    92
+   ],
+   "columns": 4,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

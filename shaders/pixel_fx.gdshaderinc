@@ -50,6 +50,9 @@ void vertex() {
 	if (oriente && ax.x < 0.0) {
 		off.y = -off.y;
 	}
+	// v3 : sous Vulkan l'espace de projection est retourné (PROJECTION_MATRIX[1][1] < 0) : sans ce signe, un sprite posé au sol pendait SOUS le sol
+	// (jeté par l'occlusion, d'où des effets « minuscules » : seuls les 10 px du bas restaient visibles).
+	off.y *= (PROJECTION_MATRIX[1][1] >= 0.0 ? 1.0 : -1.0);
 	vec2 p = pc;
 	if (!oriente) {
 		p = floor(p + 0.5);

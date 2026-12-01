@@ -12,12 +12,12 @@ const PROCHE := 6.0
 const LOIN := 8.0
 
 ## école -> planche d'impact / de projectile (les autres écoles gardent l'effet du jeu).
-const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_impact"}
+const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_tonnerre", "soin": "soin_zone"}   # v3 : anneau électrique régulier (thunderclap) à la place du zap-hit bancal
 const PROJECTILE := {"feu": "boule_feu", "glace": "lance_glace", "electricite": "foudre_boule"}
 ## statut du jeu -> planche (« corruption » : pas d'équivalent retenu).
 const STATUT := {"brulure": "statut_feu", "choc": "statut_choc"}   # « gel » (statut_gel) REJETÉ : socle de damier blanc, corps invisible sur la neige de jour, rien de mieux que le gel du jeu
 ## réglages par planche : echelle de base (1 = taille native de PixelFx.CATALOGUE).
-const ECHELLE_IMPACT := {"feu_gros": 0.4, "eclat_glace": 0.7, "foudre_impact": 0.9}
+const ECHELLE_IMPACT := {"feu_gros": 0.4, "eclat_glace": 0.7, "foudre_tonnerre": 0.7, "soin_zone": 0.6}
 
 static var _etat := -1
 static var _statuts := {}   # id de la cible -> PixelFx
@@ -98,3 +98,34 @@ static func statut(cible: Node3D, nom: String, duree: float) -> void:
 		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false})
 	if p != null:
 		_statuts[cle] = p
+
+
+# ---------------------------------------------------------------- v3 : luminosité des lieux sombres
+
+static var _lum := 1.0
+static var _lum_t := -10.0
+
+## Gain d'éclat selon la lumière ambiante du lieu (caméra active) : 1 en plein jour, jusqu'à GAIN_MAX en crypte / de nuit.
+## Les sprites sont non éclairés : sans gain, leurs tons moyens se noient dans le noir du ps1_post et paraissent minuscules.
+const GAIN_MAX := 2.1
+static func gain_lieu() -> float:
+	var t := Time.get_ticks_msec() / 1000.0
+	if t - _lum_t > 0.5:
+		_lum_t = t
+		var arbre := Engine.get_main_loop() as SceneTree
+		var cam := arbre.root.get_viewport().get_camera_3d() if arbre != null else null
+		var env: Environment = null
+		if cam != null:
+			env = cam.environment if cam.environment != null else (cam.get_world_3d().environment if cam.get_world_3d() != null else null)
+		var l := 0.5
+		if env != null and env.ambient_light_source != Environment.AMBIENT_SOURCE_SKY:
+			var c := env.ambient_light_color
+			l = env.ambient_light_energy * (0.3 * c.r + 0.59 * c.g + 0.11 * c.b)
+		elif env != null:
+			l = env.ambient_light_energy * 0.4
+		_lum = lerpf(GAIN_MAX, 1.0, smoothstep(0.03, 0.4, l))
+	return _lum
+
+## Pose l'éclat de la planche d'après le lieu (appelé au départ de chaque effet).
+static func gain_sur(p: PixelFx.Planche) -> void:
+	p.mat.set_shader_parameter("eclat", p.eclat0 * gain_lieu())

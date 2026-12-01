@@ -1,0 +1,1756 @@
+{
+ "frames": [
+  {
+   "filename": "glace_nova 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 1",
+   "frame": {
+    "x": 259,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 2",
+   "frame": {
+    "x": 518,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 3",
+   "frame": {
+    "x": 777,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 4",
+   "frame": {
+    "x": 1036,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 5",
+   "frame": {
+    "x": 1295,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 6",
+   "frame": {
+    "x": 0,
+    "y": 109,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 7",
+   "frame": {
+    "x": 259,
+    "y": 109,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 8",
+   "frame": {
+    "x": 518,
+    "y": 109,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 9",
+   "frame": {
+    "x": 777,
+    "y": 109,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 10",
+   "frame": {
+    "x": 1036,
+    "y": 109,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 11",
+   "frame": {
+    "x": 1295,
+    "y": 109,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 12",
+   "frame": {
+    "x": 0,
+    "y": 218,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 13",
+   "frame": {
+    "x": 259,
+    "y": 218,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 14",
+   "frame": {
+    "x": 518,
+    "y": 218,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 15",
+   "frame": {
+    "x": 777,
+    "y": 218,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 16",
+   "frame": {
+    "x": 1036,
+    "y": 218,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 17",
+   "frame": {
+    "x": 1295,
+    "y": 218,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 18",
+   "frame": {
+    "x": 0,
+    "y": 327,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 19",
+   "frame": {
+    "x": 259,
+    "y": 327,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 20",
+   "frame": {
+    "x": 518,
+    "y": 327,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 21",
+   "frame": {
+    "x": 777,
+    "y": 327,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 22",
+   "frame": {
+    "x": 1036,
+    "y": 327,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 23",
+   "frame": {
+    "x": 1295,
+    "y": 327,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 24",
+   "frame": {
+    "x": 0,
+    "y": 436,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 25",
+   "frame": {
+    "x": 259,
+    "y": 436,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 26",
+   "frame": {
+    "x": 518,
+    "y": 436,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 27",
+   "frame": {
+    "x": 777,
+    "y": 436,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 28",
+   "frame": {
+    "x": 1036,
+    "y": 436,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 29",
+   "frame": {
+    "x": 1295,
+    "y": 436,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 30",
+   "frame": {
+    "x": 0,
+    "y": 545,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 31",
+   "frame": {
+    "x": 259,
+    "y": 545,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 32",
+   "frame": {
+    "x": 518,
+    "y": 545,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 33",
+   "frame": {
+    "x": 777,
+    "y": 545,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 34",
+   "frame": {
+    "x": 1036,
+    "y": 545,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 35",
+   "frame": {
+    "x": 1295,
+    "y": 545,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 36",
+   "frame": {
+    "x": 0,
+    "y": 654,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 37",
+   "frame": {
+    "x": 259,
+    "y": 654,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 38",
+   "frame": {
+    "x": 518,
+    "y": 654,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 39",
+   "frame": {
+    "x": 777,
+    "y": 654,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 40",
+   "frame": {
+    "x": 1036,
+    "y": 654,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 41",
+   "frame": {
+    "x": 1295,
+    "y": 654,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 42",
+   "frame": {
+    "x": 0,
+    "y": 763,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 43",
+   "frame": {
+    "x": 259,
+    "y": 763,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 44",
+   "frame": {
+    "x": 518,
+    "y": 763,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 45",
+   "frame": {
+    "x": 777,
+    "y": 763,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 46",
+   "frame": {
+    "x": 1036,
+    "y": 763,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 47",
+   "frame": {
+    "x": 1295,
+    "y": 763,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 48",
+   "frame": {
+    "x": 0,
+    "y": 872,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 49",
+   "frame": {
+    "x": 259,
+    "y": 872,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 50",
+   "frame": {
+    "x": 518,
+    "y": 872,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 51",
+   "frame": {
+    "x": 777,
+    "y": 872,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 52",
+   "frame": {
+    "x": 1036,
+    "y": 872,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 53",
+   "frame": {
+    "x": 1295,
+    "y": 872,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 54",
+   "frame": {
+    "x": 0,
+    "y": 981,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 55",
+   "frame": {
+    "x": 259,
+    "y": 981,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 56",
+   "frame": {
+    "x": 518,
+    "y": 981,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 57",
+   "frame": {
+    "x": 777,
+    "y": 981,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 58",
+   "frame": {
+    "x": 1036,
+    "y": 981,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 59",
+   "frame": {
+    "x": 1295,
+    "y": 981,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 60",
+   "frame": {
+    "x": 0,
+    "y": 1090,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 61",
+   "frame": {
+    "x": 259,
+    "y": 1090,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 62",
+   "frame": {
+    "x": 518,
+    "y": 1090,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 63",
+   "frame": {
+    "x": 777,
+    "y": 1090,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 64",
+   "frame": {
+    "x": 1036,
+    "y": 1090,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 65",
+   "frame": {
+    "x": 1295,
+    "y": 1090,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 66",
+   "frame": {
+    "x": 0,
+    "y": 1199,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 67",
+   "frame": {
+    "x": 259,
+    "y": 1199,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 68",
+   "frame": {
+    "x": 518,
+    "y": 1199,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 69",
+   "frame": {
+    "x": 777,
+    "y": 1199,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 70",
+   "frame": {
+    "x": 1036,
+    "y": 1199,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 71",
+   "frame": {
+    "x": 1295,
+    "y": 1199,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 72",
+   "frame": {
+    "x": 0,
+    "y": 1308,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 73",
+   "frame": {
+    "x": 259,
+    "y": 1308,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 74",
+   "frame": {
+    "x": 518,
+    "y": 1308,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 75",
+   "frame": {
+    "x": 777,
+    "y": 1308,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 76",
+   "frame": {
+    "x": 1036,
+    "y": 1308,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_nova 77",
+   "frame": {
+    "x": 1295,
+    "y": 1308,
+    "w": 259,
+    "h": 109
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 259,
+    "h": 109
+   },
+   "sourceSize": {
+    "w": 259,
+    "h": 109
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "glace_nova.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1554,
+   "h": 1417
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "glace_nova",
+    "from": 0,
+    "to": 77,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "ice/frost-nova",
+   "name": "Frost nova",
+   "fps": 30,
+   "loop": false,
+   "frames": 78,
+   "frameSize": [
+    259,
+    109
+   ],
+   "pivot": [
+    128,
+    90
+   ],
+   "columns": 6,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

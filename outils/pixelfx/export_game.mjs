@@ -50,7 +50,7 @@ for (const c of cfgs) {
   const o = fx.meta.origin;
   json.meta = { app: "https://github.com/patch-gg/pixelfx", version: "1", image: `${c.name}.png`, format: "RGBA8888", size: { w: W, h: H }, scale: "1",
     frameTags: [{ name: c.name, from: 0, to: n - 1, direction: "forward" }],
-    pixelfx: { id: c.id, name: fx.meta.name, fps, loop: !!fx.meta.loop && !c.t_max, frames: n, frameSize: [cw, ch], pivot: [o[0] + mg - x0, o[1] + mg - y0], columns: cols, licence: "MIT, patch-gg/pixelfx" } };
+    pixelfx: { id: c.id, name: fx.meta.name, fps, loop: !!fx.meta.loop && !c.t_max, frames: n, frameSize: [cw, ch], pivot: c.pivot ?? [o[0] + mg - x0, o[1] + mg - y0], columns: cols, licence: "MIT, patch-gg/pixelfx" } };
   writeFileSync(join(out, `${c.name}.png`), png.encodePNG(W, H, sheet));
   writeFileSync(join(out, `${c.name}.json`), JSON.stringify(json, null, 1));
   report.push(`${c.name.padEnd(18)} ${c.id.padEnd(28)} ${n}f @${fps} ${cw}x${ch} (sheet ${W}x${H}) pivot ${json.meta.pixelfx.pivot}`);

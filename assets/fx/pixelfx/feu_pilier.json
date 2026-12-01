@@ -1,0 +1,2020 @@
+{
+ "frames": [
+  {
+   "filename": "feu_pilier 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 1",
+   "frame": {
+    "x": 173,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 2",
+   "frame": {
+    "x": 346,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 3",
+   "frame": {
+    "x": 519,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 4",
+   "frame": {
+    "x": 692,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 5",
+   "frame": {
+    "x": 865,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 6",
+   "frame": {
+    "x": 1038,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 7",
+   "frame": {
+    "x": 1211,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 8",
+   "frame": {
+    "x": 1384,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 9",
+   "frame": {
+    "x": 1557,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 10",
+   "frame": {
+    "x": 1730,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 11",
+   "frame": {
+    "x": 1903,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 12",
+   "frame": {
+    "x": 0,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 13",
+   "frame": {
+    "x": 173,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 14",
+   "frame": {
+    "x": 346,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 15",
+   "frame": {
+    "x": 519,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 16",
+   "frame": {
+    "x": 692,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 17",
+   "frame": {
+    "x": 865,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 18",
+   "frame": {
+    "x": 1038,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 19",
+   "frame": {
+    "x": 1211,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 20",
+   "frame": {
+    "x": 1384,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 21",
+   "frame": {
+    "x": 1557,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 22",
+   "frame": {
+    "x": 1730,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 23",
+   "frame": {
+    "x": 1903,
+    "y": 233,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 24",
+   "frame": {
+    "x": 0,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 25",
+   "frame": {
+    "x": 173,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 26",
+   "frame": {
+    "x": 346,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 27",
+   "frame": {
+    "x": 519,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 28",
+   "frame": {
+    "x": 692,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 29",
+   "frame": {
+    "x": 865,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 30",
+   "frame": {
+    "x": 1038,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 31",
+   "frame": {
+    "x": 1211,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 32",
+   "frame": {
+    "x": 1384,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 33",
+   "frame": {
+    "x": 1557,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 34",
+   "frame": {
+    "x": 1730,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 35",
+   "frame": {
+    "x": 1903,
+    "y": 466,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 36",
+   "frame": {
+    "x": 0,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 37",
+   "frame": {
+    "x": 173,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 38",
+   "frame": {
+    "x": 346,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 39",
+   "frame": {
+    "x": 519,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 40",
+   "frame": {
+    "x": 692,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 41",
+   "frame": {
+    "x": 865,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 42",
+   "frame": {
+    "x": 1038,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 43",
+   "frame": {
+    "x": 1211,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 44",
+   "frame": {
+    "x": 1384,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 45",
+   "frame": {
+    "x": 1557,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 46",
+   "frame": {
+    "x": 1730,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 47",
+   "frame": {
+    "x": 1903,
+    "y": 699,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 48",
+   "frame": {
+    "x": 0,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 49",
+   "frame": {
+    "x": 173,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 50",
+   "frame": {
+    "x": 346,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 51",
+   "frame": {
+    "x": 519,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 52",
+   "frame": {
+    "x": 692,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 53",
+   "frame": {
+    "x": 865,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 54",
+   "frame": {
+    "x": 1038,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 55",
+   "frame": {
+    "x": 1211,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 56",
+   "frame": {
+    "x": 1384,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 57",
+   "frame": {
+    "x": 1557,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 58",
+   "frame": {
+    "x": 1730,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 59",
+   "frame": {
+    "x": 1903,
+    "y": 932,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 60",
+   "frame": {
+    "x": 0,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 61",
+   "frame": {
+    "x": 173,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 62",
+   "frame": {
+    "x": 346,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 63",
+   "frame": {
+    "x": 519,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 64",
+   "frame": {
+    "x": 692,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 65",
+   "frame": {
+    "x": 865,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 66",
+   "frame": {
+    "x": 1038,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 67",
+   "frame": {
+    "x": 1211,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 68",
+   "frame": {
+    "x": 1384,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 69",
+   "frame": {
+    "x": 1557,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 70",
+   "frame": {
+    "x": 1730,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 71",
+   "frame": {
+    "x": 1903,
+    "y": 1165,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 72",
+   "frame": {
+    "x": 0,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 73",
+   "frame": {
+    "x": 173,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 74",
+   "frame": {
+    "x": 346,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 75",
+   "frame": {
+    "x": 519,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 76",
+   "frame": {
+    "x": 692,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 77",
+   "frame": {
+    "x": 865,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 78",
+   "frame": {
+    "x": 1038,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 79",
+   "frame": {
+    "x": 1211,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 80",
+   "frame": {
+    "x": 1384,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 81",
+   "frame": {
+    "x": 1557,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 82",
+   "frame": {
+    "x": 1730,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 83",
+   "frame": {
+    "x": 1903,
+    "y": 1398,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 84",
+   "frame": {
+    "x": 0,
+    "y": 1631,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 85",
+   "frame": {
+    "x": 173,
+    "y": 1631,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 86",
+   "frame": {
+    "x": 346,
+    "y": 1631,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 87",
+   "frame": {
+    "x": 519,
+    "y": 1631,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 88",
+   "frame": {
+    "x": 692,
+    "y": 1631,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_pilier 89",
+   "frame": {
+    "x": 865,
+    "y": 1631,
+    "w": 173,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 173,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 173,
+    "h": 233
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "feu_pilier.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2076,
+   "h": 1864
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "feu_pilier",
+    "from": 0,
+    "to": 89,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/flame-pillar",
+   "name": "Flame pillar",
+   "fps": 30,
+   "loop": false,
+   "frames": 90,
+   "frameSize": [
+    173,
+    233
+   ],
+   "pivot": [
+    86,
+    207
+   ],
+   "columns": 12,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

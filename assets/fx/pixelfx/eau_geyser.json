@@ -1,0 +1,1250 @@
+{
+ "frames": [
+  {
+   "filename": "eau_geyser 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 1",
+   "frame": {
+    "x": 161,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 2",
+   "frame": {
+    "x": 322,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 3",
+   "frame": {
+    "x": 483,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 4",
+   "frame": {
+    "x": 644,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 5",
+   "frame": {
+    "x": 805,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 6",
+   "frame": {
+    "x": 966,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 7",
+   "frame": {
+    "x": 0,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 8",
+   "frame": {
+    "x": 161,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 9",
+   "frame": {
+    "x": 322,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 10",
+   "frame": {
+    "x": 483,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 11",
+   "frame": {
+    "x": 644,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 12",
+   "frame": {
+    "x": 805,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 13",
+   "frame": {
+    "x": 966,
+    "y": 133,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 14",
+   "frame": {
+    "x": 0,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 15",
+   "frame": {
+    "x": 161,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 16",
+   "frame": {
+    "x": 322,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 17",
+   "frame": {
+    "x": 483,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 18",
+   "frame": {
+    "x": 644,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 19",
+   "frame": {
+    "x": 805,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 20",
+   "frame": {
+    "x": 966,
+    "y": 266,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 21",
+   "frame": {
+    "x": 0,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 22",
+   "frame": {
+    "x": 161,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 23",
+   "frame": {
+    "x": 322,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 24",
+   "frame": {
+    "x": 483,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 25",
+   "frame": {
+    "x": 644,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 26",
+   "frame": {
+    "x": 805,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 27",
+   "frame": {
+    "x": 966,
+    "y": 399,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 28",
+   "frame": {
+    "x": 0,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 29",
+   "frame": {
+    "x": 161,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 30",
+   "frame": {
+    "x": 322,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 31",
+   "frame": {
+    "x": 483,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 32",
+   "frame": {
+    "x": 644,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 33",
+   "frame": {
+    "x": 805,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 34",
+   "frame": {
+    "x": 966,
+    "y": 532,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 35",
+   "frame": {
+    "x": 0,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 36",
+   "frame": {
+    "x": 161,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 37",
+   "frame": {
+    "x": 322,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 38",
+   "frame": {
+    "x": 483,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 39",
+   "frame": {
+    "x": 644,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 40",
+   "frame": {
+    "x": 805,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 41",
+   "frame": {
+    "x": 966,
+    "y": 665,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 42",
+   "frame": {
+    "x": 0,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 43",
+   "frame": {
+    "x": 161,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 44",
+   "frame": {
+    "x": 322,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 45",
+   "frame": {
+    "x": 483,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 46",
+   "frame": {
+    "x": 644,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 47",
+   "frame": {
+    "x": 805,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 48",
+   "frame": {
+    "x": 966,
+    "y": 798,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 49",
+   "frame": {
+    "x": 0,
+    "y": 931,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 50",
+   "frame": {
+    "x": 161,
+    "y": 931,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 51",
+   "frame": {
+    "x": 322,
+    "y": 931,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 52",
+   "frame": {
+    "x": 483,
+    "y": 931,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 53",
+   "frame": {
+    "x": 644,
+    "y": 931,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_geyser 54",
+   "frame": {
+    "x": 805,
+    "y": 931,
+    "w": 161,
+    "h": 133
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 133
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 133
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "eau_geyser.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1127,
+   "h": 1064
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "eau_geyser",
+    "from": 0,
+    "to": 54,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "water/geyser",
+   "name": "Geyser",
+   "fps": 30,
+   "loop": false,
+   "frames": 55,
+   "frameSize": [
+    161,
+    133
+   ],
+   "pivot": [
+    86,
+    113
+   ],
+   "columns": 7,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

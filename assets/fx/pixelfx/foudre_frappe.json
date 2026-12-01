@@ -1,0 +1,1360 @@
+{
+ "frames": [
+  {
+   "filename": "foudre_frappe 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 1",
+   "frame": {
+    "x": 205,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 2",
+   "frame": {
+    "x": 410,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 3",
+   "frame": {
+    "x": 615,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 4",
+   "frame": {
+    "x": 820,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 5",
+   "frame": {
+    "x": 1025,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 6",
+   "frame": {
+    "x": 1230,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 7",
+   "frame": {
+    "x": 1435,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 8",
+   "frame": {
+    "x": 1640,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 9",
+   "frame": {
+    "x": 0,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 10",
+   "frame": {
+    "x": 205,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 11",
+   "frame": {
+    "x": 410,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 12",
+   "frame": {
+    "x": 615,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 13",
+   "frame": {
+    "x": 820,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 14",
+   "frame": {
+    "x": 1025,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 15",
+   "frame": {
+    "x": 1230,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 16",
+   "frame": {
+    "x": 1435,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 17",
+   "frame": {
+    "x": 1640,
+    "y": 259,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 18",
+   "frame": {
+    "x": 0,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 19",
+   "frame": {
+    "x": 205,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 20",
+   "frame": {
+    "x": 410,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 21",
+   "frame": {
+    "x": 615,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 22",
+   "frame": {
+    "x": 820,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 23",
+   "frame": {
+    "x": 1025,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 24",
+   "frame": {
+    "x": 1230,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 25",
+   "frame": {
+    "x": 1435,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 26",
+   "frame": {
+    "x": 1640,
+    "y": 518,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 27",
+   "frame": {
+    "x": 0,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 28",
+   "frame": {
+    "x": 205,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 29",
+   "frame": {
+    "x": 410,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 30",
+   "frame": {
+    "x": 615,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 31",
+   "frame": {
+    "x": 820,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 32",
+   "frame": {
+    "x": 1025,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 33",
+   "frame": {
+    "x": 1230,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 34",
+   "frame": {
+    "x": 1435,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 35",
+   "frame": {
+    "x": 1640,
+    "y": 777,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 36",
+   "frame": {
+    "x": 0,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 37",
+   "frame": {
+    "x": 205,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 38",
+   "frame": {
+    "x": 410,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 39",
+   "frame": {
+    "x": 615,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 40",
+   "frame": {
+    "x": 820,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 41",
+   "frame": {
+    "x": 1025,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 42",
+   "frame": {
+    "x": 1230,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 43",
+   "frame": {
+    "x": 1435,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 44",
+   "frame": {
+    "x": 1640,
+    "y": 1036,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 45",
+   "frame": {
+    "x": 0,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 46",
+   "frame": {
+    "x": 205,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 47",
+   "frame": {
+    "x": 410,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 48",
+   "frame": {
+    "x": 615,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 49",
+   "frame": {
+    "x": 820,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 50",
+   "frame": {
+    "x": 1025,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 51",
+   "frame": {
+    "x": 1230,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 52",
+   "frame": {
+    "x": 1435,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 53",
+   "frame": {
+    "x": 1640,
+    "y": 1295,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 54",
+   "frame": {
+    "x": 0,
+    "y": 1554,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 55",
+   "frame": {
+    "x": 205,
+    "y": 1554,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 56",
+   "frame": {
+    "x": 410,
+    "y": 1554,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 57",
+   "frame": {
+    "x": 615,
+    "y": 1554,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 58",
+   "frame": {
+    "x": 820,
+    "y": 1554,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_frappe 59",
+   "frame": {
+    "x": 1025,
+    "y": 1554,
+    "w": 205,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 205,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 205,
+    "h": 259
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "foudre_frappe.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1845,
+   "h": 1813
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "foudre_frappe",
+    "from": 0,
+    "to": 59,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "lightning/lightning-strike",
+   "name": "Lightning strike",
+   "fps": 30,
+   "loop": false,
+   "frames": 60,
+   "frameSize": [
+    205,
+    259
+   ],
+   "pivot": [
+    102,
+    229
+   ],
+   "columns": 9,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}
