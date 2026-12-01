@@ -99,7 +99,7 @@ func _scenario(sc: String) -> void:
 			j.tete.rotation.x = deg_to_rad(-14.0)
 			n = 200
 		"action_jour", "action_nuit":
-			if not _viser_eau():
+			if not _viser_gue() and not _viser_eau():
 				print("PAS D'EAU TROUVEE")
 				return
 			j.tete.rotation.x = deg_to_rad(-24.0)
@@ -163,6 +163,52 @@ func _viser_eau() -> bool:
 				_dir_eau = d
 	print("EAU berge=%s dir=%s ecart_niveau=%.2f" % [_s_eau, _dir_eau, meilleur])
 	if meilleur > 1e8:
+		return false
+	_poser(_s_eau.x, _s_eau.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -20.0)
+	return true
+
+## Cherche un gué : berge sèche puis eau libre peu profonde (0,2 à 0,8 m) sur au moins 6 m, où le joueur et les corps marchent vraiment dans l'eau.
+func _profondeur(x: float, z: float) -> float:
+	var y := _surface(x, z)
+	if is_nan(y):
+		return -1.0
+	return y - (eau_v.fond_lac(x, z) if eau_v.eau_libre(x, z) else eau_v.fond_riviere(x, z))
+
+func _viser_gue() -> bool:
+	if eau_v == null:
+		return false
+	var meilleur := -1.0
+	var centres: Array = [Vector2(eau_v.LAC_ARRIVEE), Vector2(eau_v.GUE)]
+	for c: Vector2 in centres:
+		for ix in range(-34, 35, 2):
+			for iz in range(-34, 35, 2):
+				var s := c + Vector2(ix, iz)
+				if not is_nan(_surface(s.x, s.y)):
+					continue
+				var gs: float = m.hauteur(s.x, s.y)
+				for a in 16:
+					var ang := a * TAU / 16.0
+					var d := Vector2(cos(ang), sin(ang))
+					var bon := 0
+					var prof := 0.0
+					var niv := NAN
+					for t: float in [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]:
+						var q := s + d * t
+						var pr := _profondeur(q.x, q.y)
+						if pr < 0.2 or pr > 0.8:
+							break
+						niv = _surface(q.x, q.y)
+						bon += 1
+						prof += pr
+					if bon < 6 or absf(gs - niv) > 0.8:
+						continue
+					var note := float(bon) * 10.0 + prof
+					if note > meilleur:
+						meilleur = note
+						_s_eau = _sol(s.x, s.y, gs + 4.0)
+						_dir_eau = Vector3(d.x, 0, d.y)
+	print("GUE berge=%s dir=%s note=%.1f" % [_s_eau, _dir_eau, meilleur])
+	if meilleur < 0.0:
 		return false
 	_poser(_s_eau.x, _s_eau.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -20.0)
 	return true
@@ -239,9 +285,9 @@ func _evenements(sc: String, i: int) -> void:
 		_homme.add_child(mi)
 		m.add_child(_homme)
 		_homme.global_position = Vector3(0, -80, 0)
-	if i == 60:
+	if i == 40:
 		Input.action_press("avant")
-	if i == 112:
+	if i == 118:
 		Input.action_release("avant")
 	if i == 130:
 		Input.action_press("saut")
@@ -254,18 +300,17 @@ func _evenements(sc: String, i: int) -> void:
 	if i == 275:   # le joueur tombe de haut dans l'eau
 		j.global_position += Vector3(0, 3.8, 0)
 		j.velocity = Vector3.ZERO
+	if i == 292:   # le joueur sort du gué et regarde l'homme qui en sort à son tour, à ses côtés
+		var q := _pt_eau(-3.6, 0.0)
+		_poser(q.x, q.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -16.0)
 	# un homme sort de l'eau devant la berge (corps : pas dans l'eau, puis sortie) pendant que le joueur recule vers la rive
 	if i >= 300 and i < 440:
 		var u := float(i - 300) / 140.0
-		var t := lerpf(5.0, 0.2, u)
-		_homme.global_position = _pt_eau(t, 2.4 - 1.2 * u)
+		var t := lerpf(7.0, 0.2, u)
+		_homme.global_position = _pt_eau(t, 0.9)
 		_homme.look_at(_homme.global_position + (_s_eau - _homme.global_position).slide(Vector3.UP).normalized(), Vector3.UP)
 	elif i >= 440:
 		_homme.global_position = Vector3(0, -80, 0)
-	if i == 330:
-		Input.action_press("arriere")
-	if i == 480:
-		Input.action_release("arriere")
 	if e != null and i == 519:
 		print("EAU_COMPTEURS gerbes=%d sorties=%d pas_eau=%d lancees=%d" % [e.gerbes, e.sorties, e.pas_eau, PixelFxEclaboussure.lancees])
 

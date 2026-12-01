@@ -409,31 +409,24 @@ void fragment() {
 		float sw = sin(dot(pc, vec2(0.37, 0.21)) * 1.05 - T0 * 0.45 + 2.0 * rl.r);
 		base_eau *= 1.0 + 0.10 * floor(sw * 1.4 + 0.5);
 		if (ecume < 0.5) {
-			float prof_k = mix(1.0, 0.45, smoothstep(0.9, 2.2, d));
-			float lw = 0.085 + 0.04 * lod;
-			float ka = fad * prof_k;
-			vec2 va = voro_m(pc * 0.85 + vec2(0.9, 0.35) * Tw * 0.20, Tw * 0.55);
-			vec2 vb = voro_m(pc * 0.58 + vec2(-0.5, 0.8) * Tw * 0.14 + 7.0, Tw * 0.4 + 3.0);
-			float wa = ka > 0.2 ? step(va.y, lw) : 0.0;
-			float wb = ka > 0.2 ? step(vb.y, lw * 1.2) : 0.0;
-			vec3 teinte_c = mix(c_clair, c_aurore, 0.3 * nuit_k);
-			float force = mix(1.0, 0.6, nuit_k);
-			if (wa > 0.5 && wb > 0.5) {
-				web = 0.7 * force;
-				web_c = teinte_c;
-			} else if (wa > 0.5 || wb > 0.5) {
-				web = 0.4 * force;
-				web_c = mix(teinte_c, c_moyen, 0.35);
-			}
-			// éclats d'un texel sur le réseau, plus nombreux du côté de l'astre (jour : soleil, nuit : lune) ; un seul changement toutes les 0,45 s
-			if (wa > 0.5 && ka > 0.5) {
-				vec2 vers = pw - cam_xz;
-				float cone = length(vers) > 0.01 ? dot(normalize(vers), ciel_dir) : 0.0;
-				float p_ecl = 0.10 + 0.40 * smoothstep(0.35, 1.0, cone) * (0.55 + 0.45 * nuit_k);
-				if (hash21(tc * 1.37 + floor(T0 * 2.2) * 11.0) < p_ecl * 0.10) {
-					web = 1.0;
-					web_c = mix(c_ecume, c_aurore * 1.35, 0.5 * nuit_k);
-				}
+			// reflets épars : petits traits horizontaux de 2 à 6 texels, qui naissent et meurent lentement ; denses vers l'astre et au loin, rares de près
+			vec2 vers = pw - cam_xz;
+			float cone = length(vers) > 0.01 ? dot(normalize(vers), ciel_dir) : 0.0;
+			float loin_k = smoothstep(2.0, 14.0, dist);
+			float dens = (0.012 + 0.10 * loin_k) * (0.5 + 1.2 * smoothstep(0.0, 1.0, cone)) * (1.0 - 0.45 * nuit_k);
+			float seg = 8.0 * exp2(lod > 1.0 ? 1.0 : 0.0);
+			float ligne = tc.y;
+			float dec = hash21(vec2(ligne, 3.3)) * seg;
+			float cx = floor((tc.x + dec) / seg);
+			float lente = floor(T0 * 0.35 + hash21(vec2(cx, ligne)) * 6.0);
+			vec3 hh = vec3(hash21(vec2(cx, ligne) + lente * 7.1), hash21(vec2(cx + 5.0, ligne) + lente * 3.7), hash21(vec2(cx + 9.0, ligne + 2.0) + lente));
+			float lg = 2.0 + floor(hh.y * 5.0);
+			float x0 = floor(hh.z * (seg - lg));
+			float dans = mod(tc.x + dec, seg);
+			if (hh.x < dens && dans >= x0 && dans < x0 + lg && fad > 0.3) {
+				web = 0.85;
+				web_c = mix(c_clair, c_aurore, 0.5 * nuit_k);
+				web_c = mix(web_c, c_moyen, 0.25);
 			}
 		}
 		if (bord_glace > 0.5) {   // liseré d'un texel le long des plaques de glace
@@ -453,11 +446,11 @@ void fragment() {
 	}
 
 	// --- assemblage ---
-	vec3 surface = base_eau;
+	vec3 surface = pixel_eau ? base_eau * 0.88 : base_eau;
 	float w_surf = clamp(opaque + 0.12, 0.0, 1.0);
 	vec3 emis = fond_teinte * (1.0 - w_surf);
 	float fres_q = pixel_eau ? floor(fres * 4.0 + 0.5) / 4.0 : fres;
-	emis += refl * fres_q * 0.9;
+	emis += refl * fres_q * (pixel_eau ? 0.6 : 0.9);   // eau liquide plus sombre que la glace
 	float cov = max(ecume, glace);
 	if (glace > 0.5) {
 		surface = col_glace;

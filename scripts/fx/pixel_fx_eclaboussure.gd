@@ -161,15 +161,15 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 			for i in int(lerpf(2.0, 7.0, s)):
 				_goutte_jet(Vector3.ZERO, _rng.randf_range(0.8, 1.7), _rng.randf_range(0.2, 0.7), 0.03, 0.0, 0.0, 1.0)
 		"sortie":
-			rmax = 0.2
-			var n2 := 9
+			rmax = 0.34
+			var n2 := 16
 			for i in n2:
 				# une goutte se détache du corps à une hauteur donnée et tombe (peu d'élan), à tour de rôle
 				var a := _rng.randf() * TAU
 				var r := _rng.randf_range(0.05, 0.3)
-				var h := _rng.randf_range(0.15, 1.05)
+				var h := _rng.randf_range(0.15, 1.5)
 				var v := Vector3(cos(a), 0.0, sin(a)) * _rng.randf_range(0.05, 0.35)
-				_ajouter(Vector3(cos(a) * r, h, sin(a) * r), Vector3(v.x, _rng.randf_range(-0.2, 0.4), v.z), _rng.randf_range(0.028, 0.042), 0.0,
+				_ajouter(Vector3(cos(a) * r, h, sin(a) * r), Vector3(v.x, _rng.randf_range(-0.2, 0.4), v.z), _rng.randf_range(0.04, 0.06), 0.0,
 					_rng.randf() * 0.75, 0.16)
 	_duree = 0.4
 	for s2 in _src:
