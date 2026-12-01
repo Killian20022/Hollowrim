@@ -62,10 +62,13 @@ static func profil(choix: String, niveau: int) -> Dictionary:
 		pilote = "opengl3"
 	return {"pilote": pilote, "fil": fil}
 
-static func argument_moteur(nom: String) -> String:
-	var a := OS.get_cmdline_args()
-	var i := a.find(nom)
-	return String(a[i + 1]) if i >= 0 and i + 1 < a.size() else ""
+## Niveau de repli avec lequel ce processus a été relancé (--pilote-niveau=N), -1 s'il n'a pas été relancé.
+## NB : OS.get_cmdline_args() ne contient PAS les arguments que le moteur consomme (--render-thread, --rendering-driver…) : on ne peut pas les relire.
+static func niveau_relance() -> int:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--pilote-niveau="):
+			return int(a.get_slice("=", 1))
+	return -1
 
 ## Arguments du moteur pour un profil (OpenGL : le moteur de rendu « compatibilité » doit être demandé aussi).
 static func arguments_profil(p: Dictionary) -> PackedStringArray:
@@ -80,10 +83,10 @@ static func arguments_profil(p: Dictionary) -> PackedStringArray:
 	return r
 
 ## Vrai si le moteur tourne déjà avec ce profil.
-static func profil_en_cours(p: Dictionary) -> bool:
+static func profil_en_cours(p: Dictionary, niveau: int) -> bool:
 	if p["pilote"] != "" and p["pilote"] != pilote_actuel:
 		return false
-	if p["fil"] != "" and argument_moteur("--render-thread") != p["fil"]:
+	if p["fil"] != "" and niveau_relance() < niveau:
 		return false
 	return true
 

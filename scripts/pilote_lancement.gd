@@ -18,7 +18,7 @@ func _ready() -> void:
 	var tout_de_meme := OS.get_cmdline_user_args().has("--pilote-actif")
 	if Jeu.mode_outil() and not tout_de_meme:
 		return   # tests et captures : ni relance ni marqueur
-	DiagCharge.etape("Lancement : pilote=%s méthode=%s carte=%s os=%s args=%s" % [PiloteGraphique.pilote_actuel, PiloteGraphique.methode_actuelle, PiloteGraphique.adaptateur, OS.get_version(), " ".join(OS.get_cmdline_args())])
+	DiagCharge.etape("Lancement : pilote=%s méthode=%s carte=%s os=%s args=%s utilisateur=%s" % [PiloteGraphique.pilote_actuel, PiloteGraphique.methode_actuelle, PiloteGraphique.adaptateur, OS.get_version(), " ".join(OS.get_cmdline_args()), " ".join(OS.get_cmdline_user_args())])
 	if OS.has_feature("editor") and not tout_de_meme:
 		return
 	var cfg := ConfigFile.new()
@@ -38,22 +38,25 @@ func _ready() -> void:
 	# 2) profil voulu
 	var voulu := PiloteGraphique.profil(choix, niveau)
 	var deja_relance := OS.get_cmdline_user_args().has("--pilote-relance")
-	var force_en_ligne := PiloteGraphique.argument_moteur("--rendering-driver") != ""   # lancé avec un pilote imposé (Hollowrim_compat.bat) : on n'y touche pas
-	if not PiloteGraphique.profil_en_cours(voulu) and not deja_relance and not force_en_ligne:
+	var force_en_ligne := OS.get_cmdline_user_args().has("--pilote-fixe")   # lancé par un .bat qui impose le pilote (Hollowrim_compat.bat) : on n'y touche pas
+	if not PiloteGraphique.profil_en_cours(voulu, niveau) and not deja_relance and not force_en_ligne:
 		DiagCharge.etape("Relance avec %s (niveau %d)" % [" ".join(PiloteGraphique.arguments_profil(voulu)), niveau])
-		if _relancer(voulu):
+		if _relancer(voulu, niveau):
 			get_tree().quit()
 			return
 	_poser_marqueur()
 
-func _relancer(profil: Dictionary) -> bool:
+func _relancer(profil: Dictionary, niv: int) -> bool:
 	var args := PackedStringArray()
 	for a in OS.get_cmdline_args():
 		args.append(a)
+	if OS.has_feature("editor"):   # (essais depuis l'éditeur : get_cmdline_args() ne rend pas --path)
+		args.append_array(["--path", ProjectSettings.globalize_path("res://")])
 	args.append_array(PiloteGraphique.arguments_profil(profil))
 	args.append("--")
 	for a in OS.get_cmdline_user_args():
 		args.append(a)
+	args.append("--pilote-niveau=%d" % niv)
 	args.append("--pilote-relance")
 	return OS.create_process(OS.get_executable_path(), args) > 0
 

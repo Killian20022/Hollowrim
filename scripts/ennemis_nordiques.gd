@@ -179,6 +179,8 @@ static func lancer_prechauffe(specs: Array) -> int:
 			ResourceLoader.load_threaded_request(chemin)
 	if specs.is_empty() or DisplayServer.get_name() == "headless":
 		return -1
+	if PiloteGraphique.repli_enregistre() >= 1:
+		return -1   # mode sûr après un plantage (docs/COMPAT_GPU.md § 3) : aucun fil de travail ne bâtit les ennemis, gabarits faits à la demande sur le fil principal
 	if anciens() and specs.all(func(sp: Dictionary) -> bool: return not sp.has("ia")):
 		return -1
 	return WorkerThreadPool.add_task(prechauffer_fil.bind(specs))
