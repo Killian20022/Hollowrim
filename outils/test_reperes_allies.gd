@@ -85,6 +85,11 @@ func _entree() -> Dictionary:
 func _echantillon(delai := 1.2) -> Dictionary:
 	await get_tree().create_timer(delai).timeout
 	await _attendre(func() -> bool: return not _entree().is_empty(), 5.0)
+	for _i in 20:   # l'avatar de l'autre finit d'arriver (interpolation, charge machine) : on attend que la distance soit stable
+		var d0: float = float(_entree().get("dist", -1.0))
+		await get_tree().create_timer(0.3).timeout
+		if absf(float(_entree().get("dist", -1.0)) - d0) < 0.2:
+			break
 	return _entree()
 
 ## Même scénario des deux côtés : positions / lacets imposés, puis l'observateur contrôle SON repère de l'autre.
@@ -148,7 +153,7 @@ func _lancer() -> void:
 
 	# 3. derrière un mur : masqué (creux, atténué) ; sans mur : plein
 	e = await _phase("mur", Vector3.ZERO, Vector3(0, 0, -30), 0.0, PI)
-	_verif(not e.is_empty() and e["masque"] and e["alpha"] < 0.7 and not e["hors_champ"], "derrière le mur : masqué (alpha %.2f), toujours à l'écran" % e.get("alpha", -1.0))
+	_verif(not e.is_empty() and e["masque"] and e["alpha"] < 0.85 and not e["hors_champ"], "derrière le mur : masqué (alpha %.2f), toujours à l'écran" % e.get("alpha", -1.0))
 	await _barriere("mur_vu")
 	e = await _phase("sans_mur", Vector3(30, 0, 0), Vector3(30, 0, -30), 0.0, PI)
 	_verif(not e.is_empty() and not e["masque"] and e["alpha"] > 0.95, "même distance sans mur : plein (alpha %.2f)" % e.get("alpha", -1.0))

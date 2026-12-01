@@ -2,7 +2,7 @@ class_name ReperesAllies
 extends Control
 ## REPÈRES DES ALLIÉS (multijoueur) : voir où sont nos alliés dans la vue 3D, de loin et à travers les murs.
 ## Un petit losange runique (police et palette du HUD) à la hauteur de la tête de chaque autre joueur, avec sa distance en mètres
-## (et son nom au-delà de NOM_PRES : de près, le nom flottant d'AvatarDistant suffit). TAILLE CONSTANTE à l'écran (dessin 2D du
+## (et son nom ; le Label3D d'AvatarDistant est alors caché (layers = 0) pour ne pas doubler le nom). TAILLE CONSTANTE à l'écran (dessin 2D du
 ## HUD, aucune échelle par distance). Masqué par le relief ou un bâtiment (rayon caméra -> tête) : losange creux, atténué.
 ## Hors champ ou DERRIÈRE le joueur : le losange se colle au bord de l'écran avec une flèche vers l'allié.
 ## États : debout = or ; À TERRE = rouge qui clignote, jamais atténué par un mur (c'est lui qu'il faut relever) ; mort = gris.
@@ -13,18 +13,18 @@ const FOND := Color("#0b0f1a")
 const OR := Color("#e8a64a")
 const PARCHEMIN := Color("#e8e0c8")
 const ROUGE := Color("#e0453a")
+const ROUGE_TEXTE := Color("#ff7b68")   # texte « À terre » : plus clair que le losange pour rester lisible sur fond de nuit
 const GRIS := Color("#8a96ad")
 const R := 6                       # demi-diagonale du losange (px logiques du HUD)
 const MARGE := 22.0                # distance au bord (côtés) de l'écran des repères hors champ
 const MARGE_HAUT := 26.0           # sous la boussole
 const MARGE_BAS := 58.0            # au-dessus de la barre des raccourcis
-const NOM_PRES := 14.0             # m : le nom n'est écrit qu'au-delà (en deçà, le Label3D de l'avatar)
 const HAUT_DEBOUT := 2.35          # m au-dessus des pieds : repère au-dessus du nom flottant
 const HAUT_ACCROUPI := 1.95
 const HAUT_A_TERRE := 1.05
 const HAUT_VISEE := 1.5            # m : le rayon d'occlusion vise le buste
 const PERIODE_RAYON := 0.12        # s entre deux rayons d'occlusion (par allié, décalés)
-const ALPHA_MASQUE := 0.62
+const ALPHA_MASQUE := 0.75
 const CLIGNOTE := 2.6              # Hz du clignotement « à terre »
 const ALPHA_CLIGNOTE_BAS := 0.4    # alpha de la phase sombre du clignotement
 ## Captures / tests : vrai = le clignotement « à terre » reste en phase claire.
@@ -35,6 +35,7 @@ var hud: Control
 var _police: Font
 var _acces_t := 0.0
 var _ac: Node
+var _etiquettes_cachees := false
 var _largeurs := {}                # texte -> largeur (px)
 var _masque := {}                  # id -> [bool masqué, float alpha lissé, float prochain rayon]
 var cout_us := 0                   # temps cumulé (µs) de _process + _draw : mesure de coût (bancs)
@@ -58,6 +59,11 @@ func _process(_dt: float) -> void:
 		queue_redraw()
 	if not actif:
 		derniers.clear()
+		if _etiquettes_cachees:
+			_etiquettes_cachees = false
+			for a in avatars().values():
+				if a.etiquette != null:
+					a.etiquette.layers = 1
 	cout_us += Time.get_ticks_usec() - t0
 
 func _actif() -> bool:
@@ -155,6 +161,8 @@ func _dessiner(cam: Camera3D) -> void:
 		if n == null or not is_instance_valid(n) or n.global_position.y < -50.0:   # pas encore reçu d'instantané (caché sous le sol)
 			continue
 		vivants[id] = true
+		if a.etiquette != null and a.etiquette.layers != 0:
+			a.etiquette.layers = 0   # le repère écrit déjà le nom
 		var fl := int(a.flags)
 		var mort := (fl & AvatarDistant.F_MORT) != 0
 		var a_terre := (fl & AvatarDistant.F_A_TERRE) != 0 and not mort
@@ -183,6 +191,7 @@ func _dessiner(cam: Camera3D) -> void:
 	for id in _masque.keys():
 		if not vivants.has(id):
 			_masque.erase(id)
+	_etiquettes_cachees = true
 
 func _repere(pos: Vector2, hors: bool, dir: Vector2, nom: String, dist: float, etat: String, coul: Color, alpha: float, masque: bool) -> void:
 	var c := Vector2(roundf(pos.x), roundf(pos.y))
@@ -192,13 +201,11 @@ func _repere(pos: Vector2, hors: bool, dir: Vector2, nom: String, dist: float, e
 	var h_txt := float(_police.get_height(Palette.TAILLE_POLICE))
 	var distance := "%d m" % roundi(dist) if dist < 1000.0 else "%.1f km" % (dist / 1000.0)
 	var bas := distance if etat == "debout" else ("À terre  " if etat == "terre" else "Tombé  ") + distance
-	var haut := ""
-	if hors or dist > NOM_PRES or etat == "terre":
-		haut = nom
+	var haut := nom   # toujours écrit : le nom flottant de l'avatar (Label3D) est masqué tant que les repères sont actifs
 	var y_bas := c.y + R + 3 + h_txt - 4
 	if hors and dir.y > 0.5:   # collé en bas : les textes passent AU-DESSUS du losange
 		y_bas = c.y - R - 4 - (h_txt if haut != "" else 0.0) + 2
-	_texte(Vector2(c.x, y_bas), bas, coul if etat != "debout" else PARCHEMIN, alpha)
+	_texte(Vector2(c.x, y_bas), bas, (ROUGE_TEXTE if etat == "terre" else coul) if etat != "debout" else PARCHEMIN, alpha)
 	if haut != "":
 		var y_haut := y_bas - h_txt - 1 if (hors and dir.y > 0.5) else c.y - R - 4
 		_texte(Vector2(c.x, y_haut), haut, PARCHEMIN, alpha)
