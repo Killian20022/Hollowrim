@@ -5,6 +5,10 @@ extends Node
 ## joueur, puis posés par-dessus le monde (shaders/magie_compose.gdshader), AVANT le post-traitement ps1 (qui les étalonne
 ## et les réduit en 15 bits comme le reste). Le monde, lui, reste en 640x360 : la fenêtre passe en échelle CANVAS_ITEMS
 ## (interface identique) et la 3D de la fenêtre est rendue à 1/k en plus proche voisin (SCALING_3D_MODE_NEAREST).
+## STYLE des sorts (option « Style des sorts », 2026-12-01, essai A/B) : FIN (défaut, ce qui précède) ou PIXEL : la couche est
+## rendue à la résolution du MONDE (m = 1 : 640x360, au pixel près la grille de la passe ps1_post, même en mains) ; les shaders
+## des sorts calculent déjà leur grain en pixels du monde (magie_echelle = 1), et magie_compose.gdshader leur donne les paliers de
+## couleur / de couverture tramés par bruit comme ps1_post. Rien d'autre ne change (calque, occlusion, veille, additif).
 ## Occlusion : ProfondeurMagie copie la profondeur du monde ; shaders/magie_occ.gdshaderinc cache les fragments derrière.
 ##   Élevé : pixel de magie = pixel de l'écran (1/2 du pixel du monde en 1280x720, 1/3 en 1920x1080, au plus 1/4)
 ##   Moyen : pixel de magie = 1/2 pixel du monde
@@ -17,12 +21,18 @@ const RETRO := 0
 const MOYEN := 1
 const ELEVE := 2
 const NOMS := ["retro", "moyen", "eleve"]
+const FIN := 0
+const PIXEL := 1
+const STYLES := ["fin", "pixel"]
 const SH_COMPOSE := preload("res://shaders/magie_compose.gdshader")
 
 ## Niveau imposé par un outil (galerie) ; -1 = option du joueur / argument --detail-sorts=retro|moyen|eleve.
 static var niveau_force := -1
+## Style imposé par un outil ; -1 = option du joueur / argument --style-sorts=fin|pixel (et --bloc-sorts=2 : un cran plus grossier).
+static var style_force := -1
 
 var niveau := RETRO
+var style := FIN
 ## Facteur entier écran / monde (2 en 1280x720) et facteur de la couche fine (pixels de magie par pixel du monde).
 var k := 1
 var m := 1
@@ -56,10 +66,30 @@ static func niveau_voulu() -> int:
 		return RETRO   # outils et tests : images comparables d'un lancement à l'autre (la galerie impose ELEVE)
 	return clampi(int(Jeu.option("affichage", "detail_sorts")), RETRO, ELEVE)
 
+static func style_voulu() -> int:
+	if style_force >= 0:
+		return style_force
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--style-sorts="):
+			var i := STYLES.find(a.substr(14))
+			if i >= 0:
+				return i
+	if Jeu.mode_outil():
+		return FIN
+	return clampi(int(Jeu.option("affichage", "style_sorts")), FIN, PIXEL)
+
+## Bloc du style Pixel en pixels du monde (1 = grain du monde ; 2 = un cran plus grossier) : --bloc-sorts=2.
+static func bloc_voulu() -> float:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--bloc-sorts="):
+			return clampf(float(a.substr(13)), 1.0, 4.0)
+	return 1.0
+
 static func possible() -> bool:
 	return DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null
 
 func _init() -> void:
+	style = style_voulu()
 	regler(niveau_voulu())
 
 func _ready() -> void:
@@ -79,8 +109,20 @@ func regler(n: int) -> void:
 	elif vp == null:
 		_creer()
 
+## Change de style (menu des options : Jeu.regler puis GestionMagie.regler_style).
+func regler_style(s: int) -> void:
+	style = s
+	if _mat != null:
+		_regler_style()
+
+func _regler_style() -> void:
+	_mat.set_shader_parameter("pixel", style == PIXEL)
+	_mat.set_shader_parameter("bloc", bloc_voulu())
+
 ## Pixels de la couche par pixel du monde, pour le niveau courant et la taille de fenêtre courante.
 func facteur_couche() -> int:
+	if style == PIXEL:
+		return 1   # grain du monde : un pixel de magie = un pixel du monde (la pose agrandit au plus proche voisin, comme le monde)
 	if niveau == ELEVE:
 		return clampi(k, 2, 4)
 	if niveau == MOYEN:
@@ -138,6 +180,7 @@ func _creer() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = SH_COMPOSE
 	_rect.material = _mat
+	_regler_style()
 	_rect.visible = false
 	_calque.add_child(_rect)
 	profondeur = ProfondeurMagie.new()

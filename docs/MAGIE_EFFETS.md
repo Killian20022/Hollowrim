@@ -440,3 +440,22 @@ Audit combat, écarts 8 et 9 :
 - **« Pics encore visibles dans le film suivant »** (audit) : le code retire bien les pics à `fin + 0,45 s` et `tout_arreter` les vide ; les cônes bleus qui restent sur les
   planches d'audit à partir du plan suivant la nova ont la FORME DE L'ANCIENNE PYRAMIDE même après ce changement : ce ne sont donc pas des pics de `pic()` (cause non trouvée, à
   suivre ; sans la nova avant, le plan d'aura électrique est propre). Planches : `Desktop/Skyrim captures/nuit_2026-11-05/magie/planches/`.
+
+## Style des sorts : Pixel / Fin (essai A/B, branche magie/style_pixel, 2026-12-01)
+
+Retour utilisateur : « les sorts sont un peu en décalage en termes de style avec le reste du jeu ; rends-les plus pixel, même ceux dans la
+main ». Diagnostic : la couche fine (« Détail des sorts » Élevé) dessine les sorts 2 à 4 fois plus fin que le monde (640x360), avec des
+dégradés lisses, des lignes d'un demi-pixel du monde et des couleurs continues : ils ont l'air d'un autre jeu.
+- **Option** `Options > Affichage > Style des sorts` (clé `affichage.style_sorts` : 0 Fin = comportement d'avant, défaut ; 1 Pixel).
+  Argument `--style-sorts=fin|pixel` (outils compris : les outils restent en Fin par défaut), `--bloc-sorts=2` (Pixel un cran plus grossier
+  que le monde : blocs de 2x2 pixels du monde). `CoucheMagie.style_force` pour un outil. Changement à chaud : `GestionMagie.regler_style`.
+- **Pixel, ce qui change** : (1) `CoucheMagie.facteur_couche()` = 1 : le SubViewport de la couche est à la résolution du monde et tous les
+  shaders qui lisent `magie_echelle` (jets, auras, boules, éclairs, particules, disques, cristaux) calculent leur grain en pixels du monde,
+  aligné sur la grille de la passe ps1 ; la pose agrandit toujours au plus proche voisin. Les mains (aura de paume, orbe, runes, flammes) passent
+  par la même couche : elles sont concernées. (2) `shaders/magie_compose.gdshader` (uniform `pixel`) : couleurs réduites à 7 paliers par canal
+  espacés en racine (plus de paliers dans les ombres : le rayon noir reste lisible), couverture réduite à 4 paliers, le tout tramé PAR BRUIT
+  sur le pixel du monde avec `bruit_ign`, la même fonction que `ps1_post` (jamais Bayer) ; paliers arrondis sur la grille 1/31 de ps1_post.
+  Convention additive inchangée (premultiplié, ALPHA = 0 pour l'additif pur : la lumière ajoutée reste de la lumière, jamais couverte).
+- **Non fait** : animation à pas d'images limité (12-15 i/s) : `TIME` des shaders ne se pilote pas globalement, et ne mettre à jour que la
+  couche à 15 i/s la décalerait de la caméra et de la main (visible à 60 i/s).
+- Outil : `outils/capture_style_sorts.gd` (A/B vue joueur dans le vrai jeu, `--lieu=crypte|dehors --style-sorts=fin|pixel [--perf] [--images=]`).
