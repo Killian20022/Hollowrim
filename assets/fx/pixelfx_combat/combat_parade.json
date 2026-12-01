@@ -5,64 +5,64 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 1",
    "frame": {
-    "x": 164,
+    "x": 167,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 2",
    "frame": {
-    "x": 328,
+    "x": 334,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
@@ -70,65 +70,65 @@
    "filename": "combat_parade 3",
    "frame": {
     "x": 0,
-    "y": 77,
-    "w": 164,
-    "h": 77
+    "y": 80,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 4",
    "frame": {
-    "x": 164,
-    "y": 77,
-    "w": 164,
-    "h": 77
+    "x": 167,
+    "y": 80,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 5",
    "frame": {
-    "x": 328,
-    "y": 77,
-    "w": 164,
-    "h": 77
+    "x": 334,
+    "y": 80,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
@@ -136,65 +136,65 @@
    "filename": "combat_parade 6",
    "frame": {
     "x": 0,
-    "y": 154,
-    "w": 164,
-    "h": 77
+    "y": 160,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 7",
    "frame": {
-    "x": 164,
-    "y": 154,
-    "w": 164,
-    "h": 77
+    "x": 167,
+    "y": 160,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 8",
    "frame": {
-    "x": 328,
-    "y": 154,
-    "w": 164,
-    "h": 77
+    "x": 334,
+    "y": 160,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
@@ -202,65 +202,65 @@
    "filename": "combat_parade 9",
    "frame": {
     "x": 0,
-    "y": 231,
-    "w": 164,
-    "h": 77
+    "y": 240,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 10",
    "frame": {
-    "x": 164,
-    "y": 231,
-    "w": 164,
-    "h": 77
+    "x": 167,
+    "y": 240,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 11",
    "frame": {
-    "x": 328,
-    "y": 231,
-    "w": 164,
-    "h": 77
+    "x": 334,
+    "y": 240,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
@@ -268,65 +268,65 @@
    "filename": "combat_parade 12",
    "frame": {
     "x": 0,
-    "y": 308,
-    "w": 164,
-    "h": 77
+    "y": 320,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 13",
    "frame": {
-    "x": 164,
-    "y": 308,
-    "w": 164,
-    "h": 77
+    "x": 167,
+    "y": 320,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 14",
    "frame": {
-    "x": 328,
-    "y": 308,
-    "w": 164,
-    "h": 77
+    "x": 334,
+    "y": 320,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
@@ -334,65 +334,65 @@
    "filename": "combat_parade 15",
    "frame": {
     "x": 0,
-    "y": 385,
-    "w": 164,
-    "h": 77
+    "y": 400,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 16",
    "frame": {
-    "x": 164,
-    "y": 385,
-    "w": 164,
-    "h": 77
+    "x": 167,
+    "y": 400,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   },
   {
    "filename": "combat_parade 17",
    "frame": {
-    "x": 328,
-    "y": 385,
-    "w": 164,
-    "h": 77
+    "x": 334,
+    "y": 400,
+    "w": 167,
+    "h": 80
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "sourceSize": {
-    "w": 164,
-    "h": 77
+    "w": 167,
+    "h": 80
    },
    "duration": 33
   }
@@ -403,8 +403,8 @@
   "image": "combat_parade.png",
   "format": "RGBA8888",
   "size": {
-   "w": 492,
-   "h": 462
+   "w": 501,
+   "h": 480
   },
   "scale": "1",
   "frameTags": [
@@ -422,12 +422,12 @@
    "loop": false,
    "frames": 18,
    "frameSize": [
-    164,
-    77
+    167,
+    80
    ],
    "pivot": [
-    86,
-    75
+    87,
+    76
    ],
    "columns": 3,
    "licence": "MIT, patch-gg/pixelfx"

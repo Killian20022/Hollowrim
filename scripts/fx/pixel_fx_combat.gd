@@ -9,21 +9,21 @@ class_name PixelFxCombat
 ## toucher aux ~90 sites d'appel), mains.gd appelle parade() pour la parade et la garde brisée, RetourCoups.mur() appelle mur(),
 ## projectile.gd appelle fleche_mur().
 ## Coupure : --sans-pixelfx-combat (ou --sans-pixelfx) ; --pixelfx-combat (ou --pixelfx) force l'activation ; sinon l'option
-## Options > Affichage > « Effets lointains PixelFX » (PixelFxLoin.actif), défaut coupé.
+## Options > Affichage > « Effets de combat PixelFX » (Jeu.option affichage/pixelfx_combat), ACTIVÉE par défaut.
 
 const DOSSIER := "res://assets/fx/pixelfx_combat/"
 
 ## mode « mix » (mélange alpha), mètres par pixel de sprite, éclat. Pivot, cadence et boucle viennent du JSON.
 const CATALOGUE := {
-	"combat_chair": {"mode": "mix", "m_px": 0.016, "eclat": 1.1},
-	"combat_os": {"mode": "mix", "m_px": 0.016, "eclat": 1.1},
-	"combat_draugr": {"mode": "mix", "m_px": 0.016, "eclat": 1.1},
-	"combat_metal": {"mode": "mix", "m_px": 0.016, "eclat": 1.2},
-	"combat_parade": {"mode": "mix", "m_px": 0.016, "eclat": 1.2},
-	"combat_brise": {"mode": "mix", "m_px": 0.016, "eclat": 1.2},
-	"combat_bois": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
-	"combat_pierre": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
-	"combat_sol": {"mode": "mix", "m_px": 0.012, "eclat": 1.0},
+	"combat_chair": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.1},
+	"combat_os": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.1},
+	"combat_draugr": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.1},
+	"combat_metal": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.2},
+	"combat_parade": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.2},
+	"combat_brise": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.2},
+	"combat_bois": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
+	"combat_pierre": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
+	"combat_sol": {"mode": "mix", "monde": true, "m_px": 0.015, "eclat": 1.0},
 }
 
 ## matière de GerbePixels -> planche (les autres matières : magie, monde, créatures : aucun sprite ici).
@@ -43,10 +43,15 @@ static func actif() -> bool:
 		elif args.has("--pixelfx-combat") or args.has("--pixelfx"):
 			_flag = 1
 		else:
-			_flag = 2   # suit l'option du menu
+			_flag = 2   # suit l'option du menu (Affichage > PixelFX du combat, ACTIVÉE par défaut)
 	if _flag == 0 or not PixelFx.actif:
 		return false
-	return _flag == 1 or PixelFxLoin.actif()
+	return _flag == 1 or bool(Jeu.option("affichage", "pixelfx_combat"))
+
+## Réglage du menu (Options) : les effets de combat PixelFX, activés par défaut.
+static func regler(v: bool) -> void:
+	_flag = 2
+	Jeu.regler("affichage", "pixelfx_combat", v)
 
 static func prechauffer() -> void:
 	for n in CATALOGUE.keys():
@@ -57,9 +62,17 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 	var nom: String = AUTO.get(matiere, "")
 	if nom == "" or not actif():
 		return 1.0
-	var o := {"echelle": clampf(0.35 + 0.18 * force, 0.4, 0.9), "vitesse": 0.6}   # pixel de sprite = 2 pixels du monde (comme les gros pixels de la gerbe), flash tenu 2x plus longtemps
-	if nom in ORIENTEES and direction.length() > 0.01:
-		o["axe"] = -direction.normalized()   # l'éclat file le long du coup, les étincelles repartent vers l'attaquant
+	var o := {"echelle": clampf(0.9 + 0.35 * force, 1.1, 1.9), "vitesse": 0.5}   # pixel de sprite = 2 pixels du monde (comme les gros pixels de la gerbe), flash tenu 2x plus longtemps
+	if nom in ORIENTEES:
+		# l'éclat file en travers de l'écran (le coup arrive vers la caméra : son axe réel se projette en un point, le sprite
+		# partirait vers le sol) ; côté et inclinaison tirés par le coup, les étincelles repartent à l'opposé
+		var arbre := Engine.get_main_loop() as SceneTree
+		var cam: Camera3D = arbre.root.get_viewport().get_camera_3d() if arbre != null else null
+		if cam != null:
+			o["axe"] = cam.global_transform.basis.x * (1.0 if randf() < 0.5 else -1.0) + cam.global_transform.basis.y * randf_range(-0.2, 0.45)
+	if nom == "combat_os" or nom == "combat_draugr":   # clair sur clair (squelette, neige) : plus grand, flash tenu plus longtemps
+		o["echelle"] = float(o["echelle"]) * 1.45
+		o["vitesse"] = 0.35
 	if PixelFx.jouer(nom, point, o) == null:
 		return 1.0
 	return GERBE_ALLEGEE
@@ -67,7 +80,7 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 ## Parade parfaite (brise = false) ou garde brisée (brise = true), à l'épée ou au bouclier.
 static func parade(point: Vector3, brise: bool, force := 1.0) -> void:
 	if actif():
-		PixelFx.jouer("combat_brise" if brise else "combat_parade", point, {"echelle": clampf(0.8 * force, 0.6, 1.1), "vitesse": 0.7})
+		PixelFx.jouer("combat_brise" if brise else "combat_parade", point, {"echelle": clampf(1.3 * force, 1.1, 1.7), "vitesse": 0.6})
 
 ## La lame heurte le décor (RetourCoups.mur) : sol + arme lourde = coup de masse au sol, sinon bouffée de bois ou de pierre.
 ## Renvoie la part de gerbe à conserver.
@@ -76,8 +89,8 @@ static func mur(point: Vector3, normale: Vector3, materiau: String, lourd: bool)
 		return 1.0
 	var sol := normale.y > 0.7
 	var nom := "combat_sol" if (sol and lourd) else ("combat_bois" if materiau == "bois" else "combat_pierre")
-	var e := 0.7 if nom == "combat_sol" else (0.6 if lourd else 0.45)
-	if PixelFx.jouer(nom, point + normale * 0.05, {"echelle": e}) == null:
+	var e := 1.2 if nom == "combat_sol" else (1.0 if lourd else 0.8)
+	if PixelFx.jouer(nom, point + normale * 0.05, {"echelle": e, "vitesse": 0.7}) == null:
 		return 1.0
 	return GERBE_ALLEGEE
 
@@ -95,4 +108,4 @@ static func fleche_mur(point: Vector3, normale: Vector3, collider: Object) -> vo
 			bois = true
 			break
 		n = n.get_parent()
-	PixelFx.jouer("combat_bois" if bois else "combat_pierre", point + normale * 0.04, {"echelle": 0.45})
+	PixelFx.jouer("combat_bois" if bois else "combat_pierre", point + normale * 0.04, {"echelle": 0.8, "vitesse": 0.7})

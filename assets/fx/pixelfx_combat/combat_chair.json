@@ -6,7 +6,7 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -14,11 +14,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -28,7 +28,7 @@
     "x": 104,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -36,11 +36,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -50,7 +50,7 @@
     "x": 208,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -58,11 +58,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -70,9 +70,9 @@
    "filename": "combat_chair 3",
    "frame": {
     "x": 0,
-    "y": 61,
+    "y": 64,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -80,11 +80,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -92,9 +92,9 @@
    "filename": "combat_chair 4",
    "frame": {
     "x": 104,
-    "y": 61,
+    "y": 64,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -102,11 +102,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -114,9 +114,9 @@
    "filename": "combat_chair 5",
    "frame": {
     "x": 208,
-    "y": 61,
+    "y": 64,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -124,11 +124,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -136,9 +136,9 @@
    "filename": "combat_chair 6",
    "frame": {
     "x": 0,
-    "y": 122,
+    "y": 128,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -146,11 +146,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -158,9 +158,9 @@
    "filename": "combat_chair 7",
    "frame": {
     "x": 104,
-    "y": 122,
+    "y": 128,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -168,11 +168,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -180,9 +180,9 @@
    "filename": "combat_chair 8",
    "frame": {
     "x": 208,
-    "y": 122,
+    "y": 128,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -190,11 +190,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -202,9 +202,9 @@
    "filename": "combat_chair 9",
    "frame": {
     "x": 0,
-    "y": 183,
+    "y": 192,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -212,11 +212,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -224,9 +224,9 @@
    "filename": "combat_chair 10",
    "frame": {
     "x": 104,
-    "y": 183,
+    "y": 192,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -234,11 +234,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -246,9 +246,9 @@
    "filename": "combat_chair 11",
    "frame": {
     "x": 208,
-    "y": 183,
+    "y": 192,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -256,11 +256,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -268,9 +268,9 @@
    "filename": "combat_chair 12",
    "frame": {
     "x": 0,
-    "y": 244,
+    "y": 256,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -278,11 +278,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   },
@@ -290,9 +290,9 @@
    "filename": "combat_chair 13",
    "frame": {
     "x": 104,
-    "y": 244,
+    "y": 256,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "rotated": false,
    "trimmed": false,
@@ -300,11 +300,11 @@
     "x": 0,
     "y": 0,
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "sourceSize": {
     "w": 104,
-    "h": 61
+    "h": 64
    },
    "duration": 33
   }
@@ -316,7 +316,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 312,
-   "h": 305
+   "h": 320
   },
   "scale": "1",
   "frameTags": [
@@ -335,11 +335,11 @@
    "frames": 14,
    "frameSize": [
     104,
-    61
+    64
    ],
    "pivot": [
-    15,
-    57
+    13,
+    58
    ],
    "columns": 3,
    "licence": "MIT, patch-gg/pixelfx"

@@ -21,6 +21,7 @@ extends MeshInstance3D
 const DOSSIER := "res://assets/fx/pixelfx/"
 const SH_MIX := preload("res://shaders/pixel_fx_mix.gdshader")
 const SH_ADD := preload("res://shaders/pixel_fx_add.gdshader")
+const SH_MONDE := preload("res://shaders/pixel_fx_monde.gdshader")   # combat : caméra du monde, sans couche fine
 
 const MAX_ACTIFS := 32
 const POOL_GARDE := 16
@@ -78,6 +79,7 @@ class Planche:
 	var taille := Vector2.ONE       # cadre en pixels de sprite
 	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
 	var m_px := 0.012
+	var monde := false              # combat : calque 1, la couche fine de la magie n'est pas réveillée
 	var mat: ShaderMaterial
 	func duree() -> float:
 		return cadres.size() / cadence
@@ -126,7 +128,8 @@ static func charger(nom: String) -> Planche:
 	p.pivot = Vector2(float(pv[0]), float(pv[1]))
 	p.m_px = float(cfg.get("m_px", 0.012))
 	p.mat = ShaderMaterial.new()
-	p.mat.shader = SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX
+	p.monde = bool(cfg.get("monde", false))
+	p.mat.shader = SH_MONDE if p.monde else (SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX)
 	p.mat.set_shader_parameter("planche", tex)
 	p.mat.set_shader_parameter("eclat", float(cfg.get("eclat", 1.0)))
 	_planches[nom] = p
@@ -239,6 +242,7 @@ func _init() -> void:
 func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_p = p
 	material_override = p.mat
+	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_t = 0.0
 	_i = -1
 	_retard = float(opts.get("retard", 0.0))
@@ -306,6 +310,8 @@ func _poser_case(i: int) -> void:
 	set_instance_shader_parameter("cadre", _p.cadres[i])
 
 func _reveiller_couche() -> void:
+	if _p != null and _p.monde:
+		return
 	var g := GestionMagie.obtenir()
 	if g != null and g.couche != null:
 		g.couche.demander()

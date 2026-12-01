@@ -5,86 +5,86 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 1",
    "frame": {
-    "x": 91,
+    "x": 93,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 2",
    "frame": {
-    "x": 182,
+    "x": 186,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 3",
    "frame": {
-    "x": 273,
+    "x": 279,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
@@ -92,87 +92,87 @@
    "filename": "combat_bois 4",
    "frame": {
     "x": 0,
-    "y": 61,
-    "w": 91,
-    "h": 61
+    "y": 63,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 5",
    "frame": {
-    "x": 91,
-    "y": 61,
-    "w": 91,
-    "h": 61
+    "x": 93,
+    "y": 63,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 6",
    "frame": {
-    "x": 182,
-    "y": 61,
-    "w": 91,
-    "h": 61
+    "x": 186,
+    "y": 63,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 7",
    "frame": {
-    "x": 273,
-    "y": 61,
-    "w": 91,
-    "h": 61
+    "x": 279,
+    "y": 63,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
@@ -180,87 +180,87 @@
    "filename": "combat_bois 8",
    "frame": {
     "x": 0,
-    "y": 122,
-    "w": 91,
-    "h": 61
+    "y": 126,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 9",
    "frame": {
-    "x": 91,
-    "y": 122,
-    "w": 91,
-    "h": 61
+    "x": 93,
+    "y": 126,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 10",
    "frame": {
-    "x": 182,
-    "y": 122,
-    "w": 91,
-    "h": 61
+    "x": 186,
+    "y": 126,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 11",
    "frame": {
-    "x": 273,
-    "y": 122,
-    "w": 91,
-    "h": 61
+    "x": 279,
+    "y": 126,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
@@ -268,87 +268,87 @@
    "filename": "combat_bois 12",
    "frame": {
     "x": 0,
-    "y": 183,
-    "w": 91,
-    "h": 61
+    "y": 189,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 13",
    "frame": {
-    "x": 91,
-    "y": 183,
-    "w": 91,
-    "h": 61
+    "x": 93,
+    "y": 189,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 14",
    "frame": {
-    "x": 182,
-    "y": 183,
-    "w": 91,
-    "h": 61
+    "x": 186,
+    "y": 189,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 15",
    "frame": {
-    "x": 273,
-    "y": 183,
-    "w": 91,
-    "h": 61
+    "x": 279,
+    "y": 189,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
@@ -356,43 +356,43 @@
    "filename": "combat_bois 16",
    "frame": {
     "x": 0,
-    "y": 244,
-    "w": 91,
-    "h": 61
+    "y": 252,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   },
   {
    "filename": "combat_bois 17",
    "frame": {
-    "x": 91,
-    "y": 244,
-    "w": 91,
-    "h": 61
+    "x": 93,
+    "y": 252,
+    "w": 93,
+    "h": 63
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "sourceSize": {
-    "w": 91,
-    "h": 61
+    "w": 93,
+    "h": 63
    },
    "duration": 33
   }
@@ -403,8 +403,8 @@
   "image": "combat_bois.png",
   "format": "RGBA8888",
   "size": {
-   "w": 364,
-   "h": 305
+   "w": 372,
+   "h": 315
   },
   "scale": "1",
   "frameTags": [
@@ -422,12 +422,12 @@
    "loop": false,
    "frames": 18,
    "frameSize": [
-    91,
-    61
+    93,
+    63
    ],
    "pivot": [
-    49,
-    52
+    50,
+    53
    ],
    "columns": 4,
    "licence": "MIT, patch-gg/pixelfx"

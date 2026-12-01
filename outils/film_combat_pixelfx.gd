@@ -36,7 +36,7 @@ func _etape(nom: String, texte: String) -> void:
 	l.text = texte
 	print("ETAPE %s %d" % [nom, _img])
 
-func _draugr(genre: String, pos: Vector3) -> CharacterBody3D:
+func _draugr(genre: String, pos: Vector3, apparence := {}) -> CharacterBody3D:
 	_n += 1
 	var d := CharacterBody3D.new()
 	d.set_script(DRAUGR)
@@ -45,6 +45,8 @@ func _draugr(genre: String, pos: Vector3) -> CharacterBody3D:
 	d.hud = s.hud
 	d.ident = "film_pfx_%d" % _n
 	d.position = pos
+	if not apparence.is_empty():
+		d.apparence = apparence
 	s.add_child(d)
 	d.vie = 400.0
 	d.vie_max = 400.0
@@ -81,6 +83,22 @@ func _coup_draugr(genre: String, nom: String, texte: String) -> void:
 		quit(0)
 		return
 	await _pas(31)
+	e.queue_free()
+	await _pas(12)
+
+## Bandit humain (chair, sang) : type « sbire » en tenue de la grotte, comme monde.creer_draugr.
+func _bandit(b: int, nom: String, texte: String) -> void:
+	s.placer_joueur(Vector3.ZERO, 0.0, -4.0)
+	mains.combat.forcer(EtatCombat.REPOS)
+	var e := _draugr("sbire", Vector3(0.0, 0, -2.3), GrotteJeu.apparence_humain(b, "casque_nasal" if b == 1 else ""))
+	e.combat.profil.chance_blocage = 0.0
+	await _pas(25)
+	e.set_physics_process(false)
+	_etape(nom, texte)
+	print("MATIERE ", e.combat.matiere_gerbe())
+	_coup(e, true, 1.2 * e.combat.hauteur / 1.8)
+	e.set_physics_process(true)
+	await _pas(34)
 	e.queue_free()
 	await _pas(12)
 
@@ -228,6 +246,8 @@ func _go() -> void:
 		await process_frame
 	await _coup_draugr("squelette", "squelette_os", "Os : coup lourd sur un squelette")
 	await _coup_draugr("guerrier", "draugr", "Draugr : coup lourd")
+	await _bandit(0, "bandit_chair", "Chair : coup lourd sur un bandit")
+	await _bandit(1, "bandit_casque", "Chair : bandit casque (etincelles + chair)")
 	await _troll()
 	await _bouclier_ennemi()
 	await _garde_joueur("bouclier", "bouclier_joueur", "Bouclier du joueur")

@@ -33,6 +33,35 @@ for (const c of cfgs) {
     const med = [...cnt].sort((a, b) => a - b)[Math.floor(cnt.length / 2)];
     frames = frames.filter((f, i) => cnt[i] <= c.dense * med);
   }
+  // combat (v3) : `thick` = épaissit d'un pixel (copie la couleur vers la droite et le bas), `outline` = liseré sombre d'un pixel
+  // (lisible sur fond pâle : neige, ciel, squelette clair) ; les images sont traitées avant le recadrage.
+  if (c.thick || c.outline) {
+    const oc = c.outline ? [parseInt(c.outline.slice(1, 3), 16), parseInt(c.outline.slice(3, 5), 16), parseInt(c.outline.slice(5, 7), 16)] : null;
+    for (const f of frames) {
+      const src = f.clear, A = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? 0 : src[(y * w + x) * 4 + 3];
+      let cur = src;
+      if (c.thick) {
+        const out = new Uint8ClampedArray(src);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          if (src[i + 3] === 0) for (const [dx, dy] of [[-1, 0], [0, -1], [-1, -1]]) {
+            const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0) continue;
+            const j = (yy * w + xx) * 4; if (src[j + 3] > 0) { out[i] = src[j]; out[i + 1] = src[j + 1]; out[i + 2] = src[j + 2]; out[i + 3] = 255; break; }
+          }
+        }
+        cur = out;
+      }
+      if (oc) {
+        const out = new Uint8ClampedArray(cur);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          if (cur[i + 3] === 0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const xx = x + dx, yy = y + dy; return xx >= 0 && yy >= 0 && xx < w && yy < h && cur[(yy * w + xx) * 4 + 3] > 0; })) { out[i] = oc[0]; out[i + 1] = oc[1]; out[i + 2] = oc[2]; out[i + 3] = 255; }
+        }
+        cur = out;
+      }
+      f.clear = cur;
+    }
+  }
   // boîte englobante de l'alpha sur toutes les images
   let x0 = w, y0 = h, x1 = -1, y1 = -1; const th = c.seuil ?? 3;
   for (const f of frames) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (f.clear[(y * w + x) * 4 + 3] > th) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
