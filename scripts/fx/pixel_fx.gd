@@ -21,6 +21,7 @@ extends MeshInstance3D
 const DOSSIER := "res://assets/fx/pixelfx/"
 const SH_MIX := preload("res://shaders/pixel_fx_mix.gdshader")
 const SH_ADD := preload("res://shaders/pixel_fx_add.gdshader")
+const SH_MONDE := preload("res://shaders/pixel_fx_monde.gdshader")   # combat : caméra du monde, sans couche fine
 
 const MAX_ACTIFS := 32
 const POOL_GARDE := 16
@@ -42,7 +43,7 @@ const CATALOGUE := {
 	"parade_lames": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"poussiere_sol": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
 	# v2 (fx/pixelfx_v2) : effets de DISTANCE (impact / projectile / statut vus de loin, de face), eau, voir pixel_fx_loin.gd
-	"feu_gros": {"mode": "mix", "m_px": 0.011, "eclat": 1.2},
+	"feu_gros": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.2},
 	"statut_feu": {"mode": "add", "m_px": 0.05, "eclat": 1.2},
 	"statut_gel": {"mode": "add", "m_px": 0.05, "eclat": 1.1},
 	"statut_choc": {"mode": "mix", "m_px": 0.05, "eclat": 1.2},
@@ -52,11 +53,11 @@ const CATALOGUE := {
 	"eau_gouttes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_cascade": {"mode": "mix", "m_px": 0.03, "eclat": 1.1},
 	# v3 créatures (fx/pixelfx_creatures) : morts, réveils, souffle des bêtes, respawn, butin, voir pixel_fx_creatures.gd
-	"poussiere_os": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
-	"cendres": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
-	"souffle": {"mode": "mix", "m_px": 0.012, "eclat": 1.0},
-	"respawn_pilier": {"mode": "add", "m_px": 0.012, "eclat": 1.1},
-	"butin_eclat": {"mode": "add", "m_px": 0.02, "eclat": 1.1},
+	"poussiere_os": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.0},
+	"cendres": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.0},
+	"souffle": {"mode": "mix", "monde": true, "m_px": 0.012, "eclat": 1.0},
+	"respawn_pilier": {"mode": "add", "monde": true, "m_px": 0.012, "eclat": 2.2},
+	"butin_eclat": {"mode": "add", "monde": true, "m_px": 0.02, "eclat": 1.1},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -84,6 +85,7 @@ class Planche:
 	var taille := Vector2.ONE       # cadre en pixels de sprite
 	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
 	var m_px := 0.012
+	var monde := false              # combat : calque 1, la couche fine de la magie n'est pas réveillée
 	var mat: ShaderMaterial
 	func duree() -> float:
 		return cadres.size() / cadence
@@ -130,7 +132,8 @@ static func charger(nom: String) -> Planche:
 	p.pivot = Vector2(float(pv[0]), float(pv[1]))
 	p.m_px = float(cfg.get("m_px", 0.012))
 	p.mat = ShaderMaterial.new()
-	p.mat.shader = SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX
+	p.monde = bool(cfg.get("monde", false))
+	p.mat.shader = SH_MONDE if p.monde else (SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX)
 	p.mat.set_shader_parameter("planche", tex)
 	p.mat.set_shader_parameter("eclat", float(cfg.get("eclat", 1.0)))
 	_planches[nom] = p
@@ -256,6 +259,7 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_oriente_vitesse = bool(opts.get("orienter_vitesse", false))
 	_loin = opts.get("loin", Vector2.ZERO)
 	_fondu_fin = float(opts.get("fondu_fin", 0.0))
+	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_alpha = 1.0
 	_alpha_pose = -1.0
 	_prec = Vector3.INF
@@ -312,6 +316,8 @@ func _poser_case(i: int) -> void:
 	set_instance_shader_parameter("cadre", _p.cadres[i])
 
 func _reveiller_couche() -> void:
+	if _p != null and _p.monde:
+		return
 	var g := GestionMagie.obtenir()
 	if g != null and g.couche != null:
 		g.couche.demander()

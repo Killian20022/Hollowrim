@@ -295,6 +295,8 @@ func avancer(dt: float) -> void:
 	if mort and not noeud.mort:
 		noeud.origine_dernier_coup = noeud.global_position - noeud.global_transform.basis.z * 1.0   # le coup vient de devant : il tombe en arrière
 		noeud.degats_dernier_coup = 20.0
+	if noeud.mort and not mort:
+		PixelFxCreatures.respawn(noeud.global_position)   # PixelFX v3 : l'avatar distant réapparaît
 	noeud.mort = mort
 	noeud.a_terre = a_terre or mort
 	# projeté par un autre joueur : ragdoll cosmétique chez nous (annonce « ragdoll_joueur » de la victime ; le drapeau sert de repli)

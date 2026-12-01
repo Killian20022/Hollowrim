@@ -57,8 +57,25 @@ func _cam(c: Vector3, d: float, h: float, cote := 0.0) -> void:
 	obs.look_at(c + Vector3(0, 0.9, 0), Vector3.UP)
 	obs.make_current()
 
+var _crypte := false
+var _base := Vector3.ZERO     # crypte : pied du joueur à l'arrivée (repère local des plans)
+var _pics := ""
+
 func _sol(x: float, z: float) -> Vector3:
+	if _crypte:
+		return _base + Vector3(x, 0.05, z)
 	return Vector3(x, m.hauteur(x, z) + 0.05, z)
+
+## Le joueur « loin » : en extérieur à 60 m ; en crypte, derrière la caméra (--paisible : les ennemis ne l'attaquent pas).
+func _loin() -> Vector3:
+	return _base + Vector3(0, 0.2, 14) if _crypte else _sol(60, 60) + Vector3(0, 1, 0)
+
+## Image isolée au pic d'un effet (planche « recadrée sur le pic »).
+func _snap(nom: String) -> void:
+	if _pics == "":
+		return
+	await process_frame
+	root.get_viewport().get_texture().get_image().save_png(_pics.path_join(nom + ".png"))
 
 func _draugr(type: String, x: float, z: float, dort := false, opts := {}) -> CharacterBody3D:
 	var o := {"vie_imposee": 10.0}
@@ -75,6 +92,10 @@ func _tue(d: CharacterBody3D, ecole := "", puissant := true) -> void:
 func _go() -> void:
 	_test = _arg("test") != ""
 	_dossier = _arg("images")
+	_pics = _arg("pics")
+	if _pics != "":
+		DirAccess.make_dir_recursive_absolute(_pics)
+	_crypte = _arg("crypte") != ""
 	if _dossier != "":
 		DirAccess.make_dir_recursive_absolute(_dossier)
 	var scene := load("res://scenes/foret_test.tscn") as PackedScene
@@ -83,7 +104,11 @@ func _go() -> void:
 	for i in 12:
 		await process_frame
 	j = m.joueur
-	j.global_position = _sol(60, 60) + Vector3(0, 1, 0)   # loin : les ennemis restent calmes
+	if _crypte:
+		for i in 90:
+			await process_frame
+		_base = j.global_position
+	j.global_position = _loin()   # loin : les ennemis restent calmes
 	for n in ["hud", "calque"]:
 		var h: Variant = m.get(n)
 		if h is CanvasItem:
@@ -140,42 +165,62 @@ func _plan_morts(etat: String) -> void:
 	await _att(1.2)
 	var a0 := int(PixelFx.stats()["crees"])
 	_tue(cibles[0], "")
-	await _att(1.0)
+	await _att(0.75)
+	await _snap("mort_draugr")
+	await _att(0.25)
 	_tue(cibles[1], "")
-	await _att(1.0)
+	await _att(0.75)
+	await _snap("mort_squelette")
+	await _att(0.25)
 	_tue(cibles[2], "feu")
-	await _att(1.0)
+	await _att(1.3)
+	await _snap("mort_feu")
 	_tue(cibles[3], "glace")
-	await _att(0.6)
+	await _att(0.7)
+	await _snap("mort_glace")
+	await _att(0.3)
 	if _test:
 		_v(PixelFxCreatures.actif() == (_arg("sans-pixelfx") == ""), "interrupteur PixelFX respecté (actif=%s)" % PixelFxCreatures.actif())
 	await _att(3.0)
 
 func _plan_reveil(etat: String) -> void:
 	_txt("Réveil du draugr   -   " + etat)
-	var d := _draugr("guerrier", 0.0, -2.0, true)
+	var d := _draugr("guerrier", 2.5, -2.0, true)
 	d.rotation.y = PI
-	_cam(_sol(0, -2), 6.0, 1.3, 2.0)
+	_cam(_sol(2, -2), 5.0, 1.4, 1.5)
 	await _att(0.8)
 	var n0 := int(PixelFx.stats()["actifs"])
-	j.global_position = _sol(0, 5) + Vector3(0, 0.2, 0)   # à 7 m : sous REVEIL_DISTANCE (10 m), il se réveille
-	await _att(0.5)
-	await _att(3.2)
+	j.global_position = _sol(2.5, 5) + Vector3(0, 0.2, 0)   # à 7 m : sous REVEIL_DISTANCE (10 m), il se réveille
+	await _att(0.2)
+	if _test and PixelFxCreatures.actif():
+		_v(int(PixelFx.stats()["actifs"]) > n0, "réveil : un sprite PixelFX est posé (%d -> %d)" % [n0, int(PixelFx.stats()["actifs"])])
+	await _snap("reveil_a")
+	await _att(0.3)
+	await _snap("reveil_b")
+	await _att(0.4)
+	await _snap("reveil_c")
+	await _att(2.0)
 	_v(d.etat != d.DORT, "le draugr s'est réveillé (état %d)" % d.etat)
-	j.global_position = _sol(60, 60) + Vector3(0, 1, 0)
+	j.global_position = _loin()
 	d.queue_free()
 
 func _plan_betes(etat: String) -> void:
 	_txt("Bêtes : souffle froid, poussière de course   -   " + etat)
 	var bq := load("res://scripts/bete_quat.gd")
-	var cerf: CharacterBody3D = m.creer_ennemi(bq, _sol(-1.5, -2.0), 0.0, {"espece": "cerf", "ident": "cerf_pfx"})
-	var loup: CharacterBody3D = m.creer_ennemi(bq, _sol(3.0, -8.0), 0.0, {"espece": "loup", "ident": "loup_pfx"})
-	_cam(_sol(1, -2), 6.0, 1.3, 2.0)
-	j.global_position = _sol(-9, 3) + Vector3(0, 0.2, 0)   # le loup court sur le joueur, de la droite vers la gauche
-	await _att(6.0)
+	var cerf: CharacterBody3D = m.creer_ennemi(bq, _sol(3.0, -2.0), 0.0, {"espece": "cerf", "ident": "cerf_pfx"})
+	var loup: CharacterBody3D = m.creer_ennemi(bq, _sol(7.0, -3.0), 0.0, {"espece": "loup", "ident": "loup_pfx"})
+	_cam(_sol(2, -2), 5.0, 1.2, 1.5)
+	# 1) au repos (joueur loin) : le souffle ; 2) le loup court sur le joueur : la poussière
+	for t in 12:
+		await _att(0.33)
+		await _snap("bete_repos_%02d" % t)
+	j.global_position = _sol(-4, -1)
+	for t in 14:
+		await _att(0.25)
+		await _snap("bete_course_%02d" % t)
 	if _test:
 		_v(cerf.has_meta("_pfxc") == PixelFxCreatures.actif(), "bête suivie par PixelFxCreatures.bete (actif=%s)" % PixelFxCreatures.actif())
-	j.global_position = _sol(60, 60) + Vector3(0, 1, 0)
+	j.global_position = _loin()
 	cerf.queue_free()
 	loup.queue_free()
 
@@ -184,27 +229,40 @@ func _plan_respawn(etat: String) -> void:
 	var lieu := _sol(2, -2)
 	_cam(lieu, 5.0, 1.4, 1.5)
 	await _att(0.4)
-	j.ressusciter(lieu, 0.0)
+	j.ressusciter(lieu, 0.0)   # lacet 0 : regarde vers -Z, le pilier est posé devant lui
 	var n := int(PixelFx.stats()["actifs"])
-	await _att(0.5)
+	await _att(0.2)
+	await _snap("respawn_a")
+	await _att(0.25)
+	await _snap("respawn_a2")
+	j.camera.make_current()   # vue du joueur : la colonne est devant lui
+	await _att(0.1)
+	await _snap("respawn_fps_a")
+	await _att(0.3)
+	await _snap("respawn_fps_b")
 	if _test and PixelFxCreatures.actif():
 		_v(int(PixelFx.stats()["actifs"]) > 0, "pilier de respawn en cours")
 	await _att(2.2)
-	j.global_position = _sol(60, 60) + Vector3(0, 1, 0)
+	j.global_position = _loin()
 
 func _plan_butin(etat: String) -> void:
-	_txt("Butin : éclat à l'ouverture   -   " + etat)
-	var d := _draugr("guerrier", 1.0, -2.0, false)
-	j.global_position = _sol(0, 1)
-	_cam(_sol(1, -2), 4.5, 1.3, 1.5)
+	_txt("Butin : éclat quand il jaillit   -   " + etat)
+	j.global_position = _sol(2, 1)
+	_cam(_sol(2, -2), 4.0, 1.3, 1.2)
 	await _att(0.5)
-	_tue(d, "", false)
-	await _att(2.5)
-	var b: Node3D = d.get("_butin")
-	if b != null and is_instance_valid(b) and b.has_method("fouiller"):
-		b.fouiller()
-	await _att(2.5)
-	j.global_position = _sol(60, 60) + Vector3(0, 1, 0)
+	var b := Node3D.new()
+	b.set_script(load("res://scripts/butin.gd"))
+	b.joueur = j
+	b.hud = m.hud
+	b.contenu = {"pieces": 60}
+	m.add_child(b)
+	b.global_position = _sol(2, -2)
+	await _att(0.15)
+	await _snap("butin_a")
+	await _att(0.3)
+	await _snap("butin_b")
+	await _att(2.0)
+	j.global_position = _loin()
 
 func _plan_dragon() -> void:
 	if _test:
@@ -214,37 +272,43 @@ func _plan_dragon() -> void:
 
 # ------------------------------------------------------------------ mesure
 
+## A/B ALTERNÉ dans le même processus : blocs de 180 images PixelFX actif / coupé (bruit de la machine identique des deux côtés).
 func _mesure() -> void:
 	var bq := load("res://scripts/bete_quat.gd")
-	var betes: Array = []
 	for k in 2:
-		betes.append(m.creer_ennemi(bq, _sol(-6 + k * 4, -2), 0.0, {"espece": "loup", "ident": "loup_m%d" % k}))
+		m.creer_ennemi(bq, _sol(-6 + k * 4, -2), 0.0, {"espece": "loup", "ident": "loup_m%d" % k})
 	_cam(_sol(0, 0), 8.0, 1.5)
 	j.global_position = _sol(0, 6) + Vector3(0, 0.2, 0)
 	await _att(2.0)
-	var temps: Array[float] = []
-	var t_fin := Time.get_ticks_msec() + 16000
-	var vague := 0
+	var somme := {true: 0.0, false: 0.0}
+	var nb := {true: 0, false: 0}
+	var dc := {true: 0.0, false: 0.0}
+	var tp := {true: 0.0, false: 0.0}
+	var tf := {true: 0.0, false: 0.0}
+	var prec := Time.get_ticks_usec()
 	var n_img := 0
-	var t0 := Time.get_ticks_usec()
-	var prec := t0
-	while Time.get_ticks_msec() < t_fin:
-		if n_img % 120 == 0:
-			for k in 8:
-				var d := _draugr("guerrier" if k % 3 != 0 else "squelette_guerrier", -6.0 + k * 1.7, -4.0 - (k % 2) * 1.5, false)
-				d.rotation.y = 0.0
-				get_root().get_tree().create_timer(0.3 + 0.12 * k, true, false, true).timeout.connect(_tue.bind(d, "feu" if k == 2 else ("glace" if k == 5 else ""), true))
-			vague += 1
-		j.vie = j.vie_max
-		await process_frame
-		var t := Time.get_ticks_usec()
-		temps.append(float(t - prec))
-		prec = t
-		n_img += 1
-	temps.sort()
-	var tot := 0.0
-	for x in temps:
-		tot += x
-	var moy := tot / temps.size()
-	var p1 := temps[int(temps.size() * 0.99) - 1]
-	print("MESURE fps_moyen=%.1f p1_bas=%.1f images=%d vagues=%d pixelfx=%s" % [1e6 / moy, 1e6 / p1, n_img, vague, PixelFxCreatures.actif()])
+	for bloc in 12:
+		var on := bloc % 2 == 0
+		PixelFx.actif = on
+		for f in 180:
+			if n_img % 120 == 0:
+				for k in 8:
+					var d := _draugr("guerrier" if k % 3 != 0 else "squelette_guerrier", -6.0 + k * 1.7, -4.0 - (k % 2) * 1.5, false)
+					d.rotation.y = 0.0
+					get_root().get_tree().create_timer(0.3 + 0.12 * k, true, false, true).timeout.connect(_tue.bind(d, "feu" if k == 2 else ("glace" if k == 5 else ""), true))
+			j.vie = j.vie_max
+			await process_frame
+			var t := Time.get_ticks_usec()
+			if f > 10:
+				somme[on] += float(t - prec)
+				nb[on] += 1
+				dc[on] += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+				tp[on] += Performance.get_monitor(Performance.TIME_PROCESS)
+				tf[on] += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)
+			prec = t
+			n_img += 1
+	for on in [true, false]:
+		print("   %s : draw calls %.0f, process %.2f ms, physique %.2f ms (par image)" % ["actif" if on else "coupe", dc[on] / nb[on], tp[on] / nb[on] * 1000.0, tf[on] / nb[on] * 1000.0])
+	var fon: float = 1e6 / (somme[true] / nb[true])
+	var foff: float = 1e6 / (somme[false] / nb[false])
+	print("MESURE_AB fps_actif=%.1f fps_coupe=%.1f ecart=%.1f%% (6 blocs de 180 images chacun)" % [fon, foff, (foff - fon) / foff * 100.0])
