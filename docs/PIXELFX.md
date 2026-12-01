@@ -79,3 +79,7 @@ Test / film / mesure : `outils/film_pixelfx_creatures.gd` (en-tête).
 - Actif par défaut ; coupure : option `pixelfx_creatures` (menu Options) ou `--sans-pixelfx-creatures`.
 - `colonne_esprit` (âme du draugr, pilier de respawn, échelle 6) ; respawn aussi pour les avatars distants (mort → vivant).
 - Limites : souffle/poussière des bêtes peu lisibles de nuit sur la neige ; cadrage crypte non obtenu.
+
+## Passe 3 (creatures)
+- Nouvelles planches (generees par outils/pixelfx/gen_creatures_v3.py) : neige_gerbe, buee_froide, butin_or, respawn_lueur (mode monde).
+- Correctif shader pixel_fx_monde.gdshaderinc : sprites inverses verticalement en camera monde (PROJECTION_MATRIX[1][1] < 0 sous Vulkan).

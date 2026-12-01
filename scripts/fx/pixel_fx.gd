@@ -59,6 +59,11 @@ const CATALOGUE := {
 	"respawn_pilier": {"mode": "add", "monde": true, "m_px": 0.012, "eclat": 2.2},
 	"colonne_esprit": {"fichier": "flamme_esprit", "mode": "add", "monde": true, "m_px": 0.0075, "eclat": 1.8},   # même planche que flamme_esprit, dessinée par le monde (respawn, âme)
 	"butin_eclat": {"mode": "add", "monde": true, "m_px": 0.02, "eclat": 1.1},
+	# v3 passe 3 (planches maison, outils/pixelfx/gen_creatures_v3.py) : gros pixels bien lisibles
+	"neige_gerbe": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 0.95},
+	"buee_froide": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
+	"butin_or": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.7},
+	"respawn_lueur": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.5},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.

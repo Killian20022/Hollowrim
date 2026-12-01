@@ -94,11 +94,18 @@ static func reveil(corps: Node3D) -> void:
 	if not actif() or corps == null or not corps.is_inside_tree():
 		return
 	var k := clampf(float(corps.get("taille") if corps.get("taille") != null else 1.0), 0.6, 2.0)
-	_fx("poussiere_os", corps.global_position + Vector3(0, 0.05, 0), {"echelle": 0.55 * k, "teinte": NEIGE})
 	var fwd := -corps.global_transform.basis.z
-	corps.get_tree().create_timer(0.7).timeout.connect(func() -> void:
+	var cote := fwd.cross(Vector3.UP).normalized()
+	var sol := corps.global_position + Vector3(0, 0.05, 0)
+	# gerbe de neige / terre soulevée : trois jets (centre, deux côtés), le corps se lève au milieu
+	_fx("neige_gerbe", sol, {"echelle": 1.3 * k, "teinte": Color.WHITE})
+	_fx("neige_gerbe", sol + cote * 0.8 * k, {"echelle": 0.9 * k, "teinte": Color.WHITE, "retard": 0.25})
+	_fx("neige_gerbe", sol - cote * 0.8 * k, {"echelle": 0.9 * k, "teinte": Color.WHITE, "retard": 0.45})
+	corps.get_tree().create_timer(0.6).timeout.connect(func() -> void:
 		if is_instance_valid(corps) and corps.is_inside_tree() and actif():
-			_fx("souffle", corps.global_position + Vector3(0, 1.55 * k, 0) + fwd * 0.25, {"echelle": 0.45 * k, "axe": fwd, "teinte": FROID}))
+			var tete := corps.global_position + Vector3(0, 1.6 * k, 0) + fwd * 0.3
+			_fx("buee_froide", tete, {"echelle": 0.8 * k, "axe": fwd, "teinte": Color.WHITE})
+			_fx("buee_froide", tete + Vector3(0, 0.05, 0), {"echelle": 0.55 * k, "axe": (fwd + cote * 0.5).normalized(), "teinte": Color.WHITE, "retard": 0.3}))
 
 # ------------------------------------------------------------------ bêtes
 
@@ -125,33 +132,34 @@ static func bete(b: Node3D, dt: float) -> void:
 	fwd = fwd.normalized() if fwd.length() > 0.01 else Vector3.FORWARD
 	if float(etat["course"]) <= 0.0 and float(etat["v"]) > 3.0:
 		etat["course"] = randf_range(0.22, 0.34)
-		_fx("poussiere_os", b.global_position - fwd * 0.35 * haut + Vector3(0, 0.04, 0),
-			{"echelle": 0.14 + 0.1 * minf(haut, 1.6), "teinte": Color(NEIGE.r, NEIGE.g, NEIGE.b, 0.85), "vitesse": 1.4})
+		_fx("neige_gerbe", b.global_position - fwd * 0.35 * haut + Vector3(0, 0.04, 0),
+			{"echelle": 0.3 + 0.25 * minf(haut, 1.6), "vitesse": 1.4})
 	if float(etat["souffle"]) <= 0.0:
 		etat["souffle"] = randf_range(3.5, 6.5)
 		if float(etat["v"]) < 2.0 or float(etat["v"]) > 3.0:   # à l'arrêt, ou à l'effort
-			_fx("souffle", b.global_position + fwd * 0.55 * haut + Vector3(0, 0.78 * haut, 0),
-				{"echelle": 0.22 + 0.12 * minf(haut, 1.6), "axe": fwd, "teinte": Color(FROID.r, FROID.g, FROID.b, 0.95)})
+			_fx("buee_froide", b.global_position + fwd * 0.55 * haut + Vector3(0, 0.78 * haut, 0),
+				{"echelle": 0.4 + 0.2 * minf(haut, 1.6), "axe": fwd})
 
 # ------------------------------------------------------------------ joueur, butin, dragon
 
-## Le joueur reparaît : colonne de lueur d'esprit. Local : posée 2,2 m DEVANT lui (au centre, l'œil est dans la colonne et le fondu de
-## proximité l'efface) ; avatar distant : autour de lui (`lacet` = NAN).
+## Le joueur reparaît : colonne de lueur d'esprit (anneau au sol + esprits qui montent), haute de ~4,5 m. Local : posée 3 m DEVANT lui, devant
+## l'œil (pas d'aplat sur la caméra) ; avatar distant (`lacet` = NAN) : sur lui, vue de 5 à 8 m par les autres.
 static func respawn(lieu: Vector3, lacet := NAN) -> void:
 	if not actif():
 		return
 	var p := lieu
-	var o := {"echelle": 6.0, "duree": 1.8, "teinte": Color(1, 1, 1, 1.0)}
+	var o := {"echelle": 1.0, "teinte": Color.WHITE, "fondu_oeil": false}
 	if not is_nan(lacet):
-		p += Vector3(-sin(lacet), 0.0, -cos(lacet)) * 2.2
-		o["fondu_oeil"] = false
-	_fx("colonne_esprit", p, o)
+		p += Vector3(-sin(lacet), 0.0, -cos(lacet)) * 3.0
+	_fx("respawn_lueur", p, o)
+	_fx("neige_gerbe", p + Vector3(0, 0.05, 0), {"echelle": 1.0, "teinte": Color(0.85, 0.95, 1.0, 0.9), "retard": 0.15})
 
-## Le butin jaillit du corps : éclat doré au point d'ouverture.
+## Le butin jaillit du corps : éclat doré franc (étoile, anneau, étincelles) au point d'ouverture.
 static func butin(point: Vector3) -> void:
 	if not actif():
 		return
-	_fx("butin_eclat", point, {"echelle": 0.8})
+	_fx("butin_or", point, {"echelle": 1.2, "teinte": Color.WHITE})
+	_fx("butin_or", point + Vector3(0, 0.25, 0), {"echelle": 0.8, "teinte": Color(1, 0.9, 0.6, 1), "retard": 0.12})
 
 ## Remplace le nuage de particules du dragon (impact au sol) : un gros nuage de neige poussiéreuse. `nombre` (14 à 60) donne la taille.
 static func poudre(pos: Vector3, nombre: int) -> bool:

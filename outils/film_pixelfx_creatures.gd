@@ -144,6 +144,16 @@ func _go() -> void:
 		await _plan_respawn(etat)
 	if plans.has("butin"):
 		await _plan_butin(etat)
+	if plans.has("air"):
+		var lieu := _sol(7, 0)
+		_cam(lieu + Vector3(0, 0, -3.0), 6.0, 1.6, 1.5)
+		await _att(0.3)
+		PixelFx.jouer("respawn_lueur", lieu + Vector3(0, float(_arg("haut", "4")), -3.0), {"echelle": 1.0, "fondu_oeil": false})
+		PixelFx.jouer("colonne_esprit", lieu + Vector3(-1.6, float(_arg("haut", "4")), -3.0), {"echelle": 3.0, "fondu_oeil": false, "boucle": true, "duree": 2.0})
+		PixelFx.jouer("explosion_feu", lieu + Vector3(1.8, float(_arg("haut", "4")), -3.0), {"echelle": 1.0, "fondu_oeil": false})
+		for t in 6:
+			await _att(0.15)
+			await _snap("air_%d" % t)
 	if plans.has("dragon"):
 		_plan_dragon()
 	print("FILM_PIXELFX_CREATURES ", "OK" if _ok else "ECHEC")
@@ -195,10 +205,14 @@ func _plan_reveil(etat: String) -> void:
 	if _test and PixelFxCreatures.actif():
 		_v(int(PixelFx.stats()["actifs"]) > n0, "réveil : un sprite PixelFX est posé (%d -> %d)" % [n0, int(PixelFx.stats()["actifs"])])
 	await _snap("reveil_a")
-	await _att(0.3)
+	await _att(0.25)
 	await _snap("reveil_b")
-	await _att(0.4)
+	await _att(0.25)
 	await _snap("reveil_c")
+	await _att(0.3)
+	await _snap("reveil_d")
+	await _att(0.4)
+	await _snap("reveil_e")
 	await _att(2.0)
 	_v(d.etat != d.DORT, "le draugr s'est réveillé (état %d)" % d.etat)
 	j.global_position = _loin()
@@ -211,8 +225,11 @@ func _plan_betes(etat: String) -> void:
 	var loup: CharacterBody3D = m.creer_ennemi(bq, _sol(7.0, -3.0), 0.0, {"espece": "loup", "ident": "loup_pfx"})
 	_cam(_sol(2, -2), 5.0, 1.2, 1.5)
 	# 1) au repos (joueur loin) : le souffle ; 2) le loup court sur le joueur : la poussière
+	await _att(0.3)
+	if cerf.has_meta("_pfxc"):
+		(cerf.get_meta("_pfxc") as Dictionary)["souffle"] = 0.0   # force le souffle maintenant (sinon il vient toutes les 3,5 à 6,5 s)
 	for t in 12:
-		await _att(0.33)
+		await _att(0.2)
 		await _snap("bete_repos_%02d" % t)
 	j.global_position = _sol(-4, -1)
 	for t in 14:
@@ -225,23 +242,26 @@ func _plan_betes(etat: String) -> void:
 	loup.queue_free()
 
 func _plan_respawn(etat: String) -> void:
-	_txt("Respawn du joueur   -   " + etat)
-	var lieu := _sol(2, -2)
-	_cam(lieu, 5.0, 1.4, 1.5)
+	_txt("Respawn du joueur (vu d'un autre joueur à 6 m, puis 1re personne)   -   " + etat)
+	var lieu := _sol(7, 0)   # terrain dégagé : la colonne ne passe pas derrière la tente
+	_cam(lieu + Vector3(0, 0, -3.0), 6.0, 1.6, 1.5)   # la colonne est posée 3 m devant le joueur (regard -Z)
 	await _att(0.4)
-	j.ressusciter(lieu, 0.0)   # lacet 0 : regarde vers -Z, le pilier est posé devant lui
-	var n := int(PixelFx.stats()["actifs"])
-	await _att(0.2)
+	j.ressusciter(lieu, 0.0)
+	await _att(0.25)
+	if _test and PixelFxCreatures.actif():
+		_v(int(PixelFx.stats()["actifs"]) > 0, "colonne de respawn en cours")
 	await _snap("respawn_a")
 	await _att(0.25)
-	await _snap("respawn_a2")
-	j.camera.make_current()   # vue du joueur : la colonne est devant lui
+	await _snap("respawn_b")
+	await _att(0.3)
+	await _snap("respawn_c")
+	j.camera.make_current()   # 1re personne
 	await _att(0.1)
 	await _snap("respawn_fps_a")
 	await _att(0.3)
 	await _snap("respawn_fps_b")
-	if _test and PixelFxCreatures.actif():
-		_v(int(PixelFx.stats()["actifs"]) > 0, "pilier de respawn en cours")
+	await _att(0.3)
+	await _snap("respawn_fps_c")
 	await _att(2.2)
 	j.global_position = _loin()
 
@@ -259,8 +279,10 @@ func _plan_butin(etat: String) -> void:
 	b.global_position = _sol(2, -2)
 	await _att(0.15)
 	await _snap("butin_a")
-	await _att(0.3)
+	await _att(0.15)
 	await _snap("butin_b")
+	await _att(0.15)
+	await _snap("butin_c")
 	await _att(2.0)
 	j.global_position = _loin()
 
