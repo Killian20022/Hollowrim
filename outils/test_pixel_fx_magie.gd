@@ -45,7 +45,7 @@ func _lancer() -> void:
 		var k2 := PixelFxMagie.zone(e, loin, 2.0, 2.0)
 		ok(PixelFx.stats().actifs == 0 and k2 >= 0.0, "EXCLUSION zone %s : aucun PixelFX" % e)
 		ok(not PixelFxLoin.IMPACT.has(e) and not PixelFxLoin.PROJECTILE.has(e), "EXCLUSION %s : ni impact ni projectile PixelFX" % e)
-	ok(not PixelFxLoin.STATUT.has("corruption") and not PixelFxLoin.STATUT.has("gel"), "statuts corruption (ombre) et gel (jeu) : non repris")
+	ok(not PixelFxLoin.STATUT.has("corruption") and PixelFxLoin.STATUT.has("gel") and not PixelFxLoin.ENCHANT.has("tenebres"), "statut corruption (ombre) et enchant ombre : non repris ; gel repris")
 	for r in ["cristaux_corrompus", "flammes_obscures", "arcs_violets"]:
 		ok(PixelFxMagie.reaction(r, loin, 2.0) == 0.0 and PixelFx.stats().actifs == 0, "EXCLUSION réaction %s (ombre)" % r)
 	for r in ["vapeur", "decharge", "decharge_incendiaire"]:
