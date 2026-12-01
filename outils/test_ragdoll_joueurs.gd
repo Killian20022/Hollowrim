@@ -132,22 +132,23 @@ func _physics_process(_dt: float) -> void:
 			if float(h[0]) <= t_ref:
 				ref = h[1]
 		_echant.append(_pelvis(_av()).distance_to(ref))
+
+func _process(_dt: float) -> void:
 	if _film != "" and _film_actif:
 		_capturer()
 
-## Film : la vue de cette instance (victime : sa caméra 3e personne ; lanceur : caméra posée derrière l'épaule, sur l'avatar de la victime).
+## Film : la vue de cette instance (victime : sa propre caméra, 1re puis 3e personne puis 1re ; lanceur : caméra posée à son épaule, qui garde l'avatar
+## de la victime dans le champ).
 func _capturer() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var av := _av()
 	if _role_victime_courant != _role and av != null:
-		var c := av.global_position + Vector3(0, 0.9, 0)
-		_cam.global_position = _j.global_position + Vector3(1.2, 1.9, 2.2).rotated(Vector3.UP, _j.rotation.y)
-		_cam.look_at(c.lerp(_cam.global_position + Vector3.DOWN, 0.0))
+		_cam.global_position = _j.global_position + Vector3(0.9, 1.75, 0.2).rotated(Vector3.UP, _j.rotation.y)
+		_cam.look_at(_pelvis(av) + Vector3(0, 0.3, 0))
 		_cam.current = true
 	_n_img += 1
-	if _n_img % 2 == 0:
-		get_viewport().get_texture().get_image().save_png("%s/%s_%s_%04d.png" % [_film, _tour_nom, _role, _n_img / 2])
+	get_viewport().get_texture().get_image().save_png("%s/%s_%s_%04d.png" % [_film, _tour_nom, _role, _n_img])
 
 var _role_victime_courant := ""
 var _tour_nom := "t0"
@@ -200,6 +201,10 @@ func _lancer() -> void:
 	# ===== 1 et 2 : projection (hôte -> invité, puis invité -> hôte) =====
 	for tour in ["hote", "invite"]:
 		await _tour_projection(tour)
+		if _film != "":   # prise de vue : un seul tour (l'hôte projette l'invité)
+			print("TEST_RAGDOLL %s %s" % [_role, "OK" if _ok else "ECHEC"])
+			get_tree().quit(0 if _ok else 1)
+			return
 	# ===== 3 : lévitation puis lâcher (hôte -> invité) =====
 	await _tour_levitation()
 	# ===== 4 : mort pendant une saisie, puis réapparition =====
@@ -222,6 +227,7 @@ func _tour_projection(attaquant: String) -> void:
 	var nom := "projection_" + attaquant
 	_tour_nom = nom
 	_role_victime_courant = "invite" if attaquant == "hote" else "hote"
+	_film_actif = _film != "" and attaquant == "hote"
 	_remettre()
 	_echant.clear()
 	_pel_ok = false
@@ -298,6 +304,11 @@ func _tour_projection(attaquant: String) -> void:
 		_verif(_hauteur_tete(_j) > _tete_ref * 0.9, "%s : [victime] corps debout (tête à %.2f m)" % [nom, _hauteur_tete(_j)])
 	await _barriere(nom + "_1")
 	await _pause(0.3)
+	if _film_actif:
+		_film_actif = false
+		_j.camera.current = true   # le lanceur rend sa caméra après la prise de vue
+		if _film != "":
+			await _pause(0.2)
 
 func _tour_levitation() -> void:
 	var nom := "levitation_lache"
