@@ -14,6 +14,7 @@ var j: CharacterBody3D
 var dossier := ""
 var pas := 2
 var eau_v: Node
+var _libre := {}
 
 func _init() -> void:
 	_go.call_deferred()
@@ -117,6 +118,12 @@ func _scenario(sc: String) -> void:
 			return
 		"cascade", "cascade_clip":
 			await _cascade(sc == "cascade_clip")
+			return
+		"fps_cascade":
+			await _fps_cascade()
+			return
+		"cascade_info":
+			_cascade_info()
 			return
 	await _stabiliser(120)
 	var rep := "%s/%s" % [dossier, sc]
@@ -428,13 +435,30 @@ func _cascade(clip: bool) -> void:
 	PixelFxLoin.eau_ancienne = ancien
 	DirAccess.make_dir_recursive_absolute(dossier)
 	var seul := _arg("vue", "")
+	# vues libres : --cam=nom:x,y,z,lacet°,tangage;nom2:... (y absolu) ; remplacent les vues par défaut
+	if _arg("cam", "") != "":
+		vues = {}
+		for e in _arg("cam").split(";"):
+			var nv := e.split(":")
+			var c := nv[1].split(",")
+			vues[nv[0]] = [Vector2.ZERO, Vector2.ZERO, 0.0]
+			_libre[nv[0]] = [float(c[0]), float(c[1]), float(c[2]), float(c[3]), float(c[4])]
 	for h in {"jour": 12.0, "nuit": 23.0}:
+		if _arg("heure", "") != "" and _arg("heure") != h:
+			continue
 		_heure(12.0 if h == "jour" else 23.0)
 		for nom in vues:
 			if seul != "" and seul != nom:
 				continue
 			var st: Array = vues[nom]
-			_vers(st[0].x, st[0].y, st[1].x, st[1].y, st[2])
+			if _libre.has(nom):
+				var L: Array = _libre[nom]
+				j.velocity = Vector3.ZERO
+				j.global_position = Vector3(L[0], L[1], L[2])
+				j.rotation.y = deg_to_rad(L[3])
+				j.tete.rotation.x = deg_to_rad(L[4])
+			else:
+				_vers(st[0].x, st[0].y, st[1].x, st[1].y, st[2])
 			await _stabiliser(90)
 			if not clip:
 				await RenderingServer.frame_post_draw
@@ -452,3 +476,60 @@ func _cascade(clip: bool) -> void:
 						im2.convert(Image.FORMAT_RGB8)
 						im2.save_png("%s/%03d.png" % [rep, i / pas])
 	print("SCENARIO_OK cascade")
+
+
+func _cascade_info() -> void:
+	for xx in [26.0, 22.0, 20.5, 19.9]:
+		var l := ""
+		for zi in range(110, 140):
+			var z := float(zi) * 0.5
+			l += "R" if eau_v.riviere.contient(xx, z) else "."
+		print("INFO riviere x=%.1f z55..70 %s" % [xx, l])
+	for xx in [19.5, 18.5, 17.0, 15.0, 12.0]:
+		var l2 := ""
+		for zi in range(110, 140):
+			var z := float(zi) * 0.5
+			l2 += "L" if (eau_v.eau_libre(xx, z) and eau_v.lac.contient(xx, z)) else "."
+		print("INFO lac x=%.1f z55..70 %s" % [xx, l2])
+	for n in ["Seuil_Taille", "Seuil_Roches"]:
+		for mi in eau_v.find_children("*", "MeshInstance3D", true, false):
+			if mi.name.begins_with(n):
+				var a: AABB = mi.global_transform * mi.get_aabb()
+				print("INFO %s aabb %s" % [mi.name, a])
+	var cm: Node3D = eau_v.cascade_moulin
+	print("INFO cascade xf %s ch %s" % [cm.global_transform, cm.chute.get_aabb()])
+	for k in ["ROUE"]:
+		print("INFO roue ", eau_v.ROUE)
+	print("SCENARIO_OK info")
+
+
+## FPS près du moulin (devant la chute, 4-5 m), A/B alterné sans vsync : « eau » = ancienne eau + ancienne cascade / eau pixel + rideau pixel,
+## « cascade » = eau pixel dans les deux cas, ancienne cascade / rideau pixel. Imprime FPS_PASSE et FPS_RESULTAT.
+func _fps_cascade() -> void:
+	_heure(12.0)
+	_poser(15.6, 60.2, -90.0, -6.0)
+	var duree := float(_arg("duree", "8"))
+	var passes := int(_arg("passes", "3"))
+	await _stabiliser(200)
+	for mode in ["eau", "cascade"]:
+		var a: Array = []
+		var b: Array = []
+		for p in passes:
+			for ancien in ([true, false] if p % 2 == 0 else [false, true]):
+				PixelFxLoin.eau_ancienne = ancien if mode == "eau" else false
+				Cascade.forcer_ancienne = ancien
+				await _stabiliser(60)
+				var f: float = await _mesure(duree, false)
+				(a if ancien else b).append(f)
+				print("FPS_PASSE mode=%s %s %.1f ips" % [mode, "ancien" if ancien else "nouveau", f])
+		var ma := 0.0
+		var mn := 0.0
+		for f in a:
+			ma += float(f)
+		for f in b:
+			mn += float(f)
+		ma /= a.size()
+		mn /= b.size()
+		print("FPS_RESULTAT mode=%s ancien=%.1f nouveau=%.1f perte=%.1f%%" % [mode, ma, mn, (1.0 - mn / ma) * 100.0])
+	PixelFxLoin.eau_ancienne = false
+	Cascade.forcer_ancienne = false
