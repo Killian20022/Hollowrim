@@ -72,17 +72,17 @@
   "id": "impacts/parry",
   "alpha_min": 0.6,
   "palette": [
-   "#2a1a08",
-   "#6a4410",
-   "#a98638",
-   "#d3b25c",
+   "#3a1408",
+   "#7a2a10",
+   "#c4501c",
+   "#ec6a1f",
    "#fcb53a",
-   "#fff0a8",
-   "#e8e4ee"
+   "#ffe08a",
+   "#fff6d8"
   ],
   "t_max": 0.6,
   "thick": 1,
-  "outline": "#4a2a08"
+  "outline": "#2a0e04"
  },
  {
   "name": "combat_brise",
@@ -100,7 +100,7 @@
   ],
   "t_max": 0.55,
   "thick": 1,
-  "outline": "#4a1a08"
+  "outline": "#2a0e04"
  },
  {
   "name": "combat_bois",

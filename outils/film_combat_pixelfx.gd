@@ -60,10 +60,10 @@ func _coup(e: CharacterBody3D, lourd: bool, h: float) -> String:
 	j.ennemi_vise = e
 	return e.recevoir_coup(34.0 if lourd else 14.0, j.global_position, lourd, info)
 
-func _coup_draugr(genre: String, nom: String, texte: String) -> void:
+func _coup_draugr(genre: String, nom: String, texte: String, dist := 2.3) -> void:
 	s.placer_joueur(Vector3.ZERO, 0.0, -4.0)
 	mains.combat.forcer(EtatCombat.REPOS)
-	var e := _draugr(genre, Vector3(0.0, 0, -2.3))
+	var e := _draugr(genre, Vector3(0.0, 0, -dist))
 	e.combat.profil.chance_blocage = 0.0
 	await _pas(25)
 	e.set_physics_process(false)
@@ -246,6 +246,8 @@ func _go() -> void:
 		await process_frame
 	await _coup_draugr("squelette", "squelette_os", "Os : coup lourd sur un squelette")
 	await _coup_draugr("guerrier", "draugr", "Draugr : coup lourd")
+	await _coup_draugr("squelette", "squelette_8m", "Os a 8 m", 8.0)
+	await _coup_draugr("guerrier", "draugr_8m", "Draugr a 8 m", 8.0)
 	await _bandit(0, "bandit_chair", "Chair : coup lourd sur un bandit")
 	await _bandit(1, "bandit_casque", "Chair : bandit casque (etincelles + chair)")
 	await _troll()

@@ -29,7 +29,7 @@ const CATALOGUE := {
 ## matière de GerbePixels -> planche (les autres matières : magie, monde, créatures : aucun sprite ici).
 const AUTO := {"sang": "combat_chair", "chair": "combat_chair", "draugr": "combat_draugr", "os": "combat_os", "etincelles": "combat_metal"}
 ## Planches d'un coup en éclat orienté (le long de la lame) ; les autres sont des bouffées centrées.
-const ORIENTEES := ["combat_chair", "combat_os", "combat_draugr", "combat_metal"]
+const ORIENTEES := ["combat_chair", "combat_metal"]
 ## Part de la gerbe de gros pixels conservée quand un sprite joue (le sprite donne le flash, la gerbe garde les éclats qui retombent).
 const GERBE_ALLEGEE := 0.6
 
@@ -53,6 +53,12 @@ static func regler(v: bool) -> void:
 	_flag = 2
 	Jeu.regler("affichage", "pixelfx_combat", v)
 
+## Lisibilité à distance : la taille d'un sprite est en mètres, donc un impact à 8 m ne ferait que quelques pixels ; il grandit avec la distance (x1 jusqu'à 3,5 m, x2,2 à 8 m et au-delà).
+static func _dk(p: Vector3) -> float:
+	var arbre := Engine.get_main_loop() as SceneTree
+	var cam: Camera3D = arbre.root.get_viewport().get_camera_3d() if arbre != null else null
+	return clampf(p.distance_to(cam.global_position) / 3.5, 1.0, 2.2) if cam != null else 1.0
+
 static func prechauffer() -> void:
 	for n in CATALOGUE.keys():
 		PixelFx.charger(String(n))
@@ -62,7 +68,7 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 	var nom: String = AUTO.get(matiere, "")
 	if nom == "" or not actif():
 		return 1.0
-	var o := {"echelle": clampf(0.9 + 0.35 * force, 1.1, 1.9), "vitesse": 0.5}   # pixel de sprite = 2 pixels du monde (comme les gros pixels de la gerbe), flash tenu 2x plus longtemps
+	var o := {"echelle": clampf(0.9 + 0.35 * force, 1.1, 1.9) * _dk(point), "vitesse": 0.5}   # pixel de sprite = 2 pixels du monde (comme les gros pixels de la gerbe), flash tenu 2x plus longtemps
 	if nom in ORIENTEES:
 		# l'éclat file en travers de l'écran (le coup arrive vers la caméra : son axe réel se projette en un point, le sprite
 		# partirait vers le sol) ; côté et inclinaison tirés par le coup, les étincelles repartent à l'opposé
@@ -70,9 +76,10 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 		var cam: Camera3D = arbre.root.get_viewport().get_camera_3d() if arbre != null else null
 		if cam != null:
 			o["axe"] = cam.global_transform.basis.x * (1.0 if randf() < 0.5 else -1.0) + cam.global_transform.basis.y * randf_range(-0.2, 0.45)
-	if nom == "combat_os" or nom == "combat_draugr":   # clair sur clair (squelette, neige) : plus grand, flash tenu plus longtemps
-		o["echelle"] = float(o["echelle"]) * 1.45
-		o["vitesse"] = 0.35
+	if nom == "combat_os" or nom == "combat_draugr":   # éclat dessiné à la main (outils/pixelfx/gen_combat_pixel.mjs), non orienté, tenu ~0,25 s
+		o.erase("axe")
+		o["echelle"] = clampf(0.55 + 0.2 * force, 0.6, 1.0) * _dk(point)
+		o["vitesse"] = 0.7
 	if PixelFx.jouer(nom, point, o) == null:
 		return 1.0
 	return GERBE_ALLEGEE
@@ -80,7 +87,7 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 ## Parade parfaite (brise = false) ou garde brisée (brise = true), à l'épée ou au bouclier.
 static func parade(point: Vector3, brise: bool, force := 1.0) -> void:
 	if actif():
-		PixelFx.jouer("combat_brise" if brise else "combat_parade", point, {"echelle": clampf(1.3 * force, 1.1, 1.7), "vitesse": 0.6})
+		PixelFx.jouer("combat_brise" if brise else "combat_parade", point, {"echelle": clampf(1.3 * force, 1.1, 1.7) * _dk(point), "vitesse": 0.6})
 
 ## La lame heurte le décor (RetourCoups.mur) : sol + arme lourde = coup de masse au sol, sinon bouffée de bois ou de pierre.
 ## Renvoie la part de gerbe à conserver.
@@ -90,7 +97,7 @@ static func mur(point: Vector3, normale: Vector3, materiau: String, lourd: bool)
 	var sol := normale.y > 0.7
 	var nom := "combat_sol" if (sol and lourd) else ("combat_bois" if materiau == "bois" else "combat_pierre")
 	var e := 1.2 if nom == "combat_sol" else (1.0 if lourd else 0.8)
-	if PixelFx.jouer(nom, point + normale * 0.05, {"echelle": e, "vitesse": 0.7}) == null:
+	if PixelFx.jouer(nom, point + normale * 0.05, {"echelle": e * _dk(point), "vitesse": 0.7}) == null:
 		return 1.0
 	return GERBE_ALLEGEE
 

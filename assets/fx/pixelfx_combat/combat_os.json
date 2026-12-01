@@ -5,344 +5,388 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 1",
    "frame": {
-    "x": 104,
+    "x": 96,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 2",
    "frame": {
-    "x": 208,
+    "x": 192,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 3",
    "frame": {
-    "x": 0,
-    "y": 64,
-    "w": 104,
-    "h": 64
+    "x": 288,
+    "y": 0,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 4",
    "frame": {
-    "x": 104,
-    "y": 64,
-    "w": 104,
-    "h": 64
+    "x": 0,
+    "y": 96,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 5",
    "frame": {
-    "x": 208,
-    "y": 64,
-    "w": 104,
-    "h": 64
+    "x": 96,
+    "y": 96,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 6",
    "frame": {
-    "x": 0,
-    "y": 128,
-    "w": 104,
-    "h": 64
+    "x": 192,
+    "y": 96,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 7",
    "frame": {
-    "x": 104,
-    "y": 128,
-    "w": 104,
-    "h": 64
+    "x": 288,
+    "y": 96,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 8",
    "frame": {
-    "x": 208,
-    "y": 128,
-    "w": 104,
-    "h": 64
+    "x": 0,
+    "y": 192,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 9",
    "frame": {
-    "x": 0,
+    "x": 96,
     "y": 192,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 10",
    "frame": {
-    "x": 104,
+    "x": 192,
     "y": 192,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 11",
    "frame": {
-    "x": 208,
+    "x": 288,
     "y": 192,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 12",
    "frame": {
     "x": 0,
-    "y": 256,
-    "w": 104,
-    "h": 64
+    "y": 288,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
   },
   {
    "filename": "combat_os 13",
    "frame": {
-    "x": 104,
-    "y": 256,
-    "w": 104,
-    "h": 64
+    "x": 96,
+    "y": 288,
+    "w": 96,
+    "h": 96
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
    "sourceSize": {
-    "w": 104,
-    "h": 64
+    "w": 96,
+    "h": 96
    },
-   "duration": 33
+   "duration": 42
+  },
+  {
+   "filename": "combat_os 14",
+   "frame": {
+    "x": 192,
+    "y": 288,
+    "w": 96,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "combat_os 15",
+   "frame": {
+    "x": 288,
+    "y": 288,
+    "w": 96,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 96
+   },
+   "duration": 42
   }
  ],
  "meta": {
-  "app": "https://github.com/patch-gg/pixelfx",
+  "app": "hollowrim gen_combat_pixel",
   "version": "1",
   "image": "combat_os.png",
   "format": "RGBA8888",
   "size": {
-   "w": 312,
-   "h": 320
+   "w": 384,
+   "h": 384
   },
   "scale": "1",
   "frameTags": [
    {
     "name": "combat_os",
     "from": 0,
-    "to": 13,
+    "to": 15,
     "direction": "forward"
    }
   ],
   "pixelfx": {
-   "id": "impacts/hit-spark",
-   "name": "Hit spark",
-   "fps": 30,
+   "id": "maison/combat_os",
+   "name": "combat_os",
+   "fps": 24,
    "loop": false,
-   "frames": 14,
+   "frames": 16,
    "frameSize": [
-    104,
-    64
+    96,
+    96
    ],
    "pivot": [
-    13,
-    58
+    48,
+    48
    ],
-   "columns": 3,
-   "licence": "MIT, patch-gg/pixelfx"
+   "columns": 4,
+   "licence": "maison"
   }
  }
 }
