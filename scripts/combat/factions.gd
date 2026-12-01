@@ -6,6 +6,14 @@ class_name Factions
 ## Faction d'un ennemi vivant : Factions.de(noeud) (propriété `faction` si elle est posée, sinon déduite du script : espèce de
 ## BeteQuat, bandit humain de draugr.gd = pillard…). Faction d'un poste dans les données d'un lieu : Factions.de_donnees(d, lieu).
 
+## DRAPEAU UNIQUE (2026-12-01, « enlève les factions, je veux un jeu simple ») : false = AUCUNE trace des factions pour le joueur.
+## Désactivé quand c'est false : onglet « Factions » du menu, rangs / adhésion / promotion / remises de faction (Rangs n'est pas créé),
+## réputation de faction (récompenses de quête, avis du HUD, aide « rang »), réputation légale (fixée à 50 : ni salut chaleureux/froid
+## par réputation, ni prix modifiés, ni récidive), rivalités entre ennemis (Rivalites : tous les ennemis ne visent que le joueur).
+## Règle fixe à la place : les ennemis (bandits, draugrs, bêtes) sont hostiles au joueur, les villageois amicaux, les gardes neutres.
+## Pour revenir en arrière : passer à true (les données et le code profond sont intacts) ; les tests des factions le posent à true dans _init.
+static var ACTIVES := false
+
 const FICHIER := "res://data/factions.json"
 
 static var _table: Dictionary = {}

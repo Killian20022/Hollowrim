@@ -432,6 +432,8 @@ func prime(juridiction := JURIDICTION) -> float:
 	return float(primes.get(juridiction, 0.0))
 
 func reputation_de(juridiction := JURIDICTION) -> float:
+	if not Factions.ACTIVES:
+		return 50.0     # jeu simple : plus de réputation (ni salut, ni prix, ni récidive qui en dépendent) ; la prime reste
 	return float(reputation.get(juridiction, 50.0))
 
 func est_hostile(juridiction := JURIDICTION) -> bool:

@@ -22,8 +22,15 @@ const ONGLETS := [
 	{"id": "quetes", "titre": "Quêtes", "script": "res://scripts/menu/onglet_quetes.gd"},
 	{"id": "carte", "titre": "Carte", "script": "res://scripts/menu/onglet_carte.gd"},
 	{"id": "personnage", "titre": "Personnage", "script": "res://scripts/menu/onglet_personnage.gd"},
-	{"id": "factions", "titre": "Factions", "script": "res://scripts/menu/onglet_factions.gd"},
 ]
+## Onglet « Factions » : seulement si Factions.ACTIVES (désactivé : le jeu n'en parle plus).
+const ONGLET_FACTIONS := {"id": "factions", "titre": "Factions", "script": "res://scripts/menu/onglet_factions.gd"}
+
+static func onglets() -> Array:
+	return ONGLETS + [ONGLET_FACTIONS] if Factions.ACTIVES else ONGLETS
+
+## Onglets affichés dans cette partie (ONGLETS, plus « Factions » si Factions.ACTIVES).
+var tabs: Array = onglets()
 ## Actions (touches réglables : Touches) qui ouvrent directement un onglet ; Tab rouvre le dernier.
 const ACTIONS_ONGLETS := {"inventaire": "sac", "competences": "competences", "quetes": "quetes", "carte": "carte"}
 const DUREE_MESSAGE := 3.5
@@ -63,7 +70,7 @@ func _ready() -> void:
 	_vue.draw.connect(_dessiner)
 	_vue.gui_input.connect(_entree_vue)
 	add_child(_vue)
-	for o: Dictionary in ONGLETS:
+	for o: Dictionary in tabs:
 		_onglets[o["id"]] = _creer_onglet(o)
 	if hud != null and "menu" in hud:
 		hud.menu = self
@@ -172,10 +179,10 @@ func changer_onglet(id: String) -> void:
 
 func onglet_voisin(sens: int) -> void:
 	var i := 0
-	for k in ONGLETS.size():
-		if ONGLETS[k]["id"] == onglet_actif:
+	for k in tabs.size():
+		if tabs[k]["id"] == onglet_actif:
 			i = k
-	changer_onglet(String(ONGLETS[(i + sens + ONGLETS.size()) % ONGLETS.size()]["id"]))
+	changer_onglet(String(tabs[(i + sens + tabs.size()) % tabs.size()]["id"]))
 
 func _montrer(id: String) -> void:
 	var o: OngletMenu = _onglets[id]
@@ -317,21 +324,21 @@ func _dessiner() -> void:
 	var x_gauche := 20.0 + ceilf(Parchemin.largeur(_police, en_tete)) + 8.0
 	x_droite -= 8.0
 	var lt := 0.0
-	for o: Dictionary in ONGLETS:
+	for o: Dictionary in tabs:
 		lt += ceilf(Parchemin.largeur(_police, String(o["titre"])))
 	var marge := 18.0
 	var ecart := 3.0
 	for essai: Array in [[18.0, 3.0], [14.0, 2.0], [12.0, 2.0], [10.0, 1.0], [8.0, 1.0]]:
 		marge = essai[0]
 		ecart = essai[1]
-		if lt + ONGLETS.size() * (marge + ecart) - ecart <= x_droite - x_gauche:
+		if lt + tabs.size() * (marge + ecart) - ecart <= x_droite - x_gauche:
 			break
-	var tot := lt + ONGLETS.size() * (marge + ecart) - ecart
+	var tot := lt + tabs.size() * (marge + ecart) - ecart
 	# centré sur la page si possible, sinon glissé dans l'espace libre entre l'en-tête et le poids
 	var x := clampf(roundf((t.x - tot) * 0.5), x_gauche, maxf(x_gauche, x_droite - tot))
 	_signets.clear()
 	var x_actif := -1.0
-	for o: Dictionary in ONGLETS:
+	for o: Dictionary in tabs:
 		var id := String(o["id"])
 		var l := ceilf(Parchemin.largeur(_police, String(o["titre"]))) + marge
 		if id == onglet_actif:
@@ -362,7 +369,7 @@ func _dessiner() -> void:
 	Parchemin.bandeau_touches(_vue, _police, t, touches)
 
 func _titre_de(id: String) -> String:
-	for o: Dictionary in ONGLETS:
+	for o: Dictionary in tabs:
 		if o["id"] == id:
 			return String(o["titre"])
 	return id

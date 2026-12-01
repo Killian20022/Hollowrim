@@ -14,7 +14,7 @@ extends RefCounted
 ##   heure ([debut, fin] en heures, boucle à minuit si debut > fin ; « nuit » / « jour »), lieu (id ou liste),
 ##   vu (liste d'événements déjà survenus), pas_vu (liste d'événements qui ne doivent PAS être survenus : avec l'effet
 ##   {"signaler": "dit:<id>"} et pas_vu ["dit:<id>"], une réplique n'est dite qu'une fois), maison (bool : maison achetée),
-##   choix (bool : choix moral fait).
+##   choix (bool : choix moral fait), sans_factions (true : réplique de remplacement, dite seulement si Factions.ACTIVES est faux).
 ## Effets : {"signaler": "evt"}, {"journal": {"quete", "index"}} (avance l'index, jamais en arrière), {"donner": {"objet", "n"}},
 ## {"disposition": "aide"} (mémoire du PNJ), {"echec": "quete"}.
 ## Le contexte est un simple Dictionary (voir `contexte`) : l'outil outils/lister_repliques.gd en fabrique sans scène.
@@ -133,6 +133,8 @@ static func refus(r: Dictionary, ctx: Dictionary) -> String:
 		return "pnj"
 	if f.has("faction") and String(f["faction"]) != String(ctx.get("faction", "")):
 		return "faction"
+	if f.has("sans_factions") and bool(f["sans_factions"]) == Factions.ACTIVES:
+		return "sans_factions"   # variante pour le jeu sans factions (true : seulement quand Factions.ACTIVES est faux)
 	if f.has("marchand") and bool(f["marchand"]) != bool(ctx.get("marchand", false)):
 		return "marchand"
 	if f.has("rang_min"):
@@ -244,7 +246,7 @@ static func implique(r: Dictionary, e: Dictionary, quetes: Dictionary) -> bool:
 			"vu":
 				if not fr.has("vu") or not _sous_ensemble(fr["vu"], fe["vu"]):
 					return false
-			"faction", "marchand", "maison", "choix", "rang_faction":
+			"faction", "marchand", "maison", "choix", "rang_faction", "sans_factions":
 				if not fr.has(cle) or fr[cle] != fe[cle]:
 					return false
 			"rang_min":

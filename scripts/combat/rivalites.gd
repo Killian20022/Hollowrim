@@ -17,6 +17,8 @@ static func vivant(n: Node) -> bool:
 
 ## L'ennemi vivant d'une faction hostile à celle de `soi`, le plus proche dans `rayon` m (horizontal), au même étage et en vue ; null sinon.
 static func chercher(soi: Node3D, rayon: float, voir := true) -> Node3D:
+	if not Factions.ACTIVES:
+		return null
 	var f := Factions.de(soi)
 	if f == "" or Factions.ennemies_de(f).is_empty():
 		return null

@@ -876,7 +876,7 @@ func _villageois() -> void:
 	ReseauMondeVivant.installer(self)   # multijoueur lot 2b : PNJ en marionnettes chez l'invité, heure partagée (inactif en solo)
 	sommeil = Sommeil.installer(self)   # lot sommeil : lits posés sur les marqueurs, fenêtre Dormir / Attendre (T), PNJ couchés
 	_chrono("  villageois : vie")
-	rangs = Rangs.creer(self)   # factions jouables : rangs et réputation par faction (scripts/rangs.gd)
+	rangs = Rangs.creer(self) if Factions.ACTIVES else null   # factions jouables (désactivées : Factions.ACTIVES) : rangs et réputation par faction (scripts/rangs.gd)
 	crime = Crime.peupler(self)   # crime et justice : témoins, primes, garde hostile, arrestation, crochetage (scripts/crime.gd)
 
 ## Villageois dont la naissance est reportée APRÈS le chargement (écran de chargement : Jeu.chargement_etale) : créer leur corps
