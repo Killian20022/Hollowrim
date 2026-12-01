@@ -427,6 +427,21 @@ func _zone(s: DonneesSort, centre: Vector3, k: float) -> Dictionary:
 
 ## Une image de canalisation (jet, arc, drain, soin, protection) ; `cle` : la main (tics séparés par main). Les dégâts
 ## tombent par tics de TIC_CANAL s. Renvoie les cibles touchées à ce tic (vide entre deux tics).
+## COOP : image d'un jet canalisé par un AUTRE joueur (copie distante, MainSort.appliquer_distant) : le même visuel que canaliser() (jet,
+## rayon noir, brûlure du sol), sans dégâts, sans soin, sans mana (le propriétaire décide de tout cela).
+func canaliser_visuel(s: DonneesSort, paume: Node3D, oeil: Vector3, avant: Vector3, dt: float, cle: String) -> void:
+	if s == null or paume == null or s.portee_mode == DonneesSort.Portee.SOI:
+		return
+	var noir := s.forme == RayonNoir.FORME
+	if noir:
+		avant = _inertie(cle, avant, dt)
+	var depart := EffetsMagie.pos_origine(paume)
+	if noir:
+		_rayon_noir_image(s, paume, oeil, avant, depart, cle)
+		return
+	var fin: Vector3 = viser(oeil, avant, s.portee)["point"]
+	EffetsMagie.jet(s.ecole, paume, (fin - depart).normalized(), minf(s.portee, depart.distance_to(fin) + 0.3), s.largeur, true)
+
 func canaliser(s: DonneesSort, paume: Node3D, oeil: Vector3, avant: Vector3, dt: float, cle: String) -> Array:
 	var touchees := []
 	if s.portee_mode == DonneesSort.Portee.SOI:

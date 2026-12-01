@@ -12,6 +12,8 @@ const DUREE := 0.1
 ## Échantillons gardés au plus (0,1 s à 240 Hz + marge).
 const MAX := 64
 
+## Vrai pour une traînée vue de l'extérieur (avatar d'un autre joueur, repère du corps) : aucun plan proche de caméra à respecter.
+var sans_proche := false
 var _ech: Array = []   # [instant, garde, pointe]
 var _horloge := 0.0
 var _im := ImmediateMesh.new()
@@ -36,7 +38,7 @@ const PROCHE := 0.08
 ## Ajoute un échantillon (repère du parent = repère des mains, aligné sur la caméra) daté de `retard` s avant l'instant
 ## courant (échantillons sous-image). La pointe est ramenée le long de la lame devant le plan z = -PROCHE.
 func ajouter(garde: Vector3, pointe: Vector3, retard := 0.0) -> void:
-	if pointe.z > -PROCHE and garde.z < -PROCHE:
+	if not sans_proche and pointe.z > -PROCHE and garde.z < -PROCHE:
 		pointe = garde.lerp(pointe, (-PROCHE - garde.z) / (pointe.z - garde.z))
 	_ech.append([_horloge - retard, garde, pointe])
 	if _ech.size() > MAX:

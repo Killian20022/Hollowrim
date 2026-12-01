@@ -7,6 +7,13 @@ extends RefCounted
 ##     capturé chez le joueur propriétaire par AvatarDistant.capturer(joueur) ; ici interpolé ~100 ms en retard (DELAI, comme le Replicateur).
 ##   - GESTES : le clip des mains (mains.anim.clip) et son temps sont posés tels quels sur l'avatar ; CorpsCoupsTps rejoue alors le même
 ##     coup de capture que chez le propriétaire (mains.pas_manuel = true : la machine à états locale est coupée, seul le clip répliqué compte).
+##   - SORTS (état compact, 9e élément) : état d'incantation des deux mains (repos / incante / charge / canalise / récupération, temps, charge,
+##     double) ; MainSort.appliquer_distant() le pose sur l'avatar : bras du corps (CorpsMainsTps lit mains.magie.inc), aura et runes dans
+##     la paume, orbe de télékinésie, jets, rayon noir. Sans cela la machine à états des sorts de l'avatar ne tourne jamais (pas_manuel) :
+##     bras au repos et mains vides chez l'observateur (seules les boules lancées, annoncées à part, se voyaient). Les dégâts, le mana et les
+##     tirs restent chez le propriétaire (aucun lancer, aucun mana, aucun dégât dans la copie).
+##   - TRAÎNÉE DE LAME (visuels(), chaque image rendue) : ruban de la lame de l'arme tenue par le corps pendant la frappe du clip répliqué
+##     (la traînée des mains FPS n'existe que chez le propriétaire).
 ##   - ÉQUIPEMENT (évènement fiable « avatar_equip », voir avatars_coop.gd) : armes / bouclier des deux mains + pièces d'armure, rejoués sur
 ##     mains.magie.eq et equipement_corps (ArmureVisible les rend visibles, CorpsMainsTps montre l'arme / le bouclier tenus).
 ##   - À TERRE : corps couché (animation « Death01 » tenue sur sa dernière image), relevé = la même animation à l'envers ; MORT : cadavre
@@ -15,6 +22,9 @@ extends RefCounted
 ## Scripts préchargés par des tests « -s » : jamais l'identifiant nu Reseau ici (voir ReseauLieux.reseau() / PauseCoop.R()).
 
 const JOUEUR := preload("res://scripts/joueur.gd")
+
+## `-- --sans-anims-distantes` : comportement d'avant (ni sorts ni traînée chez l'observateur) ; sert aux tests avant / après.
+static var sans_anims_distantes := "--sans-anims-distantes" in OS.get_cmdline_user_args()
 
 const DELAI := 0.1             # s : lecture en retard (toujours deux instantanés autour)
 const TAMPON_MAX := 40
@@ -39,6 +49,8 @@ var _tampon: Array = []        # [t_reçu, état]
 var _couche := false           # corps couché (à terre) en cours
 var _relevant := 0.0           # s restantes du relevé
 var _pos_gelee := false
+var trainee: TraineeLame        # traînée de lame vue de l'extérieur (visuels)
+var _trainee_actif := false
 static var _noms_clips: Array = []
 
 # ------------------------------------------------------------------------------------------------ création
@@ -62,6 +74,7 @@ static func creer(parent: Node, peer_id: int, nom_joueur := "", pos := Vector3(0
 	if m.get("magie") != null and m.magie.get("eq") != null:
 		m.magie.eq.apprendre_tout()   # les sorts de l'équipement distant ne doivent pas être refusés (« Sort inconnu »)
 	a._etiquette()
+	a._trainee()
 	return a
 
 func _etiquette() -> void:
@@ -80,6 +93,15 @@ func _etiquette() -> void:
 	etiquette.no_depth_test = false
 	etiquette.position = Vector3(0, 2.2, 0)
 	noeud.add_child(etiquette)
+
+func _trainee() -> void:
+	trainee = TraineeLame.new()
+	trainee.name = "TraineeDistante"
+	trainee.sans_proche = true   # repère de l'avatar (pas de la caméra des mains FPS) : pas de plan proche à respecter
+	noeud.add_child(trainee)
+	var arme = noeud.mains.get("arme")
+	if arme != null:
+		trainee.couleurs(arme.couleur_trainee, arme.couleur_trainee_coeur)
 
 func definir_nom(n: String) -> void:
 	nom = n if n != "" else "Joueur %d" % id
@@ -128,7 +150,22 @@ static func capturer(j: CharacterBody3D) -> Array:
 		if m.anim.clip != "":
 			clip = noms_clips().find(m.anim.clip)
 			t = m.anim.t
-	return [j.global_position, j.rotation.y, j.tete.rotation.x, j.velocity, fl, etat, clip, t]
+	return [j.global_position, j.rotation.y, j.tete.rotation.x, j.velocity, fl, etat, clip, t, capturer_magie(j)]
+
+## État d'incantation des deux mains (gauche, droite) : [état, temps, charge, depuis le lancement, drapeaux] ; vide (« [] ») quand rien ne
+## se passe (repos partout, dernier lancer il y a plus de 2 s) : l'état compact ne grossit que pendant un sort.
+static func capturer_magie(j: CharacterBody3D) -> Array:
+	var m: Node3D = j.mains
+	if m == null or m.get("magie") == null or sans_anims_distantes:
+		return []
+	var res: Array = []
+	var actif := false
+	for main: String in ["gauche", "droite"]:
+		var i: Incantation = m.magie.inc[main]
+		if i.etat != Incantation.REPOS or i.depuis_lancement < 2.0 or i.double:
+			actif = true
+		res.append([i.etat, i.t, i.charge, minf(i.depuis_lancement, 9.0), (1 if i.double else 0) | (2 if i.meneuse else 0) | (4 if i.interrompue else 0)])
+	return res if actif else []
 
 ## Équipement du joueur LOCAL (évènement « avatar_equip ») : ids des deux mains (EquipementMains) et pièces d'armure portées.
 static func capturer_equipement(j: CharacterBody3D, nom_joueur: String) -> Dictionary:
@@ -200,8 +237,26 @@ func _lire() -> Dictionary:
 	var ea: Array = a[1]
 	var eb: Array = b[1]
 	var tc: float = float(eb[7]) if int(ea[6]) != int(eb[6]) else lerpf(float(ea[7]), float(eb[7]), k)
-	return {"pos": (ea[0] as Vector3).lerp(eb[0], k), "lacet": lerp_angle(float(ea[1]), float(eb[1]), k), "tangage": lerpf(float(ea[2]), float(eb[2]), k),
+	var mg: Array = []
+	if eb.size() > 8 and eb[8] is Array:
+		mg = _melanger_magie(ea[8] if ea.size() > 8 and ea[8] is Array else [], eb[8], k)
+	return {"magie": mg, "pos": (ea[0] as Vector3).lerp(eb[0], k), "lacet": lerp_angle(float(ea[1]), float(eb[1]), k), "tangage": lerpf(float(ea[2]), float(eb[2]), k),
 		"vel": (ea[3] as Vector3).lerp(eb[3], k), "flags": int(eb[4]), "etat": int(eb[5]), "clip": int(eb[6]), "t": tc}
+
+## Incantation entre deux instantanés : état de l'instantané le plus récent ; temps et charge lissés tant que l'état ne change pas.
+static func _melanger_magie(a: Array, b: Array, k: float) -> Array:
+	if b.is_empty() or a.size() != b.size():
+		return b
+	var res: Array = []
+	for n in b.size():
+		var x: Array = a[n]
+		var y: Array = (b[n] as Array).duplicate()
+		if int(x[0]) == int(y[0]):
+			y[1] = lerpf(float(x[1]), float(y[1]), k)
+			y[2] = lerpf(float(x[2]), float(y[2]), k)
+			y[3] = lerpf(float(x[3]), float(y[3]), k)
+		res.append(y)
+	return res
 
 func avancer(dt: float) -> void:
 	if not is_instance_valid(noeud) or noeud.mains == null:
@@ -251,6 +306,10 @@ func avancer(dt: float) -> void:
 	else:
 		m.anim.clip = String(noms[ic])
 		m.anim.t = float(r["t"])
+	# sorts : état d'incantation des mains (bras du corps, aura, jets, rayon noir, télékinésie) ; rien quand le joueur est à terre / mort
+	var mg: Variant = m.get("magie")
+	if mg != null and mg.has_method("appliquer_distant") and not sans_anims_distantes:
+		mg.appliquer_distant([] if (a_terre or mort) else r["magie"], dt)
 	_corps_couche(a_terre and not mort, dt)
 	_nom_visible()
 
@@ -293,3 +352,33 @@ func _nom_visible() -> void:
 	etiquette.visible = a > 0.02
 	etiquette.modulate.a = a * (0.55 if noeud.mort else 1.0)
 	etiquette.position.y = 0.95 if (flags & (F_A_TERRE | F_MORT)) != 0 else noeud.tete.position.y + 0.5
+
+# ------------------------------------------------------------------------------------------------ traînée de lame (chaque image rendue)
+
+## Traînée de la lame tenue par le CORPS de l'avatar : échantillonnée du début de la frappe à la fin du suivi du clip répliqué (marqueurs du clip
+## FPS : frappe, fin_frappe, suivi). Appelée par AvatarsCoop._process (images rendues : le squelette est à jour).
+func visuels(dt: float) -> void:
+	if sans_anims_distantes or trainee == null or not is_instance_valid(trainee) or not is_instance_valid(noeud) or noeud.mains == null:
+		return
+	trainee.avancer(dt)
+	var m: Node3D = noeud.mains
+	var clip: String = m.anim.clip
+	var actif := false
+	if clip != "" and clip != "repos" and not noeud.mort and noeud.corps != null and noeud.corps.mains_tps != null:
+		var marq: Dictionary = m.anim.marqueurs(clip)
+		if marq.has("frappe"):
+			var t: float = m.anim.t
+			actif = t >= float(marq["frappe"]) - 0.04 and t <= float(marq.get("suivi", marq.get("fin_frappe", marq["frappe"]))) + 0.02
+	if actif:
+		var arme: Node3D = noeud.corps.mains_tps.arme_tenue()
+		if arme != null and is_instance_valid(arme) and arme.is_inside_tree() and arme.visible:
+			var arme_def = m.get("arme")
+			if arme_def != null:
+				trainee.couleurs(arme_def.couleur_trainee, arme_def.couleur_trainee_coeur)
+			var inv := noeud.global_transform.affine_inverse()
+			trainee.ajouter(inv * (arme.global_transform * (m.get("_garde_lame") as Vector3)), inv * (arme.global_transform * (m.get("_pointe_lame") as Vector3)))
+			_trainee_actif = true
+			return
+	if _trainee_actif:
+		_trainee_actif = false
+		trainee.couper()
