@@ -1,0 +1,722 @@
+{
+ "frames": [
+  {
+   "filename": "parade_lames 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 1",
+   "frame": {
+    "x": 176,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 2",
+   "frame": {
+    "x": 352,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 3",
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 4",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 5",
+   "frame": {
+    "x": 176,
+    "y": 80,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 6",
+   "frame": {
+    "x": 352,
+    "y": 80,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 7",
+   "frame": {
+    "x": 528,
+    "y": 80,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 8",
+   "frame": {
+    "x": 0,
+    "y": 160,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 9",
+   "frame": {
+    "x": 176,
+    "y": 160,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 10",
+   "frame": {
+    "x": 352,
+    "y": 160,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 11",
+   "frame": {
+    "x": 528,
+    "y": 160,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 12",
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 13",
+   "frame": {
+    "x": 176,
+    "y": 240,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 14",
+   "frame": {
+    "x": 352,
+    "y": 240,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 15",
+   "frame": {
+    "x": 528,
+    "y": 240,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 16",
+   "frame": {
+    "x": 0,
+    "y": 320,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 17",
+   "frame": {
+    "x": 176,
+    "y": 320,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 18",
+   "frame": {
+    "x": 352,
+    "y": 320,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 19",
+   "frame": {
+    "x": 528,
+    "y": 320,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 20",
+   "frame": {
+    "x": 0,
+    "y": 400,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 21",
+   "frame": {
+    "x": 176,
+    "y": 400,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 22",
+   "frame": {
+    "x": 352,
+    "y": 400,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 23",
+   "frame": {
+    "x": 528,
+    "y": 400,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 24",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 25",
+   "frame": {
+    "x": 176,
+    "y": 480,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 26",
+   "frame": {
+    "x": 352,
+    "y": 480,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 27",
+   "frame": {
+    "x": 528,
+    "y": 480,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 28",
+   "frame": {
+    "x": 0,
+    "y": 560,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 29",
+   "frame": {
+    "x": 176,
+    "y": 560,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  },
+  {
+   "filename": "parade_lames 30",
+   "frame": {
+    "x": 352,
+    "y": 560,
+    "w": 176,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 80
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "parade_lames.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 704,
+   "h": 640
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "parade_lames",
+    "from": 0,
+    "to": 30,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/parry",
+   "name": "Parry",
+   "fps": 30,
+   "loop": false,
+   "frames": 31,
+   "frameSize": [
+    176,
+    80
+   ],
+   "pivot": [
+    86,
+    75
+   ],
+   "columns": 4,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

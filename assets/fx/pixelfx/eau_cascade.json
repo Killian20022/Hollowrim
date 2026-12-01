@@ -1,0 +1,1360 @@
+{
+ "frames": [
+  {
+   "filename": "eau_cascade 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 1",
+   "frame": {
+    "x": 112,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 2",
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 3",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 4",
+   "frame": {
+    "x": 448,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 5",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 6",
+   "frame": {
+    "x": 672,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 7",
+   "frame": {
+    "x": 784,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 8",
+   "frame": {
+    "x": 896,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 9",
+   "frame": {
+    "x": 0,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 10",
+   "frame": {
+    "x": 112,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 11",
+   "frame": {
+    "x": 224,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 12",
+   "frame": {
+    "x": 336,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 13",
+   "frame": {
+    "x": 448,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 14",
+   "frame": {
+    "x": 560,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 15",
+   "frame": {
+    "x": 672,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 16",
+   "frame": {
+    "x": 784,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 17",
+   "frame": {
+    "x": 896,
+    "y": 124,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 18",
+   "frame": {
+    "x": 0,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 19",
+   "frame": {
+    "x": 112,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 20",
+   "frame": {
+    "x": 224,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 21",
+   "frame": {
+    "x": 336,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 22",
+   "frame": {
+    "x": 448,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 23",
+   "frame": {
+    "x": 560,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 24",
+   "frame": {
+    "x": 672,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 25",
+   "frame": {
+    "x": 784,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 26",
+   "frame": {
+    "x": 896,
+    "y": 248,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 27",
+   "frame": {
+    "x": 0,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 28",
+   "frame": {
+    "x": 112,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 29",
+   "frame": {
+    "x": 224,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 30",
+   "frame": {
+    "x": 336,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 31",
+   "frame": {
+    "x": 448,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 32",
+   "frame": {
+    "x": 560,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 33",
+   "frame": {
+    "x": 672,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 34",
+   "frame": {
+    "x": 784,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 35",
+   "frame": {
+    "x": 896,
+    "y": 372,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 36",
+   "frame": {
+    "x": 0,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 37",
+   "frame": {
+    "x": 112,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 38",
+   "frame": {
+    "x": 224,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 39",
+   "frame": {
+    "x": 336,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 40",
+   "frame": {
+    "x": 448,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 41",
+   "frame": {
+    "x": 560,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 42",
+   "frame": {
+    "x": 672,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 43",
+   "frame": {
+    "x": 784,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 44",
+   "frame": {
+    "x": 896,
+    "y": 496,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 45",
+   "frame": {
+    "x": 0,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 46",
+   "frame": {
+    "x": 112,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 47",
+   "frame": {
+    "x": 224,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 48",
+   "frame": {
+    "x": 336,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 49",
+   "frame": {
+    "x": 448,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 50",
+   "frame": {
+    "x": 560,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 51",
+   "frame": {
+    "x": 672,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 52",
+   "frame": {
+    "x": 784,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 53",
+   "frame": {
+    "x": 896,
+    "y": 620,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 54",
+   "frame": {
+    "x": 0,
+    "y": 744,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 55",
+   "frame": {
+    "x": 112,
+    "y": 744,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 56",
+   "frame": {
+    "x": 224,
+    "y": 744,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 57",
+   "frame": {
+    "x": 336,
+    "y": 744,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 58",
+   "frame": {
+    "x": 448,
+    "y": 744,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_cascade 59",
+   "frame": {
+    "x": 560,
+    "y": 744,
+    "w": 112,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 124
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "eau_cascade.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1008,
+   "h": 868
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "eau_cascade",
+    "from": 0,
+    "to": 59,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "water/waterfall",
+   "name": "Waterfall",
+   "fps": 30,
+   "loop": true,
+   "frames": 60,
+   "frameSize": [
+    112,
+    124
+   ],
+   "pivot": [
+    56,
+    109
+   ],
+   "columns": 9,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

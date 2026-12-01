@@ -1,0 +1,2020 @@
+{
+ "frames": [
+  {
+   "filename": "flamme_esprit 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 1",
+   "frame": {
+    "x": 34,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 2",
+   "frame": {
+    "x": 68,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 3",
+   "frame": {
+    "x": 102,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 4",
+   "frame": {
+    "x": 136,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 5",
+   "frame": {
+    "x": 170,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 6",
+   "frame": {
+    "x": 204,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 7",
+   "frame": {
+    "x": 238,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 8",
+   "frame": {
+    "x": 272,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 9",
+   "frame": {
+    "x": 306,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 10",
+   "frame": {
+    "x": 340,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 11",
+   "frame": {
+    "x": 374,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 12",
+   "frame": {
+    "x": 408,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 13",
+   "frame": {
+    "x": 442,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 14",
+   "frame": {
+    "x": 0,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 15",
+   "frame": {
+    "x": 34,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 16",
+   "frame": {
+    "x": 68,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 17",
+   "frame": {
+    "x": 102,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 18",
+   "frame": {
+    "x": 136,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 19",
+   "frame": {
+    "x": 170,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 20",
+   "frame": {
+    "x": 204,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 21",
+   "frame": {
+    "x": 238,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 22",
+   "frame": {
+    "x": 272,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 23",
+   "frame": {
+    "x": 306,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 24",
+   "frame": {
+    "x": 340,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 25",
+   "frame": {
+    "x": 374,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 26",
+   "frame": {
+    "x": 408,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 27",
+   "frame": {
+    "x": 442,
+    "y": 66,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 28",
+   "frame": {
+    "x": 0,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 29",
+   "frame": {
+    "x": 34,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 30",
+   "frame": {
+    "x": 68,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 31",
+   "frame": {
+    "x": 102,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 32",
+   "frame": {
+    "x": 136,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 33",
+   "frame": {
+    "x": 170,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 34",
+   "frame": {
+    "x": 204,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 35",
+   "frame": {
+    "x": 238,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 36",
+   "frame": {
+    "x": 272,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 37",
+   "frame": {
+    "x": 306,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 38",
+   "frame": {
+    "x": 340,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 39",
+   "frame": {
+    "x": 374,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 40",
+   "frame": {
+    "x": 408,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 41",
+   "frame": {
+    "x": 442,
+    "y": 132,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 42",
+   "frame": {
+    "x": 0,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 43",
+   "frame": {
+    "x": 34,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 44",
+   "frame": {
+    "x": 68,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 45",
+   "frame": {
+    "x": 102,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 46",
+   "frame": {
+    "x": 136,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 47",
+   "frame": {
+    "x": 170,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 48",
+   "frame": {
+    "x": 204,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 49",
+   "frame": {
+    "x": 238,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 50",
+   "frame": {
+    "x": 272,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 51",
+   "frame": {
+    "x": 306,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 52",
+   "frame": {
+    "x": 340,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 53",
+   "frame": {
+    "x": 374,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 54",
+   "frame": {
+    "x": 408,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 55",
+   "frame": {
+    "x": 442,
+    "y": 198,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 56",
+   "frame": {
+    "x": 0,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 57",
+   "frame": {
+    "x": 34,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 58",
+   "frame": {
+    "x": 68,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 59",
+   "frame": {
+    "x": 102,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 60",
+   "frame": {
+    "x": 136,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 61",
+   "frame": {
+    "x": 170,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 62",
+   "frame": {
+    "x": 204,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 63",
+   "frame": {
+    "x": 238,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 64",
+   "frame": {
+    "x": 272,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 65",
+   "frame": {
+    "x": 306,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 66",
+   "frame": {
+    "x": 340,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 67",
+   "frame": {
+    "x": 374,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 68",
+   "frame": {
+    "x": 408,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 69",
+   "frame": {
+    "x": 442,
+    "y": 264,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 70",
+   "frame": {
+    "x": 0,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 71",
+   "frame": {
+    "x": 34,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 72",
+   "frame": {
+    "x": 68,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 73",
+   "frame": {
+    "x": 102,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 74",
+   "frame": {
+    "x": 136,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 75",
+   "frame": {
+    "x": 170,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 76",
+   "frame": {
+    "x": 204,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 77",
+   "frame": {
+    "x": 238,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 78",
+   "frame": {
+    "x": 272,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 79",
+   "frame": {
+    "x": 306,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 80",
+   "frame": {
+    "x": 340,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 81",
+   "frame": {
+    "x": 374,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 82",
+   "frame": {
+    "x": 408,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 83",
+   "frame": {
+    "x": 442,
+    "y": 330,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 84",
+   "frame": {
+    "x": 0,
+    "y": 396,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 85",
+   "frame": {
+    "x": 34,
+    "y": 396,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 86",
+   "frame": {
+    "x": 68,
+    "y": 396,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 87",
+   "frame": {
+    "x": 102,
+    "y": 396,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 88",
+   "frame": {
+    "x": 136,
+    "y": 396,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "flamme_esprit 89",
+   "frame": {
+    "x": 170,
+    "y": 396,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 34,
+    "h": 66
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "flamme_esprit.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 476,
+   "h": 462
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "flamme_esprit",
+    "from": 0,
+    "to": 89,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/spirit-flame",
+   "name": "Spirit flame",
+   "fps": 30,
+   "loop": true,
+   "frames": 90,
+   "frameSize": [
+    34,
+    66
+   ],
+   "pivot": [
+    17,
+    62
+   ],
+   "columns": 14,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

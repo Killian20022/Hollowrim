@@ -108,6 +108,9 @@ func _ready() -> void:
 	_choix(g, "Style des sorts", ["Fin", "Pixel"], int(Jeu.option("affichage", "style_sorts")), func(v: int) -> void:
 		Jeu.regler("affichage", "style_sorts", v)
 		GestionMagie.regler_style(v))
+	# PixelFX (fx/pixelfx_v2) : impacts, projectiles et statuts de sorts vus de loin en sprites pixel, flocons et eau (docs/PIXELFX.md)
+	_case(g, "Effets lointains PixelFX", Jeu.option("affichage", "pixelfx"), func(v: bool) -> void:
+		PixelFxLoin.regler(v))
 	if PiloteGraphique.est_opengl():   # la couche fine des sorts demande le moteur Mobile/Forward+ (compute + Compositor) : Rétro en OpenGL
 		o_detail.select(0)
 		o_detail.disabled = true

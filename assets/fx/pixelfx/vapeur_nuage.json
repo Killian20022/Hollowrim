@@ -1,0 +1,1646 @@
+{
+ "frames": [
+  {
+   "filename": "vapeur_nuage 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 1",
+   "frame": {
+    "x": 164,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 2",
+   "frame": {
+    "x": 328,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 3",
+   "frame": {
+    "x": 492,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 4",
+   "frame": {
+    "x": 656,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 5",
+   "frame": {
+    "x": 820,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 6",
+   "frame": {
+    "x": 984,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 7",
+   "frame": {
+    "x": 1148,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 8",
+   "frame": {
+    "x": 0,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 9",
+   "frame": {
+    "x": 164,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 10",
+   "frame": {
+    "x": 328,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 11",
+   "frame": {
+    "x": 492,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 12",
+   "frame": {
+    "x": 656,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 13",
+   "frame": {
+    "x": 820,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 14",
+   "frame": {
+    "x": 984,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 15",
+   "frame": {
+    "x": 1148,
+    "y": 116,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 16",
+   "frame": {
+    "x": 0,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 17",
+   "frame": {
+    "x": 164,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 18",
+   "frame": {
+    "x": 328,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 19",
+   "frame": {
+    "x": 492,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 20",
+   "frame": {
+    "x": 656,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 21",
+   "frame": {
+    "x": 820,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 22",
+   "frame": {
+    "x": 984,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 23",
+   "frame": {
+    "x": 1148,
+    "y": 232,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 24",
+   "frame": {
+    "x": 0,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 25",
+   "frame": {
+    "x": 164,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 26",
+   "frame": {
+    "x": 328,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 27",
+   "frame": {
+    "x": 492,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 28",
+   "frame": {
+    "x": 656,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 29",
+   "frame": {
+    "x": 820,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 30",
+   "frame": {
+    "x": 984,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 31",
+   "frame": {
+    "x": 1148,
+    "y": 348,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 32",
+   "frame": {
+    "x": 0,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 33",
+   "frame": {
+    "x": 164,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 34",
+   "frame": {
+    "x": 328,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 35",
+   "frame": {
+    "x": 492,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 36",
+   "frame": {
+    "x": 656,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 37",
+   "frame": {
+    "x": 820,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 38",
+   "frame": {
+    "x": 984,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 39",
+   "frame": {
+    "x": 1148,
+    "y": 464,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 40",
+   "frame": {
+    "x": 0,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 41",
+   "frame": {
+    "x": 164,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 42",
+   "frame": {
+    "x": 328,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 43",
+   "frame": {
+    "x": 492,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 44",
+   "frame": {
+    "x": 656,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 45",
+   "frame": {
+    "x": 820,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 46",
+   "frame": {
+    "x": 984,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 47",
+   "frame": {
+    "x": 1148,
+    "y": 580,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 48",
+   "frame": {
+    "x": 0,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 49",
+   "frame": {
+    "x": 164,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 50",
+   "frame": {
+    "x": 328,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 51",
+   "frame": {
+    "x": 492,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 52",
+   "frame": {
+    "x": 656,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 53",
+   "frame": {
+    "x": 820,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 54",
+   "frame": {
+    "x": 984,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 55",
+   "frame": {
+    "x": 1148,
+    "y": 696,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 56",
+   "frame": {
+    "x": 0,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 57",
+   "frame": {
+    "x": 164,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 58",
+   "frame": {
+    "x": 328,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 59",
+   "frame": {
+    "x": 492,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 60",
+   "frame": {
+    "x": 656,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 61",
+   "frame": {
+    "x": 820,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 62",
+   "frame": {
+    "x": 984,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 63",
+   "frame": {
+    "x": 1148,
+    "y": 812,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 64",
+   "frame": {
+    "x": 0,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 65",
+   "frame": {
+    "x": 164,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 66",
+   "frame": {
+    "x": 328,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 67",
+   "frame": {
+    "x": 492,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 68",
+   "frame": {
+    "x": 656,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 69",
+   "frame": {
+    "x": 820,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 70",
+   "frame": {
+    "x": 984,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 71",
+   "frame": {
+    "x": 1148,
+    "y": 928,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  },
+  {
+   "filename": "vapeur_nuage 72",
+   "frame": {
+    "x": 0,
+    "y": 1044,
+    "w": 164,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 116
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "vapeur_nuage.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1312,
+   "h": 1160
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "vapeur_nuage",
+    "from": 0,
+    "to": 72,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "explosions/smoke-bomb",
+   "name": "Smoke bomb",
+   "fps": 30,
+   "loop": false,
+   "frames": 73,
+   "frameSize": [
+    164,
+    116
+   ],
+   "pivot": [
+    97,
+    96
+   ],
+   "columns": 8,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

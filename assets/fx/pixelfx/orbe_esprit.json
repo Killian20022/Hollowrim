@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "orbe_esprit 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 1",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 2",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 3",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 4",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 5",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 6",
+   "frame": {
+    "x": 432,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 7",
+   "frame": {
+    "x": 504,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 8",
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 9",
+   "frame": {
+    "x": 648,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 10",
+   "frame": {
+    "x": 0,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 11",
+   "frame": {
+    "x": 72,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 12",
+   "frame": {
+    "x": 144,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 13",
+   "frame": {
+    "x": 216,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 14",
+   "frame": {
+    "x": 288,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 15",
+   "frame": {
+    "x": 360,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 16",
+   "frame": {
+    "x": 432,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 17",
+   "frame": {
+    "x": 504,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 18",
+   "frame": {
+    "x": 576,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 19",
+   "frame": {
+    "x": 648,
+    "y": 97,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 20",
+   "frame": {
+    "x": 0,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 21",
+   "frame": {
+    "x": 72,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 22",
+   "frame": {
+    "x": 144,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 23",
+   "frame": {
+    "x": 216,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 24",
+   "frame": {
+    "x": 288,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 25",
+   "frame": {
+    "x": 360,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 26",
+   "frame": {
+    "x": 432,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 27",
+   "frame": {
+    "x": 504,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 28",
+   "frame": {
+    "x": 576,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 29",
+   "frame": {
+    "x": 648,
+    "y": 194,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 30",
+   "frame": {
+    "x": 0,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 31",
+   "frame": {
+    "x": 72,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 32",
+   "frame": {
+    "x": 144,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 33",
+   "frame": {
+    "x": 216,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 34",
+   "frame": {
+    "x": 288,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 35",
+   "frame": {
+    "x": 360,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 36",
+   "frame": {
+    "x": 432,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 37",
+   "frame": {
+    "x": 504,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 38",
+   "frame": {
+    "x": 576,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 39",
+   "frame": {
+    "x": 648,
+    "y": 291,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 40",
+   "frame": {
+    "x": 0,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 41",
+   "frame": {
+    "x": 72,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 42",
+   "frame": {
+    "x": 144,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 43",
+   "frame": {
+    "x": 216,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 44",
+   "frame": {
+    "x": 288,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 45",
+   "frame": {
+    "x": 360,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 46",
+   "frame": {
+    "x": 432,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 47",
+   "frame": {
+    "x": 504,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 48",
+   "frame": {
+    "x": 576,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 49",
+   "frame": {
+    "x": 648,
+    "y": 388,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 50",
+   "frame": {
+    "x": 0,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 51",
+   "frame": {
+    "x": 72,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 52",
+   "frame": {
+    "x": 144,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 53",
+   "frame": {
+    "x": 216,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 54",
+   "frame": {
+    "x": 288,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 55",
+   "frame": {
+    "x": 360,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 56",
+   "frame": {
+    "x": 432,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 57",
+   "frame": {
+    "x": 504,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 58",
+   "frame": {
+    "x": 576,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 59",
+   "frame": {
+    "x": 648,
+    "y": 485,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 60",
+   "frame": {
+    "x": 0,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 61",
+   "frame": {
+    "x": 72,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 62",
+   "frame": {
+    "x": 144,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 63",
+   "frame": {
+    "x": 216,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 64",
+   "frame": {
+    "x": 288,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 65",
+   "frame": {
+    "x": 360,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 66",
+   "frame": {
+    "x": 432,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 67",
+   "frame": {
+    "x": 504,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 68",
+   "frame": {
+    "x": 576,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 69",
+   "frame": {
+    "x": 648,
+    "y": 582,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 70",
+   "frame": {
+    "x": 0,
+    "y": 679,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  },
+  {
+   "filename": "orbe_esprit 71",
+   "frame": {
+    "x": 72,
+    "y": 679,
+    "w": 72,
+    "h": 97
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 97
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 97
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "orbe_esprit.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 720,
+   "h": 776
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "orbe_esprit",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "arcane/arcane-orb",
+   "name": "Arcane orb",
+   "fps": 30,
+   "loop": true,
+   "frames": 72,
+   "frameSize": [
+    72,
+    97
+   ],
+   "pivot": [
+    37,
+    94
+   ],
+   "columns": 10,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

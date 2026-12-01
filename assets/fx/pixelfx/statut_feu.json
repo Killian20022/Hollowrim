@@ -1,0 +1,612 @@
+{
+ "frames": [
+  {
+   "filename": "statut_feu 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 1",
+   "frame": {
+    "x": 47,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 2",
+   "frame": {
+    "x": 94,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 3",
+   "frame": {
+    "x": 141,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 4",
+   "frame": {
+    "x": 188,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 5",
+   "frame": {
+    "x": 235,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 6",
+   "frame": {
+    "x": 282,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 7",
+   "frame": {
+    "x": 0,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 8",
+   "frame": {
+    "x": 47,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 9",
+   "frame": {
+    "x": 94,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 10",
+   "frame": {
+    "x": 141,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 11",
+   "frame": {
+    "x": 188,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 12",
+   "frame": {
+    "x": 235,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 13",
+   "frame": {
+    "x": 282,
+    "y": 66,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 14",
+   "frame": {
+    "x": 0,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 15",
+   "frame": {
+    "x": 47,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 16",
+   "frame": {
+    "x": 94,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 17",
+   "frame": {
+    "x": 141,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 18",
+   "frame": {
+    "x": 188,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 19",
+   "frame": {
+    "x": 235,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 20",
+   "frame": {
+    "x": 282,
+    "y": 132,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 21",
+   "frame": {
+    "x": 0,
+    "y": 198,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 22",
+   "frame": {
+    "x": 47,
+    "y": 198,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 23",
+   "frame": {
+    "x": 94,
+    "y": 198,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 24",
+   "frame": {
+    "x": 141,
+    "y": 198,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  },
+  {
+   "filename": "statut_feu 25",
+   "frame": {
+    "x": 188,
+    "y": 198,
+    "w": 47,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 66
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "statut_feu.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 329,
+   "h": 264
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "statut_feu",
+    "from": 0,
+    "to": 25,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "status/burning",
+   "name": "Burning",
+   "fps": 30,
+   "loop": true,
+   "frames": 26,
+   "frameSize": [
+    47,
+    66
+   ],
+   "pivot": [
+    23,
+    62
+   ],
+   "columns": 7,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

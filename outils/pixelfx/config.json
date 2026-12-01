@@ -1,0 +1,210 @@
+[
+ {
+  "name": "boule_feu",
+  "id": "fire/fireball",
+  "palette": [
+   "#2a0e14",
+   "#5a1a1c",
+   "#8a2a1c",
+   "#b3341f",
+   "#ec6a1f",
+   "#f58f2c",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8"
+  ]
+ },
+ {
+  "name": "explosion_feu",
+  "id": "explosions/small-explosion",
+  "fps": 24,
+  "t_max": 1.6,
+  "options": {
+   "palette": [
+    "#2a0e14",
+    "#5a1a1c",
+    "#b3341f",
+    "#ec6a1f",
+    "#fcb53a",
+    "#fdd978",
+    "#fff0a8",
+    "#fff6cc"
+   ],
+   "stone": "#3a4057"
+  }
+ },
+ {
+  "name": "lance_glace",
+  "id": "ice/ice-lance",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ]
+ },
+ {
+  "name": "eclat_glace",
+  "id": "ice/snowflake-burst",
+  "fps": 24,
+  "t_max": 1.7,
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ]
+ },
+ {
+  "name": "foudre_impact",
+  "id": "lightning/zap-hit",
+  "palette": [
+   "#1b1740",
+   "#2e2670",
+   "#4a3aa0",
+   "#4275b8",
+   "#70b9ed",
+   "#b6e4f8",
+   "#dff2fc",
+   "#f2f8fc"
+  ],
+  "alpha_min": 0.15
+ },
+ {
+  "name": "rayon_noir",
+  "id": "arcane/arcane-beam",
+  "palette": [
+   "#1a1030",
+   "#2e1a4a",
+   "#4d2a7a",
+   "#7a4cb0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#e4d8fb",
+   "#f6f0ff"
+  ]
+ },
+ {
+  "name": "explosion_obscure",
+  "id": "shadow/dark-explosion",
+  "fps": 24,
+  "t_max": 3.0,
+  "palette": [
+   "#1a1030",
+   "#2e1a4a",
+   "#4d2a7a",
+   "#7a4cb0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#e4d8fb",
+   "#f6f0ff"
+  ]
+ },
+ {
+  "name": "orbe_esprit",
+  "id": "arcane/arcane-orb",
+  "palette": [
+   "#0c2a3a",
+   "#14485e",
+   "#14899b",
+   "#3fd0d0",
+   "#86e6e6",
+   "#b6fbf0",
+   "#d8fff8",
+   "#eefffc"
+  ]
+ },
+ {
+  "name": "flamme_esprit",
+  "id": "fire/spirit-flame",
+  "palette": [
+   "#040a16",
+   "#08203a",
+   "#0b3a52",
+   "#0f5e6e",
+   "#16908e",
+   "#3fd0d0",
+   "#86e6e6",
+   "#b6fbf0",
+   "#d8fff8"
+  ]
+ },
+ {
+  "name": "soin_zone",
+  "id": "holy/heal-aoe",
+  "t_max": 2.4,
+  "palette": [
+   "#16301f",
+   "#2c5a41",
+   "#4f8a5c",
+   "#7fb878",
+   "#a8d08a",
+   "#d3e8a0",
+   "#f0f2b0",
+   "#fff6c8"
+  ]
+ },
+ {
+  "name": "etincelles_lame",
+  "id": "impacts/hit-spark",
+  "palette": [
+   "#3a2630",
+   "#b3341f",
+   "#ec6a1f",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8",
+   "#e8e4ee"
+  ],
+  "alpha_min": 0.15
+ },
+ {
+  "name": "parade_lames",
+  "id": "impacts/parry",
+  "palette": [
+   "#2a1a08",
+   "#6a4410",
+   "#a98638",
+   "#d3b25c",
+   "#fcb53a",
+   "#fff0a8",
+   "#e8e4ee"
+  ],
+  "alpha_min": 0.15
+ },
+ {
+  "name": "poussiere_sol",
+  "id": "explosions/dirt-explosion",
+  "fps": 24,
+  "t_max": 1.8,
+  "options": {
+   "palette": [
+    "#3b3322",
+    "#5c4e2d",
+    "#82723f",
+    "#a08c58",
+    "#b39d5d",
+    "#c8b878",
+    "#dccf9a"
+   ],
+   "fire": [
+    "#2a0e14",
+    "#5a1a1c",
+    "#b3341f",
+    "#ec6a1f",
+    "#fcb53a",
+    "#fdd978",
+    "#fff0a8",
+    "#fff6cc"
+   ]
+  }
+ }
+]

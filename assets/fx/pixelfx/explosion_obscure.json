@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "explosion_obscure 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 1",
+   "frame": {
+    "x": 251,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 2",
+   "frame": {
+    "x": 502,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 3",
+   "frame": {
+    "x": 753,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 4",
+   "frame": {
+    "x": 1004,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 5",
+   "frame": {
+    "x": 1255,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 6",
+   "frame": {
+    "x": 1506,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 7",
+   "frame": {
+    "x": 1757,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 8",
+   "frame": {
+    "x": 2008,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 9",
+   "frame": {
+    "x": 0,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 10",
+   "frame": {
+    "x": 251,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 11",
+   "frame": {
+    "x": 502,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 12",
+   "frame": {
+    "x": 753,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 13",
+   "frame": {
+    "x": 1004,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 14",
+   "frame": {
+    "x": 1255,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 15",
+   "frame": {
+    "x": 1506,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 16",
+   "frame": {
+    "x": 1757,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 17",
+   "frame": {
+    "x": 2008,
+    "y": 225,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 18",
+   "frame": {
+    "x": 0,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 19",
+   "frame": {
+    "x": 251,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 20",
+   "frame": {
+    "x": 502,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 21",
+   "frame": {
+    "x": 753,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 22",
+   "frame": {
+    "x": 1004,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 23",
+   "frame": {
+    "x": 1255,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 24",
+   "frame": {
+    "x": 1506,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 25",
+   "frame": {
+    "x": 1757,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 26",
+   "frame": {
+    "x": 2008,
+    "y": 450,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 27",
+   "frame": {
+    "x": 0,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 28",
+   "frame": {
+    "x": 251,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 29",
+   "frame": {
+    "x": 502,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 30",
+   "frame": {
+    "x": 753,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 31",
+   "frame": {
+    "x": 1004,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 32",
+   "frame": {
+    "x": 1255,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 33",
+   "frame": {
+    "x": 1506,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 34",
+   "frame": {
+    "x": 1757,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 35",
+   "frame": {
+    "x": 2008,
+    "y": 675,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 36",
+   "frame": {
+    "x": 0,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 37",
+   "frame": {
+    "x": 251,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 38",
+   "frame": {
+    "x": 502,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 39",
+   "frame": {
+    "x": 753,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 40",
+   "frame": {
+    "x": 1004,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 41",
+   "frame": {
+    "x": 1255,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 42",
+   "frame": {
+    "x": 1506,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 43",
+   "frame": {
+    "x": 1757,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 44",
+   "frame": {
+    "x": 2008,
+    "y": 900,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 45",
+   "frame": {
+    "x": 0,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 46",
+   "frame": {
+    "x": 251,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 47",
+   "frame": {
+    "x": 502,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 48",
+   "frame": {
+    "x": 753,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 49",
+   "frame": {
+    "x": 1004,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 50",
+   "frame": {
+    "x": 1255,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 51",
+   "frame": {
+    "x": 1506,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 52",
+   "frame": {
+    "x": 1757,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 53",
+   "frame": {
+    "x": 2008,
+    "y": 1125,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 54",
+   "frame": {
+    "x": 0,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 55",
+   "frame": {
+    "x": 251,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 56",
+   "frame": {
+    "x": 502,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 57",
+   "frame": {
+    "x": 753,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 58",
+   "frame": {
+    "x": 1004,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 59",
+   "frame": {
+    "x": 1255,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 60",
+   "frame": {
+    "x": 1506,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 61",
+   "frame": {
+    "x": 1757,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 62",
+   "frame": {
+    "x": 2008,
+    "y": 1350,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 63",
+   "frame": {
+    "x": 0,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 64",
+   "frame": {
+    "x": 251,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 65",
+   "frame": {
+    "x": 502,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 66",
+   "frame": {
+    "x": 753,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 67",
+   "frame": {
+    "x": 1004,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 68",
+   "frame": {
+    "x": 1255,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 69",
+   "frame": {
+    "x": 1506,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 70",
+   "frame": {
+    "x": 1757,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  },
+  {
+   "filename": "explosion_obscure 71",
+   "frame": {
+    "x": 2008,
+    "y": 1575,
+    "w": 251,
+    "h": 225
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 251,
+    "h": 225
+   },
+   "sourceSize": {
+    "w": 251,
+    "h": 225
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "explosion_obscure.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2259,
+   "h": 1800
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "explosion_obscure",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "shadow/dark-explosion",
+   "name": "Dark explosion",
+   "fps": 24,
+   "loop": false,
+   "frames": 72,
+   "frameSize": [
+    251,
+    225
+   ],
+   "pivot": [
+    126,
+    200
+   ],
+   "columns": 9,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

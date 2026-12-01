@@ -1,0 +1,132 @@
+class_name PixelFxEau
+extends Node3D
+## Eau PixelFX (fx/pixelfx_v2) : clapotis visibles de loin sur l'eau LIBRE (lacs, rivières), et gerbe quand un objet ou un corps y tombe.
+## - Clapotis : quelques sprites « water/ripples » POSÉS À PLAT sur la surface (PixelFxPlat : le sprite écrasé de PixelFX est remis à
+##   l'échelle en profondeur), déplacés de temps en temps vers des points d'eau libre situés entre MIN_M et MAX_M de la caméra ; fondu de distance.
+## - Gerbe : « water/splash » face caméra (couronne + gouttes) + onde à plat, quand un nœud des groupes surveillés passe sous la surface à
+##   vitesse verticale suffisante. Surveillance : toutes les 0,1 s, sur les nœuds des groupes GROUPES seulement (aucun script par objet).
+## L'eau gelée n'a ni clapotis ni gerbe (la fonction `surface(x, z)` renvoie NAN hors eau libre). Rien n'est posé sans --pixelfx.
+## `PixelFxEau.installer(monde, eau_village)` est appelé par monde.gd après la création de l'eau du village.
+
+const GROUPES := ["telekinesable", "cassables", "objets_vivants", "ennemis", "joueur_local", "corps_butin"]
+const N_CLAPOTIS := 6
+const MIN_M := 7.0
+const MAX_M := 55.0
+
+var surface: Callable            # (x, z) -> hauteur de la surface d'eau LIBRE, NAN sinon
+var candidats := PackedVector3Array()
+var _clapotis: Array = []        # [PixelFxPlat]
+var _t_ambiant := 0.0
+var _t_scan := 0.0
+var _dessus := {}                # id -> true : le nœud était au-dessus de l'eau au dernier relevé
+var _prec := {}                  # id -> Vector3 : position au dernier relevé
+var gerbes := 0                  # compteur (tests)
+
+static func installer(monde: Node, eau: Node) -> PixelFxEau:
+	if eau == null or not PixelFxLoin.actif():
+		return null
+	var n := PixelFxEau.new()
+	n.name = "PixelFxEau"
+	n.surface = func(x: float, z: float) -> float:
+		if eau.eau_libre(x, z):
+			return eau.LAC_NIVEAU
+		for e in [eau.riviere, eau.ruisseau]:
+			if e != null and e.contient(x, z):
+				return eau.niveau_riviere(x, z)
+		return NAN
+	# candidats : disque d'eau libre devant la cascade du moulin + axe de la rivière
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	for i in 90:
+		var a: float = rng.randf() * TAU
+		var r: float = sqrt(rng.randf()) * float(eau.LAC_LIBRE) * 0.9
+		var p: Vector2 = Vector2(eau.LAC_ARRIVEE) + Vector2(cos(a), sin(a)) * r
+		var y: float = n.surface.call(p.x, p.y)
+		if not is_nan(y):
+			n.candidats.append(Vector3(p.x, y, p.y))
+	var x: float = float(eau.LEVRE_MOULIN.x) + 1.0
+	while x < float(eau.X_GRILLE_E) - 1.0:
+		var z: float = eau.z_axe(x) + rng.randf_range(-1.5, 1.5)
+		var y2: float = n.surface.call(x, z)
+		if not is_nan(y2):
+			n.candidats.append(Vector3(x, y2, z))
+		x += 1.2
+	monde.add_child(n)
+	return n
+
+## Version générique (démos, tests) : `surface` (x, z) -> hauteur d'eau libre ou NAN ; `candidats` : points de la surface où poser les clapotis.
+static func creer(parent: Node, surface_: Callable, candidats_: PackedVector3Array) -> PixelFxEau:
+	var n := PixelFxEau.new()
+	n.name = "PixelFxEau"
+	n.surface = surface_
+	n.candidats = candidats_
+	parent.add_child(n)
+	return n
+
+func _process(dt: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or not PixelFxLoin.actif():
+		return
+	_t_ambiant -= dt
+	if _t_ambiant <= 0.0:
+		_t_ambiant = 2.5
+		_replacer(cam.global_position)
+	_t_scan -= dt
+	if _t_scan <= 0.0:
+		_t_scan = 0.1
+		_surveiller()
+
+func _replacer(c: Vector3) -> void:
+	_clapotis = _clapotis.filter(func(n: Variant) -> bool: return is_instance_valid(n))
+	# ceux qui sont sortis de la bande de distance sont retirés ; on complète avec des points tirés au hasard dans la bande
+	for n: PixelFxPlat in _clapotis.duplicate():
+		var d := n.global_position.distance_to(c)
+		if d < MIN_M or d > MAX_M:
+			n.arreter()
+			_clapotis.erase(n)
+	var essais := 0
+	while _clapotis.size() < N_CLAPOTIS and essais < 40 and not candidats.is_empty():
+		essais += 1
+		var p := candidats[randi() % candidats.size()]
+		var d := p.distance_to(c)
+		if d < MIN_M or d > MAX_M:
+			continue
+		var n := PixelFxPlat.jouer("eau_ondes", p + Vector3(0, 0.03, 0), {"parent": self, "boucle": true, "ecrasement": 0.26,
+			"echelle": randf_range(0.8, 1.4), "retard": randf() * 2.0, "loin": Vector2(MIN_M - 1.0, MIN_M + 3.0)})
+		if n != null:
+			_clapotis.append(n)
+
+## Un nœud qui passe de « au-dessus » à « sous » la surface en descendant : gerbe, à l'échelle de sa taille et de sa vitesse.
+func _surveiller() -> void:
+	var vus := {}
+	for g in GROUPES:
+		for o in get_tree().get_nodes_in_group(g):
+			if not (o is Node3D) or vus.has(o.get_instance_id()):
+				continue
+			var id: int = o.get_instance_id()
+			vus[id] = true
+			var p: Vector3 = (o as Node3D).global_position
+			var y: float = surface.call(p.x, p.z)
+			if is_nan(y):
+				_dessus.erase(id)
+				_prec[id] = p
+				continue
+			var avant: Vector3 = _prec.get(id, p)
+			var etait_dessus: bool = _dessus.get(id, p.y > y)
+			_dessus[id] = p.y > y
+			_prec[id] = p
+			var vit := (avant.y - p.y) / 0.1
+			if etait_dessus and p.y <= y and vit > 1.2:
+				gerber(Vector3(p.x, y, p.z), clampf(0.5 + vit * 0.08, 0.6, 1.5))
+	for id: int in _prec.keys():
+		if not vus.has(id):
+			_prec.erase(id)
+			_dessus.erase(id)
+
+## Gerbe + onde à plat en `point` (surface). `force` ~1.
+func gerber(point: Vector3, force: float) -> void:
+	gerbes += 1
+	# v3 : colonne d'eau « geyser » nettement plus grande (se lit à 5-10 m) + deux ondes à plat qui s'élargissent
+	PixelFx.jouer("eau_geyser", point + Vector3(0, 0.02, 0), {"echelle": force * 1.1, "parent": self, "vitesse": 1.3})
+	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.4, "ecrasement": 0.26, "echelle": 1.7 * force})
+	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.0, "ecrasement": 0.26, "echelle": 1.0 * force, "retard": -0.12})

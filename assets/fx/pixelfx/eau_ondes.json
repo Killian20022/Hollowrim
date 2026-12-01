@@ -1,0 +1,1360 @@
+{
+ "frames": [
+  {
+   "filename": "eau_ondes 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 1",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 2",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 3",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 4",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 5",
+   "frame": {
+    "x": 0,
+    "y": 35,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 6",
+   "frame": {
+    "x": 120,
+    "y": 35,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 7",
+   "frame": {
+    "x": 240,
+    "y": 35,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 8",
+   "frame": {
+    "x": 360,
+    "y": 35,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 9",
+   "frame": {
+    "x": 480,
+    "y": 35,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 10",
+   "frame": {
+    "x": 0,
+    "y": 70,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 11",
+   "frame": {
+    "x": 120,
+    "y": 70,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 12",
+   "frame": {
+    "x": 240,
+    "y": 70,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 13",
+   "frame": {
+    "x": 360,
+    "y": 70,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 14",
+   "frame": {
+    "x": 480,
+    "y": 70,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 15",
+   "frame": {
+    "x": 0,
+    "y": 105,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 16",
+   "frame": {
+    "x": 120,
+    "y": 105,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 17",
+   "frame": {
+    "x": 240,
+    "y": 105,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 18",
+   "frame": {
+    "x": 360,
+    "y": 105,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 19",
+   "frame": {
+    "x": 480,
+    "y": 105,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 20",
+   "frame": {
+    "x": 0,
+    "y": 140,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 21",
+   "frame": {
+    "x": 120,
+    "y": 140,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 22",
+   "frame": {
+    "x": 240,
+    "y": 140,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 23",
+   "frame": {
+    "x": 360,
+    "y": 140,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 24",
+   "frame": {
+    "x": 480,
+    "y": 140,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 25",
+   "frame": {
+    "x": 0,
+    "y": 175,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 26",
+   "frame": {
+    "x": 120,
+    "y": 175,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 27",
+   "frame": {
+    "x": 240,
+    "y": 175,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 28",
+   "frame": {
+    "x": 360,
+    "y": 175,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 29",
+   "frame": {
+    "x": 480,
+    "y": 175,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 30",
+   "frame": {
+    "x": 0,
+    "y": 210,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 31",
+   "frame": {
+    "x": 120,
+    "y": 210,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 32",
+   "frame": {
+    "x": 240,
+    "y": 210,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 33",
+   "frame": {
+    "x": 360,
+    "y": 210,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 34",
+   "frame": {
+    "x": 480,
+    "y": 210,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 35",
+   "frame": {
+    "x": 0,
+    "y": 245,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 36",
+   "frame": {
+    "x": 120,
+    "y": 245,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 37",
+   "frame": {
+    "x": 240,
+    "y": 245,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 38",
+   "frame": {
+    "x": 360,
+    "y": 245,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 39",
+   "frame": {
+    "x": 480,
+    "y": 245,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 40",
+   "frame": {
+    "x": 0,
+    "y": 280,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 41",
+   "frame": {
+    "x": 120,
+    "y": 280,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 42",
+   "frame": {
+    "x": 240,
+    "y": 280,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 43",
+   "frame": {
+    "x": 360,
+    "y": 280,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 44",
+   "frame": {
+    "x": 480,
+    "y": 280,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 45",
+   "frame": {
+    "x": 0,
+    "y": 315,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 46",
+   "frame": {
+    "x": 120,
+    "y": 315,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 47",
+   "frame": {
+    "x": 240,
+    "y": 315,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 48",
+   "frame": {
+    "x": 360,
+    "y": 315,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 49",
+   "frame": {
+    "x": 480,
+    "y": 315,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 50",
+   "frame": {
+    "x": 0,
+    "y": 350,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 51",
+   "frame": {
+    "x": 120,
+    "y": 350,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 52",
+   "frame": {
+    "x": 240,
+    "y": 350,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 53",
+   "frame": {
+    "x": 360,
+    "y": 350,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 54",
+   "frame": {
+    "x": 480,
+    "y": 350,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 55",
+   "frame": {
+    "x": 0,
+    "y": 385,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 56",
+   "frame": {
+    "x": 120,
+    "y": 385,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 57",
+   "frame": {
+    "x": 240,
+    "y": 385,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 58",
+   "frame": {
+    "x": 360,
+    "y": 385,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_ondes 59",
+   "frame": {
+    "x": 480,
+    "y": 385,
+    "w": 120,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 35
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "eau_ondes.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 600,
+   "h": 420
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "eau_ondes",
+    "from": 0,
+    "to": 59,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "water/ripples",
+   "name": "Ripples",
+   "fps": 30,
+   "loop": true,
+   "frames": 60,
+   "frameSize": [
+    120,
+    35
+   ],
+   "pivot": [
+    60,
+    17
+   ],
+   "columns": 5,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

@@ -1,0 +1,1580 @@
+{
+ "frames": [
+  {
+   "filename": "eau_gerbe 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 1",
+   "frame": {
+    "x": 131,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 2",
+   "frame": {
+    "x": 262,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 3",
+   "frame": {
+    "x": 393,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 4",
+   "frame": {
+    "x": 524,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 5",
+   "frame": {
+    "x": 655,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 6",
+   "frame": {
+    "x": 786,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 7",
+   "frame": {
+    "x": 0,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 8",
+   "frame": {
+    "x": 131,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 9",
+   "frame": {
+    "x": 262,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 10",
+   "frame": {
+    "x": 393,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 11",
+   "frame": {
+    "x": 524,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 12",
+   "frame": {
+    "x": 655,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 13",
+   "frame": {
+    "x": 786,
+    "y": 76,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 14",
+   "frame": {
+    "x": 0,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 15",
+   "frame": {
+    "x": 131,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 16",
+   "frame": {
+    "x": 262,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 17",
+   "frame": {
+    "x": 393,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 18",
+   "frame": {
+    "x": 524,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 19",
+   "frame": {
+    "x": 655,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 20",
+   "frame": {
+    "x": 786,
+    "y": 152,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 21",
+   "frame": {
+    "x": 0,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 22",
+   "frame": {
+    "x": 131,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 23",
+   "frame": {
+    "x": 262,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 24",
+   "frame": {
+    "x": 393,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 25",
+   "frame": {
+    "x": 524,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 26",
+   "frame": {
+    "x": 655,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 27",
+   "frame": {
+    "x": 786,
+    "y": 228,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 28",
+   "frame": {
+    "x": 0,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 29",
+   "frame": {
+    "x": 131,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 30",
+   "frame": {
+    "x": 262,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 31",
+   "frame": {
+    "x": 393,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 32",
+   "frame": {
+    "x": 524,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 33",
+   "frame": {
+    "x": 655,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 34",
+   "frame": {
+    "x": 786,
+    "y": 304,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 35",
+   "frame": {
+    "x": 0,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 36",
+   "frame": {
+    "x": 131,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 37",
+   "frame": {
+    "x": 262,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 38",
+   "frame": {
+    "x": 393,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 39",
+   "frame": {
+    "x": 524,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 40",
+   "frame": {
+    "x": 655,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 41",
+   "frame": {
+    "x": 786,
+    "y": 380,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 42",
+   "frame": {
+    "x": 0,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 43",
+   "frame": {
+    "x": 131,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 44",
+   "frame": {
+    "x": 262,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 45",
+   "frame": {
+    "x": 393,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 46",
+   "frame": {
+    "x": 524,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 47",
+   "frame": {
+    "x": 655,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 48",
+   "frame": {
+    "x": 786,
+    "y": 456,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 49",
+   "frame": {
+    "x": 0,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 50",
+   "frame": {
+    "x": 131,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 51",
+   "frame": {
+    "x": 262,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 52",
+   "frame": {
+    "x": 393,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 53",
+   "frame": {
+    "x": 524,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 54",
+   "frame": {
+    "x": 655,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 55",
+   "frame": {
+    "x": 786,
+    "y": 532,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 56",
+   "frame": {
+    "x": 0,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 57",
+   "frame": {
+    "x": 131,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 58",
+   "frame": {
+    "x": 262,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 59",
+   "frame": {
+    "x": 393,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 60",
+   "frame": {
+    "x": 524,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 61",
+   "frame": {
+    "x": 655,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 62",
+   "frame": {
+    "x": 786,
+    "y": 608,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 63",
+   "frame": {
+    "x": 0,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 64",
+   "frame": {
+    "x": 131,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 65",
+   "frame": {
+    "x": 262,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 66",
+   "frame": {
+    "x": 393,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 67",
+   "frame": {
+    "x": 524,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 68",
+   "frame": {
+    "x": 655,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  },
+  {
+   "filename": "eau_gerbe 69",
+   "frame": {
+    "x": 786,
+    "y": 684,
+    "w": 131,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 131,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 131,
+    "h": 76
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "eau_gerbe.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 917,
+   "h": 760
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "eau_gerbe",
+    "from": 0,
+    "to": 69,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "water/splash",
+   "name": "Splash",
+   "fps": 30,
+   "loop": false,
+   "frames": 70,
+   "frameSize": [
+    131,
+    76
+   ],
+   "pivot": [
+    69,
+    56
+   ],
+   "columns": 7,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

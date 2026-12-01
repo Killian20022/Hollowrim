@@ -1,0 +1,1910 @@
+{
+ "frames": [
+  {
+   "filename": "glace_eclats 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 1",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 2",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 3",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 4",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 5",
+   "frame": {
+    "x": 900,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 6",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 7",
+   "frame": {
+    "x": 0,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 8",
+   "frame": {
+    "x": 180,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 9",
+   "frame": {
+    "x": 360,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 10",
+   "frame": {
+    "x": 540,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 11",
+   "frame": {
+    "x": 720,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 12",
+   "frame": {
+    "x": 900,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 13",
+   "frame": {
+    "x": 1080,
+    "y": 87,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 14",
+   "frame": {
+    "x": 0,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 15",
+   "frame": {
+    "x": 180,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 16",
+   "frame": {
+    "x": 360,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 17",
+   "frame": {
+    "x": 540,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 18",
+   "frame": {
+    "x": 720,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 19",
+   "frame": {
+    "x": 900,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 20",
+   "frame": {
+    "x": 1080,
+    "y": 174,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 21",
+   "frame": {
+    "x": 0,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 22",
+   "frame": {
+    "x": 180,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 23",
+   "frame": {
+    "x": 360,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 24",
+   "frame": {
+    "x": 540,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 25",
+   "frame": {
+    "x": 720,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 26",
+   "frame": {
+    "x": 900,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 27",
+   "frame": {
+    "x": 1080,
+    "y": 261,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 28",
+   "frame": {
+    "x": 0,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 29",
+   "frame": {
+    "x": 180,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 30",
+   "frame": {
+    "x": 360,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 31",
+   "frame": {
+    "x": 540,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 32",
+   "frame": {
+    "x": 720,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 33",
+   "frame": {
+    "x": 900,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 34",
+   "frame": {
+    "x": 1080,
+    "y": 348,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 35",
+   "frame": {
+    "x": 0,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 36",
+   "frame": {
+    "x": 180,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 37",
+   "frame": {
+    "x": 360,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 38",
+   "frame": {
+    "x": 540,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 39",
+   "frame": {
+    "x": 720,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 40",
+   "frame": {
+    "x": 900,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 41",
+   "frame": {
+    "x": 1080,
+    "y": 435,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 42",
+   "frame": {
+    "x": 0,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 43",
+   "frame": {
+    "x": 180,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 44",
+   "frame": {
+    "x": 360,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 45",
+   "frame": {
+    "x": 540,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 46",
+   "frame": {
+    "x": 720,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 47",
+   "frame": {
+    "x": 900,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 48",
+   "frame": {
+    "x": 1080,
+    "y": 522,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 49",
+   "frame": {
+    "x": 0,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 50",
+   "frame": {
+    "x": 180,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 51",
+   "frame": {
+    "x": 360,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 52",
+   "frame": {
+    "x": 540,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 53",
+   "frame": {
+    "x": 720,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 54",
+   "frame": {
+    "x": 900,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 55",
+   "frame": {
+    "x": 1080,
+    "y": 609,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 56",
+   "frame": {
+    "x": 0,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 57",
+   "frame": {
+    "x": 180,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 58",
+   "frame": {
+    "x": 360,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 59",
+   "frame": {
+    "x": 540,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 60",
+   "frame": {
+    "x": 720,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 61",
+   "frame": {
+    "x": 900,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 62",
+   "frame": {
+    "x": 1080,
+    "y": 696,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 63",
+   "frame": {
+    "x": 0,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 64",
+   "frame": {
+    "x": 180,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 65",
+   "frame": {
+    "x": 360,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 66",
+   "frame": {
+    "x": 540,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 67",
+   "frame": {
+    "x": 720,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 68",
+   "frame": {
+    "x": 900,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 69",
+   "frame": {
+    "x": 1080,
+    "y": 783,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 70",
+   "frame": {
+    "x": 0,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 71",
+   "frame": {
+    "x": 180,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 72",
+   "frame": {
+    "x": 360,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 73",
+   "frame": {
+    "x": 540,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 74",
+   "frame": {
+    "x": 720,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 75",
+   "frame": {
+    "x": 900,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 76",
+   "frame": {
+    "x": 1080,
+    "y": 870,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 77",
+   "frame": {
+    "x": 0,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 78",
+   "frame": {
+    "x": 180,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 79",
+   "frame": {
+    "x": 360,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 80",
+   "frame": {
+    "x": 540,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 81",
+   "frame": {
+    "x": 720,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 82",
+   "frame": {
+    "x": 900,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 83",
+   "frame": {
+    "x": 1080,
+    "y": 957,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  },
+  {
+   "filename": "glace_eclats 84",
+   "frame": {
+    "x": 0,
+    "y": 1044,
+    "w": 180,
+    "h": 87
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 87
+   },
+   "sourceSize": {
+    "w": 180,
+    "h": 87
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "glace_eclats.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1260,
+   "h": 1131
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "glace_eclats",
+    "from": 0,
+    "to": 84,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "ice/ice-shatter",
+   "name": "Ice shatter",
+   "fps": 30,
+   "loop": false,
+   "frames": 85,
+   "frameSize": [
+    180,
+    87
+   ],
+   "pivot": [
+    50,
+    66
+   ],
+   "columns": 7,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

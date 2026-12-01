@@ -1,0 +1,154 @@
+[
+ {
+  "name": "feu_gros",
+  "id": "explosions/big-explosion",
+  "fps": 24,
+  "t_max": 1.9,
+  "options": {
+   "palette": [
+    "#5a1a1c",
+    "#8a2a1c",
+    "#b3341f",
+    "#ec6a1f",
+    "#f58f2c",
+    "#fcb53a",
+    "#fdd978",
+    "#fff0a8",
+    "#fff6cc"
+   ],
+   "stone": "#3a4057"
+  }
+ },
+ {
+  "name": "statut_feu",
+  "id": "status/burning",
+  "palette": [
+   "#2a0e14",
+   "#5a1a1c",
+   "#8a2a1c",
+   "#b3341f",
+   "#ec6a1f",
+   "#f58f2c",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8"
+  ],
+  "alpha_min": 0.15,
+  "drop": {
+   "lum_below": 0.2,
+   "blanc": 225,
+   "rouille": 205
+  },
+  "dense": 1.6
+ },
+ {
+  "name": "statut_gel",
+  "id": "status/frozen",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.15
+ },
+ {
+  "name": "statut_choc",
+  "id": "lightning/electrified",
+  "palette": [
+   "#1b1740",
+   "#2e2670",
+   "#4a3aa0",
+   "#4275b8",
+   "#70b9ed",
+   "#b6e4f8",
+   "#dff2fc",
+   "#f2f8fc"
+  ],
+  "alpha_min": 0.15,
+  "drop": {
+   "lum_below": 0.5
+  },
+  "dense": 1.6
+ },
+ {
+  "name": "foudre_boule",
+  "id": "lightning/ball-lightning",
+  "palette": [
+   "#1b1740",
+   "#2e2670",
+   "#4a3aa0",
+   "#4275b8",
+   "#70b9ed",
+   "#b6e4f8",
+   "#dff2fc",
+   "#f2f8fc"
+  ],
+  "alpha_min": 0.15
+ },
+ {
+  "name": "eau_gerbe",
+  "id": "water/splash",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "t_min": 0.2,
+  "alpha_min": 0.2
+ },
+ {
+  "name": "eau_ondes",
+  "id": "water/ripples",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2
+ },
+ {
+  "name": "eau_gouttes",
+  "id": "water/rain-splash",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2
+ },
+ {
+  "name": "eau_cascade",
+  "id": "water/waterfall",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2
+ }
+]

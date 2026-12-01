@@ -91,6 +91,7 @@ static func aura_main(main: Node3D, ecole: String, intensite: float) -> void:
 	if muet:
 		return
 	_g().aura_main(main, ecole, intensite)
+	PixelFxLoin.aura(main, ecole, intensite)   # PixelFX v3 passe 3 : petit sprite dans la main pendant la préparation (feu, glace, électricité)
 
 ## Couleur franche de chaque école pour le signal « charge pleine » (lumière brève de la main).
 const COULEUR_PLEINE := {"feu": Color(1.0, 0.55, 0.15), "glace": Color(0.5, 0.78, 1.0), "electricite": Color(0.6, 0.6, 1.0),
@@ -148,9 +149,9 @@ static func projectile_visuel(ecole: String, forme: String, taille := 1.0) -> No
 		return Node3D.new()
 	# glace, électricité, ténèbres : le sort lancé NAÎT de l'effet au repos (scripts/magie/lancer_ecole.gd)
 	var lancer := LancerEcole.projectile(ecole, forme, taille)
-	if lancer != null:
-		return lancer
-	return _g().projectile_visuel(ecole, forme, taille)
+	var visuel: Node3D = lancer if lancer != null else _g().projectile_visuel(ecole, forme, taille)
+	PixelFxLoin.projectile(visuel, ecole, taille)   # PixelFX v2 : sprite lointain qui suit le visuel (--pixelfx)
+	return visuel
 
 ## Impact : explosion de feu, éclats de glace, onde électrique, éruption obscure, éclat doré, onde runique.
 ## `force` ~1 (0,3 à 3) règle taille et densité.
@@ -161,7 +162,10 @@ static func impact(ecole: String, position: Vector3, normale: Vector3, force: fl
 		ObjetsVivants.souffle_a(position, 0.9 + 0.5 * clampf(force, 0.3, 3.0), 1.8 + 1.4 * clampf(force, 0.3, 3.0))
 	if muet:
 		return
-	_g().impact(ecole, position, normale, force)
+	# PixelFX v2 (--pixelfx) : au-delà de ~6-8 m le sprite PixelFX remplace l'effet du jeu (fondu entre les deux)
+	var loin := PixelFxLoin.impact(ecole, position, normale, force)
+	if loin < 0.95:
+		_g().impact(ecole, position, normale, force * (1.0 - 0.6 * loin))
 	EffetsSol.sort_impact(ecole, position, normale, force)   # neige fondue, bloc de glace, brûlure, ombre
 
 ## Zone : explosion incendiaire (sol en feu), nova gelée (pics de glace), tempête statique (éclairs du ciel),
@@ -174,6 +178,7 @@ static func zone(ecole: String, position: Vector3, rayon: float, duree: float) -
 	if muet:
 		return
 	_lancer_zone(ecole, position)
+	PixelFxMagie.zone(ecole, position, rayon, duree)   # PixelFX v3 (feu, glace, électricité, soin) : s'AJOUTE à l'effet du jeu (jamais coupé) ; ténèbres/protection : jamais
 	_g().zone(ecole, position, rayon, duree)
 	EffetsSol.sort_zone(ecole, position, rayon, duree)
 
@@ -186,6 +191,7 @@ static func chaine(ecole: String, points: Array[Vector3]) -> void:
 	if ecole == "electricite" and points.size() > 1:
 		LancerElec.tension(null, points[1], 1.0, 0.3, null, points[0])   # les arcs de la paume se tendent vers la première cible
 	_g().chaine(ecole, points)
+	PixelFxMagie.chaine(ecole, points)
 	EffetsSol.sort_points(ecole, points)
 
 ## Décharge d'un sort à charge, d'un coup, de `depart` (paume) à `fin` : forme "orage" = éclairs de Force ramifiés qui
@@ -201,6 +207,7 @@ static func decharge(ecole: String, forme: String, depart: Vector3, fin: Vector3
 		var l := LancerEcole.mains_de(ecole, depart, 0.5)
 		LancerElec.tension(l[0] if not l.is_empty() else null, fin, k, 0.55, l[1] if l.size() > 1 and bool(_g()._double.get(ecole, false)) else null, depart)
 	_g().decharge(ecole, forme, depart, fin, k, normale)
+	PixelFxMagie.decharge(ecole, fin, k)
 	EffetsSol.sort_impact(ecole, fin, normale, k)
 
 ## Statut visible sur une cible (statuts : "brulure", "gel", "choc", "corruption") pendant `duree` s (rappeler
@@ -210,6 +217,7 @@ static func statut_cible(cible: Node3D, statut: String, duree: float) -> void:
 	if muet:
 		return
 	_g().statut_cible(cible, statut, duree)
+	PixelFxLoin.statut(cible, statut, duree)   # PixelFX v2 : flammes / gel / arcs visibles de loin (--pixelfx)
 
 ## Enchantement d'arme : flammes le long de la lame, givre, arcs, aura obscure. Couche ADDITIVE (material_overlay) :
 ## le modèle et sa texture restent visibles. La lame = moitié la plus longue de la boîte du modèle, loin de l'origine.
@@ -219,6 +227,7 @@ static func enchant_arme(arme: Node3D, ecole: String, actif: bool) -> void:
 	if muet:
 		return
 	_g().enchant_arme(arme, ecole, actif)
+	PixelFxLoin.enchant(arme, ecole, actif)   # PixelFX v3 : feu / glace / électricité vus de loin (ténèbres exclu)
 
 ## Réaction entre deux écoles : "vapeur", "decharge", "decharge_incendiaire", "cristaux_corrompus",
 ## "flammes_obscures", "arcs_violets".
@@ -227,6 +236,7 @@ static func reaction(nom: String, position: Vector3, rayon: float) -> void:
 	SonsMagie.reaction(nom, position)
 	if muet:
 		return
+	PixelFxMagie.reaction(nom, position, rayon)   # PixelFX v3 : vapeur / décharge, s'AJOUTE à l'effet du jeu ; les réactions d'ombre restent celles du jeu
 	_g().reaction(nom, position, rayon)
 
 ## Double incantation (deux mains, même école) : jets élargis et plus denses, arcs épais, lance plus massive, lumière

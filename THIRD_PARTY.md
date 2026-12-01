@@ -5,6 +5,7 @@ Les fichiers ci-dessous reprennent des idées et du code de projets sous licence
 | Fichier du jeu | Ce qui est repris | Projet d'origine |
 |---|---|---|
 | shaders/ps1_post.gdshader (`fondu_psx`) | fondu au noir par soustraction quantifiée en 32 pas | AnalogFeelings/godot-psx — Shaders/psx_fade.gdshader |
+| assets/fx/pixelfx/*.png, *.json (13 planches de sprites) | effets dessinés par le code de PixelFX (fireball, small-explosion, ice-lance, snowflake-burst, zap-hit, arcane-beam, dark-explosion, arcane-orb, spirit-flame, heal-aoe, hit-spark, parry, dirt-explosion), recolorés avec les rampes de la bible visuelle et exportés par `outils/pixelfx/export_game.mjs` (commit 5294518 du dépôt) | patch-gg/pixelfx (Patch + Hugo Duprez), MIT : https://github.com/patch-gg/pixelfx |
 
 ## AnalogFeelings/godot-psx
 
@@ -49,11 +50,17 @@ Dossier : `third_party/env_effets/`. Licences relevées sur la PAGE SOURCE le 20
 Non utilisés, licence relevée : « Modular Environmental Particles » (nuzcraft, CC0 ; c'est un shader de particules 2D, seule l'idée de palette est reprise : les flocons gardent la palette neige du jeu) ; « PSX Style Camera Shader » (GEG-fairbear8974, MIT : bruit + limiteur de couleurs + tramage, redondant avec `ps1_post.gdshader`, non repris) ; Raven / Crow de Poly Pizza (CC-BY 3.0, « Poly by Google », non animés : corbeau refait à la main, `scripts/env/env_corbeau.gd`).
 
 ## Profesor Shader — shader-wind-driven-falling-leaves-petals-feathers
+## patch-gg/pixelfx
+
+Licence MIT, textes et notices recopiés dans `assets/fx/pixelfx/LICENSE_PIXELFX.txt` et `NOTICE_PIXELFX.md`. Les effets repris adaptent en partie
+le code de Sprite Fusion (Hugo Duprez, MIT) ; ces mentions doivent rester avec les planches. La police de la galerie PixelFX n'est PAS reprise.
 
 ```
 MIT License
 
 Copyright (c) 2026 Profesor Shader
+Copyright (c) 2026 Patch
+Copyright (c) 2026 Hugo Duprez
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -77,3 +84,6 @@ SOFTWARE.
 ## gennai — Procedural Torch Flame (One Quad)
 
 Licence MIT, « Copyright (c) 2026 gennai (https://gennai.itch.io) » ; texte MIT identique à celui ci-dessus avec ce copyright.
+## PixelFX v2 : atlas de flocons (assets/fx/pixelfx/flocons.png)
+Formes de flocons extraites de l'effet `weather/snow` de https://github.com/patch-gg/pixelfx (licence MIT, Patch / Hugo Duprez ; voir `assets/fx/pixelfx/LICENSE_PIXELFX.txt`)
+par `outils/pixelfx/glyphes_neige.mjs`. Même licence et mêmes mentions que les planches PixelFX existantes.

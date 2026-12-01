@@ -188,7 +188,8 @@ func _ready() -> void:
 	await _village()
 	_chrono("village (bati)")
 	await _souffle()
-	await EauVillage.creer(self)  # C7c : rivière, pont, quai, moulin à eau, lac fermé (--sans-eau-village : rien n'est posé, A/B)
+	var eau_v: EauVillage = await EauVillage.creer(self)  # C7c : rivière, pont, quai, moulin à eau, lac fermé (--sans-eau-village : rien n'est posé, A/B)
+	PixelFxEau.installer(self, eau_v)   # PixelFX v2 (--pixelfx) : clapotis lointains et gerbes sur l'eau libre
 	_chrono("eau du village")
 	await _souffle()
 	_feu_de_camp()
@@ -1452,7 +1453,11 @@ func _betes() -> void:
 	await _souffle()
 
 func _neige() -> void:
-	neige = preload("res://scripts/neige.gd").creer(int(_arguments()["graine-neige"]) if _arguments().has("graine-neige") else -1)   # scripts/neige.gd
+	var graine := int(_arguments()["graine-neige"]) if _arguments().has("graine-neige") else -1
+	if PixelFxLoin.neige():   # --pixelfx : flocons PixelFX (scripts/fx/pixel_fx_neige.gd), sinon la neige du jeu
+		neige = PixelFxNeige.creer(graine)
+	else:
+		neige = preload("res://scripts/neige.gd").creer(graine)   # scripts/neige.gd
 	add_child(neige)
 	neige.global_position = joueur.global_position + Vector3(0, 10, 0)
 	EnvEssais.installer(self)   # essais d'environnement (options --env-*, rien sans elles) : scripts/env/env_essais.gd

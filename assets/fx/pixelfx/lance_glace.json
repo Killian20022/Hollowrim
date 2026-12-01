@@ -1,0 +1,568 @@
+{
+ "frames": [
+  {
+   "filename": "lance_glace 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 1",
+   "frame": {
+    "x": 138,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 2",
+   "frame": {
+    "x": 276,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 3",
+   "frame": {
+    "x": 0,
+    "y": 35,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 4",
+   "frame": {
+    "x": 138,
+    "y": 35,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 5",
+   "frame": {
+    "x": 276,
+    "y": 35,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 6",
+   "frame": {
+    "x": 0,
+    "y": 70,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 7",
+   "frame": {
+    "x": 138,
+    "y": 70,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 8",
+   "frame": {
+    "x": 276,
+    "y": 70,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 9",
+   "frame": {
+    "x": 0,
+    "y": 105,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 10",
+   "frame": {
+    "x": 138,
+    "y": 105,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 11",
+   "frame": {
+    "x": 276,
+    "y": 105,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 12",
+   "frame": {
+    "x": 0,
+    "y": 140,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 13",
+   "frame": {
+    "x": 138,
+    "y": 140,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 14",
+   "frame": {
+    "x": 276,
+    "y": 140,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 15",
+   "frame": {
+    "x": 0,
+    "y": 175,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 16",
+   "frame": {
+    "x": 138,
+    "y": 175,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 17",
+   "frame": {
+    "x": 276,
+    "y": 175,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 18",
+   "frame": {
+    "x": 0,
+    "y": 210,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 19",
+   "frame": {
+    "x": 138,
+    "y": 210,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 20",
+   "frame": {
+    "x": 276,
+    "y": 210,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 21",
+   "frame": {
+    "x": 0,
+    "y": 245,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 22",
+   "frame": {
+    "x": 138,
+    "y": 245,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  },
+  {
+   "filename": "lance_glace 23",
+   "frame": {
+    "x": 276,
+    "y": 245,
+    "w": 138,
+    "h": 35
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 35
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 35
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "lance_glace.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 414,
+   "h": 280
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "lance_glace",
+    "from": 0,
+    "to": 23,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "ice/ice-lance",
+   "name": "Ice lance",
+   "fps": 30,
+   "loop": true,
+   "frames": 24,
+   "frameSize": [
+    138,
+    35
+   ],
+   "pivot": [
+    129,
+    15
+   ],
+   "columns": 3,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}
