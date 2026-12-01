@@ -25,7 +25,7 @@ static func gain_lieu() -> float:
 ## Zone d'un sort (EffetsMagie.zone) : retourne le poids PixelFX (0 près, 1 loin) pour que l'appelant réduise l'effet du jeu.
 ## feu : anneau de flammes ; glace : nova de pics ; électricité : éclairs du ciel au hasard dans le rayon ; soin : cercle doré.
 static func zone(ecole: String, centre: Vector3, rayon: float, duree: float) -> float:
-	if not PixelFxLoin.actif():
+	if not PixelFxLoin.magie():
 		return 0.0
 	var k := PixelFxLoin.poids(centre)
 	var d := clampf(duree, 0.6, 3.0)
@@ -47,7 +47,7 @@ static func zone(ecole: String, centre: Vector3, rayon: float, duree: float) -> 
 
 ## Réaction entre deux écoles (EffetsMagie.reaction) : seules celles SANS ténèbres sont reprises (vapeur, décharge, décharge incendiaire).
 static func reaction(nom: String, point: Vector3, rayon: float) -> float:
-	if not PixelFxLoin.actif():
+	if not PixelFxLoin.magie():
 		return 0.0
 	var k := PixelFxLoin.poids(point)
 	var red := PixelFxLoin.REDUIT
@@ -73,13 +73,13 @@ static func reaction(nom: String, point: Vector3, rayon: float) -> float:
 
 ## Éclair du ciel (décharge d'un sort à charge) : un trait du ciel au point touché.
 static func decharge(ecole: String, fin: Vector3, k: float) -> void:
-	if ecole != "electricite" or not PixelFxLoin.actif():
+	if ecole != "electricite" or not PixelFxLoin.magie():
 		return
 	PixelFx.jouer("foudre_frappe", fin + Vector3(0, 0.03, 0), {"echelle": clampf(0.7 + 0.4 * k, 0.7, 1.4) * PixelFxLoin.boost(fin), "reduit_proche": PixelFxLoin.REDUIT})
 
 ## Chaîne d'éclairs : une petite onde électrique sur chaque cible touchée (le tracé reste celui du jeu).
 static func chaine(ecole: String, points: Array[Vector3]) -> void:
-	if ecole != "electricite" or not PixelFxLoin.actif():
+	if ecole != "electricite" or not PixelFxLoin.magie():
 		return
 	var i := 0
 	for p in points:

@@ -12,6 +12,7 @@ const GROUPES := ["telekinesable", "cassables", "objets_vivants", "ennemis", "jo
 const N_CLAPOTIS := 0   # monde : plus de ronds ambiants sur la surface (l'utilisateur ne veut AUCUN effet sur l'eau elle-même) ; restent les gerbes ponctuelles
 const MIN_M := 7.0
 const MAX_M := 55.0
+const PORTEE_M := 90.0   # surveillance des plongeons / pas dans l'eau : nœuds à moins de 90 m de la caméra
 
 var surface: Callable            # (x, z) -> hauteur de la surface d'eau LIBRE, NAN sinon
 var candidats := PackedVector3Array()
@@ -36,7 +37,7 @@ static func sur_surface(p: Vector3) -> Vector3:
 	return p
 
 static func installer(monde: Node, eau: Node) -> PixelFxEau:
-	if eau == null or not PixelFxLoin.actif():
+	if eau == null or not PixelFxLoin.actif() or OS.get_cmdline_user_args().has("--sans-pixelfx-eau"):   # (--sans-pixelfx-eau : banc A/B)
 		return null
 	var n := PixelFxEau.new()
 	n.name = "PixelFxEau"
@@ -119,9 +120,14 @@ func _replacer(c: Vector3) -> void:
 ## Joueur local, bêtes et ennemis : gouttes de leurs pas dans l'eau (le pas du joueur local vient de MateriauSol) et gouttes de la sortie de l'eau.
 func _surveiller() -> void:
 	var vus := {}
+	var cam := get_viewport().get_camera_3d()
+	var c: Vector3 = cam.global_position if cam != null else Vector3.ZERO
 	for g in GROUPES:
 		for o in get_tree().get_nodes_in_group(g):
 			if not (o is Node3D) or vus.has(o.get_instance_id()):
+				continue
+			# l'eau libre est petite : un nœud à plus de PORTEE_M de l'œil n'est pas surveillé (aucune gerbe visible, et pas un appel GDScript par nœud tous les 0,1 s)
+			if cam != null and (o as Node3D).global_position.distance_squared_to(c) > PORTEE_M * PORTEE_M:
 				continue
 			var id: int = o.get_instance_id()
 			vus[id] = true

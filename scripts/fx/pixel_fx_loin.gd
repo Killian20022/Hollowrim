@@ -43,6 +43,10 @@ static func actif() -> bool:
 static func neige() -> bool:
 	return actif() and not OS.get_cmdline_user_args().has("--sans-pixelfx-neige")
 
+## Sorts PixelFX (impacts, zones, réactions, statuts) ; --sans-pixelfx-magie les coupe seuls (banc FPS A/B).
+static func magie() -> bool:
+	return actif() and not OS.get_cmdline_user_args().has("--sans-pixelfx-magie")
+
 ## Réglage du menu (Options) ; --pixelfx / --sans-pixelfx restent prioritaires au lancement seulement.
 static func regler(v: bool) -> void:
 	_etat = 1 if v else 0

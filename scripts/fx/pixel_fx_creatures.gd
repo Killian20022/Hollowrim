@@ -14,18 +14,25 @@ const MAX_FX := 22          # au-delà, les petits effets d'ambiance (souffle, c
 
 ## ACTIF PAR DÉFAUT (indépendant de l'option « lointains » de PixelFxLoin). Coupures : `--sans-pixelfx`, `--sans-pixelfx-creatures`,
 ## `PixelFx.actif = false`, ou Options > Affichage > « Effets de créatures PixelFX » (clé `pixelfx_creatures`, vraie si absente).
+static var _coupe := -1       # --sans-pixelfx-creatures lu une fois (actif() est appelé par chaque bête à chaque image)
+static var _reglage := -1     # option « créatures » (menu), lue une fois ; regler() la remet à jour
+
 static func actif() -> bool:
 	if not PixelFx.actif or not PixelFxLoin.actif():   # option principale « Effets PixelFX » / --sans-pixelfx / --pixelfx
 		return false
-	var args := OS.get_cmdline_user_args()
-	if args.has("--sans-pixelfx-creatures"):
+	if _coupe < 0:
+		_coupe = 1 if OS.get_cmdline_user_args().has("--sans-pixelfx-creatures") else 0
+	if _coupe == 1:
 		return false
-	Jeu.option("affichage", "pixelfx")   # (charge les options)
-	return bool((Jeu.options["affichage"] as Dictionary).get("pixelfx_creatures", true))
+	if _reglage < 0:
+		Jeu.option("affichage", "pixelfx")   # (charge les options)
+		_reglage = 1 if bool((Jeu.options["affichage"] as Dictionary).get("pixelfx_creatures", true)) else 0
+	return _reglage == 1
 
 static func regler(v: bool) -> void:
 	Jeu.option("affichage", "pixelfx")
 	Jeu.regler("affichage", "pixelfx_creatures", v)
+	_reglage = 1 if v else 0
 
 static func _place() -> bool:
 	return int(PixelFx.stats()["actifs"]) < MAX_FX
