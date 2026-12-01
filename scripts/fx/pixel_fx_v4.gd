@@ -152,16 +152,22 @@ static func flash_corps(cible: Node3D, duree: float) -> void:
 			if is_instance_valid(e[0]) and (e[0] as MeshInstance3D).material_overlay == _mat_flash:
 				(e[0] as MeshInstance3D).material_overlay = e[1])
 
-# ---------------------------------------------------------------- TÉNÈBRES
+# ---------------------------------------------------------------- TÉNÈBRES (passe 2 : les éléments du pack sont le cœur visible)
 
-const TEN_STATUT := "ombre_malediction"
+const TEN_STATUT := "ombre_voile"   # voile d'ombre + volutes qui montent du corps (outils/pixelfx/gen_ombre_v4b.gd)
+const REDUIT_TEN := Vector3(1.0, 5.0, 0.4)
 
-## Impact d'un sort de ténèbres (projectile, souffle) : éruption pixel violette ; sur un corps, plus petite et haute.
+## Impact d'un sort de ténèbres (projectile, souffle) : gerbe de flammes d'ombre GRANDES et claires (liseré violet clair) + petite touffe de
+## tentacules au pied ; les pics sombres du jeu sont réduits (voir PixelFxLoin.impact).
 static func impact_tenebres(point: Vector3, normale: Vector3, force: float) -> void:
-	var e := clampf(force, 0.5, 1.6)
-	var b := PixelFxLoin.boost(point)
-	PixelFx.jouer("ombre_flammes", point + normale * 0.05, {"echelle": 0.8 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
-	PixelFx.jouer("ombre_flammes", point + normale * 0.05 + Vector3(0.25, 0, 0.1), {"echelle": 0.55 * e * b, "retard": 0.1, "reduit_proche": PixelFxLoin.REDUIT})
+	var e := clampf(force, 0.6, 1.6)
+	var b := minf(PixelFxLoin.boost(point), 1.5)
+	var p := point + normale * 0.05 - Vector3(0, 0.45 * e, 0)   # le pied de la flamme sous le point touché : la gerbe l'enveloppe au lieu de poser une étagère
+	PixelFx.jouer("ombre_flammes", p, {"echelle": 1.05 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", p + Vector3(0.4, 0.1, 0.15), {"echelle": 0.8 * e * b, "retard": 0.08, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", p + Vector3(-0.35, 0.15, -0.2), {"echelle": 0.7 * e * b, "retard": 0.16, "reduit_proche": PixelFxLoin.REDUIT})
+	if normale.y > 0.7:   # au sol : touffe de tentacules ; sur un corps elle poserait une « étagère » à hauteur de poitrine
+		PixelFx.jouer("ombre_tentacules", point + normale * 0.05 + Vector3(0, 0.1 * e, 0), {"echelle": 0.6 * e * b, "retard": 0.05, "reduit_proche": PixelFxLoin.REDUIT})
 
 ## Arrivée du rayon noir v5 (touche un corps ou le décor) : petites flammes d'ombre, 1 fois / 0,4 s (le rayon, lui, reste celui du jeu).
 static func arrivee_rayon(fin: Vector3, normale: Vector3) -> void:
@@ -169,42 +175,55 @@ static func arrivee_rayon(fin: Vector3, normale: Vector3) -> void:
 	if t - _arrivee_t < 0.4:
 		return
 	_arrivee_t = t
-	PixelFx.jouer("ombre_flammes", fin + normale * 0.06, {"echelle": 0.55, "reduit_proche": Vector3(1.0, 4.0, 0.4)})
+	PixelFx.jouer("ombre_flammes", fin + normale * 0.06, {"echelle": 0.85, "reduit_proche": Vector3(1.0, 4.0, 0.4)})
 
-## Zone de ténèbres (explosion obscure) : tentacules d'ombre en anneau, mains qui jaillissent au centre, comètes d'ombre qui tombent.
+## Zone de ténèbres : le sol se FISSURE d'ombre (à plat), des tentacules et des mains jaillissent des fissures (un grand tentacule au centre),
+## des volutes montent entre eux. Les pics du jeu sont réduits (GestionMagie.zone) : ce sont ces éléments qu'on voit, à bonne taille.
 static func zone_tenebres(centre: Vector3, rayon: float, duree: float) -> void:
-	var b := PixelFxLoin.boost(centre)
-	var red := Vector3(1.0, 5.0, 0.4)
+	var b := minf(PixelFxLoin.boost(centre), 1.4)
 	var c := centre + Vector3(0, 0.04, 0)
-	var n := clampi(int(rayon) + 2, 3, 5)
+	var d := clampf(duree, 1.2, 3.0)
+	var g := clampf(rayon * 0.5, 0.95, 1.7) * b
+	PixelFxPlat.jouer("ombre_fissures", centre + Vector3(0, 0.07, 0), {"echelle": clampf(rayon * 2.0 / (92.0 * 0.035), 0.8, 2.6), "ecrasement": 1.0, "vitesse": 1.83 / d})
+	var n := clampi(int(rayon * 0.9) + 2, 4, 5)
+	var a0 := randf() * TAU
 	for i in n:
-		var a := TAU * float(i) / n + randf() * 0.4
-		var r := rayon * randf_range(0.55, 0.85)
-		PixelFx.jouer("ombre_tentacules" if i % 2 == 0 else "ombre_mains", c + Vector3(cos(a) * r, 0, sin(a) * r),
-			{"echelle": clampf(rayon * 0.7, 0.9, 2.0) * b, "retard": 0.15 + i * 0.12, "reduit_proche": red})
+		var a := a0 + TAU * float(i) / n + randf_range(-0.2, 0.2)
+		var r := rayon * randf_range(0.62, 0.85)
+		var q := c + Vector3(cos(a) * r, 0, sin(a) * r)
+		var ge := g * randf_range(0.85, 1.05)
+		PixelFx.jouer("ombre_tentacules" if i % 2 == 1 else "ombre_mains", q + Vector3(0, 0.16 * ge, 0), {"echelle": ge, "retard": 0.22 + i * 0.13, "reduit_proche": REDUIT_TEN})
+	for i in 3:   # volutes qui montent entre les tentacules (boucle, sur la durée de la zone)
+		var a := a0 + TAU * (float(i) + 0.5) / 3.0
+		var r := rayon * 0.4
+		PixelFx.jouer("ombre_voile", c + Vector3(cos(a) * r, 0, sin(a) * r), {"echelle": clampf(rayon * 0.4, 0.8, 1.3) * b, "boucle": true, "duree": d * 0.9,
+			"retard": 0.3 + i * 0.2, "reduit_proche": REDUIT_TEN, "fondu_oeil": false})
 	if COMETES:
 		var m := clampi(3 + int(rayon * 0.6), 3, 5)
 		for i in m:
 			var a := randf() * TAU
 			var r := sqrt(randf()) * rayon * 0.8
-			PixelFx.jouer("comete_ombre", c + Vector3(cos(a) * r, 0, sin(a) * r), {"echelle": clampf(rayon * 0.3, 0.5, 1.0) * b, "retard": 0.1 + i * 0.28 + randf() * 0.1, "reduit_proche": red})
+			PixelFx.jouer("comete_ombre", c + Vector3(cos(a) * r, 0, sin(a) * r), {"echelle": clampf(rayon * 0.3, 0.5, 1.0) * b, "retard": 0.1 + i * 0.28 + randf() * 0.1, "reduit_proche": REDUIT_TEN})
 
-## Réactions d'ombre : cristaux_corrompus (tentacules), flammes_obscures (flammes d'ombre), arcs_violets (aspiration d'âmes).
+## Réactions d'ombre : cristaux_corrompus (tentacules), flammes_obscures (flammes d'ombre), arcs_violets (volutes d'âmes qui montent).
 ## Renvoie vrai si prise en charge (l'effet du jeu reste dessiné, PixelFX s'y ajoute).
 static func reaction(nom: String, point: Vector3, rayon: float) -> bool:
-	var b := PixelFxLoin.boost(point)
-	var red := Vector3(1.0, 5.0, 0.4)
+	var b := minf(PixelFxLoin.boost(point), 1.4)
+	var red := REDUIT_TEN
 	var p := point + Vector3(0, 0.05, 0)
-	var e := clampf(rayon * 0.5, 0.6, 1.4) * b
+	var e := clampf(rayon * 0.8, 1.0, 2.0) * b
 	match nom:
 		"cristaux_corrompus":
-			PixelFx.jouer("ombre_tentacules", p, {"echelle": e, "reduit_proche": red})
-			PixelFx.jouer("ombre_tentacules", p + Vector3(0.7, 0, -0.4), {"echelle": e * 0.7, "retard": 0.2, "reduit_proche": red})
+			PixelFxPlat.jouer("ombre_fissures", point + Vector3(0, 0.07, 0), {"echelle": clampf(rayon * 1.6 / 3.2, 0.7, 1.8), "ecrasement": 1.0})
+			PixelFx.jouer("ombre_tentacules", p + Vector3(0, 0.16 * e, 0), {"echelle": e, "reduit_proche": red, "retard": 0.1})
+			PixelFx.jouer("ombre_mains", p + Vector3(0.9, 0.13 * e, -0.5), {"echelle": e * 0.8, "retard": 0.3, "reduit_proche": red})
 		"flammes_obscures":
-			PixelFx.jouer("ombre_flammes", p, {"echelle": e * 1.3, "reduit_proche": red, "boucle": true, "duree": 1.8})
-			PixelFx.jouer("ombre_flammes", p + Vector3(0.6, 0, 0.3), {"echelle": e, "reduit_proche": red, "retard": 0.15, "boucle": true, "duree": 1.5})
+			PixelFx.jouer("ombre_flammes", p, {"echelle": e * 1.6, "reduit_proche": red, "boucle": true, "duree": 1.8})
+			PixelFx.jouer("ombre_flammes", p + Vector3(0.7, 0, 0.3), {"echelle": e * 1.2, "reduit_proche": red, "retard": 0.15, "boucle": true, "duree": 1.5})
+			PixelFx.jouer("ombre_flammes", p + Vector3(-0.6, 0, -0.4), {"echelle": e, "reduit_proche": red, "retard": 0.3, "boucle": true, "duree": 1.3})
 		"arcs_violets":
-			PixelFx.jouer("ombre_aspiration", p + Vector3(0, 0.9, 0), {"echelle": e * 1.2, "reduit_proche": red, "fondu_oeil": true})
+			PixelFx.jouer("ombre_voile", p, {"echelle": e * 0.9, "reduit_proche": red, "boucle": true, "duree": 1.8, "fondu_oeil": false})
+			PixelFx.jouer("ombre_voile", p + Vector3(0.8, 0, 0.2), {"echelle": e * 0.7, "reduit_proche": red, "boucle": true, "duree": 1.5, "retard": 0.25, "fondu_oeil": false})
 		_:
 			return false
 	return true

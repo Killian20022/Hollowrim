@@ -5,262 +5,262 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 1",
    "frame": {
-    "x": 47,
+    "x": 49,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 2",
    "frame": {
-    "x": 94,
+    "x": 98,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 3",
    "frame": {
-    "x": 141,
+    "x": 147,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 4",
    "frame": {
-    "x": 188,
+    "x": 196,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 5",
    "frame": {
-    "x": 235,
+    "x": 245,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 6",
    "frame": {
-    "x": 282,
+    "x": 294,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 7",
    "frame": {
-    "x": 329,
+    "x": 343,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 8",
    "frame": {
-    "x": 376,
+    "x": 392,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 9",
    "frame": {
-    "x": 423,
+    "x": 441,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 10",
    "frame": {
-    "x": 470,
+    "x": 490,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 11",
    "frame": {
-    "x": 517,
+    "x": 539,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
@@ -268,263 +268,263 @@
    "filename": "ombre_flammes 12",
    "frame": {
     "x": 0,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 13",
    "frame": {
-    "x": 47,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 49,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 14",
    "frame": {
-    "x": 94,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 98,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 15",
    "frame": {
-    "x": 141,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 147,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 16",
    "frame": {
-    "x": 188,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 196,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 17",
    "frame": {
-    "x": 235,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 245,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 18",
    "frame": {
-    "x": 282,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 294,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 19",
    "frame": {
-    "x": 329,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 343,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 20",
    "frame": {
-    "x": 376,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 392,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 21",
    "frame": {
-    "x": 423,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 441,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 22",
    "frame": {
-    "x": 470,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 490,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 23",
    "frame": {
-    "x": 517,
-    "y": 94,
-    "w": 47,
-    "h": 94
+    "x": 539,
+    "y": 89,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
@@ -532,263 +532,263 @@
    "filename": "ombre_flammes 24",
    "frame": {
     "x": 0,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 25",
    "frame": {
-    "x": 47,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 49,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 26",
    "frame": {
-    "x": 94,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 98,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 27",
    "frame": {
-    "x": 141,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 147,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 28",
    "frame": {
-    "x": 188,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 196,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 29",
    "frame": {
-    "x": 235,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 245,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 30",
    "frame": {
-    "x": 282,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 294,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 31",
    "frame": {
-    "x": 329,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 343,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 32",
    "frame": {
-    "x": 376,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 392,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 33",
    "frame": {
-    "x": 423,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 441,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 34",
    "frame": {
-    "x": 470,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 490,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 35",
    "frame": {
-    "x": 517,
-    "y": 188,
-    "w": 47,
-    "h": 94
+    "x": 539,
+    "y": 178,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
@@ -796,263 +796,263 @@
    "filename": "ombre_flammes 36",
    "frame": {
     "x": 0,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 37",
    "frame": {
-    "x": 47,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 49,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 38",
    "frame": {
-    "x": 94,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 98,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 39",
    "frame": {
-    "x": 141,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 147,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 40",
    "frame": {
-    "x": 188,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 196,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 41",
    "frame": {
-    "x": 235,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 245,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 42",
    "frame": {
-    "x": 282,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 294,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 43",
    "frame": {
-    "x": 329,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 343,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 44",
    "frame": {
-    "x": 376,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 392,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 45",
    "frame": {
-    "x": 423,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 441,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 46",
    "frame": {
-    "x": 470,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 490,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 47",
    "frame": {
-    "x": 517,
-    "y": 282,
-    "w": 47,
-    "h": 94
+    "x": 539,
+    "y": 267,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
@@ -1060,263 +1060,263 @@
    "filename": "ombre_flammes 48",
    "frame": {
     "x": 0,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 49",
    "frame": {
-    "x": 47,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 49,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 50",
    "frame": {
-    "x": 94,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 98,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 51",
    "frame": {
-    "x": 141,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 147,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 52",
    "frame": {
-    "x": 188,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 196,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 53",
    "frame": {
-    "x": 235,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 245,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 54",
    "frame": {
-    "x": 282,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 294,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 55",
    "frame": {
-    "x": 329,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 343,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 56",
    "frame": {
-    "x": 376,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 392,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 57",
    "frame": {
-    "x": 423,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 441,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 58",
    "frame": {
-    "x": 470,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 490,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 59",
    "frame": {
-    "x": 517,
-    "y": 376,
-    "w": 47,
-    "h": 94
+    "x": 539,
+    "y": 356,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
@@ -1324,263 +1324,263 @@
    "filename": "ombre_flammes 60",
    "frame": {
     "x": 0,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 61",
    "frame": {
-    "x": 47,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 49,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 62",
    "frame": {
-    "x": 94,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 98,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 63",
    "frame": {
-    "x": 141,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 147,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 64",
    "frame": {
-    "x": 188,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 196,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 65",
    "frame": {
-    "x": 235,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 245,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 66",
    "frame": {
-    "x": 282,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 294,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 67",
    "frame": {
-    "x": 329,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 343,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 68",
    "frame": {
-    "x": 376,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 392,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 69",
    "frame": {
-    "x": 423,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 441,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 70",
    "frame": {
-    "x": 470,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 490,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   },
   {
    "filename": "ombre_flammes 71",
    "frame": {
-    "x": 517,
-    "y": 470,
-    "w": 47,
-    "h": 94
+    "x": 539,
+    "y": 445,
+    "w": 49,
+    "h": 89
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "sourceSize": {
-    "w": 47,
-    "h": 94
+    "w": 49,
+    "h": 89
    },
    "duration": 33
   }
@@ -1591,8 +1591,8 @@
   "image": "ombre_flammes.png",
   "format": "RGBA8888",
   "size": {
-   "w": 564,
-   "h": 564
+   "w": 588,
+   "h": 534
   },
   "scale": "1",
   "frameTags": [
@@ -1610,12 +1610,12 @@
    "loop": true,
    "frames": 72,
    "frameSize": [
-    47,
-    94
+    49,
+    89
    ],
    "pivot": [
-    24,
-    81
+    25,
+    82
    ],
    "columns": 12,
    "licence": "MIT, patch-gg/pixelfx"

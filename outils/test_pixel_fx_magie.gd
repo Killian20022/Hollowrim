@@ -55,7 +55,7 @@ func _lancer() -> void:
 		ok(PixelFxMagie.reaction(r, loin, 2.0) > 0.95 and PixelFx.stats().actifs > 0, "v4 réaction %s (ombre) : PixelFX joué" % r)
 		PixelFx.tout_arreter()
 	PixelFxLoin.impact("tenebres", proche, Vector3.UP, 1.0)
-	ok(PixelFx.stats().actifs == 2, "v4 impact ténèbres à 2 m : éruption + flammes d'ombre")
+	ok(PixelFx.stats().actifs == 4, "v4 impact ténèbres à 2 m : 3 flammes d'ombre + touffe de tentacules (sol)")
 	PixelFx.tout_arreter()
 	# v4 foudre de zone : 4 à 6 éclairs décalés
 	PixelFxMagie.zone("electricite", loin, 3.0, 2.4)

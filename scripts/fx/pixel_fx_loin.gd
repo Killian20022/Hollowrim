@@ -21,7 +21,7 @@ const REDUIT := Vector3(1.0, 5.0, 0.35)
 const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_tonnerre", "soin": "soin_zone"}   # v3 : anneau électrique régulier (thunderclap) à la place du zap-hit bancal
 const PROJECTILE := {"feu": "boule_feu", "glace": "lance_glace", "electricite": "foudre_boule"}
 ## statut du jeu -> planche (« corruption » : pas d'équivalent retenu).
-const STATUT := {"brulure": "statut_feu", "choc": "statut_choc", "gel": "statut_gel", "corruption": "ombre_malediction"}   # v4 : corruption (ombre) seulement si PixelFxV4.actif()   # v3 : gel = tourbillon de givre (ice/blizzard-vortex), plus le mannequin gelé de v2
+const STATUT := {"brulure": "statut_feu", "choc": "statut_choc", "gel": "statut_gel", "corruption": "ombre_voile"}   # v4 : corruption (ombre) seulement si PixelFxV4.actif()   # v3 : gel = tourbillon de givre (ice/blizzard-vortex), plus le mannequin gelé de v2
 ## réglages par planche : echelle de base (1 = taille native de PixelFx.CATALOGUE).
 const ECHELLE_IMPACT := {"feu_gros": 0.55, "eclat_glace": 1.0, "foudre_tonnerre": 1.0, "soin_zone": 0.6}
 
@@ -113,7 +113,7 @@ static func statut(cible: Node3D, nom: String, duree: float) -> void:
 		ex.prolonger(duree)
 		return
 	var p := PixelFx.jouer(planche, cible.global_position, {"suit": cible, "boucle": true, "duree": duree,
-		"reduit_proche": Vector3(1.5, 5.0, 0.6), "fondu_oeil": false})
+		"reduit_proche": Vector3(1.5, 5.0, 0.6), "fondu_oeil": false, "echelle": 1.2 if nom == "corruption" else 1.0})
 	if p != null:
 		_statuts[cle] = p
 

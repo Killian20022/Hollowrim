@@ -167,3 +167,18 @@ Coupure : `--sans-v4` (ne coupe QUE la v4 : sert à l'AVANT des films) ; sinon m
 Planches : `outils/pixelfx/config_v4.json` (+ `gen_foudre_v4.gd`). Toutes en mode monde avec « plafond » d'éclat (`plafond` dans le catalogue, lu par `PixelFxLoin.gain_sur`) :
 les planches monde ne sont pas plafonnées par le shader et le gain de nuit/crypte (x2,6) les surexposait en aplats clairs (cause de la « masse » du premier essai).
 Test : `outils/test_pixel_fx_magie.gd` (exclusion ombre levée, squelette factice, flash rendu).
+
+## v4 passe 2 : ténèbres (2026-12-02)
+
+L'après ressemblait trop à l'avant (grands pics violets du jeu dominants, éléments du pack petits et sombres). Maintenant les éléments du pack sont le cœur visible ; les pics / carrés sombres du jeu sont réduits SEULEMENT quand `PixelFxV4.actif()` (`--sans-v4` rend le jeu d'avant, intact).
+
+| Cas | Effet |
+|---|---|
+| Palette | planches `ombre_*` ré-exportées avec la rampe « ombre claire » (`#1c0e38` -> `#f7f0ff`) + liseré clair 1 px (`outline`), `alpha_min` 0,5-0,65 (retire le dôme de lueur) ; flammes : rampe sombre d'origine + liseré |
+| Zone | `ombre_fissures` (procédural, posée à plat par `PixelFxPlat`, 44 images) + 4-5 tentacules / mains en anneau (0,62-0,85 du rayon, relevés de 0,16 x échelle pour que l'ellipse de base ne soit pas coupée par le sol) + 3 volutes `ombre_voile` qui montent ; pics du jeu 28 -> 1-3 (hauteur x0,4), éruption de carrés sombres coupée |
+| Impact | 3 flammes d'ombre (échelle 1,05 / 0,8 / 0,7), pied sous le point touché ; touffe de tentacules seulement au sol ; débris sombres du jeu (`ten_fin_impact_debris`) coupés |
+| Corruption | `ombre_voile` (procédural : voile tramé + 12 volutes qui montent, anneau aux pieds, boucle), échelle 1,2 ; fumée et éclats sombres du jeu coupés (reste `corruption_lueur`) |
+| Réactions | cristaux = fissures + tentacule + main (cristaux du jeu 6-20 -> 2-5, x0,5) ; flammes_obscures = 3 flammes en boucle ; arcs_violets = volutes (la comète `soul-drain` était horizontale, écartée) |
+| Explosion obscure | essayée au centre de la zone : son cœur noir fait « masse noire », retirée |
+
+Générateur : `outils/pixelfx/gen_ombre_v4b.gd` (ombre_voile, ombre_fissures) ; export : `bun outils/pixelfx/export_game.mjs <pixelfx_src> outils/pixelfx/config_v4.json assets/fx/pixelfx` (ombre_*).

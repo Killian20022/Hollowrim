@@ -49,39 +49,42 @@
    "#c8b0f4",
    "#ece4fc"
   ],
-  "alpha_min": 0.2
+  "alpha_min": 0.65,
+  "outline": "#cbb0ff"
  },
  {
   "name": "ombre_tentacules",
   "id": "shadow/shadow-tendrils",
   "palette": [
-   "#120a24",
-   "#2a1646",
-   "#4d2a7a",
-   "#6a3c9c",
-   "#8a5cc0",
-   "#a07ee0",
-   "#c8b0f4",
-   "#ece4fc"
+   "#1a0c34",
+   "#34196a",
+   "#5a2fa0",
+   "#7a4ec4",
+   "#9a74e4",
+   "#c0a2ff",
+   "#e0ccff",
+   "#f4ecff"
   ],
-  "alpha_min": 0.2,
-  "t_max": 2.9
+  "alpha_min": 0.6,
+  "t_max": 2.9,
+  "outline": "#d9c2ff"
  },
  {
   "name": "ombre_mains",
   "id": "shadow/grasping-hands",
   "palette": [
-   "#120a24",
-   "#2a1646",
-   "#4d2a7a",
-   "#6a3c9c",
-   "#8a5cc0",
-   "#a07ee0",
-   "#c8b0f4",
-   "#ece4fc"
+   "#1a0c34",
+   "#34196a",
+   "#5a2fa0",
+   "#7a4ec4",
+   "#9a74e4",
+   "#c0a2ff",
+   "#e0ccff",
+   "#f4ecff"
   ],
-  "alpha_min": 0.2,
-  "t_max": 2.8
+  "alpha_min": 0.6,
+  "t_max": 2.8,
+  "outline": "#d9c2ff"
  },
  {
   "name": "ombre_sceau",
@@ -103,14 +106,14 @@
   "name": "ombre_malediction",
   "id": "status/cursed",
   "palette": [
-   "#120a24",
-   "#2a1646",
-   "#4d2a7a",
-   "#6a3c9c",
-   "#8a5cc0",
-   "#a07ee0",
-   "#c8b0f4",
-   "#ece4fc"
+   "#1a0c34",
+   "#34196a",
+   "#5a2fa0",
+   "#7a4ec4",
+   "#9a74e4",
+   "#c0a2ff",
+   "#e0ccff",
+   "#f4ecff"
   ],
   "alpha_min": 0.2
  },
