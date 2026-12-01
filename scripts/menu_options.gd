@@ -96,6 +96,8 @@ func _ready() -> void:
 	_curseur(g, "Champ de vision", 60, 90, 1, Jeu.option("affichage", "champ_vision"), "%d°", func(v: float) -> void:
 		Jeu.regler("affichage", "champ_vision", v)
 		Jeu.appliquer_camera(joueur))
+	_case(g, "Vent et faune (neige soufflée, chauves-souris)", Jeu.option("affichage", "env_vivant"), func(v: bool) -> void:
+		Jeu.regler("affichage", "env_vivant", v))   # pris en compte au prochain chargement du monde
 	_case(g, "Réduire les mouvements", Jeu.option("affichage", "reduire_mouvements"), func(v: bool) -> void:
 		Jeu.regler("affichage", "reduire_mouvements", v))
 	# détail des sorts : couche fine de la magie (pixels plus petits que le monde) ; Rétro = tout en 640x360 comme avant

@@ -37,7 +37,7 @@ var _jour := 1.0
 var nuee: EnvNuee
 
 static func installer(monde_: Node) -> EnvMaison:
-	if EnvEssais.arg("env-maison") == "":
+	if _choix() == "":
 		return null
 	var e := EnvMaison.new()
 	e.name = "EnvMaison"
@@ -47,7 +47,7 @@ static func installer(monde_: Node) -> EnvMaison:
 
 func _ready() -> void:
 	qualite = QUALITES.get(EnvEssais.arg("env-qualite", "moyen"), QUALITES["moyen"])
-	var v := EnvEssais.arg("env-maison")
+	var v := _choix()
 	var liste := PackedStringArray(["vent", "chauves"]) if v == "1" else v.split(",", false)
 	if "vent" in liste:
 		_creer_vent()
@@ -57,6 +57,16 @@ func _ready() -> void:
 		nuee.monde = monde
 		nuee.n_chauves = int(qualite["chauves"])
 		add_child(nuee)
+
+## Actif PAR DÉFAUT (décision 2026-12-01) : option Affichage « Vent et faune » (Jeu.option affichage/env_vivant), coupé par
+## --sans-env-maison et en mode outil (tests, captures) ; --env-maison[=vent,chauves] l'impose toujours.
+static func _choix() -> String:
+	var v := EnvEssais.arg("env-maison")
+	if v != "":
+		return v
+	if "--sans-env-maison" in OS.get_cmdline_user_args() or Jeu.mode_outil():
+		return ""
+	return "1" if bool(Jeu.option("affichage", "env_vivant")) else ""
 
 # ------------------------------------------------------------------------------------------------ vent visible
 
