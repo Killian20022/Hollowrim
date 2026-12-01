@@ -90,8 +90,9 @@ static func statut(cible: Node3D, nom: String, duree: float) -> void:
 		return
 	var planche: String = STATUT[nom]
 	var cle := "%d_%s" % [cible.get_instance_id(), nom]
-	var ex: PixelFx = _statuts.get(cle, null)
-	var vivant := ex != null and is_instance_valid(ex) and ex.joue(planche, cible)
+	var ex_v: Variant = _statuts.get(cle, null)   # Variant : l'effet a pu être libéré (changement de scène), un type PixelFx refuserait l'assignation
+	var ex: PixelFx = ex_v if is_instance_valid(ex_v) else null
+	var vivant := ex != null and ex.joue(planche, cible)
 	if duree <= 0.0:
 		if vivant:
 			ex.arreter()
