@@ -128,4 +128,7 @@ static func gain_lieu() -> float:
 
 ## Pose l'éclat de la planche d'après le lieu (appelé au départ de chaque effet).
 static func gain_sur(p: PixelFx.Planche) -> void:
-	p.mat.set_shader_parameter("eclat", p.eclat0 * gain_lieu())
+	var e := p.eclat0 * gain_lieu()
+	if p.mat.shader == PixelFx.SH_MIX:
+		e = minf(e, 1.45)   # mélange alpha : au-delà, les blancs (eau, glace) saturent en aplat
+	p.mat.set_shader_parameter("eclat", e)
