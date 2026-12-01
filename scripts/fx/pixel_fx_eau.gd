@@ -9,7 +9,7 @@ extends Node3D
 ## `PixelFxEau.installer(monde, eau_village)` est appelé par monde.gd après la création de l'eau du village.
 
 const GROUPES := ["telekinesable", "cassables", "objets_vivants", "ennemis", "joueur_local", "corps_butin"]
-const N_CLAPOTIS := 6
+const N_CLAPOTIS := 0   # monde : plus de ronds ambiants sur la surface (l'utilisateur ne veut AUCUN effet sur l'eau elle-même) ; restent les gerbes ponctuelles
 const MIN_M := 7.0
 const MAX_M := 55.0
 

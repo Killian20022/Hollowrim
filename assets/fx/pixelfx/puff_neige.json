@@ -1,0 +1,920 @@
+{
+ "frames": [
+  {
+   "filename": "puff_neige 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 1",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 2",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 3",
+   "frame": {
+    "x": 252,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 4",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 5",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 6",
+   "frame": {
+    "x": 0,
+    "y": 67,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 7",
+   "frame": {
+    "x": 84,
+    "y": 67,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 8",
+   "frame": {
+    "x": 168,
+    "y": 67,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 9",
+   "frame": {
+    "x": 252,
+    "y": 67,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 10",
+   "frame": {
+    "x": 336,
+    "y": 67,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 11",
+   "frame": {
+    "x": 420,
+    "y": 67,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 12",
+   "frame": {
+    "x": 0,
+    "y": 134,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 13",
+   "frame": {
+    "x": 84,
+    "y": 134,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 14",
+   "frame": {
+    "x": 168,
+    "y": 134,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 15",
+   "frame": {
+    "x": 252,
+    "y": 134,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 16",
+   "frame": {
+    "x": 336,
+    "y": 134,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 17",
+   "frame": {
+    "x": 420,
+    "y": 134,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 18",
+   "frame": {
+    "x": 0,
+    "y": 201,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 19",
+   "frame": {
+    "x": 84,
+    "y": 201,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 20",
+   "frame": {
+    "x": 168,
+    "y": 201,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 21",
+   "frame": {
+    "x": 252,
+    "y": 201,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 22",
+   "frame": {
+    "x": 336,
+    "y": 201,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 23",
+   "frame": {
+    "x": 420,
+    "y": 201,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 24",
+   "frame": {
+    "x": 0,
+    "y": 268,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 25",
+   "frame": {
+    "x": 84,
+    "y": 268,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 26",
+   "frame": {
+    "x": 168,
+    "y": 268,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 27",
+   "frame": {
+    "x": 252,
+    "y": 268,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 28",
+   "frame": {
+    "x": 336,
+    "y": 268,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 29",
+   "frame": {
+    "x": 420,
+    "y": 268,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 30",
+   "frame": {
+    "x": 0,
+    "y": 335,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 31",
+   "frame": {
+    "x": 84,
+    "y": 335,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 32",
+   "frame": {
+    "x": 168,
+    "y": 335,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 33",
+   "frame": {
+    "x": 252,
+    "y": 335,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 34",
+   "frame": {
+    "x": 336,
+    "y": 335,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 35",
+   "frame": {
+    "x": 420,
+    "y": 335,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 36",
+   "frame": {
+    "x": 0,
+    "y": 402,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 37",
+   "frame": {
+    "x": 84,
+    "y": 402,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 38",
+   "frame": {
+    "x": 168,
+    "y": 402,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "puff_neige 39",
+   "frame": {
+    "x": 252,
+    "y": 402,
+    "w": 84,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 67
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "puff_neige.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 504,
+   "h": 469
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "puff_neige",
+    "from": 0,
+    "to": 39,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "spawn/poof",
+   "name": "Poof",
+   "fps": 30,
+   "loop": false,
+   "frames": 40,
+   "frameSize": [
+    84,
+    67
+   ],
+   "pivot": [
+    38,
+    64
+   ],
+   "columns": 6,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

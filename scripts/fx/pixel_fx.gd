@@ -21,6 +21,7 @@ extends MeshInstance3D
 const DOSSIER := "res://assets/fx/pixelfx/"
 const SH_MIX := preload("res://shaders/pixel_fx_mix.gdshader")
 const SH_ADD := preload("res://shaders/pixel_fx_add.gdshader")
+const SH_MONDE := preload("res://shaders/pixel_fx_monde.gdshader")   # mode « monde » : calque 1, ne réveille pas la couche fine (voir pixel_fx_monde.gd)
 
 const MAX_ACTIFS := 32
 const POOL_GARDE := 16
@@ -47,10 +48,14 @@ const CATALOGUE := {
 	"statut_gel": {"mode": "add", "m_px": 0.05, "eclat": 1.1},
 	"statut_choc": {"mode": "mix", "m_px": 0.05, "eclat": 1.2},
 	"foudre_boule": {"mode": "mix", "m_px": 0.012, "eclat": 1.2},
-	"eau_gerbe": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
+	"eau_gerbe": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.1},
 	"eau_ondes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_gouttes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_cascade": {"mode": "mix", "m_px": 0.03, "eclat": 1.1},
+	# monde (fx/pixelfx_monde) : bouffées de neige / poussière / pierre, voir pixel_fx_monde.gd
+	"puff_neige": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
+	"puff_poussiere": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
+	"puff_pierre": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -79,6 +84,7 @@ class Planche:
 	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
 	var m_px := 0.012
 	var mat: ShaderMaterial
+	var monde := false              # dessiné dans la vue du monde (calque 1), sans la couche fine de la magie
 	func duree() -> float:
 		return cadres.size() / cadence
 
@@ -124,7 +130,8 @@ static func charger(nom: String) -> Planche:
 	p.pivot = Vector2(float(pv[0]), float(pv[1]))
 	p.m_px = float(cfg.get("m_px", 0.012))
 	p.mat = ShaderMaterial.new()
-	p.mat.shader = SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX
+	p.monde = bool(cfg.get("monde", false))
+	p.mat.shader = SH_MONDE if p.monde else (SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX)
 	p.mat.set_shader_parameter("planche", tex)
 	p.mat.set_shader_parameter("eclat", float(cfg.get("eclat", 1.0)))
 	_planches[nom] = p
@@ -226,7 +233,7 @@ func _init() -> void:
 		_quad = QuadMesh.new()
 		_quad.size = Vector2.ONE
 	mesh = _quad
-	layers = CoucheMagie.CALQUE
+	layers = CoucheMagie.CALQUE   # (monde : calque 1, posé à chaque _demarrer)
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	extra_cull_margin = 6.0   # le carré est placé dans le shader : la boîte du maillage ne dit rien de l'écran
@@ -237,6 +244,7 @@ func _init() -> void:
 func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_p = p
 	material_override = p.mat
+	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_t = 0.0
 	_i = -1
 	_retard = float(opts.get("retard", 0.0))
@@ -304,6 +312,8 @@ func _poser_case(i: int) -> void:
 	set_instance_shader_parameter("cadre", _p.cadres[i])
 
 func _reveiller_couche() -> void:
+	if _p != null and _p.monde:
+		return
 	var g := GestionMagie.obtenir()
 	if g != null and g.couche != null:
 		g.couche.demander()

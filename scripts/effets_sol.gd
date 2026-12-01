@@ -346,6 +346,8 @@ static func pas(j: Node3D, vitesse: Vector2, gauche: bool, court: bool) -> void:
 	e._suivre_joueur(j)
 	var dir3 := Vector3(-vitesse.x, 0.0, -vitesse.y).normalized() * 0.35 if vitesse.length() > 0.05 else Vector3.ZERO
 	GerbePixels.emettre(e, p + Vector3(0, 0.04, 0), Vector3.UP + dir3, "neige", 2.2 if court else 1.1)
+	if court:
+		PixelFxMonde.neige(p, 0.7)   # --pixelfx : bouffée de neige à la course seulement (pas à la marche)
 
 ## Une empreinte de botte (appelée par le joueur tous les ~0,7 m de marche, indépendamment du rythme des sons).
 static func empreinte_pas(j: Node3D, vitesse: Vector2, gauche: bool, court: bool) -> void:
@@ -379,6 +381,7 @@ static func saut(j: Node3D) -> void:
 	e._empreinte(p, dir, true, true)
 	e._empreinte(p, dir, false, true)
 	GerbePixels.emettre(e, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 2.4)
+	PixelFxMonde.neige(p, 1.0)
 	if _est_local(j):
 		ReseauSol.annoncer("saut", {"p": p, "dir": dir})
 
@@ -396,6 +399,7 @@ static func atterrissage(j: Node3D, vitesse: float) -> void:
 	var force := clampf((vitesse - 3.0) / 8.0, 0.0, 1.0)
 	e._cuvette(p, lerpf(0.28, 0.6, force))
 	GerbePixels.emettre(e, p + Vector3(0, 0.05, 0), Vector3.UP, "neige", lerpf(2.0, 3.6, force))
+	PixelFxMonde.neige(p, lerpf(1.0, 1.9, force))
 	if _est_local(j):
 		ReseauSol.annoncer("atterrissage", {"p": p, "v": vitesse})
 
@@ -409,6 +413,8 @@ func pas_distant(p: Vector3, dir: Vector2, gauche: bool, court: bool) -> void:
 		return
 	_empreinte(p, dir, gauche, court)
 	GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 1.4 if court else 0.8)
+	if court:
+		PixelFxMonde.neige(p, 0.7)
 
 func saut_distant(p: Vector3, dir: Vector2) -> void:
 	if not actif or not est_neige(p.x, p.z):
@@ -416,6 +422,7 @@ func saut_distant(p: Vector3, dir: Vector2) -> void:
 	_empreinte(p, dir, true, true)
 	_empreinte(p, dir, false, true)
 	GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 2.4)
+	PixelFxMonde.neige(p, 1.0)
 
 func atterrissage_distant(p: Vector3, vitesse: float) -> void:
 	if not actif or not est_neige(p.x, p.z):
@@ -423,6 +430,7 @@ func atterrissage_distant(p: Vector3, vitesse: float) -> void:
 	var force := clampf((vitesse - 3.0) / 8.0, 0.0, 1.0)
 	_cuvette(p, lerpf(0.28, 0.6, force))
 	GerbePixels.emettre(self, p + Vector3(0, 0.05, 0), Vector3.UP, "neige", lerpf(2.0, 3.6, force))
+	PixelFxMonde.neige(p, lerpf(1.0, 1.9, force))
 
 ## Marque une empreinte de botte (rectangle arrondi, 5×11 échantillons de 3 cm) au pied gauche ou droit.
 func _empreinte(pos: Vector3, dir: Vector2, gauche: bool, court: bool) -> void:
