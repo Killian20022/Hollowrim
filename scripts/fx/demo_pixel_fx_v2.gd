@@ -9,6 +9,7 @@ extends "res://scripts/magie/galerie_magie.gd"
 const PLANS_V2 := [
 	["v2_feu", 3.4, 1.0], ["v2_glace", 3.4, 1.0], ["v2_electricite", 3.4, 1.0], ["v2_neige", 3.0, 2.0], ["v2_eau", 3.6, 2.0],
 	["v3_zones", 4.4, 1.0], ["v3_reactions", 3.4, 1.0], ["v3_planche", 3.0, 1.0],
+	["v3_soin", 3.6, 1.0], ["v3_gel", 3.6, 1.0], ["v3_enchant", 3.6, 1.0],
 ]
 const FORME := {"feu": "boule", "glace": "lance", "electricite": "eclat"}
 const STATUT := {"feu": "brulure", "glace": "gel", "electricite": "choc"}
@@ -166,7 +167,53 @@ func _plan_reactions() -> void:
 		get_tree().create_timer(float(k[0])).timeout.connect(func() -> void:
 			EffetsMagie.reaction(String(k[1]), k[2], 2.0))
 
+## Soin : zones et impacts de soin autour des ennemis (lisibilité jour / nuit / crypte).
+func _plan_soin() -> void:
+	_texte.text = _mode_txt() + "soin : zone et impact"
+	var pos: Array = []
+	for c in cibles:
+		pos.append(Vector3(c.global_position.x, 0.0, c.global_position.z))
+	for k in [[0.2, pos[1], 2.4], [1.2, pos[0], 1.8], [1.6, pos[2], 1.8]]:
+		get_tree().create_timer(float(k[0])).timeout.connect(func() -> void:
+			EffetsMagie.zone("soin", k[1], float(k[2]), 2.0)
+			EffetsMagie.impact("soin", k[1] + Vector3(0, 1.0, 0), Vector3.UP, 1.0))
+
+## Statut « gel » sur les trois ennemis (tourbillon de givre).
+func _plan_gel() -> void:
+	_texte.text = _mode_txt() + "statut gel : tourbillon de givre"
+	for c in cibles:
+		EffetsMagie.statut_cible(c, "gel", 3.2)
+
+var _armes: Array = []
+
+## Enchantement d'arme sur un autre porteur : une lame posée dans la main de chaque ennemi, feu / glace / électricité.
+func _plan_enchant() -> void:
+	_texte.text = _mode_txt() + "enchantement d'arme (feu, glace, électricité) vu d'un autre porteur"
+	var ecoles := ["feu", "glace", "electricite"]
+	for i in cibles.size():
+		var arme := Node3D.new()
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.07, 0.95, 0.02)
+		mi.mesh = bm
+		mi.position = Vector3(0, 0.35, 0)
+		arme.add_child(mi)
+		cibles[i].add_child(arme)
+		arme.position = Vector3(0.45, 1.15, 0.25)
+		arme.rotation_degrees = Vector3(0, 0, -20)
+		_armes.append(arme)
+		EffetsMagie.enchant_arme(arme, ecoles[i], true)
+
 func _debut(nom: String) -> void:
+	if nom == "v3_soin":
+		_plan_soin()
+		return
+	if nom == "v3_gel":
+		_plan_gel()
+		return
+	if nom == "v3_enchant":
+		_plan_enchant()
+		return
 	if nom == "v3_zones":
 		_plan_zones()
 		return
@@ -202,6 +249,22 @@ func _debut(nom: String) -> void:
 	super._debut(nom)
 
 func _fin(nom: String) -> void:
+	var sol := EffetsSol.obtenir()   # les blocs de glace de l'impact précédent ne doivent pas masquer le plan suivant
+	if sol != null:
+		sol.reinitialiser()
+	if nom == "v3_soin" or nom == "v3_gel" or nom == "v3_enchant":
+		for a in _armes:
+			if is_instance_valid(a):
+				EffetsMagie.enchant_arme(a, "feu", false)
+				EffetsMagie.enchant_arme(a, "glace", false)
+				EffetsMagie.enchant_arme(a, "electricite", false)
+				a.queue_free()
+		_armes.clear()
+		for c in cibles:
+			EffetsMagie.statut_cible(c, "gel", 0.0)
+		PixelFx.tout_arreter()
+		EffetsMagie.tout_arreter()
+		return
 	if nom == "v3_planche" or nom == "v3_zones" or nom == "v3_reactions":
 		PixelFx.tout_arreter()
 		EffetsMagie.tout_arreter()

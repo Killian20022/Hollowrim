@@ -71,3 +71,10 @@ Même règle de distance que v2 (jeu seul < 6 m, PixelFX seul > 8 m, fondu entre
 Eau : l'éclaboussure d'un objet qui tombe est un geyser (`eau_geyser`) ~2,5 fois plus haut, avec deux ondes à plat plus larges.
 **Option** : Options > Affichage > « Effets lointains PixelFX » (défaut : activé) ; `--sans-pixelfx` coupe ; `--sans-pixelfx-neige` garde la neige du jeu.
 Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_magie.gd -- --pixelfx`.
+
+**Passe 3 : PixelFX à toutes les distances** (feu, glace, électricité, soin ; ombre / force / protection toujours exclus) : plus de « jeu seul sous 6 m ».
+`PixelFxLoin.poids()` ne pilote plus que la réduction de l'effet du jeu (JEU_PROCHE 6 / JEU_LOIN 8). Projectiles, impacts, zones, réactions, décharge, chaîne, statuts et enchantement jouent partout.
+Lisibilité en 1re personne : option `reduit_proche` (échelle réduite à l'approche de l'œil, `PixelFxLoin.REDUIT`), `fondu_oeil` (fondu 0,6-1,6 m), `PixelFxLoin.boost()` (jusqu'à x1,7 à 14 m et plus).
+Aura de main (`PixelFxLoin.aura`, appelée par `effets_magie.aura_main`) : feu / glace / électricité uniquement (un seul sprite, éteint à intensité nulle).
+Soin : plus d'aplat (le shader magie_sol quantifie l'alpha à 0,33 minimum, donc remplissage 0 ; lumière de zone / 2) ; cercle runique doré + trèfles. Nouvelles planches : `vapeur_nuage`, `feu_tornade`.
+Démo : plans `v3_soin`, `v3_gel`, `v3_enchant` dans `demo_pixel_fx_v2.gd`.

@@ -14,6 +14,8 @@ const CATALOGUE := {
 	"glace_nova": {"mode": "mix", "m_px": 0.018, "eclat": 1.2},
 	"glace_pics": {"mode": "mix", "m_px": 0.018, "eclat": 1.2},
 	"glace_eclats": {"mode": "mix", "m_px": 0.016, "eclat": 1.2},
+	"vapeur_nuage": {"mode": "mix", "m_px": 0.04, "eclat": 1.2},   # passe 3 : nuage de vapeur (smoke-bomb sans la bombe)
+	"feu_tornade": {"mode": "mix", "m_px": 0.03, "eclat": 1.25},   # passe 3 : colonne de flammes tournante (décharge incendiaire)
 }
 
 ## Luminosité de base (multiplie « eclat ») : les lieux sombres (crypte, nuit) montent pour garder la même lisibilité qu'en plein jour.
@@ -26,23 +28,21 @@ static func zone(ecole: String, centre: Vector3, rayon: float, duree: float) -> 
 	if not PixelFxLoin.actif():
 		return 0.0
 	var k := PixelFxLoin.poids(centre)
-	if k <= 0.005:
-		return 0.0
-	var loin := Vector2(PixelFxLoin.PROCHE, PixelFxLoin.LOIN)
 	var d := clampf(duree, 0.6, 3.0)
+	var b := PixelFxLoin.boost(centre)
 	match ecole:
 		"feu":
-			PixelFx.jouer("feu_anneau", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 194, 0.02), "loin": loin, "vitesse": 2.8 / d})
+			PixelFx.jouer("feu_anneau", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 194, 0.02) * b, "vitesse": 2.8 / d})
 		"glace":
-			PixelFx.jouer("glace_nova", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 259, 0.018), "loin": loin, "vitesse": 2.6 / d})
-			PixelFx.jouer("glace_pics", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 261, 0.018) * 0.9, "loin": loin, "retard": 0.1})
+			PixelFx.jouer("glace_nova", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 259, 0.018) * b, "vitesse": 2.6 / d})
+			PixelFx.jouer("glace_pics", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 261, 0.018) * 0.9 * b, "retard": 0.1})
 		"electricite":
 			for i in clampi(int(rayon * 0.8), 1, 4):
 				var a := randf() * TAU
 				var r := sqrt(randf()) * rayon * 0.8
-				PixelFx.jouer("foudre_frappe", centre + Vector3(cos(a) * r, 0.05, sin(a) * r), {"echelle": 0.9, "loin": loin, "retard": 0.12 + i * 0.35})
+				PixelFx.jouer("foudre_frappe", centre + Vector3(cos(a) * r, 0.05, sin(a) * r), {"echelle": 0.9 * b, "retard": 0.12 + i * 0.35})
 		"soin":
-			PixelFx.jouer("soin_zone", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 218, 0.014), "loin": loin})
+			PixelFx.jouer("soin_zone", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 218, 0.014) * b, })
 	return k
 
 ## Réaction entre deux écoles (EffetsMagie.reaction) : seules celles SANS ténèbres sont reprises (vapeur, décharge, décharge incendiaire).
@@ -50,30 +50,32 @@ static func reaction(nom: String, point: Vector3, rayon: float) -> float:
 	if not PixelFxLoin.actif():
 		return 0.0
 	var k := PixelFxLoin.poids(point)
-	if k <= 0.005:
-		return 0.0
-	var loin := Vector2(PixelFxLoin.PROCHE, PixelFxLoin.LOIN)
-	var e := clampf(rayon * 0.5, 0.6, 1.8)
+	var red := PixelFxLoin.REDUIT
+	var b := PixelFxLoin.boost(point)
+	var e := clampf(rayon * 0.5, 0.6, 1.8) * b
 	match nom:
 		"vapeur":
-			PixelFx.jouer("poussiere_sol", point, {"echelle": e * 0.8, "loin": loin, "teinte": Color(0.8, 0.9, 1.0, 0.8)})
+			var g := clampf(rayon * 0.9, 1.3, 2.6) * b
+			PixelFx.jouer("vapeur_nuage", point + Vector3(0, 0.05, 0), {"echelle": g, "reduit_proche": red})
+			PixelFx.jouer("vapeur_nuage", point + Vector3(0.5, 0.05, -0.3), {"echelle": g * 0.75, "reduit_proche": red, "retard": 0.25})
 		"decharge":
-			PixelFx.jouer("foudre_frappe", point + Vector3(0, 0.05, 0), {"echelle": 1.1, "loin": loin})
-			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e * 1.5, "loin": loin, "retard": 0.1})
+			PixelFx.jouer("foudre_frappe", point + Vector3(0, 0.05, 0), {"echelle": 1.1 * b, "reduit_proche": red})
+			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e * 1.5, "reduit_proche": red, "retard": 0.1})
 		"decharge_incendiaire":
-			PixelFx.jouer("foudre_frappe", point + Vector3(0, 0.05, 0), {"echelle": 1.1, "loin": loin})
-			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e * 1.3, "loin": loin, "retard": 0.1})
-			PixelFx.jouer("feu_anneau", point + Vector3(0, 0.05, 0), {"echelle": maxf(_echelle(rayon, 194, 0.02), 1.4), "loin": loin, "retard": 0.2})
-			PixelFx.jouer("feu_pilier", point + Vector3(0, 0.05, 0), {"echelle": e * 1.2, "loin": loin, "retard": 0.25})
+			PixelFx.jouer("foudre_frappe", point + Vector3(0, 0.05, 0), {"echelle": 1.1 * b, "reduit_proche": red})
+			PixelFx.jouer("foudre_tonnerre", point + Vector3(0, 0.05, 0), {"echelle": e * 1.3, "reduit_proche": red, "retard": 0.1})
+			PixelFx.jouer("feu_anneau", point + Vector3(0, 0.05, 0), {"echelle": maxf(_echelle(rayon, 194, 0.02), 1.4) * b, "reduit_proche": red, "retard": 0.2})
+			PixelFx.jouer("feu_tornade", point + Vector3(0, 0.05, 0), {"echelle": clampf(rayon * 0.9, 1.3, 2.4) * b, "reduit_proche": red, "retard": 0.2})
+			PixelFx.jouer("feu_pilier", point + Vector3(0, 0.05, 0), {"echelle": e * 1.2, "reduit_proche": red, "retard": 0.3})
 		_:
 			return 0.0   # cristaux_corrompus, flammes_obscures, arcs_violets : ténèbres, gardés tels quels
 	return k
 
 ## Éclair du ciel (décharge d'un sort à charge) : un trait du ciel au point touché.
 static func decharge(ecole: String, fin: Vector3, k: float) -> void:
-	if ecole != "electricite" or not PixelFxLoin.actif() or PixelFxLoin.poids(fin) <= 0.005:
+	if ecole != "electricite" or not PixelFxLoin.actif():
 		return
-	PixelFx.jouer("foudre_frappe", fin + Vector3(0, 0.03, 0), {"echelle": clampf(0.7 + 0.4 * k, 0.7, 1.4), "loin": Vector2(PixelFxLoin.PROCHE, PixelFxLoin.LOIN)})
+	PixelFx.jouer("foudre_frappe", fin + Vector3(0, 0.03, 0), {"echelle": clampf(0.7 + 0.4 * k, 0.7, 1.4) * PixelFxLoin.boost(fin), "reduit_proche": PixelFxLoin.REDUIT})
 
 ## Chaîne d'éclairs : une petite onde électrique sur chaque cible touchée (le tracé reste celui du jeu).
 static func chaine(ecole: String, points: Array[Vector3]) -> void:
@@ -81,8 +83,8 @@ static func chaine(ecole: String, points: Array[Vector3]) -> void:
 		return
 	var i := 0
 	for p in points:
-		if i > 0 and PixelFxLoin.poids(p) > 0.005:
-			PixelFx.jouer("foudre_tonnerre", p + Vector3(0, 0.05, 0), {"echelle": 0.6, "loin": Vector2(PixelFxLoin.PROCHE, PixelFxLoin.LOIN), "retard": i * 0.06})
+		if i > 0:
+			PixelFx.jouer("foudre_tonnerre", p + Vector3(0, 0.05, 0), {"echelle": 0.6, "reduit_proche": PixelFxLoin.REDUIT, "retard": i * 0.06})
 		i += 1
 
 ## Échelle pour qu'une planche de `px` pixels de large (m_px mètres par pixel) couvre un diamètre de 2 x rayon.

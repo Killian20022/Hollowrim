@@ -155,5 +155,38 @@
    "#e6f6f8"
   ],
   "alpha_min": 0.2
+ },
+ {
+  "name": "vapeur_nuage",
+  "id": "explosions/smoke-bomb",
+  "palette": [
+   "#2a3550",
+   "#4a5a78",
+   "#6f82a0",
+   "#98aac4",
+   "#bccbdc",
+   "#d8e2ee",
+   "#eef3f8"
+  ],
+  "alpha_min": 0.2,
+  "t_min": 0.95,
+  "t_max": 3.4
+ },
+ {
+  "name": "feu_tornade",
+  "id": "fire/fire-tornado",
+  "palette": [
+   "#5a1a1c",
+   "#8a2a1c",
+   "#b3341f",
+   "#ec6a1f",
+   "#f58f2c",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8",
+   "#fff6cc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.5
  }
 ]

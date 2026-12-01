@@ -3169,7 +3169,7 @@ func zone(ecole: String, position: Vector3, rayon: float, duree: float) -> void:
 				var h := rng.randf_range(0.8, 2.2) * kz
 				pic("tenebres", position + off, axe, h * rng.randf_range(0.1, 0.16), h, rng.randf() * 0.25, 0.12, horloge + d - 0.3)
 		"soin":
-			disque(position, Vector3.UP, r, r, d, {"couleur": "#b8d060", "coeur": "#fff4c0", "anneau": 0.92, "epaisseur": 0.05, "remplissage": 0.15, "runes": 0.9, "texels": 64.0, "tourne": 0.05}, false, false, 0.3)
+			disque(position, Vector3.UP, r, r, d, {"couleur": "#b8d060", "coeur": "#d8e890", "anneau": 0.92, "epaisseur": 0.05, "remplissage": 0.0, "runes": 0.9, "texels": 64.0, "tourne": 0.05, "opacite": 0.8, "eclat": 0.9}, false, false, 0.3)
 			var p := emettre("soin_sol", null, base, true, kz, -1.0, _pm("soin_sol", PresetsMagie.R["soin_sol"], {"r": rq}))
 			if p != null:
 				z.emit.append(p)
@@ -3178,7 +3178,7 @@ func zone(ecole: String, position: Vector3, rayon: float, duree: float) -> void:
 			var p := emettre("prot_sol", null, base, true, kz, -1.0, _pm("prot_sol", PresetsMagie.R["prot_sol"], {"r": rq}))
 			if p != null:
 				z.emit.append(p)
-	lumiere("zone%d" % rng.randi(), position + Vector3.UP * 0.8, LUMIERE[ecole], 7.0 * kz, r * 2.5 + 3.0, 8.0, 0.5)
+	lumiere("zone%d" % rng.randi(), position + Vector3.UP * 0.8, LUMIERE[ecole], 7.0 * kz * (0.5 if ecole == "soin" else 1.0), r * 2.5 + 3.0, 8.0, 0.5)   # soin : lumière douce (elle lavait la neige en aplat jaune)
 	_zones.append(z)
 
 func _gen_anneau_arcs(centre: Vector3, r: float) -> Array:
@@ -3209,7 +3209,7 @@ func _maj_zones() -> void:
 			i -= 1
 			continue
 		var scint := 0.85 + 0.3 * sin(horloge * 17.0) * sin(horloge * 5.3)
-		lumiere("zone_p%d" % i, pos + Vector3.UP * 0.9, c, 2.2 * scint, r * 2.0 + 2.0, 3.0)
+		lumiere("zone_p%d" % i, pos + Vector3.UP * 0.9, c, 2.2 * scint * (0.5 if z.ecole == "soin" else 1.0), r * 2.0 + 2.0, 3.0)
 		if z.ecole == "electricite" and horloge >= float(z.prochain):
 			# tempête statique : éclairs du ciel sur un point du disque
 			z.prochain = horloge + rng.randf_range(0.08, 0.22)

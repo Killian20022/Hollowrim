@@ -91,6 +91,7 @@ static func aura_main(main: Node3D, ecole: String, intensite: float) -> void:
 	if muet:
 		return
 	_g().aura_main(main, ecole, intensite)
+	PixelFxLoin.aura(main, ecole, intensite)   # PixelFX v3 passe 3 : petit sprite dans la main pendant la préparation (feu, glace, électricité)
 
 ## Couleur franche de chaque école pour le signal « charge pleine » (lumière brève de la main).
 const COULEUR_PLEINE := {"feu": Color(1.0, 0.55, 0.15), "glace": Color(0.5, 0.78, 1.0), "electricite": Color(0.6, 0.6, 1.0),

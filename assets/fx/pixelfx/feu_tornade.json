@@ -1,0 +1,1360 @@
+{
+ "frames": [
+  {
+   "filename": "feu_tornade 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 1",
+   "frame": {
+    "x": 85,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 2",
+   "frame": {
+    "x": 170,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 3",
+   "frame": {
+    "x": 255,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 4",
+   "frame": {
+    "x": 340,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 5",
+   "frame": {
+    "x": 425,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 6",
+   "frame": {
+    "x": 510,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 7",
+   "frame": {
+    "x": 595,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 8",
+   "frame": {
+    "x": 680,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 9",
+   "frame": {
+    "x": 765,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 10",
+   "frame": {
+    "x": 0,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 11",
+   "frame": {
+    "x": 85,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 12",
+   "frame": {
+    "x": 170,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 13",
+   "frame": {
+    "x": 255,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 14",
+   "frame": {
+    "x": 340,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 15",
+   "frame": {
+    "x": 425,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 16",
+   "frame": {
+    "x": 510,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 17",
+   "frame": {
+    "x": 595,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 18",
+   "frame": {
+    "x": 680,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 19",
+   "frame": {
+    "x": 765,
+    "y": 136,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 20",
+   "frame": {
+    "x": 0,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 21",
+   "frame": {
+    "x": 85,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 22",
+   "frame": {
+    "x": 170,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 23",
+   "frame": {
+    "x": 255,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 24",
+   "frame": {
+    "x": 340,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 25",
+   "frame": {
+    "x": 425,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 26",
+   "frame": {
+    "x": 510,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 27",
+   "frame": {
+    "x": 595,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 28",
+   "frame": {
+    "x": 680,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 29",
+   "frame": {
+    "x": 765,
+    "y": 272,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 30",
+   "frame": {
+    "x": 0,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 31",
+   "frame": {
+    "x": 85,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 32",
+   "frame": {
+    "x": 170,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 33",
+   "frame": {
+    "x": 255,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 34",
+   "frame": {
+    "x": 340,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 35",
+   "frame": {
+    "x": 425,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 36",
+   "frame": {
+    "x": 510,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 37",
+   "frame": {
+    "x": 595,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 38",
+   "frame": {
+    "x": 680,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 39",
+   "frame": {
+    "x": 765,
+    "y": 408,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 40",
+   "frame": {
+    "x": 0,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 41",
+   "frame": {
+    "x": 85,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 42",
+   "frame": {
+    "x": 170,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 43",
+   "frame": {
+    "x": 255,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 44",
+   "frame": {
+    "x": 340,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 45",
+   "frame": {
+    "x": 425,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 46",
+   "frame": {
+    "x": 510,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 47",
+   "frame": {
+    "x": 595,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 48",
+   "frame": {
+    "x": 680,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 49",
+   "frame": {
+    "x": 765,
+    "y": 544,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 50",
+   "frame": {
+    "x": 0,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 51",
+   "frame": {
+    "x": 85,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 52",
+   "frame": {
+    "x": 170,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 53",
+   "frame": {
+    "x": 255,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 54",
+   "frame": {
+    "x": 340,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 55",
+   "frame": {
+    "x": 425,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 56",
+   "frame": {
+    "x": 510,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 57",
+   "frame": {
+    "x": 595,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 58",
+   "frame": {
+    "x": 680,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  },
+  {
+   "filename": "feu_tornade 59",
+   "frame": {
+    "x": 765,
+    "y": 680,
+    "w": 85,
+    "h": 136
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 136
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 136
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "feu_tornade.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 850,
+   "h": 816
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "feu_tornade",
+    "from": 0,
+    "to": 59,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/fire-tornado",
+   "name": "Fire tornado",
+   "fps": 30,
+   "loop": false,
+   "frames": 60,
+   "frameSize": [
+    85,
+    136
+   ],
+   "pivot": [
+    42,
+    128
+   ],
+   "columns": 10,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

@@ -39,7 +39,8 @@ func _lancer() -> void:
 		var k := PixelFxMagie.zone(e, loin, 2.0, 2.0)
 		ok(k > 0.95 and PixelFx.stats().actifs > 0, "zone %s à 15 m : PixelFX joué (poids %.2f)" % [e, k])
 		PixelFx.tout_arreter()
-		ok(PixelFxMagie.zone(e, proche, 2.0, 2.0) < 0.05 and PixelFx.stats().actifs == 0, "zone %s à 2 m : le jeu seul" % e)
+		ok(PixelFxMagie.zone(e, proche, 2.0, 2.0) < 0.05 and PixelFx.stats().actifs > 0, "zone %s à 2 m : PixelFX joué aussi (passe 3), effet du jeu entier" % e)
+		PixelFx.tout_arreter()
 	# exclusions
 	for e in ["tenebres", "protection", "esprit"]:
 		var k2 := PixelFxMagie.zone(e, loin, 2.0, 2.0)
@@ -51,6 +52,23 @@ func _lancer() -> void:
 	for r in ["vapeur", "decharge", "decharge_incendiaire"]:
 		ok(PixelFxMagie.reaction(r, loin, 2.0) > 0.95 and PixelFx.stats().actifs > 0, "réaction %s : PixelFX joué" % r)
 		PixelFx.tout_arreter()
+	# passe 3 : PixelFX de près aussi (impact, réaction, main), jamais ombre / force / protection
+	for e in ["feu", "glace", "electricite", "soin"]:
+		PixelFxLoin.impact(e, proche, Vector3.UP, 1.0)
+		ok(PixelFx.stats().actifs > 0, "impact %s à 2 m : PixelFX joué" % e)
+		PixelFx.tout_arreter()
+	for e in ["tenebres", "protection", "force"]:
+		PixelFxLoin.impact(e, proche, Vector3.UP, 1.0)
+		ok(PixelFx.stats().actifs == 0, "EXCLUSION impact %s à 2 m" % e)
+	var main := Node3D.new()
+	racine.add_child(main)
+	PixelFxLoin.aura(main, "feu", 0.8)
+	ok(PixelFx.stats().actifs == 1, "aura de main feu : 1 sprite")
+	PixelFxLoin.aura(main, "feu", 0.0)
+	ok(PixelFx.stats().actifs == 0, "aura de main éteinte : sprite rendu")
+	for e in ["tenebres", "protection", "soin"]:
+		PixelFxLoin.aura(main, e, 1.0)
+		ok(PixelFx.stats().actifs == 0, "aura de main %s : aucun PixelFX" % e)
 	PixelFxMagie.decharge("tenebres", loin, 1.0)
 	ok(PixelFx.stats().actifs == 0, "EXCLUSION décharge ténèbres")
 	PixelFxMagie.decharge("electricite", loin, 1.0)

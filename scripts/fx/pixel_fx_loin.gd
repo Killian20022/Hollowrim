@@ -8,8 +8,14 @@ class_name PixelFxLoin
 ## Branché en TROIS points de EffetsMagie (impact, projectile_visuel, statut_cible) : tous les sorts, du joueur, des ennemis et du réseau.
 ## Activation : `--pixelfx` (ou le réglage Options > Affichage > « Effets lointains PixelFX »), `--sans-pixelfx` coupe. Défaut : coupé.
 
-const PROCHE := 6.0
-const LOIN := 8.0
+## v3 passe 3 : PixelFX joue À TOUTE DISTANCE (le joueur voit ses propres sorts en pixel). PROCHE / LOIN ne servent plus qu'au fondu des sprites
+## (quasi nul : 1 cm) ; JEU_PROCHE / JEU_LOIN règlent seulement de combien l'effet du jeu rétrécit au loin (poids()).
+const PROCHE := 0.0
+const LOIN := 0.01
+const JEU_PROCHE := 6.0
+const JEU_LOIN := 8.0
+## De près (1re personne) les sprites sont réduits pour ne rien masquer : (distance de taille mini, distance de taille pleine, facteur mini).
+const REDUIT := Vector3(1.0, 5.0, 0.35)
 
 ## école -> planche d'impact / de projectile (les autres écoles gardent l'effet du jeu).
 const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_tonnerre", "soin": "soin_zone"}   # v3 : anneau électrique régulier (thunderclap) à la place du zap-hit bancal
@@ -44,26 +50,28 @@ static func regler(v: bool) -> void:
 	if not v:
 		PixelFx.tout_arreter()
 
+## Grossissement des sprites posés de loin (lisibles à 10-15 m) : 1 jusqu'à 6 m, jusqu'à 1,7 à 14 m et plus.
+static func boost(p: Vector3) -> float:
+	return lerpf(1.0, 1.7, smoothstep(6.0, 14.0, distance(p)))
+
 ## Distance de la caméra active (m) ; 0 si aucune.
 static func distance(p: Vector3) -> float:
 	var arbre := Engine.get_main_loop() as SceneTree
 	var cam := arbre.root.get_viewport().get_camera_3d() if arbre != null else null
 	return p.distance_to(cam.global_position) if cam != null else 0.0
 
-## Poids de PixelFX à cet endroit : 0 près (effet du jeu seul), 1 loin (PixelFX seul).
+## Poids du retrait de l'effet DU JEU à cet endroit : 0 près (le jeu garde tout), 1 loin (PixelFX remplace). PixelFX, lui, joue partout.
 static func poids(p: Vector3) -> float:
-	return smoothstep(PROCHE, LOIN, distance(p))
+	return smoothstep(JEU_PROCHE, JEU_LOIN, distance(p))
 
 ## Impact d'un sort. Renvoie le poids de PixelFX : l'appelant réduit d'autant l'effet du jeu (EffetsMagie.impact).
 static func impact(ecole: String, point: Vector3, normale: Vector3, force: float) -> float:
 	if not IMPACT.has(ecole) or not actif():
 		return 0.0
 	var k := poids(point)
-	if k <= 0.005:
-		return 0.0
 	var nom: String = IMPACT[ecole]
-	var e := clampf(force, 0.5, 1.8) * float(ECHELLE_IMPACT.get(nom, 1.0))
-	PixelFx.jouer(nom, point + normale * 0.15, {"echelle": e, "loin": Vector2(PROCHE, LOIN)})
+	var e := clampf(force, 0.5, 1.8) * float(ECHELLE_IMPACT.get(nom, 1.0)) * boost(point)
+	PixelFx.jouer(nom, point + normale * 0.15, {"echelle": e, "reduit_proche": REDUIT})
 	return k
 
 ## Projectile vu de loin : un sprite PixelFX suit le visuel du jeu (qui garde la main et la proximité).
@@ -72,7 +80,7 @@ static func projectile(visuel: Node3D, ecole: String, taille: float) -> void:
 		return
 	var nom: String = PROJECTILE[ecole]
 	var o := {"suit": visuel, "boucle": true, "echelle": clampf(taille, 0.7, 1.6) * (1.6 if nom == "foudre_boule" else 1.0),
-		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false, "orienter_vitesse": nom != "foudre_boule"}
+		"reduit_proche": REDUIT, "orienter_vitesse": nom != "foudre_boule"}   # fondu de l'œil : rien dans la main ni devant la visée
 	PixelFx.jouer(nom, Vector3.ZERO, o)
 
 ## Statut sur une cible (rappelé par EffetsMagie.statut_cible) : flammes, gel, arcs autour du corps, visibles de loin.
@@ -95,7 +103,7 @@ static func statut(cible: Node3D, nom: String, duree: float) -> void:
 		ex.prolonger(duree)
 		return
 	var p := PixelFx.jouer(planche, cible.global_position, {"suit": cible, "boucle": true, "duree": duree,
-		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false})
+		"reduit_proche": Vector3(1.5, 5.0, 0.6), "fondu_oeil": false})
 	if p != null:
 		_statuts[cle] = p
 
@@ -151,7 +159,37 @@ static func enchant(arme: Node3D, ecole: String, actif: bool) -> void:
 	_enchants.erase(cle)
 	if not actif or not actif():
 		return
-	var p := PixelFx.jouer(ENCHANT[ecole], arme.global_position, {"suit": arme, "boucle": true, "echelle": 0.3,
-		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false})
+	var p := PixelFx.jouer(ENCHANT[ecole], arme.global_position, {"suit": arme, "boucle": true, "echelle": 0.8,
+		"reduit_proche": Vector3(0.8, 12.0, 0.45), "fondu_oeil": false})   # ~0,4 à 4 m, 0,8 à 12 m
 	if p != null:
 		_enchants[cle] = p
+
+
+# ---------------------------------------------------------------- v3 passe 3 : mains (préparation du sort)
+
+const AURA := {"feu": "boule_feu", "glace": "eclat_glace", "electricite": "foudre_boule"}   # soin, ombre, force, protection : rien
+const ECHELLE_AURA := {"feu": 0.28, "glace": 0.45, "electricite": 0.55}
+static var _auras := {}
+
+## Petit sprite pixel dans la main pendant la préparation du sort (EffetsMagie.aura_main ; intensité 0 = éteint). Suit la paume, taille
+## liée à la charge, assez petit pour ne pas cacher la visée.
+static func aura(main: Node3D, ecole: String, intensite: float) -> void:
+	if main == null or not is_instance_valid(main) or not AURA.has(ecole):
+		return
+	var cle := main.get_instance_id()
+	var ex: PixelFx = _auras.get(cle, null)
+	var vivant := ex != null and is_instance_valid(ex) and ex.joue(AURA[ecole], main)
+	if intensite <= 0.01 or not actif():
+		if vivant:
+			ex.arreter()
+		_auras.erase(cle)
+		return
+	var e := float(ECHELLE_AURA[ecole]) * clampf(0.5 + intensite * 0.6, 0.5, 1.2)
+	if vivant:
+		ex.scale = Vector3.ONE * e
+		return
+	if ex != null and is_instance_valid(ex):
+		ex.arreter()
+	var p := PixelFx.jouer(AURA[ecole], main.global_position, {"suit": main, "boucle": true, "echelle": e, "fondu_oeil": false})
+	if p != null:
+		_auras[cle] = p
