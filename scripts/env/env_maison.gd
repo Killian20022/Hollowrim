@@ -49,6 +49,7 @@ func _ready() -> void:
 	qualite = QUALITES.get(EnvEssais.arg("env-qualite", "moyen"), QUALITES["moyen"])
 	var v := _choix()
 	var liste := PackedStringArray(["vent", "chauves"]) if v == "1" else v.split(",", false)
+	print("ENVMAISON actif : ", ",".join(liste))   # preuve dans user://logs/godot.log
 	if "vent" in liste:
 		_creer_vent()
 	if "chauves" in liste:
