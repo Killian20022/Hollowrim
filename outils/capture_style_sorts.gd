@@ -94,19 +94,29 @@ func _go() -> void:
 	await _regarder(Elements._centre(_dr), 0.3)
 	await _attendre(1.0 if _perf else 0.2)
 	await _cap("repos")
-	await _s_boule(_dr)
-	await _s_jet(_dr)
-	_cibles()
-	await _s_glace("eclat_glace", _dr)
-	_cibles()
-	await _s_glace("lance_givre", _sq)
-	_cibles()
-	await _s_arc(_dr)
-	_cibles()
-	await _s_rayon(_dr)
-	_cibles()
-	await _s_tk(_sq)
-	await _s_soin()
+	var seul := _arg("seul", "")   # --seul=boule,jet,eclat,lance,arc,rayon,tk,soin : ne joue que ces sorts (reprise d'un plan)
+	var liste := seul.split(",")
+	if seul == "" or "boule" in liste:
+		await _s_boule(_dr)
+	if seul == "" or "jet" in liste:
+		await _s_jet(_dr)
+	if seul == "" or "eclat" in liste:
+		_cibles()
+		await _s_glace("eclat_glace", _dr)
+	if seul == "" or "lance" in liste:
+		_cibles()
+		await _s_glace("lance_givre", _sq)
+	if seul == "" or "arc" in liste:
+		_cibles()
+		await _s_arc(_dr)
+	if seul == "" or "rayon" in liste:
+		_cibles()
+		await _s_rayon(_dr)
+	if seul == "" or "tk" in liste:
+		_cibles()
+		await _s_tk(_sq)
+	if seul == "" or "soin" in liste:
+		await _s_soin()
 	print("FIN_SEQUENCE")
 	if not _ips.is_empty():
 		_bilan_ips()
@@ -294,6 +304,8 @@ func _s_soin() -> void:
 	await _cap("soin_depart")
 	await _attendre(0.9)
 	await _cap("soin")
-	await _attendre(0.9)
+	for i in 4:
+		await _attendre(0.25)
+		await _cap("soin_%d" % i)
 	magie.relacher("gauche")
 	await _attendre(1.0)
