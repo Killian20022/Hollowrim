@@ -26,3 +26,10 @@ Rien d'actif par défaut. `--env-qualite=bas|moyen|haut` règle la densité (flo
   (combat, sort) est joué à < 18 m, passe à 1,7 m ou plus de la caméra et se repose 8 à 16 m plus loin. Ailes ouvertes ~0,85 m, battement amplifié (x1,9 sur Bat_Flying),
   lueur froide qui suit la nuée. Aucun son (aucun son de chauve-souris dans le projet).
 - Essais : `--env-vent=F|ramp`, `--env-rafale-film=1` (rafale déterministe), `--env-nuee-declenche=S`, `--env-nuee-boucle`, `--env-nuee-debug=1`. Outil : `outils/env_maison.sh`.
+
+### Environnement v2, retouches (2e passage)
+- Traits au sol : courts, fins, longueur/opacité variées, fondu aux deux bouts (tramé), regroupés en filets ondulants par rafales ; densité /2 (qualités bas/moyen/haut : 220/480/780 rideaux).
+- Nuit : taille à l'écran plafonnée, densités réduites (flocons x0,65, rideaux x0,55, bouffées x0,5).
+- Bouffées de sapins : petit nuage qui tombe et se disperse (mode 2 du shader).
+- Chauves-souris : matériau `chauve_reflet.gdshader` (reflet chaud sur le bord des ailes), colonie placée près d'une lumière visible, proximité minimale en vol 2,5 m.
+- Le rendu natif est 640x360 mis à l'échelle x2 par le projet ; `--resolution` est ignoré, le film est agrandi x2 au plus proche voisin (identique à l'écran).

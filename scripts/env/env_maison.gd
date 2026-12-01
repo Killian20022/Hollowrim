@@ -15,9 +15,9 @@ const SHADER_TRAIT := preload("res://third_party/env_effets/shaders/neige_maison
 
 ## nb = particules par couche (flocons, rideaux, bouffées), arbres = arbres alimentant les bouffées, chauves = nuée
 const QUALITES := {
-	"bas": {"flocons": 2600, "rideaux": 450, "bouffees": 300, "arbres": 8, "chauves": 6},
-	"moyen": {"flocons": 4200, "rideaux": 950, "bouffees": 600, "arbres": 14, "chauves": 9},
-	"haut": {"flocons": 5200, "rideaux": 1500, "bouffees": 950, "arbres": 22, "chauves": 12},
+	"bas": {"flocons": 2600, "rideaux": 220, "bouffees": 500, "arbres": 8, "chauves": 6},
+	"moyen": {"flocons": 4200, "rideaux": 480, "bouffees": 1000, "arbres": 14, "chauves": 9},
+	"haut": {"flocons": 5200, "rideaux": 780, "bouffees": 1600, "arbres": 22, "chauves": 12},
 }
 
 var monde: Node
@@ -33,6 +33,7 @@ var _img_arbres: Image
 var _tex_arbres: ImageTexture
 var _t_arbres := 0.0
 var _force := 0.0
+var _jour := 1.0
 var nuee: EnvNuee
 
 static func installer(monde_: Node) -> EnvMaison:
@@ -92,20 +93,23 @@ func _creer_vent() -> void:
 		0.05, 0.06, 1.2)
 	flocons = r[0]
 	_mat_f = r[1]
-	# rideaux de poudrerie : traînées longues au ras du sol, en bandes qui avancent avec le vent
-	r = _couche(int(qualite["rideaux"]), 1.8, {"mode": 1, "boite": Vector3(30, 1.0, 30), "chute": 0.0, "vent_gain": 10.5, "vent_puissance": 1.2,
-		"flottement": 0.35, "soulevement": 0.8, "echelle_min": 0.8, "echelle_max": 1.5}, 0.06, 0.16, 3.0)
+	# rideaux de poudrerie : filets courts et fins au ras du sol, regroupés en rubans qui ondulent et avancent avec le vent
+	r = _couche(int(qualite["rideaux"]), 1.8, {"mode": 1, "boite": Vector3(30, 0.8, 30), "chute": 0.0, "vent_gain": 9.0, "vent_puissance": 1.2,
+		"flottement": 0.2, "soulevement": 0.6, "echelle_min": 0.8, "echelle_max": 1.5}, 0.04, 0.05, 1.0)
+	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_min", 0.004)
+	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_max", 0.008)
+	(r[1] as ShaderMaterial).set_shader_parameter("lon_rel_max", 0.12)
 	rideaux = r[0]
 	_mat_r = r[1]
 	rideaux.emitting = false
-	# bouffées soufflées des branches des arbres proches
+	# bouffées de neige glissées des branches des arbres proches : petits nuages qui tombent et se dispersent
 	_img_arbres = Image.create(64, 1, false, Image.FORMAT_RGBAF)
 	_tex_arbres = ImageTexture.create_from_image(_img_arbres)
-	r = _couche(int(qualite["bouffees"]), 1.8, {"mode": 2, "arbres": _tex_arbres, "nb_arbres": 0, "gravite": 3.2, "vent_gain": 4.0, "vent_puissance": 1.2,
-		"flottement": 0.3, "echelle_min": 0.7, "echelle_max": 2.0}, 0.3, 0.05, 1.0)
-	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_max", 0.06)
-	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_min", 0.01)
-	(r[1] as ShaderMaterial).set_shader_parameter("lon_rel_max", 0.3)
+	r = _couche(int(qualite["bouffees"]), 2.2, {"mode": 2, "arbres": _tex_arbres, "nb_arbres": 0, "gravite": 1.3, "vent_gain": 3.0, "vent_puissance": 1.2,
+		"flottement": 0.25, "echelle_min": 0.6, "echelle_max": 1.5}, 0.12, 0.02, 0.3)
+	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_max", 0.02)    # jamais plus de ~4 px à l'écran
+	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_min", 0.006)
+	(r[1] as ShaderMaterial).set_shader_parameter("lon_rel_max", 0.03)
 	bouffees = r[0]
 	_mat_b = r[1]
 	bouffees.emitting = false
@@ -149,7 +153,8 @@ func _process(dt: float) -> void:
 	var force := dir.length()
 	_force = lerpf(_force, force, minf(dt * 3.0, 1.0))
 	var heure: float = monde.cycle.heure if monde.cycle != null else 12.0
-	_teintes(smoothstep(7.5, 10.0, heure) * (1.0 - smoothstep(16.5, 18.5, heure)))
+	_jour = smoothstep(7.5, 10.0, heure) * (1.0 - smoothstep(16.5, 18.5, heure))
+	_teintes(_jour)
 	# l'ancienne neige s'éteint (ses flocons finissent leur chute) ; monde.gd continue de piloter sa visibilité
 	if monde.neige != null:
 		monde.neige.emitting = false
@@ -169,7 +174,7 @@ func _process(dt: float) -> void:
 		avant.y = 0.0
 		avant = avant.normalized() if avant.length() > 0.01 else Vector3.ZERO
 	var sur_neige := Sol.est_neige(p.x, p.z)
-	var ratio := smoothstep(0.25, 0.8, _force) if sur_neige else 0.0
+	var ratio := (smoothstep(0.25, 0.8, _force) if sur_neige else 0.0) * lerpf(0.55, 1.0, _jour)
 	rideaux.emitting = ratio > 0.01
 	rideaux.amount_ratio = maxf(ratio, 0.01)
 	var cx := p.x + avant.x * 9.0
@@ -182,6 +187,8 @@ func _process(dt: float) -> void:
 		_maj_arbres(p, avant)
 	bouffees.global_position = p
 	bouffees.emitting = _nb_arbres_actifs > 0 and _force > 0.45
+	bouffees.amount_ratio = lerpf(0.5, 1.0, _jour)
+	flocons.amount_ratio = lerpf(0.65, 1.0, _jour)
 
 var _nb_arbres_actifs := 0
 var _dit := false

@@ -2,11 +2,12 @@ class_name EnvNuee
 extends Node3D
 ## Colonie de chauves-souris de la crypte (chantier env/maison_v2, 2026-12-01). Modèle Quaternius CC0 (third_party/env_effets/modeles).
 ## Accrochées la tête en bas à un plafond à 7-12 m devant le joueur ; elles S'ENVOLENT en nuée quand il approche (< 7 m) ou fait du
-## bruit (un son non ambiant joué à moins de 18 m : combat, sort, cri), passent près de la caméra (jamais à moins de 1,7 m) puis se
+## bruit (un son non ambiant joué à moins de 18 m : combat, sort, cri), passent près de la caméra (jamais à moins de 2,5 m) puis se
 ## reposent à un autre plafond, 8 à 16 m plus loin. Sortes de trajectoires : spline de Catmull-Rom par chauve, segments testés contre
 ## les murs (un point qui traverse un mur est sauté). LOD : seules les chauves proches battent des ailes ; au repos, ailes repliées figées.
 ## Son : aucun son de chauve-souris n'existe dans le projet → aucun (règle du brief).
 
+const SHADER_CHAUVE := preload("res://third_party/env_effets/shaders/chauve_reflet.gdshader")
 const BAT := "res://third_party/env_effets/modeles/bat_quaternius_cc0.glb"
 const ENVERGURE := 0.85          # m, ailes ouvertes (le modèle en faisait ~0,25 à l'échelle précédente)
 const VITESSE := 6.5             # m/s en vol
@@ -117,15 +118,9 @@ func _chauve(idx: int) -> Node3D:
 	n.scale = Vector3.ONE * _echelle
 	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
 		for s in mi.mesh.get_surface_count():
-			# silhouette sombre et nette (corps et membranes presque noirs, bleu-gris à peine), texture 8x8 + shader ps1 du jeu
-			var c := Color(0.05, 0.045, 0.06)
-			var im := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-			for y in 8:
-				for x in 8:
-					var j := 1.0 + (float(((x * 7 + y * 13 + idx) % 5)) - 2.0) * 0.06
-					im.set_pixel(x, y, Color(c.r * j, c.g * j, c.b * j))
-			var mat := Palette.materiau(ImageTexture.create_from_image(im), Vector2.ONE, Color(1.0, 1.0, 1.05), true)
-			mat.set_shader_parameter("emission", Color(0.035, 0.04, 0.06))    # un souffle de bleu : le noir ne se perd pas dans l'ombre
+			# silhouette presque noire, bord des ailes accroché par la lumière chaude des torches (chauve_reflet.gdshader)
+			var mat := ShaderMaterial.new()
+			mat.shader = SHADER_CHAUVE
 			mi.set_surface_override_material(s, mat)
 	var ap := n.find_children("*", "AnimationPlayer", true, false)
 	if ap.size() > 0:
@@ -171,8 +166,25 @@ func _rayon(a: Vector3, b: Vector3, joueur: Node3D) -> Dictionary:
 
 ## Un point de plafond (Vector3.INF si aucun) à dmin..dmax du joueur, dans un cône `ang_max` autour de `axe`, visible de la caméra,
 ## 2,3 à 7 m au-dessus de ses pieds, et à plus de `loin` de `eviter`.
+func _lumieres(p: Vector3) -> Array[Vector3]:
+	var res: Array[Vector3] = []
+	var racine: Node = monde.tertre.crypte if monde.get("tertre") != null and monde.tertre.get("crypte") != null else monde
+	for l: Light3D in racine.find_children("*", "Light3D", true, false):
+		if l == lueur or not l.is_visible_in_tree() or l.light_energy < 0.3 or l.light_cull_mask == 0:
+			continue
+		if l.global_position.distance_to(p) < 30.0:
+			res.append(l.global_position)
+	return res
+
+## Un point de plafond (Vector3.INF si aucun) à dmin..dmax du joueur, dans un cône `ang_max` autour de `axe`, visible de la caméra,
+## 2,3 à 7 m au-dessus de ses pieds, à plus de `loin` de `eviter` ; parmi les points valides, celui qui est le plus près d'une source de
+## lumière (torche, lustre) à 1,5 m ou plus d'elle : la colonie se voit contre un mur éclairé.
 func _chercher_plafond(p: Vector3, cam_pos: Vector3, axe: Vector3, dmin: float, dmax: float, ang_max: float, eviter := Vector3.INF, loin := 0.0, joueur: Node3D = null) -> Vector3:
-	for essai in 40:
+	var lum := _lumieres(p)
+	var meilleur := Vector3.INF
+	var score := 1e9
+	var valides := 0
+	for essai in 60:
 		var a := atan2(axe.x, axe.z) + _rng.randf_range(-ang_max, ang_max)
 		var d := _rng.randf_range(dmin, dmax)
 		var pt := Vector3(p.x + sin(a) * d, p.y + 1.3, p.z + cos(a) * d)
@@ -189,8 +201,19 @@ func _chercher_plafond(p: Vector3, cam_pos: Vector3, axe: Vector3, dmin: float, 
 		var cible: Vector3 = h["position"] - Vector3(0, 0.25, 0)
 		if not _rayon(cam_pos, cible, joueur).is_empty():
 			continue
-		return h["position"]
-	return Vector3.INF
+		var sc := 0.0
+		if lum.size() > 0:
+			var dm := 1e9
+			for lp in lum:
+				dm = minf(dm, lp.distance_to(h["position"]))
+			sc = dm + (6.0 if dm < 1.5 else 0.0)
+		if sc < score:
+			score = sc
+			meilleur = h["position"]
+		valides += 1
+		if valides >= 8:
+			break
+	return meilleur
 
 ## `n` points de plafond autour de `c` (rayon 0,7 m) : un rayon vers le haut par chauve.
 func _perchoirs(c: Vector3, n: int, joueur: Node3D) -> Array[Vector3]:
@@ -305,7 +328,7 @@ func _decoller(p: Vector3, cp: Vector3, f: Vector3, j: Node3D) -> void:
 		var b: Dictionary = chauves[i]
 		var a: Vector3 = b["perch"]
 		var pts: Array[Vector3] = [a]
-		var lat := cote * _rng.randf_range(1.7, 2.8) * (1.0 if _rng.randf() < 0.75 else -0.8)
+		var lat := cote * _rng.randf_range(2.6, 3.6) * (1.0 if _rng.randf() < 0.75 else -0.8)
 		var pass_ := cp + droite * lat + Vector3(0, _rng.randf_range(-0.5, 0.8), 0) + f * _rng.randf_range(-0.6, 1.2)
 		var candidats: Array[Vector3] = [
 			a + Vector3(0, -1.0, 0) + vers * 1.5 + droite * _rng.randf_range(-1.0, 1.0),
@@ -418,6 +441,9 @@ func _animer(dt: float, p: Vector3, cp: Vector3) -> void:
 		# ondulation de vol (la nuée ne suit pas un rail)
 		var ph: float = b["ph"]
 		pos += Vector3(0, sin(_temps * 5.0 + ph) * 0.07, 0) * (1.0 - smoothstep(0.85, 1.0, k))
+		var ecart := pos - cp
+		if ecart.length() < 2.5:
+			pos = cp + ecart.normalized() * 2.5    # jamais une masse collée à l'objectif
 		n.global_position = pos
 		var cible_acc := 1.0 - smoothstep(0.88, 1.0, k)
 		if dir.length() > 0.001:

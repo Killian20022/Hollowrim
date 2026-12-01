@@ -63,7 +63,7 @@ void start() {
 	float r5 = rand_from_seed(alt_seed);
 	vec3 p = vec3((rx - 0.5) * boite.x, (ry - 0.5) * boite.y, (rz - 0.5) * boite.z);
 	if (mode == 1) {
-		p.y = (ry * ry) * boite.y;      // plus dense tout contre le sol
+		p.y = (ry * ry * ry) * boite.y;      // collé au sol
 	}
 	vec3 monde_p = (EMISSION_TRANSFORM * vec4(p, 1.0)).xyz;
 	if (mode == 2) {
@@ -86,7 +86,7 @@ void start() {
 	TRANSFORM = mat4(vec4(s, 0.0, 0.0, 0.0), vec4(0.0, s, 0.0, 0.0), vec4(0.0, 0.0, s, 0.0), vec4(monde_p, 1.0));
 	USERDATA1 = vec4(0.0, rand_from_seed(alt_seed), rand_from_seed(alt_seed), rand_from_seed(alt_seed) * 6.2831853);
 	USERDATA2 = vec4(s, 0.0, 0.0, 0.0);
-	COLOR = vec4(rand_from_seed(alt_seed), 1.0, 1.0, 1.0);
+	COLOR = vec4(rand_from_seed(alt_seed), 0.45 + 0.55 * rand_from_seed(alt_seed), rand_from_seed(alt_seed), 1.0);   // r = teinte, g = opacité, b = longueur, a = fondu de vie
 	CUSTOM = vec4(0.0);
 	VELOCITY = vec3(0.0);
 }
@@ -113,24 +113,30 @@ void process() {
 		vec2 perp = vec2(-dir.y, dir.x);
 		float along = dot(pos, dir);
 		float cross_ = dot(pos, perp);
-		// rideaux : bandes obliques qui avancent avec le vent, déformées dans la largeur ; plus larges et plus nombreuses dans les rafales
-		float m = 0.5 + 0.5 * sin((along - TIME * bande_vitesse) * bande_pas + sin(cross_ * 0.09 + TIME * 0.4) * 1.7 + cross_ * 0.03);
-		float seuil = mix(0.78, 0.30, smoothstep(0.3, 0.9, force));
-		float vis = smoothstep(seuil, seuil + 0.12, m);
-		float fond = smoothstep(0.45, 0.9, force) * 0.35;      // dans la grosse rafale, un voile continu entre les rideaux
-		s = s0 * max(vis, fond) * smoothstep(0.0, 0.25, age) * (1.0 - smoothstep(0.75, 1.0, age / vie));
+		// filets : des rubans étroits alignés sur le vent (fréquence forte en travers, faible le long) qui ondulent et avancent ;
+		// ils n'existent que par bouffées (bandes lentes le long du vent) : entre deux, le sol reste calme
+		float ruban = 0.5 + 0.5 * sin(cross_ * 0.42 + sin(along * 0.06 - TIME * 1.1) * 2.4 + sin(cross_ * 0.05) * 1.5);
+		float bouffee = 0.5 + 0.5 * sin((along - TIME * bande_vitesse) * bande_pas + sin(cross_ * 0.07 + TIME * 0.3) * 1.5);
+		float seuil_r = mix(0.82, 0.68, smoothstep(0.3, 0.9, force));
+		float seuil_b = mix(0.7, 0.4, smoothstep(0.3, 0.9, force));
+		float vis = smoothstep(seuil_r, seuil_r + 0.08, ruban) * smoothstep(seuil_b, seuil_b + 0.15, bouffee);
+		s = s0 * vis * smoothstep(0.0, 0.25, age) * (1.0 - smoothstep(0.75, 1.0, age / vie));
 		vec2 vh = dir * pow(force, vent_puissance) * vent_gain * k;
-		vh += vec2(sin(t * 2.3), cos(t * 1.9)) * flottement;
-		float vy = sin(t * 2.1 + USERDATA1.z * 9.0) * soulevement * (0.4 + force) - 0.1;
+		vh += perp * sin(along * 0.45 + t * 3.0) * 0.9 * force;      // ondulation
+		float vy = sin(along * 0.3 + t * 2.4 + USERDATA1.z * 9.0) * soulevement * (0.4 + force) - 0.05;
 		vel = vec3(vh.x, vy, vh.y);
 	} else {
-		float apparition = smoothstep(0.0, 0.15, age);
-		float h = smoothstep(0.0, 0.7, age);
+		// bouffée de neige glissée d'une branche : un petit nuage qui tombe, se disperse (vitesse aléatoire qui retombe) et s'efface
+		float apparition = smoothstep(0.0, 0.12, age);
+		float u = age / vie;
+		float h = smoothstep(0.0, 0.8, age);
 		vec2 vh = dir * pow(force, vent_puissance) * vent_gain * k * h;
 		vh += vec2(sin(t * 3.1), cos(t * 2.7)) * flottement;
-		float vy = -0.3 - gravite * age * (0.7 + 0.6 * USERDATA1.z);
-		vel = vec3(vh.x, vy, vh.y);
-		s = s0 * apparition * (1.0 - smoothstep(0.65, 1.0, age / vie));
+		vec3 dispersion = vec3(cos(USERDATA1.w), (USERDATA1.y - 0.4) * 0.8, sin(USERDATA1.w)) * (0.3 + 0.9 * USERDATA1.z) * (1.0 - smoothstep(0.0, 0.8, u));
+		float vy = -0.15 - gravite * age * (0.6 + 0.5 * USERDATA1.z);
+		vel = vec3(vh.x, vy, vh.y) + dispersion;
+		s = s0 * apparition * (1.0 + 0.7 * u);
+		COLOR.a = 1.0 - smoothstep(0.35, 1.0, u);
 	}
 	vec3 p = TRANSFORM[3].xyz + vel * DELTA;
 	TRANSFORM = mat4(vec4(s, 0.0, 0.0, 0.0), vec4(0.0, s, 0.0, 0.0), vec4(0.0, 0.0, s, 0.0), vec4(p, 1.0));

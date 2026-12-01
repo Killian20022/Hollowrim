@@ -17,6 +17,7 @@ uniform float fondu_max = 1.8;
 
 varying float v_ton;
 varying float v_prox;
+varying float v_op;
 
 void vertex() {
 	vec3 cw = MODEL_MATRIX[3].xyz;
@@ -36,6 +37,10 @@ void vertex() {
 	vec2 off = perp * VERTEX.x * larg + d * VERTEX.y * lon;
 	vec3 pv = c + vec3(off, 0.0);
 	v_ton = COLOR.r;
+	v_op = COLOR.g * COLOR.a;
+	lon *= mix(0.55, 1.35, COLOR.b);   // longueurs variées
+	off = perp * VERTEX.x * larg + d * VERTEX.y * lon;
+	pv = c + vec3(off, 0.0);
 	v_prox = -c.z;
 	if (s < 0.02) {
 		POSITION = vec4(2.0, 2.0, 2.0, 1.0);   // carré éteint (hors des rideaux, hors rafale)
@@ -44,12 +49,16 @@ void vertex() {
 	}
 }
 
+const mat4 BAYER = mat4(vec4(0.0, 8.0, 2.0, 10.0), vec4(12.0, 4.0, 14.0, 6.0), vec4(3.0, 11.0, 1.0, 9.0), vec4(15.0, 7.0, 13.0, 5.0));
+
 void fragment() {
-	// fondu tramé (Bayer 4x4) : rien de collé à l'objectif
+	// opacité tramée (Bayer 4x4, gros pixels) : fondu près de l'objectif, fondu aux deux bouts du trait, opacité propre à chaque carré
 	float f = smoothstep(fondu_min, fondu_max, v_prox);
+	float bout = abs(UV.y * 2.0 - 1.0);
+	float alpha = v_op * f * (1.0 - smoothstep(0.5, 1.0, bout));
 	ivec2 q = ivec2(FRAGCOORD.xy) & ivec2(3);
-	float b = float(q.x ^ q.y) * 0.0625 * 2.0 + float(q.y) * 0.0625 * 0.5;
-	if (f < b) {
+	float b = (BAYER[q.x][q.y] + 0.5) / 16.0;
+	if (alpha < b) {
 		discard;
 	}
 	vec3 col = v_ton < part_ombre ? teinte_ombre : teinte_clair;
