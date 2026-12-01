@@ -30,11 +30,12 @@ Code : `scripts/pilote_graphique.gd` (règles, statique), `scripts/pilote_lancem
   (`PiloteGraphique.monde_pret()`, appelé par `Monde._ready`), à la sortie normale, ou au bout de 180 s (resté au titre).
 - Si le marqueur est encore là au lancement suivant, le précédent a **planté**. Niveau de repli +1, mémorisé dans `user://pilote_graphique.cfg`
   (`repli`) et appliqué en **relançant le jeu une fois** avec les bons arguments (`--pilote-relance` empêche toute boucle) :
-  1. niveau 1 : même pilote, rendu en **fil séquentiel** (`--render-thread safe`) ;
-  2. niveau 2 : **OpenGL 3.3** + fil séquentiel.
+  1. niveau 1 : même pilote, **chargement sûr** (aucune construction de rendu dans un fil de travail : `FilVerrou.sans_fil`) ;
+  2. niveau 2 : **OpenGL 3.3** + chargement sûr.
+  (Le rendu est désormais en fil séquentiel par défaut : `thread_model=1`, voir § 10.)
 - Choisir un pilote dans les Options remet le repli à zéro. `PiloteGraphique.NIVEAU_MAX = 2` : jamais de boucle infinie.
 - Limite : un plantage **avant le premier script** (ouverture du pilote lui-même) ne laisse pas de marqueur. Pour ce cas : `Hollowrim_sur.bat`
-  (Vulkan, fil séquentiel) et `Hollowrim_compat.bat` (OpenGL), livrés à côté de l'exe.
+  (Vulkan, chargement sûr) et `Hollowrim_compat.bat` (OpenGL), livrés à côté de l'exe.
 - Sans effet dans l'éditeur, en `--headless`, pendant les tests/captures (arguments utilisateur), sauf `--pilote-actif`.
   Quand le jeu est lancé avec `--rendering-driver` explicite (les .bat), le jeu ne relance rien.
 
@@ -123,17 +124,31 @@ Sources : docs.godotengine.org, « System requirements ».
 - Si le jeu plante au lancement d'une partie : relancer (le repli se fait seul), sinon double-cliquer sur `Hollowrim_sur.bat` puis, si ça replante, `Hollowrim_compat.bat`.
 - Envoyer `%APPDATA%\Hollowrim\logs\diagnostic_chargement_precedent.log` : la dernière ligne dit où le chargement s'est arrêté.
 
-## 10. Correctif de fond : plus de construction de rendu dans les fils (2026-12-01, 2e passe)
+## 10. Correctif de fond (2026-12-01, 2e passe) : état final
 
-- `FilVerrou.lancer` exécute désormais les constructions tout de suite sur le fil appelant (comme en `--headless`) ; `--fils` rétablit les vrais fils (A/B).
-  Sites déplacés sur le fil principal : donjon de la crypte (`tertre.gd`), extérieur et intérieur de la grotte (`grotte_acces.gd` ×3), intérieurs du village
-  et fil paresseux (`village.gd` ×2), préparation des ennemis (`ennemis_nordiques.gd`, via `FilVerrou.lancer`).
-  Restés en fil (calcul pur, aucun objet moteur) : `arriere_plan._calculer`, `casse_objets` (découpe en tableaux), `crypte_decor._peindre` et `grotte_decor._peindre_g`
-  (Image), sauvegarde automatique (écriture de fichier). `Prechargement` / `Sons.precharger` passent par le chargeur du moteur (`ResourceLoader.load_threaded_request`).
-- Pas de découpage « un gabarit par image » : chaque construction reste d'un bloc (le moteur ne dessine plus pendant ~2 à 9 s par bloc : l'écran de chargement s'anime moins).
-- Temps de chargement (éditeur, `--test-titre=nouvelle`, 3 paires alternées, machine partagée) : avec fils 52,0 / 48,5 / 44,5 s (moy. 48,3) ; sans fils 64,1 / 79,5 / 54,7 s (moy. 66,1) : **+37 %, au-dessus des 20 % visés**.
-  Où ça coûte (journal) : donjon 5 à 9 s, grotte 3 à 4 s, ennemis 2 s, intérieurs du village : ces blocs, avant en parallèle du fil principal, s'additionnent maintenant. L'exe exporté mesure 31 à 61 s (médiane ~40 s) sur 10 lancements.
-- Exe exporté, 10 « nouvelle partie » de suite (APPDATA isolé) : 10/10 OK, 0 marqueur de plantage restant (`Jeux/rendus/compat_gpu_2026-12-01/exe10/`). Le plantage Intel n'a jamais été reproduit sur l'Iris Xe, avant comme après : ce résultat ne prouve pas la correction.
-- `thread_model` 2 (fil séparé) contre 1 (séquentiel), banc FPS de l'éditeur, jour, 2 répétitions, machine partagée (2 à 4 autres jeux actifs) :
-  mode séquentiel : témoin 59 / 62 i/s, combat 86 / 62 ; mode séparé : témoin 47 / 35, combat 47 / 53 ; à-coups > 33 ms : 0, 0, 0, 4 contre 6, 15, 75, 12.
-  Aucun gain visible pour le fil séparé dans ces mesures (bruitées). Proposition : repasser `rendering/driver/threads/thread_model` à 1 (le moteur qualifie 2 d'expérimental). Non appliqué sans accord.
+Constat : les 10 minidumps sont dans des fils du `WorkerThreadPool` ; le rendu était en fil séparé (`thread_model=2`) pendant que ces fils créaient maillages et matériaux.
+Décisions :
+
+1. **`rendering/driver/threads/thread_model=1`** (séquentiel) par défaut. Banc FPS de l'éditeur (jour, 2 répétitions, machine partagée) : séquentiel témoin 59 / 62 i/s, combat 86 / 62 ;
+   séparé témoin 47 / 35, combat 47 / 53 ; images > 33 ms : 0, 0, 0, 4 contre 6, 15, 75, 12. Pas de gain visible du fil séparé ; le moteur le déclare expérimental.
+2. **Vrais fils par défaut** pour les constructions (chargement rapide). **« Chargement sûr »** = `FilVerrou.sans_fil` : les constructions s'exécutent tout de suite sur le fil appelant. Actif avec :
+   l'argument `--sans-fils`, la case Options > Affichage > « Chargement sûr (plus lent) » (`user://pilote_graphique.cfg`, `chargement_sur`), le niveau ≥ 1 du repli après plantage, et `Hollowrim_sur.bat` / `Hollowrim_compat.bat`.
+   Sites concernés : donjon (`tertre.gd`), grotte (`grotte_acces.gd` ×3), village (`village.gd` ×2), ennemis (`ennemis_nordiques.gd`). Restent toujours en fil (calcul pur) :
+   `arriere_plan._calculer`, `casse_objets`, `crypte_decor._peindre`, `grotte_decor._peindre_g`, sauvegarde automatique.
+3. Coût du chargement sûr, mesuré en passe 1 (éditeur, 3 paires) : avec fils 48,3 s en moyenne, sans fils 66,1 s (+37 %) ; donjon 5 à 9 s, grotte 3 à 4 s, ennemis 2 s, intérieurs du village.
+4. Mesures de l'exe exporté : voir § 11.
+
+## 11. Mesures de l'exe exporté (config par défaut) et conduite à tenir pour l'ami
+
+Exe exporté (commit de cette passe), « nouvelle partie » via `--test-titre=nouvelle`, APPDATA isolé, Iris Xe, machine partagée (`Jeux/rendus/compat_gpu_2026-12-01/exe_defaut/`) :
+
+- **Configuration par défaut** (thread_model 1 + vrais fils) : 5/5 OK, temps de chargement du monde 42,1 / 32,2 / 24,9 / 29,3 / 47,5 s (médiane 32,2 s).
+- **`--sans-fils`** : 2/2 OK, 49,2 / 42,5 s (même machine, mesures bruitées ; compter environ +30 à +40 % d'après la passe 1).
+- Aucun marqueur de plantage resté. Le plantage Intel n'a jamais été reproduit sur l'Iris Xe : ces essais ne prouvent pas la correction.
+
+### Ce que l'ami doit essayer, dans l'ordre
+1. Lancer `Hollowrim.exe` normalement (pilote du moteur, Vulkan sur Arc/Iris).
+2. Si le jeu plante au chargement d'une partie : **le relancer**. Le plantage est détecté au lancement suivant ; le jeu se relance seul en **mode sûr** (chargement sûr, puis OpenGL si ça replante).
+3. Si ça replante encore ou si rien ne se relance : double-cliquer sur `Hollowrim_sur.bat` (Vulkan, rendu séquentiel, chargement sûr).
+4. Sinon : `Hollowrim_compat.bat` (OpenGL 3.3, rendu séquentiel, chargement sûr).
+5. Dans tous les cas, envoyer le fichier **`%APPDATA%\Hollowrim\logs\diagnostic_chargement_precedent.log`** (le lancement qui a planté ; sa dernière ligne = dernière étape atteinte) et, si possible, `%APPDATA%\Hollowrim\logs\godot.log`. Si le jeu a tourné normalement après le plantage, c'est `diagnostic_chargement_precedent.log` qui garde le plantage ; sinon `diagnostic_chargement.log`.
