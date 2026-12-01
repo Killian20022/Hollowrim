@@ -52,6 +52,12 @@ var pongs_recus := {}
 var pings_vol := {}                 # pair -> {seq: instant d'envoi} (pings sans réponse encore)
 var pings_expires := {}             # pair -> n pings restés sans réponse plus de 2 s (= perdus, aller ou retour)
 var derniere_reponse := {}          # pair -> s (ticks)
+## Pairs qui ANNONCENT un chargement (monde en construction : la boucle principale est bloquée ~13 s, aucun pong ni accusé ENet possible) :
+## pair -> s (ticks) du début. Tant qu'il dure (au plus CHARGEMENT_MAX) le silence n'est pas une panne et le délai ENet est allongé.
+var en_chargement := {}
+var je_charge := false              # INVITÉ : je construis mon monde (annoncé) : je ne déclare pas l'hôte perdu pour un silence que j'ai causé
+const CHARGEMENT_MAX := 120.0
+const TIMEOUT_ENET_CHARGEMENT := Vector3i(100000, 120000, 150000)   # ENet coupe si (RTO >= limite x RTO initial ET silence >= minimum) OU silence >= maximum : les deux très hauts
 var rtt_enet := {}                  # pair -> ms vu par ENet (sans le retard simulé)
 var perte_enet := {}                # pair -> fraction vue par ENet
 var wrapper: SimulateurReseau
@@ -118,6 +124,7 @@ func _ready() -> void:
 		r.connexion_reussie.connect(func() -> void: _etat_attente["connecte"] = true)
 		r.connexion_echouee.connect(func() -> void: _etat_attente["echec"] = true)
 		r.abonner("res_reprise", _sur_reprise)
+		r.abonner("res_chargement", _sur_chargement)
 	set_process(true)
 
 func _pair_pret(id: int, w: SimulateurReseau) -> void:
@@ -216,16 +223,67 @@ func _mesurer(dt: float) -> void:
 			rtt_enet[p] = float(pe.call("get_statistic", ENetPacketPeer.PEER_ROUND_TRIP_TIME))
 			perte_enet[p] = float(pe.call("get_statistic", ENetPacketPeer.PEER_PACKET_LOSS)) / 65536.0
 
+## Côté INVITÉ, à appeler JUSTE AVANT un long blocage (construction du monde) puis à la fin : prévient l'hôte, qui ne le déclare pas « muet »
+## et allonge le délai ENet de ce pair. Le paquet est poussé tout de suite (poll) : la boucle principale va se bloquer. Hôte / solo : sans effet.
+static func annoncer_chargement(oui: bool) -> void:
+	var r := R()
+	if r == null or not r.est_en_ligne() or r.est_hote():
+		return
+	var res := instance()
+	if res != null:
+		res.je_charge = oui
+		# délai ENet de NOTRE côté aussi : au réveil, ENet vérifie les temporisations AVANT de lire les accusés de l'hôte arrivés pendant
+		# le blocage ; avec 10 s de maximum il croirait l'hôte mort et nous déconnecterait. On ne le RESTAURE donc qu'après quelques
+		# secondes (le temps que ENet ait lu les accusés), pas à l'instant de la fin du chargement.
+		if oui:
+			res._delai_enet_pair(1, TIMEOUT_ENET_CHARGEMENT)
+		else:
+			res.derniere_reponse[1] = _maintenant()
+			res.get_tree().create_timer(5.0).timeout.connect(func() -> void: res._delai_enet_pair(1, res.timeout_enet))
+	r.envoyer_evenement("res_chargement", 1 if oui else 0, null)
+	var mp := r.get_tree().get_multiplayer()
+	if mp != null and mp.multiplayer_peer != null:
+		mp.multiplayer_peer.poll()
+
+func _delai_enet_pair(id: int, tv: Vector3i) -> void:
+	if wrapper == null:
+		return
+	var pe: Object = wrapper.pair_enet(id)
+	if pe != null and pe.has_method("set_timeout"):
+		pe.call("set_timeout", tv.x, tv.y, tv.z)
+
+## Côté HÔTE : un invité annonce (id = 1) ou termine (id = 0) un chargement.
+func _sur_chargement(expediteur: int, id: Variant, _d: Variant) -> void:
+	var r := R()
+	if r == null or not r.est_hote() or expediteur <= 1:
+		return
+	var tv := TIMEOUT_ENET_CHARGEMENT if int(id) == 1 else timeout_enet
+	print("[RESEAU] pair %d : chargement %s" % [expediteur, "annoncé" if int(id) == 1 else "terminé"])
+	if int(id) == 1:
+		en_chargement[expediteur] = _maintenant()
+	else:
+		en_chargement.erase(expediteur)
+		derniere_reponse[expediteur] = _maintenant()   # il vient de se remettre à répondre : on repart de zéro
+	if wrapper != null:
+		var pe: Object = wrapper.pair_enet(expediteur)
+		if pe != null and pe.has_method("set_timeout"):
+			pe.call("set_timeout", tv.x, tv.y, tv.z)
+
 ## Surveillance : un pair qui ne répond plus à rien depuis `silence_max` s est déconnecté ; chez l'invité, la perte de l'hôte est déclarée.
 func _surveiller(r: Node) -> void:
 	var t := _maintenant()
 	if r.est_hote():
 		for p in multiplayer.get_peers():
+			if en_chargement.has(p) and t - float(en_chargement[p]) < CHARGEMENT_MAX:
+				derniere_reponse[p] = t   # chargement annoncé : le silence est attendu
+				continue
 			if t - float(derniere_reponse.get(p, t)) > silence_max:
 				derniere_raison = "silence"
 				print("[RESEAU] pair %d muet depuis %.0f s : déconnecté" % [p, silence_max])
 				multiplayer.multiplayer_peer.disconnect_peer(p, true)
 				derniere_reponse.erase(p)
+	elif je_charge:
+		derniere_reponse[1] = t
 	elif not reconnexion_en_cours and multiplayer.get_peers().has(1):
 		if t - float(derniere_reponse.get(1, t)) > silence_max:
 			derniere_raison = "silence"
@@ -280,6 +338,7 @@ func resume() -> String:
 func _sur_joueur_parti(id: int) -> void:
 	var r := R()
 	derniere_reponse.erase(id)
+	en_chargement.erase(id)
 	rtt.erase(id)
 	if r == null or id == 1:
 		return

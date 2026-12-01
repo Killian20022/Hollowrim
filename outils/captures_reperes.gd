@@ -23,6 +23,7 @@ var _role := "hote"
 var _port := 25977
 var _sortie := ""
 var _bench := false
+var _film := ""           # dossier des images du film « à terre » (10 s, une image / 100 ms) ; vide : pas de film
 var _solo := false          # planche en UN processus : l'allié est simulé (états injectés), sans réseau
 var _R: Node
 var _m: Node3D
@@ -52,6 +53,8 @@ func _principal() -> void:
 			_bench = true
 		elif a == "--solo":
 			_solo = true
+		elif a.begins_with("--film="):
+			_film = a.substr(7)
 	if _sortie != "":
 		DirAccess.make_dir_recursive_absolute(_sortie)
 	ReperesAllies.clignote_fixe = true   # planche : « à terre » photographié en phase claire
@@ -61,6 +64,8 @@ func _principal() -> void:
 		await _construire()
 		if _solo:
 			await _planche_solo()
+		if _film != "":
+			await _film_a_terre()
 		if _bench:
 			await _bench_cout()
 		quit(0)
@@ -239,3 +244,29 @@ func _planche_solo() -> void:
 		if _mur != null:
 			_mur.queue_free()
 			_mur = null
+
+## Film du clignotement « à terre » : 100 images à 100 ms d'intervalle (10 s), phase de clignotement libre (pas figée). Assemblé par ffmpeg.
+func _film_a_terre() -> void:
+	ReperesAllies.clignote_fixe = false
+	DirAccess.make_dir_recursive_absolute(_film)
+	var ac: AvatarsCoop = _m.get_node_or_null("AvatarsCoop")
+	if ac == null:
+		ac = AvatarsCoop.installer(_m, _j, "Eirik")
+	var a: AvatarDistant = ac.avatar(2)
+	a.definir_nom("Astrid")
+	_poser(Vector2.ZERO, 0.0)
+	var pos := Vector3(BASE.x + 2, _m.hauteur(BASE.x + 2, BASE.z - 18), BASE.z - 18)
+	var t := 0.0
+	while t < 3.0:
+		a.recevoir([pos, PI, 0.0, Vector3.ZERO, AvatarDistant.F_A_TERRE | AvatarDistant.F_SOL, 0, -1, 0.0])
+		await create_timer(0.05).timeout
+		t += 0.05
+	for i in 100:
+		var t0 := Time.get_ticks_msec()
+		a.recevoir([pos, PI, 0.0, Vector3.ZERO, AvatarDistant.F_A_TERRE | AvatarDistant.F_SOL, 0, -1, 0.0])
+		await RenderingServer.frame_post_draw
+		root.get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [_film, i])
+		var reste := 100 - (Time.get_ticks_msec() - t0)
+		if reste > 0:
+			await create_timer(reste / 1000.0).timeout
+	print("FILM ", _film)

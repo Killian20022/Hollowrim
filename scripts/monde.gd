@@ -101,6 +101,7 @@ var _crepite := 0.0
 var _t_audio := 0.0
 
 func _ready() -> void:
+	Resilience.annoncer_chargement(true)   # invité déjà en ligne : l'hôte ne doit pas nous croire « muets » pendant la construction (~13 s, boucle bloquée)
 	Chrono.demarre()
 	PropsQuaternius.prechauffer_pq()      # matériaux des props texturés (pq_*) créés ici, pas dans les fils de construction
 	Prechargement.lancer()
@@ -266,11 +267,13 @@ func _ready() -> void:
 		await _souffle()
 	Chrono.total()
 	pret = true
+	Resilience.annoncer_chargement(false)
 	if joueur != null and joueur.mains != null and joueur.mains.get("magie") != null and joueur.mains.magie.get("eq") != null:
 		joueur.mains.magie.eq.precharger_modeles()   # opti saccades : modèles des armes équipables lus en fil (--sans-opti-armes : A/B)
 	_brancher_rejoindre()   # lot 2a : instantané pour un invité qui rejoint en cours de partie
 	ApportPersonnage.installer(self)   # lot 5b : l'invité apporte SON personnage à l'hôte (inerte hors ligne)
 	_installer_avatars_coop()   # coop : les autres joueurs (avatars distants) ; JAMAIS branché avant le 2026-11-24 -> personne ne se voyait en jeu réel
+	_installer_avatars_a_la_connexion()   # monde construit HORS LIGNE puis connecté (hôte qui ouvre sa partie, invité qui rejoint après coup)
 	if not _arguments().has("capture"):
 		_accueil()   # prologue (nouvelle partie), premier objectif, bulles d'aide ; sinon hud.demarrer() seul (lot L7)
 	_aller_crypte()
@@ -1706,6 +1709,23 @@ func _installer_avatars_coop() -> void:
 	if r == null or not bool(r.call("est_en_ligne")) or get_node_or_null("AvatarsCoop") != null or joueur == null:
 		return
 	AvatarsCoop.installer(self, joueur, String(r.get("nom_joueur")))
+
+## Le gestionnaire d'avatars n'était posé qu'à la construction du monde, en ligne : un monde bâti hors ligne puis connecté n'avait
+## aucun avatar (personne ne se voyait). On le pose aussi dès qu'un joueur se connecte (idempotent).
+func _installer_avatars_a_la_connexion() -> void:
+	var r := get_node_or_null("/root/Reseau")
+	if r == null:
+		return
+	if r.has_signal("joueur_connecte") and not r.is_connected("joueur_connecte", _sur_joueur_connecte):
+		r.connect("joueur_connecte", _sur_joueur_connecte)
+	if r.has_signal("connexion_reussie") and not r.is_connected("connexion_reussie", _installer_avatars_coop_differe):
+		r.connect("connexion_reussie", _installer_avatars_coop_differe)
+
+func _sur_joueur_connecte(_id: int) -> void:
+	_installer_avatars_coop.call_deferred()
+
+func _installer_avatars_coop_differe() -> void:
+	_installer_avatars_coop.call_deferred()
 
 ## Coop, invité : écrit SON personnage (user://personnages/<nom>.json). Renvoie vrai si le fichier est écrit.
 func sauvegarder_personnage() -> bool:

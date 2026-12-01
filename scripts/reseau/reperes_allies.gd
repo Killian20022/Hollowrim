@@ -10,15 +10,15 @@ extends Control
 ## (Jeu.option("jeu", "reperes_allies"), activée par défaut). Posé par hud.gd ; les avatars viennent du nœud « AvatarsCoop » frère du joueur.
 
 const FOND := Color("#0b0f1a")
-const OR := Color("#e8a64a")
+const OR := Color("#c9a867")   # or terni (pas d'or criard)
 const PARCHEMIN := Color("#e8e0c8")
 const ROUGE := Color("#e0453a")
 const ROUGE_TEXTE := Color("#ff7b68")   # texte « À terre » : plus clair que le losange pour rester lisible sur fond de nuit
 const GRIS := Color("#8a96ad")
-const R := 6                       # demi-diagonale du losange (px logiques du HUD)
+const R := 8                       # demi-diagonale du losange (px logiques du HUD)
 const MARGE := 22.0                # distance au bord (côtés) de l'écran des repères hors champ
 const MARGE_HAUT := 26.0           # sous la boussole
-const MARGE_BAS := 58.0            # au-dessus de la barre des raccourcis
+const MARGE_BAS := 72.0            # au-dessus de la barre des raccourcis
 const HAUT_DEBOUT := 2.35          # m au-dessus des pieds : repère au-dessus du nom flottant
 const HAUT_ACCROUPI := 1.95
 const HAUT_A_TERRE := 1.05
@@ -187,28 +187,63 @@ func _dessiner(cam: Camera3D) -> void:
 		derniers.append({"id": id, "nom": a.nom, "dist": dist, "etat": etat, "hors_champ": hors, "derriere": g["derriere"],
 			"masque": degage < 0.5, "pos": g["pos"], "alpha": alpha})
 		dessines += 1
-		_repere(g["pos"], hors, g["dir"], String(a.nom), dist, etat, coul, alpha, degage < 0.5 and not hors)
+		_repere(g["pos"], hors, g["dir"], String(a.nom), dist, etat, coul, alpha, degage < 0.5 and not hors, bool(g["derriere"]))
 	for id in _masque.keys():
 		if not vivants.has(id):
 			_masque.erase(id)
 	_etiquettes_cachees = true
 
-func _repere(pos: Vector2, hors: bool, dir: Vector2, nom: String, dist: float, etat: String, coul: Color, alpha: float, masque: bool) -> void:
+func _repere(pos: Vector2, hors: bool, dir: Vector2, nom: String, dist: float, etat: String, coul: Color, alpha: float, masque: bool, derriere := false) -> void:
 	var c := Vector2(roundf(pos.x), roundf(pos.y))
-	if hors:   # flèche sortante, pointe vers l'allié
+	var h_txt := float(_police.get_height(Palette.TAILLE_POLICE))
+	if not hors:
+		c.y = _eviter_invite(c, h_txt)
+	if hors and derriere:   # demi-tour : le repère est en bas, le symbole indique de quel côté se retourner
+		_demi_tour(c + Vector2(signf(dir.x) * (R + 7) if absf(dir.x) > 0.05 else R + 7.0, -5.0), dir.x >= -0.05, coul, alpha)
+	elif hors:   # flèche sortante, pointe vers l'allié
 		_fleche(c + (dir * (R + 6)).round(), dir, coul, alpha)
 	_losange(c, coul, alpha, masque)
-	var h_txt := float(_police.get_height(Palette.TAILLE_POLICE))
 	var distance := "%d m" % roundi(dist) if dist < 1000.0 else "%.1f km" % (dist / 1000.0)
 	var bas := distance if etat == "debout" else ("À terre  " if etat == "terre" else "Tombé  ") + distance
-	var haut := nom   # toujours écrit : le nom flottant de l'avatar (Label3D) est masqué tant que les repères sont actifs
+	var a_txt := alpha * (0.7 if masque else 1.0)   # masqué par un mur : le texte s'efface aussi
 	var y_bas := c.y + R + 3 + h_txt - 4
 	if hors and dir.y > 0.5:   # collé en bas : les textes passent AU-DESSUS du losange
-		y_bas = c.y - R - 4 - (h_txt if haut != "" else 0.0) + 2
-	_texte(Vector2(c.x, y_bas), bas, (ROUGE_TEXTE if etat == "terre" else coul) if etat != "debout" else PARCHEMIN, alpha)
-	if haut != "":
-		var y_haut := y_bas - h_txt - 1 if (hors and dir.y > 0.5) else c.y - R - 4
-		_texte(Vector2(c.x, y_haut), haut, PARCHEMIN, alpha)
+		y_bas = c.y - R - 4 - h_txt + 2
+	_texte(Vector2(c.x, y_bas), bas, (ROUGE_TEXTE if etat == "terre" else coul.lightened(0.35)) if etat != "debout" else PARCHEMIN, a_txt)
+	var y_haut := y_bas - h_txt - 1 if (hors and dir.y > 0.5) else c.y - R - 4
+	_texte(Vector2(c.x, y_haut), nom, PARCHEMIN, a_txt)
+
+## Zone de l'invite d'action (« E  Parler à X », dessinée par dialogue.gd sous le réticule) : le repère, texte compris, ne la recouvre pas.
+## Renvoie la hauteur y à donner au repère (décalé vers le HAUT si son bloc chevauche l'invite), sinon celle d'origine.
+func _eviter_invite(c: Vector2, h_txt: float) -> float:
+	var m: Node = joueur.get_parent() if joueur != null and joueur.is_inside_tree() else null
+	var d: Object = m.get("dialogue") if m != null else null
+	var inv: Variant = d.get("_invite") if d != null else null
+	if not (inv is Control) or not (inv as Control).visible:
+		return c.y
+	var cx := floorf(size.x * 0.5)
+	var zone := Rect2(cx - 110.0, floorf(size.y * 0.5) + 12.0, 220.0, 32.0)
+	var bloc := Rect2(c.x - 45.0, c.y - R - 4 - h_txt, 90.0, 2.0 * R + 8.0 + 2.0 * h_txt)
+	if not bloc.intersects(zone):
+		return c.y
+	return zone.position.y - 2.0 - (R + 4.0 + h_txt)   # bas du bloc juste au-dessus de la zone
+
+## Symbole « demi-tour » (arche + pointe de flèche vers le bas), côté `droite` ou gauche : l'allié est derrière soi.
+func _demi_tour(c: Vector2, droite: bool, coul: Color, alpha: float) -> void:
+	var pts: Array[Vector2i] = []
+	for x in range(2, 7):
+		pts.append(Vector2i(x, 0))
+	for y in range(1, 6):
+		pts.append(Vector2i(0 if y > 1 else 1, y))
+	pts.append_array([Vector2i(7, 1), Vector2i(8, 2), Vector2i(8, 3), Vector2i(8, 4)])
+	pts.append_array([Vector2i(6, 5), Vector2i(7, 5), Vector2i(8, 5), Vector2i(9, 5), Vector2i(10, 5), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 6), Vector2i(8, 7)])
+	var mx := 1.0 if droite else -1.0
+	var o := Vector2(c.x - 5.0 * mx - (0.0 if droite else 1.0), c.y - 3.0)
+	for passe in 2:
+		var g := 1 if passe == 0 else 0
+		var col := Color(FOND, alpha * 0.9) if passe == 0 else Color(coul.lightened(0.2), alpha)
+		for q in pts:
+			draw_rect(Rect2(o.x + q.x * mx - g, o.y + q.y - g, 1 + 2 * g, 1 + 2 * g), col)
 
 ## Largeur d'un texte (mise en cache : la distance ne change que d'un mètre à la fois).
 func _largeur(s: String) -> float:
@@ -225,15 +260,23 @@ func _texte(milieu: Vector2, s: String, coul: Color, alpha: float) -> void:
 	draw_string_outline(_police, o, s, HORIZONTAL_ALIGNMENT_LEFT, -1, Palette.TAILLE_POLICE, 2, Color(FOND, alpha))
 	draw_string(_police, o, s, HORIZONTAL_ALIGNMENT_LEFT, -1, Palette.TAILLE_POLICE, Color(coul, alpha))
 
-## Losange en rangées de pixels : liseré sombre, corps de la couleur de l'état, cœur clair (rune) ; creux si masqué par un mur.
+## Losange runique : liseré sombre de 1 px (lisible sur la neige), anneau de la couleur de l'état, fond sombre, rune Algiz claire au centre ;
+## masqué par un mur : fond quasi transparent, rune de la couleur de l'état (creux).
 func _losange(c: Vector2, coul: Color, alpha: float, creux: bool) -> void:
-	_rangees(c, R + 1, Color(FOND, alpha * 0.85))
+	_rangees(c, R + 1, Color(FOND, alpha * 0.95))
 	_rangees(c, R, Color(coul, alpha))
+	var rune := Color(PARCHEMIN, alpha)
 	if creux:
 		_rangees(c, R - 2, Color(FOND, alpha * 0.8))
+		rune = Color(coul, alpha)
 	else:
-		_rangees(c, R - 3, Color(coul.lightened(0.45), alpha))
-		draw_rect(Rect2(c.x, c.y, 1, 1), Color(FOND, alpha))   # point central : le « cœur » de la rune
+		_rangees(c, R - 2, Color(coul.darkened(0.6), alpha))
+	var x := c.x
+	var y := c.y
+	for k in 5:   # hampe de la rune
+		draw_rect(Rect2(x, y - 1 + k, 1, 1), rune)
+	for pt in [Vector2(-1, -2), Vector2(-2, -3), Vector2(1, -2), Vector2(2, -3), Vector2(0, -2)]:   # les deux branches (Algiz)
+		draw_rect(Rect2(x + pt.x, y + pt.y, 1, 1), rune)
 
 ## Losange plein de demi-diagonale r centré sur le pixel c : un seul polygone aux sommets entiers (arêtes à 45°, escalier de pixels net).
 func _rangees(c: Vector2, r: int, coul: Color) -> void:

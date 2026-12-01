@@ -8,7 +8,7 @@ SLOT=/tmp/godot_slot.sh
 LOG=${TMPDIR:-/tmp}/captures_reperes; mkdir -p "$LOG"; rm -f "$LOG"/*.log
 if [[ "${1:-}" = "--solo" ]]; then   # planche en un seul processus : bash outils/captures_reperes.sh --solo <dossier> [--bench]
 	OUT=${2:-/tmp/reperes_captures}; mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
-	GODOT_MAX=4 GODOT_TIMEOUT=1200 bash $SLOT "$G" --path "$P" --resolution 960x540 --script res://outils/captures_reperes.gd -- --nouvelle --sans-aide ${HEURE:+--heure=$HEURE} --solo ${3:-} --sortie="$(wslpath -m "$OUT")" > "$LOG/solo.log" 2>&1
+	GODOT_MAX=4 GODOT_TIMEOUT=1200 bash $SLOT "$G" --path "$P" --resolution 960x540 --script res://outils/captures_reperes.gd -- --nouvelle --sans-aide ${HEURE:+--heure=$HEURE} --solo ${3:-} ${FILM:+--film=$FILM} --sortie="$(wslpath -m "$OUT")" > "$LOG/solo.log" 2>&1
 	grep -a "CAPTURE\|BENCH\|SCRIPT ERROR\|Parse" "$LOG/solo.log" | cut -c1-200; exit 0
 fi
 if [[ "${1:-}" = "--bench" ]]; then
