@@ -78,8 +78,12 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 			o["axe"] = cam.global_transform.basis.x * (1.0 if randf() < 0.5 else -1.0) + cam.global_transform.basis.y * randf_range(-0.2, 0.45)
 	if nom == "combat_os" or nom == "combat_draugr":   # éclat dessiné à la main (outils/pixelfx/gen_combat_pixel.mjs), non orienté, tenu ~0,25 s
 		o.erase("axe")
-		o["echelle"] = clampf(0.55 + 0.2 * force, 0.6, 1.0) * _dk(point)
-		o["vitesse"] = 0.7
+		o["echelle"] = (clampf(0.4 + 0.12 * force, 0.5, 0.7) if nom == "combat_os" else clampf(0.65 + 0.12 * force, 0.7, 0.9)) * _dk(point)   # draugr : tache plus petite et nuancée
+		o["vitesse"] = 0.75   # étoile tenue ~6 images / 24 / 0,75 = 0,33 s (os : 0,25-0,3 s lisibles)
+		var arbre2 := Engine.get_main_loop() as SceneTree
+		var cam2: Camera3D = arbre2.root.get_viewport().get_camera_3d() if arbre2 != null else null
+		if cam2 != null:   # un peu vers l'œil : le corps de la cible ne mange pas l'éclat
+			point += (cam2.global_position - point).normalized() * 0.12
 	if PixelFx.jouer(nom, point, o) == null:
 		return 1.0
 	return GERBE_ALLEGEE
@@ -96,7 +100,7 @@ static func mur(point: Vector3, normale: Vector3, materiau: String, lourd: bool)
 		return 1.0
 	var sol := normale.y > 0.7
 	var nom := "combat_sol" if (sol and lourd) else ("combat_bois" if materiau == "bois" else "combat_pierre")
-	var e := 1.2 if nom == "combat_sol" else (1.0 if lourd else 0.8)
+	var e := 1.9 if nom == "combat_sol" else (1.0 if lourd else 0.8)
 	if PixelFx.jouer(nom, point + normale * 0.05, {"echelle": e * _dk(point), "vitesse": 0.7}) == null:
 		return 1.0
 	return GERBE_ALLEGEE

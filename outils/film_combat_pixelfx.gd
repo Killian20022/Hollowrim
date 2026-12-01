@@ -26,6 +26,12 @@ func _arg(nom: String) -> String:
 			return "1"
 	return ""
 
+func _val(nom: String) -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--" + nom + "="):
+			return a.substr(nom.length() + 3)
+	return ""
+
 func _pas(k: int) -> void:
 	for i in k:
 		mains.avancer(DT)
@@ -197,8 +203,15 @@ func _decor() -> void:
 	_etape("mur_pierre", "Épée contre de la pierre")
 	RetourCoups.mur(j, Vector3(-0.25, 1.1, -2.4), Vector3(0, 0, 1), "pierre", false)
 	await _pas(26)
-	_etape("sol_masse", "Coup de masse au sol")
-	RetourCoups.mur(j, Vector3(0.0, 0.02, -2.2), Vector3(0, 1, 0), "pierre", true)
+	await _sol("sol_masse", "Coup de masse au sol", 2.2)
+
+## Coup de masse au sol à `dist` m devant le joueur.
+func _sol(nom: String, texte: String, dist: float) -> void:
+	s.placer_joueur(Vector3.ZERO, 0.0, -10.0)
+	mains.combat.forcer(EtatCombat.REPOS)
+	await _pas(20)
+	_etape(nom, texte)
+	RetourCoups.mur(j, Vector3(0.0, 0.02, -dist), Vector3(0, 1, 0), "pierre", true)
 	await _pas(40)
 
 func _fleche() -> void:
@@ -244,10 +257,26 @@ func _go() -> void:
 	root.add_child(cl)
 	for i in 60:
 		await process_frame
-	await _coup_draugr("squelette", "squelette_os", "Os : coup lourd sur un squelette")
-	await _coup_draugr("guerrier", "draugr", "Draugr : coup lourd")
-	await _coup_draugr("squelette", "squelette_8m", "Os a 8 m", 8.0)
-	await _coup_draugr("guerrier", "draugr_8m", "Draugr a 8 m", 8.0)
+	var plans: Array = Array(_val("plans").split(",")) if _val("plans") != "" else []
+	var veut := func(n: String) -> bool: return plans.is_empty() or plans.has(n)
+	if veut.call("os"):
+		await _coup_draugr("squelette", "squelette_os", "Os : coup lourd sur un squelette")
+		await _coup_draugr("squelette", "squelette_5m", "Os a 5 m", 5.0)
+		await _coup_draugr("squelette", "squelette_8m", "Os a 8 m", 8.0)
+	if veut.call("draugr"):
+		await _coup_draugr("guerrier", "draugr", "Draugr : coup lourd")
+		await _coup_draugr("guerrier", "draugr_5m", "Draugr a 5 m", 5.0)
+		await _coup_draugr("guerrier", "draugr_8m", "Draugr a 8 m", 8.0)
+	if veut.call("sol"):
+		var magie0: Node = mains.magie
+		magie0.equiper("droite", "epee")
+		await _sol("sol_masse", "Coup de masse au sol", 2.2)
+		await _sol("sol_masse_5m", "Masse au sol a 5 m", 5.0)
+		await _sol("sol_masse_8m", "Masse au sol a 8 m", 8.0)
+	if not veut.call("autres"):
+		print("FIN %d" % _img)
+		quit(0)
+		return
 	await _bandit(0, "bandit_chair", "Chair : coup lourd sur un bandit")
 	await _bandit(1, "bandit_casque", "Chair : bandit casque (etincelles + chair)")
 	await _troll()

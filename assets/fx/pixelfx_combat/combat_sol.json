@@ -5,86 +5,86 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 1",
    "frame": {
-    "x": 128,
+    "x": 160,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 2",
    "frame": {
-    "x": 256,
+    "x": 320,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 3",
    "frame": {
-    "x": 384,
+    "x": 480,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
@@ -92,87 +92,87 @@
    "filename": "combat_sol 4",
    "frame": {
     "x": 0,
-    "y": 80,
-    "w": 128,
-    "h": 80
+    "y": 112,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 5",
    "frame": {
-    "x": 128,
-    "y": 80,
-    "w": 128,
-    "h": 80
+    "x": 160,
+    "y": 112,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 6",
    "frame": {
-    "x": 256,
-    "y": 80,
-    "w": 128,
-    "h": 80
+    "x": 320,
+    "y": 112,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 7",
    "frame": {
-    "x": 384,
-    "y": 80,
-    "w": 128,
-    "h": 80
+    "x": 480,
+    "y": 112,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
@@ -180,87 +180,87 @@
    "filename": "combat_sol 8",
    "frame": {
     "x": 0,
-    "y": 160,
-    "w": 128,
-    "h": 80
+    "y": 224,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 9",
    "frame": {
-    "x": 128,
-    "y": 160,
-    "w": 128,
-    "h": 80
+    "x": 160,
+    "y": 224,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 10",
    "frame": {
-    "x": 256,
-    "y": 160,
-    "w": 128,
-    "h": 80
+    "x": 320,
+    "y": 224,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 11",
    "frame": {
-    "x": 384,
-    "y": 160,
-    "w": 128,
-    "h": 80
+    "x": 480,
+    "y": 224,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
@@ -268,87 +268,87 @@
    "filename": "combat_sol 12",
    "frame": {
     "x": 0,
-    "y": 240,
-    "w": 128,
-    "h": 80
+    "y": 336,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 13",
    "frame": {
-    "x": 128,
-    "y": 240,
-    "w": 128,
-    "h": 80
+    "x": 160,
+    "y": 336,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 14",
    "frame": {
-    "x": 256,
-    "y": 240,
-    "w": 128,
-    "h": 80
+    "x": 320,
+    "y": 336,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   },
   {
    "filename": "combat_sol 15",
    "frame": {
-    "x": 384,
-    "y": 240,
-    "w": 128,
-    "h": 80
+    "x": 480,
+    "y": 336,
+    "w": 160,
+    "h": 112
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "sourceSize": {
-    "w": 128,
-    "h": 80
+    "w": 160,
+    "h": 112
    },
    "duration": 42
   }
@@ -359,8 +359,8 @@
   "image": "combat_sol.png",
   "format": "RGBA8888",
   "size": {
-   "w": 512,
-   "h": 320
+   "w": 640,
+   "h": 448
   },
   "scale": "1",
   "frameTags": [
@@ -378,12 +378,12 @@
    "loop": false,
    "frames": 16,
    "frameSize": [
-    128,
-    80
+    160,
+    112
    ],
    "pivot": [
-    64,
-    62
+    80,
+    78
    ],
    "columns": 4,
    "licence": "maison"

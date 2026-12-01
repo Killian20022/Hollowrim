@@ -60,5 +60,6 @@ Verdicts effet par effet : voir `Jeux/rendus/pixelfx_v2_2026-12-01/RAPPORT.md`.
 `scripts/fx/pixel_fx_combat.gd` (`PixelFxCombat`) : catalogue de 9 planches `assets/fx/pixelfx_combat/` (export `outils/pixelfx/config_combat.json`),
 choix de l'effet. Branché : `GerbePixels.emettre` (sang, chair, draugr, os, étincelles ; paramètre `sprite := false` pour les sorts/décor, utilisé par `effets_sol`),
 `mains.gd` (parade, garde brisée, épée et bouclier), `combat_ennemi.effets_blocage`, `RetourCoups.mur` (bois, pierre, coup de masse au sol), `projectile.gd` (flèche dans un mur).
-Le sprite s'ajoute à la gerbe, qui est allégée à 60 %. Coupure : `--sans-pixelfx-combat` / `--sans-pixelfx` ; `--pixelfx-combat` force ; sinon option PixelFX (défaut coupé).
+Le sprite s'ajoute à la gerbe, qui est allégée à 60 %. Coupure : `--sans-pixelfx-combat` / `--sans-pixelfx` ; `--pixelfx-combat` force ; sinon option Affichage « Effets de combat PixelFX » (défaut activé).
 Films : `outils/film_combat_pixelfx.gd` ; FPS : `outils/perf_pixelfx_combat.gd`. Modif de `pixel_fx.gd` : `existe` et `charger` seulement (catalogue/dossier combat).
+Passe 4 (2026-12-01) : os = gerbe de 9 pointes ocre/or (liseré sombre 2 px, tenue ~0,3 s), draugr = tache nuancée brun-sang/rouille/orange plus petite, masse au sol = disque de choc + anneau blanc épais + mottes anguleuses (échelle x1,9, lisible à 5-8 m) ; planches générées par `outils/pixelfx/gen_combat_pixel.mjs`. Film : `outils/film_combat_pixelfx.gd -- --plans=os,draugr,sol` (cas à 2,3 / 5 / 8 m).
