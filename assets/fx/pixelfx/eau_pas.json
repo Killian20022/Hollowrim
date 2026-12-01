@@ -1,0 +1,348 @@
+{
+ "frames": [
+  {
+   "duration": 42,
+   "filename": "eau_pas 0",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 1",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 34,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 2",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 68,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 3",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 102,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 4",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 136,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 5",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 170,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 6",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 204,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 7",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 8",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 34,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 9",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 68,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 10",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 102,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 11",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 136,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 12",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 170,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "eau_pas 13",
+   "frame": {
+    "h": 28,
+    "w": 34,
+    "x": 204,
+    "y": 28
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 28,
+    "w": 34
+   },
+   "spriteSourceSize": {
+    "h": 28,
+    "w": 34,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "gen_monde_v2.gd",
+  "format": "RGBA8888",
+  "frameTags": [
+   {
+    "direction": "forward",
+    "from": 0,
+    "name": "eau_pas",
+    "to": 13
+   }
+  ],
+  "image": "eau_pas.png",
+  "pixelfx": {
+   "columns": 7,
+   "fps": 24.0,
+   "frameSize": [
+    34,
+    28
+   ],
+   "frames": 14,
+   "id": "monde/eau_pas",
+   "licence": "original (procédural)",
+   "loop": false,
+   "name": "eau_pas",
+   "pivot": [
+    17.0,
+    22.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 56,
+   "w": 238
+  },
+  "version": "1"
+ }
+}

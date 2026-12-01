@@ -1,0 +1,348 @@
+{
+ "frames": [
+  {
+   "duration": 50,
+   "filename": "eau_sortie 0",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 1",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 26,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 2",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 52,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 3",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 78,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 4",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 104,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 5",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 130,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 6",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 156,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 7",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 8",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 26,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 9",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 52,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 10",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 78,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 11",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 104,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 12",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 130,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 50,
+   "filename": "eau_sortie 13",
+   "frame": {
+    "h": 30,
+    "w": 26,
+    "x": 156,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 26
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 26,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "gen_monde_v2.gd",
+  "format": "RGBA8888",
+  "frameTags": [
+   {
+    "direction": "forward",
+    "from": 0,
+    "name": "eau_sortie",
+    "to": 13
+   }
+  ],
+  "image": "eau_sortie.png",
+  "pixelfx": {
+   "columns": 7,
+   "fps": 20.0,
+   "frameSize": [
+    26,
+    30
+   ],
+   "frames": 14,
+   "id": "monde/eau_sortie",
+   "licence": "original (procédural)",
+   "loop": false,
+   "name": "eau_sortie",
+   "pivot": [
+    13.0,
+    26.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 60,
+   "w": 182
+  },
+  "version": "1"
+ }
+}

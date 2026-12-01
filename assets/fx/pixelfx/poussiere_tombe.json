@@ -1,0 +1,568 @@
+{
+ "frames": [
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 0",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 1",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 28,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 2",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 56,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 3",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 84,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 4",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 112,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 5",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 140,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 6",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 44
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 7",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 28,
+    "y": 44
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 8",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 56,
+    "y": 44
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 9",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 84,
+    "y": 44
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 10",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 112,
+    "y": 44
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 11",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 140,
+    "y": 44
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 12",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 88
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 13",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 28,
+    "y": 88
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 14",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 56,
+    "y": 88
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 15",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 84,
+    "y": 88
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 16",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 112,
+    "y": 88
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 17",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 140,
+    "y": 88
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 18",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 132
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 19",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 28,
+    "y": 132
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 20",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 56,
+    "y": 132
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 21",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 84,
+    "y": 132
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 22",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 112,
+    "y": 132
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_tombe 23",
+   "frame": {
+    "h": 44,
+    "w": 28,
+    "x": 140,
+    "y": 132
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 44,
+    "w": 28
+   },
+   "spriteSourceSize": {
+    "h": 44,
+    "w": 28,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "gen_monde_v2.gd",
+  "format": "RGBA8888",
+  "frameTags": [
+   {
+    "direction": "forward",
+    "from": 0,
+    "name": "poussiere_tombe",
+    "to": 23
+   }
+  ],
+  "image": "poussiere_tombe.png",
+  "pixelfx": {
+   "columns": 6,
+   "fps": 24.0,
+   "frameSize": [
+    28,
+    44
+   ],
+   "frames": 24,
+   "id": "monde/poussiere_tombe",
+   "licence": "original (procédural)",
+   "loop": false,
+   "name": "poussiere_tombe",
+   "pivot": [
+    14.0,
+    40.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 176,
+   "w": 168
+  },
+  "version": "1"
+ }
+}

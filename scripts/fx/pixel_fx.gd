@@ -56,6 +56,14 @@ const CATALOGUE := {
 	"puff_neige": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
 	"puff_poussiere": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
 	"puff_pierre": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
+	# monde passe 2 : sprites procéduraux contrastés (outils/pixelfx/gen_monde_v2.gd) : eau (pas, plouf, sortie), casse, crypte
+	"eau_pas": {"mode": "mix", "monde": true, "m_px": 0.04, "eclat": 1.0},
+	"eau_plouf": {"mode": "mix", "monde": true, "m_px": 0.04, "eclat": 1.0},
+	"eau_sortie": {"mode": "mix", "monde": true, "m_px": 0.04, "eclat": 1.0},
+	"casse_poussiere": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
+	"casse_gravats": {"mode": "mix", "monde": true, "m_px": 0.036, "eclat": 1.0},
+	"poussiere_crypte": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
+	"poussiere_tombe": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.

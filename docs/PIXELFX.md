@@ -52,3 +52,25 @@ Palettes : rampes du projet (braise, glace, foudre = bible visuelle / DIRECTION_
 les planches de statut passent en mélange (`mix`) quand l'additif se lave sur la neige de jour. Tout passe par `ps1_post` (grain PS1).
 
 Verdicts effet par effet : voir `Jeux/rendus/pixelfx_v2_2026-12-01/RAPPORT.md`.
+
+---
+
+# PixelFX monde, passe 2 : eau, flocons, casse, crypte (branche fx/pixelfx_monde, 2026-12-01)
+
+Principe inchangé (sprites pixel dans la caméra du monde, `PixelFxMonde`, champ `monde` du catalogue), mais les nouvelles planches sont PROCÉDURALES
+(`outils/pixelfx/gen_monde_v2.gd`, originales, sans ressource externe) : pixels francs, rampes bleues / brunes / grises, contraste lisible sur la neige de
+jour comme sur l'eau sombre (les planches « water/splash » de PixelFX étaient blanc-cyan pâle : invisibles sur la neige).
+
+| Effet | Où | Détail |
+|---|---|---|
+| `eau_pas` | `MateriauSol.pas` (joueur), `PixelFxEau` (bêtes / ennemis qui marchent dans l'eau) | gouttes en arc + jet, anneau 6 images seulement |
+| `eau_plouf` | `MateriauSol.atterrissage` (réception), `PixelFxEau.gerber` (tout nœud des groupes surveillés qui tombe à l'eau) | colonne, couronne de gouttes à traînée |
+| `eau_sortie` | `PixelFxEau` (joueur, bêtes, ennemis qui quittent l'eau après > 0,6 s) | gouttes qui retombent des jambes |
+| `casse_poussiere`, `casse_gravats` | `PixelFxMonde.poussiere` / `.pierre` (casse d'objets, mur fragile) | nuage à 4 tons, bords francs, éclats balistiques |
+| `poussiere_crypte` | `MateriauSol` (pas / réception de pierre sous terre), levier | poussière de pierre grise |
+| `poussiere_tombe` | `Tertre._tirer_levier` (herse qui monte) | grains qui tombent + nuage au sol |
+| flocons | `PixelFxNeige` + `shaders/pixel_fx_flocon.gdshader` | carrés NETS de 1-2 px (croix de 3 px près de l'œil), 2 tons, accrochés à la grille ; blizzard par `cycle.tempete` |
+
+Règle : JAMAIS d'effet permanent sur la surface de l'eau (`N_CLAPOTIS = 0`), tout est ponctuel (pas, chute, sortie). Pas de chute de neige des branches / toits :
+aucun effet de ce genre n'existe dans le jeu (rien n'a été inventé). Feux, torches, brasiers : inchangés (validés).
+`--sans-pixelfx-monde` coupe les bouffées ; `--sans-pixelfx-neige` garde la neige du jeu. Captures : `outils/capture_pixelfx_monde_v2.gd`.

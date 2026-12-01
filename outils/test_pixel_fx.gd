@@ -103,6 +103,38 @@ func _lancer() -> void:
 	PixelFx.actif = false
 	ok(PixelFx.jouer("boule_feu", Vector3.ZERO) == null, "interrupteur actif=false : rien n'est joué")
 	PixelFx.actif = true
+	# ---- monde passe 2 : planches procédurales, flocons nets, blizzard
+	for nom in ["eau_pas", "eau_plouf", "eau_sortie", "casse_poussiere", "casse_gravats", "poussiere_crypte", "poussiere_tombe"]:
+		var pm := PixelFx.charger(nom)
+		ok(pm != null and pm.monde and pm.mat.shader == PixelFx.SH_MONDE, "%s : planche « monde » (calque 1, sans couche fine)" % nom)
+	var neige := PixelFxNeige.creer(1)
+	root.add_child(neige)
+	ok(neige.amount == PixelFxNeige.TOTAL and is_equal_approx(neige.amount_ratio, PixelFxNeige.CALME), "flocons : %d alloués, %d visibles par temps calme" % [neige.amount, int(neige.amount * neige.amount_ratio)])
+	var code: String = PixelFxNeige.SH.code
+	ok(code.contains("floor(p") and code.contains("px_max") and not code.contains("texture("), "flocons : carrés accrochés à la grille, sans texture")
+	PixelFxNeige.meteo(neige, 1.0)
+	ok(is_equal_approx(neige.amount_ratio, 1.0) and (neige.process_material as ParticleProcessMaterial).gravity.x > 2.0, "blizzard : tous les flocons, vent couché")
+	PixelFxNeige.meteo(neige, 0.0)
+	ok(is_equal_approx(neige.amount_ratio, PixelFxNeige.CALME), "retour au calme")
+	neige.queue_free()
+	var eau := PixelFxEau.creer(racine, func(x: float, _z: float) -> float: return 0.0 if x > 0.0 else NAN, PackedVector3Array())
+	ok(PixelFxEau.sur_surface(Vector3(2, -0.5, 0)).y > -0.1 and PixelFxEau.sur_surface(Vector3(-2, -0.5, 0)).y == -0.5, "sur_surface : ramené sur l'eau, inchangé hors eau")
+	var bonhomme := Node3D.new()
+	bonhomme.add_to_group("ennemis")
+	racine.add_child(bonhomme)
+	bonhomme.global_position = Vector3(3, -0.3, 0)
+	eau._surveiller()
+	for k in 14:   # il marche dans l'eau : gouttes de pas
+		bonhomme.global_position.z += 0.17
+		eau._t_scan = 0.0
+		eau._surveiller()
+	ok(eau.pas_eau >= 1, "ennemi qui marche dans l'eau : %d pas éclaboussés" % eau.pas_eau)
+	bonhomme.global_position = Vector3(-3, 0.0, 0)   # il sort de l'eau
+	eau._surveiller()
+	ok(eau.sorties == 1, "sortie de l'eau détectée (%d)" % eau.sorties)
+	bonhomme.queue_free()
+	eau.queue_free()
+	PixelFx.tout_arreter()
 	print("STATS ", PixelFx.stats())
 	print("TEST_PIXELFX ", "OK" if echecs == 0 else "%d ECHEC(S)" % echecs)
 	quit(0 if echecs == 0 else 1)

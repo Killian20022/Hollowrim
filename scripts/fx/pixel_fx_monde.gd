@@ -6,6 +6,12 @@ class_name PixelFxMonde
 ## Appels : PixelFxMonde.neige(point, force), .poussiere(point, taille), .pierre(point, taille).
 
 static var _coupe := -1
+## Luminosité ambiante des sprites (1 plein jour, ~0,55 la nuit, 0,5 sous terre) : ils sont sans éclairage, sans cela ils brilleraient dans le noir. Posée par monde.gd.
+static var lum := 1.0
+
+static func regler_ambiance(heure: float, sous_terre: bool) -> void:
+	var jour := smoothstep(6.5, 10.0, heure) * (1.0 - smoothstep(16.0, 19.0, heure))
+	lum = 0.5 if sous_terre else lerpf(0.55, 1.0, jour)
 
 static func actif() -> bool:
 	if _coupe < 0:
@@ -18,13 +24,31 @@ static func neige(point: Vector3, force := 1.0) -> void:
 
 ## Nuage de poussière (casse de bois, poterie, tissu). `taille` ~ 0,5 à 1,1.
 static func poussiere(point: Vector3, taille := 0.8) -> void:
-	_puff("puff_poussiere", point, 0.7 + 1.1 * taille)
+	_puff("casse_poussiere", point, 0.75 + 0.9 * taille)
 
 ## Nuage de gravats gris (mur fragile, pierre).
 static func pierre(point: Vector3, taille := 1.0) -> void:
-	_puff("puff_pierre", point, 0.8 + 1.1 * taille)
+	_puff("casse_gravats", point, 0.8 + 0.9 * taille)
+
+## EAU (passe 2) : gouttes d'un pas dans l'eau peu profonde (force 1 = marche, ~1,4 = course), plouf d'une chute, gouttes d'une sortie de l'eau.
+## `point` = pied ; la surface réelle est cherchée par PixelFxEau. Jamais d'effet permanent sur l'eau : tout est ponctuel.
+static func eau_pas(point: Vector3, force := 1.0) -> void:
+	_puff("eau_pas", PixelFxEau.sur_surface(point), 0.85 + 0.3 * force)
+
+static func eau_plouf(point: Vector3, force := 1.0) -> void:
+	_puff("eau_plouf", PixelFxEau.sur_surface(point), clampf(0.55 + 0.6 * force, 0.6, 1.7))
+
+static func eau_sortie(point: Vector3) -> void:
+	_puff("eau_sortie", PixelFxEau.sur_surface(point), 1.0)
+
+## Poussière de pierre d'un pas en crypte (taille ~0,5 marche, ~1 course / réception) et poussière qui tombe (herse, plafond).
+static func crypte(point: Vector3, taille := 0.6) -> void:
+	_puff("poussiere_crypte", point + Vector3(0, 0.03, 0), 0.7 + 0.8 * taille)
+
+static func tombe(point: Vector3, echelle := 1.0) -> void:
+	_puff("poussiere_tombe", point, echelle)
 
 static func _puff(nom: String, point: Vector3, echelle: float) -> void:
 	if not actif():
 		return
-	PixelFx.jouer(nom, point, {"echelle": echelle, "vitesse": randf_range(0.9, 1.1)})
+	PixelFx.jouer(nom, point, {"echelle": echelle, "vitesse": randf_range(0.9, 1.1), "teinte": Color(lum, lum, lum * 1.04, 1.0)})
