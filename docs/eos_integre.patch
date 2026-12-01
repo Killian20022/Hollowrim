@@ -1,13 +1,3 @@
-diff --git a/.gitignore b/.gitignore
-index 7aa13f0d..80bc7a22 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -11,3 +11,5 @@ addons/epic-online-services-godot/
- addons_isoles/
- eos.cfg
- *.eos.cfg
-+# Réglages EOS intégrés au pck à l'export (copiés par outils/exporter_windows.sh, jamais commités)
-+reseau/eos_integre.cfg
 diff --git a/docs/EOS_PAS_A_PAS.md b/docs/EOS_PAS_A_PAS.md
 index 000935d2..951b3986 100644
 --- a/docs/EOS_PAS_A_PAS.md
@@ -57,7 +47,7 @@ index 93834f50..108c7cbf 100644
  export_path="dist/Hollowrim.exe"
  patches=PackedStringArray()
 diff --git a/outils/exporter_windows.sh b/outils/exporter_windows.sh
-index 3036038c..acaa1ea6 100644
+index 01eaff01..c6f4ee6f 100644
 --- a/outils/exporter_windows.sh
 +++ b/outils/exporter_windows.sh
 @@ -5,7 +5,7 @@
@@ -117,8 +107,8 @@ index 3036038c..acaa1ea6 100644
  [[ -f "$ICI/docs/EOS_PAS_A_PAS.md" ]] && cp "$ICI/docs/EOS_PAS_A_PAS.md" "$BUILD/EOS_PAS_A_PAS.txt" && sed -i 's/$/\r/' "$BUILD/EOS_PAS_A_PAS.txt"
  
  # LISEZMOI.txt (CRLF : lisible dans le Bloc-notes)
-@@ -97,9 +98,9 @@ CONFIGURATION
- - Pilote graphique compatible Vulkan ; à défaut le jeu bascule seul en OpenGL.
+@@ -101,9 +102,9 @@ CONFIGURATION
+ - En cas de plantage, joindre le fichier %APPDATA%\\$NOM\\logs\\diagnostic_chargement_precedent.log (dernière étape atteinte).
  
  JOUER PAR INTERNET (facultatif)
 -- Menu Multijoueur > « Héberger par Internet (code) » / « Rejoindre avec un code ». Il faut le fichier eos.cfg
@@ -130,12 +120,12 @@ index 3036038c..acaa1ea6 100644
  
  SAUVEGARDES
  - Dossier : %APPDATA%\\$NOM\\  (taper %APPDATA%\\$NOM dans la barre de l'Explorateur)
-@@ -127,7 +128,7 @@ sed -i 's/$/\r/' "$BUILD/LISEZMOI.txt" "$BUILD/CREDITS.txt"
+@@ -135,7 +136,7 @@ done
  
  ZIP="$DIST/$NOM-$VERSION-windows.zip"
  rm -f "$ZIP"
--FICHIERS=("$NOM.exe" LISEZMOI.txt CREDITS.txt eos.cfg.exemple)
-+FICHIERS=("$NOM.exe" LISEZMOI.txt CREDITS.txt)
+-FICHIERS=("$NOM.exe" LISEZMOI.txt CREDITS.txt eos.cfg.exemple "${NOM}_compat.bat" "${NOM}_sur.bat")
++FICHIERS=("$NOM.exe" LISEZMOI.txt CREDITS.txt "${NOM}_compat.bat" "${NOM}_sur.bat")
  [[ -f "$BUILD/EOS_PAS_A_PAS.txt" ]] && FICHIERS+=(EOS_PAS_A_PAS.txt)
  FICHIERS+=("${DLL_EOS[@]}")
  [[ -f "$BUILD/$NOM.pck" ]] && FICHIERS+=("$NOM.pck")
@@ -167,7 +157,7 @@ index b3e35a06..c68daa70 100644
  	# --- codes de salon
  	var rng := RandomNumberGenerator.new()
 diff --git a/scripts/reseau/reseau_transport_eos.gd b/scripts/reseau/reseau_transport_eos.gd
-index cbb1e8e2..15e582f9 100644
+index c5dff9bf..8c020cdf 100644
 --- a/scripts/reseau/reseau_transport_eos.gd
 +++ b/scripts/reseau/reseau_transport_eos.gd
 @@ -11,6 +11,7 @@ const MAX_JOUEURS := 4
@@ -178,7 +168,7 @@ index cbb1e8e2..15e582f9 100644
  const CFG_EXE := "eos.cfg"                     # variante : fichier posé À CÔTÉ de l'exe (un seul fichier fourni avec le zip)
  const CLES_OBLIGATOIRES := ["product_name", "product_version", "product_id", "sandbox_id", "deployment_id", "client_id", "client_secret"]
  const SOCKET_DEFAUT := "hollowrim"
-@@ -27,13 +28,23 @@ var _pret := false
+@@ -33,13 +34,23 @@ const DELAI_REJOINDRE := 20.0   # inclut les réessais de recherche (indexation
  static func plugin_present() -> bool:
  	return ClassDB.class_exists(CLASSE_PAIR)
  
