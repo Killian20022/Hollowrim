@@ -1446,6 +1446,7 @@ func _neige() -> void:
 	neige = preload("res://scripts/neige.gd").creer(int(_arguments()["graine-neige"]) if _arguments().has("graine-neige") else -1)   # scripts/neige.gd
 	add_child(neige)
 	neige.global_position = joueur.global_position + Vector3(0, 10, 0)
+	EnvEssais.installer(self)   # essais d'environnement (options --env-*, rien sans elles) : scripts/env/env_essais.gd
 
 var inventaire_ui: InventaireMains
 var fenetre_butin: FenetreButin
