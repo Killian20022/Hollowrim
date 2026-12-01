@@ -89,11 +89,23 @@ le script faute de pouvoir évaluer les `#if` dans chaque cas).
 
 L'export Windows ne livre ni `D3D12Core.dll` (Agility SDK) ni les DLL ANGLE : `application/export_d3d12` et `export_angle` sont à « Auto »
 (le plugin d'export ne copie ces DLL que si elles sont à côté du modèle d'export, ce qui n'est pas le cas des modèles personnalisés d'ici).
-Le moteur Direct3D 12 peut donc échouer ou planter sans ces DLL (4 plantages sur 4 notés avant ce chantier). Il reste un choix manuel ; il n'est pas dans la chaîne de repli après plantage.
+Constat de cette session : malgré cela, Direct3D 12 (12_0) démarre et charge sur l'Iris Xe, dans l'éditeur et dans l'exe 9 (1/1). Les « 4 plantages sur 4 » notés avant ce chantier restent inexpliqués. Il reste un choix manuel ; il n'est pas dans la chaîne de repli après plantage.
 
-## 7. Mesures et tests
+## 7. Mesures et tests (Iris Xe i5-1145G7, PC partagé avec d'autres agents : chiffres indicatifs)
 
-(voir fin du document : mises à jour avec les chiffres de la session)
+- Rendus comparés : `Jeux/rendus/compat_gpu_2026-12-01/planche_monde.png` (village jour/nuit, camp, crypte ; Vulkan | Direct3D 12 | OpenGL) et
+  `planche_magie.png` (Direct3D 12 | OpenGL ; la série Vulkan a été interrompue). Les 3 pilotes affichent le monde ; différences OpenGL : halos additifs plus faibles,
+  montagnes de nuit plus sombres, flamme de torche un peu différente, pas de flash de touche sur les corps/décors (§ 5), « Détail des sorts » forcé en Rétro.
+- Jeu exporté (exe 9 + 4d1507bf), « nouvelle partie » via `--test-titre=nouvelle` : OpenGL 1/1 OK, Vulkan 1/1 OK, Direct3D 12 1/2 OK (le 2e tué par la pause demandée, pas un plantage).
+- A/B plantage : exe 9 défaut 3/3 OK + fil séquentiel 3/3 OK + 2 lancements de base OK : le plantage n'a pas été reproduit.
+- Banc FPS de l'éditeur (`outils/captures_compat_gpu.sh … fps`, 15 s, jour, charge de la machine non maîtrisée) : Vulkan crypte 37 / combat 48 i/s ; Direct3D 12 témoin 32, crypte 35, combat 39 i/s ;
+  OpenGL témoin 13 i/s (1 seule mesure, 2 autres jeux actifs : à refaire au calme). **Pas de conclusion chiffrée fiable sur OpenGL** : mesure à refaire quand la machine est libre.
+- Repli : essai réel (APPDATA isolé) marqueur « niveau 0 » posé à la main → au lancement suivant journal « ne s'est pas terminé normalement », niveau 1 enregistré, relance avec `--render-thread safe`
+  (le fils reçoit `--pilote-niveau=1 --pilote-relance`, aucune boucle).
+- Piège trouvé pendant les essais : `OS.get_cmdline_args()` **ne rend pas** les arguments que le moteur consomme (`--render-thread`, `--rendering-driver`, `--path`…). Le niveau de relance voyage donc
+  en argument utilisateur (`--pilote-niveau=N`, `--pilote-relance`, `--pilote-fixe` des .bat), tous admis par `Jeu.mode_outil` (sinon le jeu relancé se croirait en mode test).
+- `test_combat_coop` : ÉCHEC sur l'invité (« barrière connectes ») avec une SCRIPT ERROR dans `outils/test_combat_coop.gd:181` côté hôte, fichier non touché par ce chantier ;
+  pas comparé à la base faute de temps : à vérifier sur 4d1507bf.
 
 ## 8. Configuration annoncée
 
