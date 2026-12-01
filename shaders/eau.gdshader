@@ -45,6 +45,13 @@ uniform float temps_force = -1.0;      // >= 0 : temps imposé (captures reprodu
 uniform bool debug_masque = false;     // mesures : l'eau en rose uni
 uniform float sombre = 1.0;            // multiplicateur de lumière propre (souterrain)
 
+// SURFACE PIXEL (fx/eau_v2, option PixelFX) : quatre teintes de fond + deux teintes de réseau de reflets (caustiques) qui glissent lentement,
+// quelques éclats d'un texel posés sur ce réseau, liseré d'écume en deux tons autour des rives, des pierres et des objets, houle large en
+// paliers. Faux = l'ancienne eau, à l'identique.
+uniform bool pixel_eau = false;
+uniform float nuit_k = 0.0;            // 0 jour, 1 nuit (renseigné par Eau)
+uniform vec3 c_aurore : source_color = vec3(0.34, 0.74, 0.70);   // reflet de nuit : lune froide / aurore
+
 // ciel simplifié (renseigné chaque image par Eau depuis cycle.gd)
 uniform vec3 ciel_froid : source_color = vec3(0.22, 0.25, 0.34);
 uniform vec3 ciel_chaud : source_color = vec3(0.62, 0.44, 0.34);
@@ -138,6 +145,29 @@ vec3 voro(vec2 p) {
 	return vec3(d1, d2 - d1, id);
 }
 
+// voronoi qui se déforme dans le temps (réseau de reflets) : x = distance au germe, y = distance au bord (F2 - F1)
+vec2 voro_m(vec2 p, float t) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	float d1 = 8.0;
+	float d2 = 8.0;
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 g = vec2(float(x), float(y));
+			vec2 h = vec2(hash21(i + g), hash21(i + g + 17.3));
+			vec2 o = 0.5 + 0.38 * sin(t + 6.2831 * h);
+			float d = length(g + o - f);
+			if (d < d1) {
+				d2 = d1;
+				d1 = d;
+			} else if (d < d2) {
+				d2 = d;
+			}
+		}
+	}
+	return vec2(d1, d2 - d1);
+}
+
 // masque de glace en un point (m) : mode et intensité k de la carte, profondeur d, courant f, turbulence, temps ; j = grain par texel
 float glace_en(int mode, float k, vec2 p, float d, vec2 f, float turb, float T, float j) {
 	if (mode == 0 || k <= 0.01) return 0.0;
@@ -214,7 +244,7 @@ void fragment() {
 	// crêtes claires et creux sombres : amas de pixels qui avancent avec le courant
 	float cr = w.z;
 	float lum = 0.0;
-	if (eclats > 0.0) {
+	if (eclats > 0.0 && !pixel_eau) {
 		float seuil = 0.80 - 0.05 * clamp(length(f), 0.0, 1.0);
 		if (cr > seuil && d > 0.04) lum = 1.0;
 		else if (cr < 0.07) lum = -1.0;
@@ -256,6 +286,7 @@ void fragment() {
 
 	// --- glace ---
 	float glace = 0.0;
+	float bord_glace = 0.0;   // surface pixel : texel d'eau collé à une plaque ou à la banquise
 	vec3 col_glace = g_moyen;
 	vec2 gl = texture(carte_glace, (pc - carte_rect.xy) * carte_rect.zw).rg;
 	int g_mode = int(gl.r * 255.0 / 50.0 + 0.5);
@@ -263,6 +294,11 @@ void fragment() {
 		glace = glace_en(g_mode, gl.g, pc, d, f, turb, T, rb.r);
 		float g_x = glace_en(g_mode, gl.g, pc - vec2(cell, 0.0), d, f, turb, T, rb.r);
 		float g_z = glace_en(g_mode, gl.g, pc - vec2(0.0, cell), d, f, turb, T, rb.r);
+		if (pixel_eau && glace < 0.5 && lod < 1.5) {
+			float g_px = glace_en(g_mode, gl.g, pc + vec2(cell, 0.0), d, f, turb, T, rb.r);
+			float g_pz = glace_en(g_mode, gl.g, pc + vec2(0.0, cell), d, f, turb, T, rb.r);
+			bord_glace = max(max(g_x, g_z), max(g_px, g_pz));
+		}
 		float champ_g = rl.r * 0.55 + rl.g * 0.45;
 		float tache = rl.b;
 		if (glace_ton_plaques > 0.0) {
@@ -362,11 +398,66 @@ void fragment() {
 		}
 	}
 
+	// --- surface pixel : houle, réseau de reflets, éclats, liseré d'écume (seulement sur l'eau libre, ni glace ni écume) ---
+	// Les traits (réseau, éclats, liseré) sont posés APRÈS les reflets d'écran : `web` = part de la teinte `web_c` qui remplace la surface.
+	float web = 0.0;
+	vec3 web_c = vec3(0.0);
+	if (pixel_eau && glace < 0.5) {
+		float Tw = floor(T0 * 2.5) / 2.5;
+		vec2 cam_xz = INV_VIEW_MATRIX[3].xz;
+		// houle large : trois paliers très doux qui avancent lentement
+		float sw = sin(dot(pc, vec2(0.37, 0.21)) * 1.05 - T0 * 0.45 + 2.0 * rl.r);
+		base_eau *= 1.0 + 0.10 * floor(sw * 1.4 + 0.5);
+		if (ecume < 0.5) {
+			float prof_k = mix(1.0, 0.45, smoothstep(0.9, 2.2, d));
+			float lw = 0.085 + 0.04 * lod;
+			float ka = fad * prof_k;
+			vec2 va = voro_m(pc * 0.85 + vec2(0.9, 0.35) * Tw * 0.20, Tw * 0.55);
+			vec2 vb = voro_m(pc * 0.58 + vec2(-0.5, 0.8) * Tw * 0.14 + 7.0, Tw * 0.4 + 3.0);
+			float wa = ka > 0.2 ? step(va.y, lw) : 0.0;
+			float wb = ka > 0.2 ? step(vb.y, lw * 1.2) : 0.0;
+			vec3 teinte_c = mix(c_clair, c_aurore, 0.3 * nuit_k);
+			float force = mix(1.0, 0.6, nuit_k);
+			if (wa > 0.5 && wb > 0.5) {
+				web = 0.7 * force;
+				web_c = teinte_c;
+			} else if (wa > 0.5 || wb > 0.5) {
+				web = 0.4 * force;
+				web_c = mix(teinte_c, c_moyen, 0.35);
+			}
+			// éclats d'un texel sur le réseau, plus nombreux du côté de l'astre (jour : soleil, nuit : lune) ; un seul changement toutes les 0,45 s
+			if (wa > 0.5 && ka > 0.5) {
+				vec2 vers = pw - cam_xz;
+				float cone = length(vers) > 0.01 ? dot(normalize(vers), ciel_dir) : 0.0;
+				float p_ecl = 0.10 + 0.40 * smoothstep(0.35, 1.0, cone) * (0.55 + 0.45 * nuit_k);
+				if (hash21(tc * 1.37 + floor(T0 * 2.2) * 11.0) < p_ecl * 0.10) {
+					web = 1.0;
+					web_c = mix(c_ecume, c_aurore * 1.35, 0.5 * nuit_k);
+				}
+			}
+		}
+		if (bord_glace > 0.5) {   // liseré d'un texel le long des plaques de glace
+			web = 0.9;
+			web_c = c_ecume_ombre;
+		}
+		// liseré d'écume autour des rives, des pierres et des objets : deuxième anneau en damier, qui respire par deux paliers
+		if (ecume < 0.5) {
+			float respire = 0.085 + 0.035 * step(0.0, sin(T0 * 0.9 + rl.g * 2.0));
+			float anneau = (1.0 - smoothstep(0.05, respire, dscene)) * step(0.0, dscene);
+			float damier = mod(tc.x + tc.y, 2.0);
+			if (anneau > 0.5 && (damier < 0.5 || dscene < 0.075)) {
+				web = 0.9;
+				web_c = c_ecume_ombre;
+			}
+		}
+	}
+
 	// --- assemblage ---
 	vec3 surface = base_eau;
 	float w_surf = clamp(opaque + 0.12, 0.0, 1.0);
 	vec3 emis = fond_teinte * (1.0 - w_surf);
-	emis += refl * fres * 0.9;
+	float fres_q = pixel_eau ? floor(fres * 4.0 + 0.5) / 4.0 : fres;
+	emis += refl * fres_q * 0.9;
 	float cov = max(ecume, glace);
 	if (glace > 0.5) {
 		surface = col_glace;
@@ -377,6 +468,11 @@ void fragment() {
 		surface = mix(c_ecume_ombre, c_ecume, step(0.35, rl.r));
 		w_surf = 1.0;
 		emis = vec3(0.0);
+	}
+	if (web > 0.0) {
+		surface = mix(surface, web_c, web);
+		w_surf = mix(w_surf, 1.0, web);
+		emis = emis * (1.0 - web) + web_c * web * mix(0.45, 0.30, nuit_k);   // traits un peu lumineux (reflet de lune / aurore la nuit), jamais criards
 	}
 	ALBEDO = surface * w_surf;
 	EMISSION = emis * sombre;

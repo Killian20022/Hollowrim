@@ -134,6 +134,63 @@ func _lancer() -> void:
 	ok(eau.sorties == 1, "sortie de l'eau détectée (%d)" % eau.sorties)
 	bonhomme.queue_free()
 	eau.queue_free()
+	# ---- eau v2 : éclaboussures en gouttes balistiques + anneaux, taille selon la cause, détection du joueur
+	PixelFxEclaboussure.tout_arreter()   # les pas de l'ennemi ci-dessus ont déjà occupé des places du plafond
+	var sc_pas := PixelFxEclaboussure.jouer("pas", Vector3(1, 0, 0), 1.0, racine)
+	var sc_p0 := PixelFxEclaboussure.jouer("plouf", Vector3(1, 0, 3), 0.6, racine)
+	var sc_p1 := PixelFxEclaboussure.jouer("plouf", Vector3(1, 0, 6), 1.4, racine)
+	var sc_p2 := PixelFxEclaboussure.jouer("plouf", Vector3(1, 0, 9), 2.3, racine)
+	var sc_so := PixelFxEclaboussure.jouer("sortie", Vector3(1, 0, 12), 1.0, racine)
+	ok(sc_pas != null and sc_p0 != null and sc_p1 != null and sc_p2 != null and sc_so != null, "éclaboussures : 5 lancées")
+	ok(sc_pas._gp.size() < sc_p0._gp.size() and sc_p0._gp.size() < sc_p1._gp.size() and sc_p1._gp.size() < sc_p2._gp.size(),
+		"taille selon la cause : pas %d < caillou %d < saut %d < chute %d gouttes" % [sc_pas._gp.size(), sc_p0._gp.size(), sc_p1._gp.size(), sc_p2._gp.size()])
+	ok(sc_p2._gp.size() <= PixelFxEclaboussure.MAX_GOUTTES, "gouttes plafonnées (%d <= %d)" % [sc_p2._gp.size(), PixelFxEclaboussure.MAX_GOUTTES])
+	var haut := 0.0
+	var retombees := 0
+	for k in 150:   # 2,5 s à 60 IPS : les gouttes montent, puis retombent (gravité) et chacune qui replonge ajoute un anneau
+		sc_p2._age += 1.0 / 60.0
+		sc_p2._maj(1.0 / 60.0)
+		for g in sc_p2._gp.size():
+			haut = maxf(haut, sc_p2._gp[g].y)
+	for g in sc_p2._gvie.size():
+		if sc_p2._gvie[g] < -0.5:
+			retombees += 1
+	ok(haut > 0.5 and haut < 3.0, "la gerbe monte (%.2f m au plus haut)" % haut)
+	ok(retombees >= sc_p2._gp.size() - 2, "presque toutes les gouttes sont retombées en arc (%d / %d)" % [retombees, sc_p2._gp.size()])
+	ok(sc_p2._src.size() > 1, "les gouttes qui replongent tracent des anneaux (%d sources)" % sc_p2._src.size())
+	ok(sc_p2._mmi.multimesh.visible_instance_count <= sc_p2._gp.size(), "gouttes visibles bornées")
+	PixelFxEclaboussure.tout_arreter()
+	ok(PixelFxEclaboussure.actifs() == 0, "tout arrêté")
+	var plein := 0
+	for k in 12:
+		if PixelFxEclaboussure.jouer("plouf", Vector3(0, 0, k), 1.0, racine) != null:
+			plein += 1
+	ok(plein == PixelFxEclaboussure.MAX_ACTIFS, "plafond d'éclaboussures simultanées (%d)" % plein)
+	PixelFxEclaboussure.tout_arreter()
+	# le JOUEUR (groupe joueur_local) qui tombe dans l'eau puis en sort : plouf + sortie, comme un ennemi
+	var eau2 := PixelFxEau.creer(racine, func(x: float, _z: float) -> float: return 0.0 if x > 0.0 else NAN, PackedVector3Array())
+	var joueur := CharacterBody3D.new()
+	joueur.add_to_group("joueur_local")
+	racine.add_child(joueur)
+	joueur.global_position = Vector3(4, 2.0, 0)
+	eau2._surveiller()
+	joueur.global_position = Vector3(4, 1.0, 0)
+	eau2._surveiller()
+	joueur.global_position = Vector3(4, -0.4, 0)   # a traversé la surface à ~14 m/s
+	eau2._surveiller()
+	ok(eau2.gerbes >= 1, "joueur qui tombe à l'eau : plouf détecté (%d)" % eau2.gerbes)
+	for k in 8:   # il reste dans l'eau plus de 0,6 s
+		eau2._surveiller()
+	joueur.global_position = Vector3(-4, 0.0, 0)
+	eau2._surveiller()
+	ok(eau2.sorties == 1, "joueur qui sort de l'eau : sortie détectée (%d)" % eau2.sorties)
+	joueur.queue_free()
+	eau2.queue_free()
+	PixelFxEclaboussure.tout_arreter()
+	PixelFxEclaboussure.derniere = {}
+	ok(not PixelFxLoin.eau_ancienne, "eau_ancienne : faux par défaut")
+	var sh: String = (preload("res://shaders/eau.gdshader") as Shader).code
+	ok(sh.contains("uniform bool pixel_eau = false"), "surface pixel : désactivée par défaut dans le shader (ancienne eau à l'identique)")
 	PixelFx.tout_arreter()
 	print("STATS ", PixelFx.stats())
 	print("TEST_PIXELFX ", "OK" if echecs == 0 else "%d ECHEC(S)" % echecs)

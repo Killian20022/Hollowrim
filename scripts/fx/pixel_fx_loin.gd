@@ -37,6 +37,11 @@ static func actif() -> bool:
 static func neige() -> bool:
 	return actif() and not OS.get_cmdline_user_args().has("--sans-pixelfx-neige")
 
+## Surface de l'eau en pixels (fx/eau_v2) : suit l'option PixelFX ; --sans-pixelfx-eau garde l'ancienne eau avec le reste.
+static var eau_ancienne := false   # mesures A/B : bascule en cours de partie
+static func eau_pixel() -> bool:
+	return actif() and not eau_ancienne and not OS.get_cmdline_user_args().has("--sans-pixelfx-eau")
+
 ## Réglage du menu (Options) ; --pixelfx / --sans-pixelfx restent prioritaires au lancement seulement.
 static func regler(v: bool) -> void:
 	_etat = 1 if v else 0
