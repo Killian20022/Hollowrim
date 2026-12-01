@@ -102,6 +102,10 @@ func _ready() -> void:
 	_choix(g, "Détail des sorts", ["Rétro", "Moyen", "Élevé"], int(Jeu.option("affichage", "detail_sorts")), func(v: int) -> void:
 		Jeu.regler("affichage", "detail_sorts", v)
 		GestionMagie.regler_detail(v))
+	# style des sorts : Fin = pixels plus fins que le monde ; Pixel = même grain que le monde (paliers de couleur, tramage par bruit)
+	_choix(g, "Style des sorts", ["Fin", "Pixel"], int(Jeu.option("affichage", "style_sorts")), func(v: int) -> void:
+		Jeu.regler("affichage", "style_sorts", v)
+		GestionMagie.regler_style(v))
 	_curseur(g, "Volume général", 0, 100, 5, Jeu.option("son", "general") * 100.0, "%d %%", func(v: float) -> void:
 		Jeu.regler("son", "general", v / 100.0))
 	_curseur(g, "Musique", 0, 100, 5, Jeu.option("son", "musique") * 100.0, "%d %%", func(v: float) -> void:

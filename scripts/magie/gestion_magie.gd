@@ -305,6 +305,11 @@ static func regler_detail(niveau: int) -> void:
 		instance.couche.regler(niveau)
 		instance._pms.clear()
 
+## Style des sorts : fin (0) ou pixel (1) ; utilisé par le menu des options.
+static func regler_style(style: int) -> void:
+	if instance != null and is_instance_valid(instance) and instance.couche != null:
+		instance.couche.regler_style(style)
+
 ## (perf) temps cumulé de _process en µs (mesure A/B outils/film_foudre.gd --perf)
 static var prof_us := 0
 
