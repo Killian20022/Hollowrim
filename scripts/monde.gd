@@ -1724,7 +1724,9 @@ func _invite_coop() -> bool:
 	return r != null and bool(r.call("est_en_ligne")) and not bool(r.call("est_hote"))
 
 ## --test-butin (ou Jeu.PERIODE_TEST_EQUIPEMENT sur une NOUVELLE partie) : remplit le sac (pièces, toutes les armes, armures et bijoux
-## du registre, flèches, tous les tomes de sorts) et apprend tous les sorts.
+## du registre, flèches, tous les tomes de sorts). Les sorts, eux, ne sont PAS donnés : même règle pour l'hôte, les invités et la solo
+## (sorts de départ de inventaire.json, puis lecture des tomes du sac) ; avant le 2026-12-01 un apprendre_tout() ici donnait tous les sorts au seul hôte
+## (un invité les perdait dès que son personnage était importé).
 ## Une seule fois par partie (drapeau « test_butin_fait » dans la sauvegarde) : pas de doublons au rechargement.
 var _test_butin_fait := false
 func _test_butin() -> void:
@@ -1748,8 +1750,6 @@ func _test_butin() -> void:
 		var effets = Inventaire.OBJETS[id].get("effets", {})
 		if effets is Dictionary and effets.has("apprendre"):
 			inv.ajouter(String(id))
-	if joueur.mains.get("magie") != null:
-		joueur.mains.magie.eq.apprendre_tout()
 	inv.capacite_bonus += 10000.0
 	if hud != null:
 		hud.avis("Mode test : toutes les armes et armures sont dans le sac (I)")

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Mode --test-butin (Jeu.test_butin, Monde._test_butin) : 5000 pièces, toutes les armures de armures.json, tous les tomes,
-## tous les sorts appris, jamais surchargé, et PAS de doublon au rechargement d'une sauvegarde (drapeau test_butin_fait).
+## AUCUN sort donné (sorts de départ seulement ; les tomes du sac les enseignent), jamais surchargé, et PAS de doublon au rechargement d'une sauvegarde (drapeau test_butin_fait).
 ##   godot --headless --path . --script res://outils/test_mode_butin.gd -- --nouvelle --test-butin
 const SCENE := preload("res://scenes/foret_test.tscn")
 
@@ -46,10 +46,11 @@ func _tester() -> void:
 		if inv.nombre(id) != 1:
 			manque.append(id)
 	_verif(tomes.size() > 0 and manque.is_empty(), "%d tomes dans le sac (manque : %s)" % [tomes.size(), str(manque)])
-	var sorts := DirAccess.get_files_at("res://data/sorts/").size()
 	var magie = m.joueur.mains.magie
-	_verif(magie.eq.sorts_connus.size() >= sorts / 2 and magie.eq.sorts_connus.size() > 5, "sorts appris : %d" % magie.eq.sorts_connus.size())
-	_verif(magie.eq.sorts_connus.has("orage_runique"), "orage runique appris")
+	var depart: Array = magie.eq.catalogue.get("sorts_depart", [])
+	_verif(not magie.eq.sorts_connus.has("orage_runique") and magie.eq.sorts_connus.size() <= depart.size(), "sorts : seulement ceux de départ (%d), pas tous" % magie.eq.sorts_connus.size())
+	_verif(Consommables.utiliser(m.joueur, "tome_orage_runique") == "" and magie.eq.sorts_connus.has("orage_runique"), "lire le tome apprend l'orage runique")
+	inv.ajouter("tome_orage_runique")
 	_verif(inv.nombre("tome_orage_runique") == 1, "tome de l'orage runique dans le sac")
 	_verif(not inv.surcharge(), "pas de surcharge (%.0f kg / %.0f)" % [inv.poids(), inv.capacite()])
 	# sauvegarde puis rechargement dans un monde neuf : aucun doublon
