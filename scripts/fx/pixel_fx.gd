@@ -44,7 +44,7 @@ const CATALOGUE := {
 	# v2 (fx/pixelfx_v2) : effets de DISTANCE (impact / projectile / statut vus de loin, de face), eau, voir pixel_fx_loin.gd
 	"feu_gros": {"mode": "mix", "m_px": 0.011, "eclat": 1.2},
 	"statut_feu": {"mode": "add", "m_px": 0.065, "eclat": 1.2},
-	"statut_gel": {"mode": "add", "m_px": 0.065, "eclat": 1.1},
+	"statut_gel": {"mode": "mix", "m_px": 0.04, "eclat": 1.2},
 	"statut_choc": {"mode": "mix", "m_px": 0.065, "eclat": 1.2},
 	"foudre_boule": {"mode": "mix", "m_px": 0.012, "eclat": 1.2},
 	"eau_gerbe": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
