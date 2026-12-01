@@ -1,0 +1,348 @@
+{
+ "frames": [
+  {
+   "filename": "combat_metal 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 1",
+   "frame": {
+    "x": 106,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 2",
+   "frame": {
+    "x": 212,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 3",
+   "frame": {
+    "x": 0,
+    "y": 64,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 4",
+   "frame": {
+    "x": 106,
+    "y": 64,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 5",
+   "frame": {
+    "x": 212,
+    "y": 64,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 6",
+   "frame": {
+    "x": 0,
+    "y": 128,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 7",
+   "frame": {
+    "x": 106,
+    "y": 128,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 8",
+   "frame": {
+    "x": 212,
+    "y": 128,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 9",
+   "frame": {
+    "x": 0,
+    "y": 192,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 10",
+   "frame": {
+    "x": 106,
+    "y": 192,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 11",
+   "frame": {
+    "x": 212,
+    "y": 192,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 12",
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_metal 13",
+   "frame": {
+    "x": 106,
+    "y": 256,
+    "w": 106,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 106,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 106,
+    "h": 64
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "combat_metal.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 318,
+   "h": 320
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "combat_metal",
+    "from": 0,
+    "to": 13,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/hit-spark",
+   "name": "Hit spark",
+   "fps": 30,
+   "loop": false,
+   "frames": 14,
+   "frameSize": [
+    106,
+    64
+   ],
+   "pivot": [
+    17,
+    57
+   ],
+   "columns": 3,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

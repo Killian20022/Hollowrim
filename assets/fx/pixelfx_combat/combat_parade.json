@@ -1,0 +1,436 @@
+{
+ "frames": [
+  {
+   "filename": "combat_parade 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 1",
+   "frame": {
+    "x": 164,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 2",
+   "frame": {
+    "x": 328,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 3",
+   "frame": {
+    "x": 0,
+    "y": 77,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 4",
+   "frame": {
+    "x": 164,
+    "y": 77,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 5",
+   "frame": {
+    "x": 328,
+    "y": 77,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 6",
+   "frame": {
+    "x": 0,
+    "y": 154,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 7",
+   "frame": {
+    "x": 164,
+    "y": 154,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 8",
+   "frame": {
+    "x": 328,
+    "y": 154,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 9",
+   "frame": {
+    "x": 0,
+    "y": 231,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 10",
+   "frame": {
+    "x": 164,
+    "y": 231,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 11",
+   "frame": {
+    "x": 328,
+    "y": 231,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 12",
+   "frame": {
+    "x": 0,
+    "y": 308,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 13",
+   "frame": {
+    "x": 164,
+    "y": 308,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 14",
+   "frame": {
+    "x": 328,
+    "y": 308,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 15",
+   "frame": {
+    "x": 0,
+    "y": 385,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 16",
+   "frame": {
+    "x": 164,
+    "y": 385,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_parade 17",
+   "frame": {
+    "x": 328,
+    "y": 385,
+    "w": 164,
+    "h": 77
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 164,
+    "h": 77
+   },
+   "sourceSize": {
+    "w": 164,
+    "h": 77
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "combat_parade.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 492,
+   "h": 462
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "combat_parade",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/parry",
+   "name": "Parry",
+   "fps": 30,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    164,
+    77
+   ],
+   "pivot": [
+    86,
+    75
+   ],
+   "columns": 3,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

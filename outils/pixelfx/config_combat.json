@@ -1,0 +1,152 @@
+[
+ {
+  "name": "combat_chair",
+  "id": "impacts/hit-spark",
+  "alpha_min": 0.15,
+  "palette": [
+   "#2e0807",
+   "#5e0e0c",
+   "#7a1c1c",
+   "#9c1c18",
+   "#c42a22",
+   "#e8584a",
+   "#f6b8a8"
+  ],
+  "t_max": 0.45
+ },
+ {
+  "name": "combat_os",
+  "id": "impacts/hit-spark",
+  "alpha_min": 0.15,
+  "palette": [
+   "#2e2a26",
+   "#6b6452",
+   "#8f8670",
+   "#b3aa8f",
+   "#d2c9ad",
+   "#efe7d0",
+   "#fffbef"
+  ],
+  "t_max": 0.45
+ },
+ {
+  "name": "combat_draugr",
+  "id": "impacts/hit-spark",
+  "alpha_min": 0.15,
+  "palette": [
+   "#1a0c08",
+   "#2e0807",
+   "#5a0e0b",
+   "#8a1a14",
+   "#b3aa8f",
+   "#d2c9ad",
+   "#efe7d0"
+  ],
+  "t_max": 0.45
+ },
+ {
+  "name": "combat_metal",
+  "id": "impacts/hit-spark",
+  "alpha_min": 0.15,
+  "palette": [
+   "#3a2630",
+   "#b3341f",
+   "#ec6a1f",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8",
+   "#e8e4ee"
+  ],
+  "t_max": 0.45
+ },
+ {
+  "name": "combat_parade",
+  "id": "impacts/parry",
+  "alpha_min": 0.4,
+  "palette": [
+   "#2a1a08",
+   "#6a4410",
+   "#a98638",
+   "#d3b25c",
+   "#fcb53a",
+   "#fff0a8",
+   "#e8e4ee"
+  ],
+  "t_max": 0.6
+ },
+ {
+  "name": "combat_brise",
+  "id": "impacts/crit-hit",
+  "alpha_min": 0.4,
+  "palette": [
+   "#2a0510",
+   "#5c0a1c",
+   "#a3142a",
+   "#ec6a1f",
+   "#fcb53a",
+   "#fff0a8",
+   "#e8e4ee",
+   "#ffffff"
+  ],
+  "t_max": 0.55
+ },
+ {
+  "name": "combat_bois",
+  "id": "impacts/blunt-hit",
+  "alpha_min": 0.4,
+  "options": {
+   "palette": [
+    "#2a2018",
+    "#4b3b2b",
+    "#7a6636",
+    "#947e46",
+    "#c9a868",
+    "#e6d4a0",
+    "#f6ecc8"
+   ],
+   "warm": "#e0b878",
+   "dust": "#947e46",
+   "clod": "#4b3b2b"
+  },
+  "t_max": 0.6
+ },
+ {
+  "name": "combat_pierre",
+  "id": "impacts/blunt-hit",
+  "alpha_min": 0.4,
+  "options": {
+   "palette": [
+    "#2e3238",
+    "#565c67",
+    "#6d7480",
+    "#8a96ad",
+    "#b8c0cc",
+    "#dde3ea",
+    "#f4f6f8"
+   ],
+   "warm": "#c8d0dc",
+   "dust": "#8a96ad",
+   "clod": "#565c67"
+  },
+  "t_max": 0.6
+ },
+ {
+  "name": "combat_sol",
+  "id": "impacts/ground-slam",
+  "fps": 24,
+  "t_max": 1.1,
+  "alpha_min": 0.4,
+  "options": {
+   "palette": [
+    "#2a2018",
+    "#3b3322",
+    "#5c4e2d",
+    "#82723f",
+    "#a08c58",
+    "#c8b878",
+    "#e8dcb0"
+   ],
+   "stone": "#565c67"
+  }
+ }
+]

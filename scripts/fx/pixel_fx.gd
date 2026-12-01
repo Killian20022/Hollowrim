@@ -85,18 +85,20 @@ class Planche:
 # ---------------------------------------------------------------- chargement
 
 static func existe(nom: String) -> bool:
-	return CATALOGUE.has(nom)
+	return CATALOGUE.has(nom) or PixelFxCombat.CATALOGUE.has(nom)
 
 ## Charge (une fois) la planche et son matériau ; null si inconnue ou illisible.
 static func charger(nom: String) -> Planche:
 	if _planches.has(nom):
 		return _planches[nom]
-	if not CATALOGUE.has(nom):
+	if not existe(nom):
 		push_warning("PixelFx : planche inconnue « %s »" % nom)
 		return null
-	var cfg: Dictionary = CATALOGUE[nom]
-	var f := FileAccess.open(DOSSIER + nom + ".json", FileAccess.READ)
-	var tex := load(DOSSIER + nom + ".png") as Texture2D
+	# combat (fx/pixelfx_combat) : catalogue et dossier de planches à part, scripts/fx/pixel_fx_combat.gd
+	var dossier := DOSSIER if CATALOGUE.has(nom) else PixelFxCombat.DOSSIER
+	var cfg: Dictionary = CATALOGUE[nom] if CATALOGUE.has(nom) else PixelFxCombat.CATALOGUE[nom]
+	var f := FileAccess.open(dossier + nom + ".json", FileAccess.READ)
+	var tex := load(dossier + nom + ".png") as Texture2D
 	if f == null or tex == null:
 		push_warning("PixelFx : planche illisible « %s » (JSON ou PNG manquant)" % nom)
 		return null

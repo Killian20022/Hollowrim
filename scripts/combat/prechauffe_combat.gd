@@ -44,6 +44,7 @@ static func caches() -> void:
 	Sang.pm_jet(2)
 	_caches_sang_v3()
 	GerbePixels._preparer_ressources()   # gerbes de pixels du corps à corps (lot L6) : quads, shaders, matériaux de processus
+	PixelFxCombat.prechauffer()   # sprites PixelFX du combat (fx/pixelfx_combat) : planches et matériaux, pas de saccade au 1er coup
 	EclatsOs._ressources()
 	EffetElementLame.prechauffer()       # effet passif des lames à élément : matériaux partagés (process + dessin) de chaque élément
 	_variantes_sang_lame()

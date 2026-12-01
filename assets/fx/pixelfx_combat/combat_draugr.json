@@ -1,0 +1,348 @@
+{
+ "frames": [
+  {
+   "filename": "combat_draugr 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 1",
+   "frame": {
+    "x": 104,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 2",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 3",
+   "frame": {
+    "x": 0,
+    "y": 61,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 4",
+   "frame": {
+    "x": 104,
+    "y": 61,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 5",
+   "frame": {
+    "x": 208,
+    "y": 61,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 6",
+   "frame": {
+    "x": 0,
+    "y": 122,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 7",
+   "frame": {
+    "x": 104,
+    "y": 122,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 8",
+   "frame": {
+    "x": 208,
+    "y": 122,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 9",
+   "frame": {
+    "x": 0,
+    "y": 183,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 10",
+   "frame": {
+    "x": 104,
+    "y": 183,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 11",
+   "frame": {
+    "x": 208,
+    "y": 183,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 12",
+   "frame": {
+    "x": 0,
+    "y": 244,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_draugr 13",
+   "frame": {
+    "x": 104,
+    "y": 244,
+    "w": 104,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 61
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "combat_draugr.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 312,
+   "h": 305
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "combat_draugr",
+    "from": 0,
+    "to": 13,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/hit-spark",
+   "name": "Hit spark",
+   "fps": 30,
+   "loop": false,
+   "frames": 14,
+   "frameSize": [
+    104,
+    61
+   ],
+   "pivot": [
+    15,
+    57
+   ],
+   "columns": 3,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

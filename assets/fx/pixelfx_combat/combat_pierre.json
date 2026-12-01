@@ -1,0 +1,436 @@
+{
+ "frames": [
+  {
+   "filename": "combat_pierre 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 1",
+   "frame": {
+    "x": 91,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 2",
+   "frame": {
+    "x": 182,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 3",
+   "frame": {
+    "x": 273,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 4",
+   "frame": {
+    "x": 0,
+    "y": 61,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 5",
+   "frame": {
+    "x": 91,
+    "y": 61,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 6",
+   "frame": {
+    "x": 182,
+    "y": 61,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 7",
+   "frame": {
+    "x": 273,
+    "y": 61,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 8",
+   "frame": {
+    "x": 0,
+    "y": 122,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 9",
+   "frame": {
+    "x": 91,
+    "y": 122,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 10",
+   "frame": {
+    "x": 182,
+    "y": 122,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 11",
+   "frame": {
+    "x": 273,
+    "y": 122,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 12",
+   "frame": {
+    "x": 0,
+    "y": 183,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 13",
+   "frame": {
+    "x": 91,
+    "y": 183,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 14",
+   "frame": {
+    "x": 182,
+    "y": 183,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 15",
+   "frame": {
+    "x": 273,
+    "y": 183,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 16",
+   "frame": {
+    "x": 0,
+    "y": 244,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_pierre 17",
+   "frame": {
+    "x": 91,
+    "y": 244,
+    "w": 91,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 61
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "combat_pierre.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 364,
+   "h": 305
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "combat_pierre",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/blunt-hit",
+   "name": "Blunt hit",
+   "fps": 30,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    91,
+    61
+   ],
+   "pivot": [
+    49,
+    52
+   ],
+   "columns": 4,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

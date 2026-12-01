@@ -1542,7 +1542,7 @@ func _resoudre_impact(e: Dictionary) -> String:
 			RetourCoups.mur(joueur, e["point"], e["normale"], arme.materiau_impact)
 			return "rebond"
 		"sol":
-			RetourCoups.mur(joueur, e["point"], e["normale"], "bois" if arme.materiau_impact == "bois" else arme.materiau_impact)
+			RetourCoups.mur(joueur, e["point"], e["normale"], "bois" if arme.materiau_impact == "bois" else arme.materiau_impact, _lourd)
 			return "arret"
 	return ""
 
@@ -1645,7 +1645,8 @@ func defendre(degats: float, origine: Vector3, sans_parade := false) -> Dictiona
 			_au_contact(montee, func():
 				var p := _point_contact()
 				RetourImpact.son(self, "parade_parfaite", p, 2.0)
-				GerbePixels.emettre(self, p, _vers_attaquant(p, origine), "etincelles", 2.2)
+				GerbePixels.emettre(self, p, _vers_attaquant(p, origine), "etincelles", 2.2, false)
+				PixelFxCombat.parade(p, false)
 				if RetourImpact.temps_actif():
 					Effets.arret_image(get_tree(), 0.06)
 				joueur.secousse = maxf(joueur.secousse, 0.18))
@@ -1660,7 +1661,8 @@ func defendre(degats: float, origine: Vector3, sans_parade := false) -> Dictiona
 		"brisee":
 			# garde brisée : choc plus sourd, l'épée est rabattue, le joueur titube ; garde impossible ~1 s
 			RetourImpact.son(self, "metal_blocage", point, 3.0, 0.8)
-			GerbePixels.emettre(self, point, _vers_attaquant(point, origine), "etincelles", 1.6)
+			GerbePixels.emettre(self, point, _vers_attaquant(point, origine), "etincelles", 1.6, false)
+			PixelFxCombat.parade(point, true)
 			joueur.secousse = maxf(joueur.secousse, 0.55)
 			_pose_fin = _pose_courante
 			_titube_garde = true
@@ -1708,7 +1710,8 @@ func _defendre_bouclier(r: Dictionary, g: DonneesArme, origine: Vector3) -> void
 			RetourImpact.son(self, son, point, 4.0, 0.92)
 			RetourImpact.son(self, "parade_parfaite", point, -4.0, 0.8)
 			GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 0.8)          # échardes
-			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 2.0)    # étincelles de l'umbo
+			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 2.0, false)    # étincelles de l'umbo
+			PixelFxCombat.parade(fx_metal, false, 0.9)
 			if RetourImpact.temps_actif():
 				Effets.arret_image(get_tree(), 0.06)
 			joueur.secousse = maxf(joueur.secousse, 0.2)
@@ -1726,7 +1729,8 @@ func _defendre_bouclier(r: Dictionary, g: DonneesArme, origine: Vector3) -> void
 			RetourImpact.son(self, son, point, 5.0, 0.75)
 			RetourImpact.son(self, "metal_blocage", point, -2.0, 0.7)
 			GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 1.1)
-			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 1.6)
+			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 1.6, false)
+			PixelFxCombat.parade(fx_metal, true, 0.9)
 			joueur.secousse = maxf(joueur.secousse, 0.55)
 			joueur._recul = recul * 1.6
 			_pose_fin = _pose_courante
