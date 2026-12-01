@@ -97,15 +97,12 @@ static func reveil(corps: Node3D) -> void:
 	var fwd := -corps.global_transform.basis.z
 	var cote := fwd.cross(Vector3.UP).normalized()
 	var sol := corps.global_position + Vector3(0, 0.05, 0)
-	# gerbe de neige / terre soulevée : trois jets (centre, deux côtés), le corps se lève au milieu
-	_fx("neige_gerbe", sol, {"echelle": 1.3 * k, "teinte": Color.WHITE})
-	_fx("neige_gerbe", sol + cote * 0.8 * k, {"echelle": 0.9 * k, "teinte": Color.WHITE, "retard": 0.25})
-	_fx("neige_gerbe", sol - cote * 0.8 * k, {"echelle": 0.9 * k, "teinte": Color.WHITE, "retard": 0.45})
-	corps.get_tree().create_timer(0.6).timeout.connect(func() -> void:
-		if is_instance_valid(corps) and corps.is_inside_tree() and actif():
-			var tete := corps.global_position + Vector3(0, 1.6 * k, 0) + fwd * 0.3
-			_fx("buee_froide", tete, {"echelle": 0.8 * k, "axe": fwd, "teinte": Color.WHITE})
-			_fx("buee_froide", tete + Vector3(0, 0.05, 0), {"echelle": 0.55 * k, "axe": (fwd + cote * 0.5).normalized(), "teinte": Color.WHITE, "retard": 0.3}))
+	# éclats de neige / terre qui jaillissent du sol autour du corps, puis retombent (~0,6 s)
+	_fx("eclats_sol", sol, {"echelle": 1.6 * k, "teinte": Color.WHITE})
+	_fx("eclats_sol", sol + cote * 0.3 * k, {"echelle": 1.2 * k, "teinte": Color.WHITE, "retard": 0.15})
+	# fine buée froide bleutée au niveau du corps qui se lève
+	_fx("buee_froide", sol + Vector3(0, 0.9 * k, 0) + fwd * 0.2, {"echelle": 1.3 * k, "axe": fwd, "teinte": Color.WHITE, "retard": 0.2})
+	_fx("buee_froide", sol + Vector3(0, 1.4 * k, 0), {"echelle": 1.0 * k, "axe": (fwd + cote * 0.6).normalized(), "teinte": Color.WHITE, "retard": 0.35})
 
 # ------------------------------------------------------------------ bêtes
 
@@ -137,8 +134,7 @@ static func bete(b: Node3D, dt: float) -> void:
 	if float(etat["souffle"]) <= 0.0:
 		etat["souffle"] = randf_range(3.5, 6.5)
 		if float(etat["v"]) < 2.0 or float(etat["v"]) > 3.0:   # à l'arrêt, ou à l'effort
-			_fx("buee_froide", b.global_position + fwd * 0.55 * haut + Vector3(0, 0.78 * haut, 0),
-				{"echelle": 0.4 + 0.2 * minf(haut, 1.6), "axe": fwd})
+			pass   # souffle du cerf supprimé en passe 4 (pas assez beau / illisible) ; la buée reste utilisée au réveil
 
 # ------------------------------------------------------------------ joueur, butin, dragon
 

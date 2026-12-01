@@ -64,20 +64,48 @@ def neige_gerbe(d):
     F.ecrire(d)
 
 def buee(d):
+    """Buée fine : petits pixels bleutés semi-transparents qui dérivent (aucun aplat)."""
     random.seed(5)
     F = Feuille("buee_froide", 64, 48, 20, 5, 20, [8, 26], "creatures/buee-froide")
-    blanc, clair, bleu = (255, 255, 255, 235), (226, 238, 252, 220), (170, 196, 226, 200)
-    gr = [(random.uniform(-3, 3), random.uniform(-4, 4), random.uniform(0.7, 1.3)) for _ in range(9)]
+    cols = [(196, 218, 240, 150), (150, 184, 224, 130), (120, 156, 204, 110)]
+    gr = [(random.uniform(-4, 4), random.uniform(-5, 5), random.uniform(0.6, 1.3), random.choice([3, 3, 4]), random.choice(cols)) for _ in range(46)]
     for f in range(F.n):
         u = f / (F.n - 1)
-        for ox, oy, k in gr:
-            r = (3 + 9 * math.sqrt(u)) * k
-            x = 8 + 44 * u * k + ox * u * 3
-            y = 26 - 10 * u + oy * (0.4 + u * 1.4)
-            fd = max(0.0, (u - 0.45) * 1.9)
-            F.disque(f, x, y, r, bleu, fade=fd)
-            F.disque(f, x - 1, y - 1, r * 0.7, clair, fade=fd)
-            F.disque(f, x - 2, y - 2, r * 0.38, blanc, fade=fd)
+        for ox, oy, k, t, c in gr:
+            if random.random() < u * 0.9:   # s'effiloche en fin de vie
+                continue
+            x = 8 + 46 * math.sqrt(u) * k + ox * (0.5 + u * 2)
+            y = 26 - 9 * u + oy * (0.3 + u * 1.6)
+            F.rect(f, x, y, t, t, c)
+    F.ecrire(d)
+
+def eclats_sol(d):
+    """Éclats anguleux de neige / terre sombre qui jaillissent du sol puis retombent (~0,65 s)."""
+    random.seed(23)
+    F = Feuille("eclats_sol", 96, 112, 16, 4, 24, [48, 108], "creatures/eclats-sol")
+    cols = [(226, 236, 248, 255), (170, 190, 218, 255), (84, 68, 58, 255), (50, 42, 38, 255)]
+    poids = [3, 2, 3, 2]
+    ec = []
+    for _ in range(80):
+        a = random.uniform(0, 2 * math.pi)
+        r0 = random.uniform(6, 34)
+        ec.append((48 + math.cos(a) * r0, 104 + math.sin(a) * 4, math.cos(a) * random.uniform(8, 22), random.uniform(60, 100),
+                   random.choice([3, 4, 4, 5, 6]), random.choices(cols, poids)[0], random.choice([0, 1, 2])))
+    for f in range(F.n):
+        t = f / 24.0
+        for x0, y0, vx, vy, tail, c, forme in ec:
+            x = x0 + vx * t
+            y = y0 - vy * t + 150 * t * t   # jaillit, retombe
+            if y > 106:
+                continue
+            if forme == 0:
+                F.rect(f, x, y, tail, tail, c)
+            elif forme == 1:   # éclat allongé / anguleux
+                F.rect(f, x, y, tail + 1, max(1, tail - 2), c)
+                F.rect(f, x + 1, y - 1, max(1, tail - 2), tail, c)
+            else:   # triangle
+                for j in range(tail):
+                    F.rect(f, x, y + j, tail - j, 1, c)
     F.ecrire(d)
 
 def butin(d):
@@ -148,6 +176,6 @@ def respawn(d):
 
 if __name__ == "__main__":
     dossier = sys.argv[1]
-    for g in (neige_gerbe, buee, butin, respawn):
+    for g in (neige_gerbe, buee, eclats_sol, butin, respawn):
         g(dossier)
     print("OK")

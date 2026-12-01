@@ -61,6 +61,7 @@ const CATALOGUE := {
 	"butin_eclat": {"mode": "add", "monde": true, "m_px": 0.02, "eclat": 1.1},
 	# v3 passe 3 (planches maison, outils/pixelfx/gen_creatures_v3.py) : gros pixels bien lisibles
 	"neige_gerbe": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 0.95},
+	"eclats_sol": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 0.95},
 	"buee_froide": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
 	"butin_or": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.7},
 	"respawn_lueur": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.5},
