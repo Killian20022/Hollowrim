@@ -357,7 +357,8 @@ func effets_blocage(r: Dictionary, brise: bool) -> void:
 	var pt := corps.global_position + Vector3(0, 1.1, 0) + vers * 0.4
 	var d_g := (vers + Vector3.UP * 0.5).normalized()
 	GerbePixels.emettre(corps, pt, d_g, "bois", 1.6 if brise else 1.0)
-	GerbePixels.emettre(corps, pt, d_g, "etincelles", 2.2 if brise else 1.6)   # fer de l'umbo : traits nets (passe « intensité »)
+	GerbePixels.emettre(corps, pt, d_g, "etincelles", 2.2 if brise else 1.6, false)   # fer de l'umbo : traits nets (passe « intensité »)
+	PixelFxCombat.parade(pt, brise)
 	ChiffresDegats.ajouter(corps, point + Vector3(0, 0.2, 0), float(r.get("degats", 0.0)), ChiffresDegats.BLOQUE)
 	if debug:
 		_flottant("GARDE BRISEE" if brise else "BLOQUE", point + Vector3(0, 0.25, 0), Color(0.7, 0.8, 1.0))

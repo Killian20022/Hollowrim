@@ -125,12 +125,14 @@ static func force_de(nom_profil: String) -> float:
 	return float(FORCES.get(nom_profil, 1.0))
 
 ## Gerbe de la matière `matiere` au point (voir MATIERES) ; `force` multiplie le nombre d'éclats (palier fort au-delà de 1,6).
-static func emettre(n: Node, point: Vector3, direction: Vector3, matiere: String, force := 1.0) -> void:
+## `sprite` : false = pas de sprite PixelFX (objet du décor, sort : voir PixelFxCombat.gerbe) ; le sprite allège la gerbe.
+static func emettre(n: Node, point: Vector3, direction: Vector3, matiere: String, force := 1.0, sprite := true) -> void:
 	if not actif or n == null or not n.is_inside_tree():
 		return
 	var g := obtenir(n)
 	if g != null:
-		g._emettre(point, direction, matiere, force)
+		var part := PixelFxCombat.gerbe(point, direction, matiere, force) if sprite else 1.0
+		g._emettre(point, direction, matiere, force, part)
 
 ## Pool de la scène courante (créé à la première demande).
 static func obtenir(n: Node) -> GerbePixels:
@@ -164,7 +166,7 @@ func _ready() -> void:
 	_fin.resize(TAILLE_POOL)
 	_fin.fill(0)
 
-func _emettre(point: Vector3, direction: Vector3, matiere: String, force: float) -> void:
+func _emettre(point: Vector3, direction: Vector3, matiere: String, force: float, part := 1.0) -> void:
 	var t_us := Time.get_ticks_usec()
 	var m: Dictionary = MATIERES.get(matiere, MATIERES["poussiere"])
 	var fort := force >= SEUIL_FORT
@@ -178,7 +180,7 @@ func _emettre(point: Vector3, direction: Vector3, matiere: String, force: float)
 	var q := _quad_de(m)
 	if p.draw_pass_1 != q:
 		p.draw_pass_1 = q
-	var ratio := clampf(roundf(float(m["n"]) * force) / PARTICULES, 3.0 / PARTICULES, 1.0)
+	var ratio := clampf(roundf(float(m["n"]) * force * part) / PARTICULES, 3.0 / PARTICULES, 1.0)
 	if not is_equal_approx(p.amount_ratio, ratio):
 		p.amount_ratio = ratio
 	if not is_equal_approx(p.lifetime, vie):

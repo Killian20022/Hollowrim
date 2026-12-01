@@ -6,7 +6,7 @@ class_name PixelFxLoin
 ## Choix par DISTANCE : en dessous de PROCHE (6 m) l'effet actuel du jeu seul ; au-delà de LOIN (8 m) PixelFX remplace l'effet du jeu ;
 ## entre les deux, fondu (PixelFX monte en opacité, l'effet du jeu rétrécit). Les effets tenus en main ne changent pas.
 ## Branché en TROIS points de EffetsMagie (impact, projectile_visuel, statut_cible) : tous les sorts, du joueur, des ennemis et du réseau.
-## Activation : `--pixelfx` (ou le réglage Options > Affichage > « Effets lointains PixelFX »), `--sans-pixelfx` coupe. Défaut : coupé.
+## Activation : `--pixelfx` (ou le réglage Options > Affichage > « Effets lointains PixelFX »), `--sans-pixelfx` coupe. Défaut : actif.
 
 ## v3 passe 3 : PixelFX joue À TOUTE DISTANCE (le joueur voit ses propres sorts en pixel). PROCHE / LOIN ne servent plus qu'au fondu des sprites
 ## (quasi nul : 1 cm) ; JEU_PROCHE / JEU_LOIN règlent seulement de combien l'effet du jeu rétrécit au loin (poids()).

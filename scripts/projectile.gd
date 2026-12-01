@@ -478,6 +478,7 @@ func _physics_process(dt: float) -> void:
 				queue_free()
 			return
 		resultat = "mur"
+		PixelFxCombat.fleche_mur(p_imp, r["normal"], cible)
 		_ficher(p_imp, dir_v, v)
 		plante.emit(p_imp)
 		Sons.jouer_a(self, ["knifeSlice2"], p_imp, -8.0, 0.2)
@@ -508,6 +509,7 @@ func _physics_process(dt: float) -> void:
 		queue_free()
 		return
 	resultat = "mur"
+	PixelFxCombat.fleche_mur(global_position, -vitesse.normalized() if vitesse.length() > 0.01 else Vector3.UP, r["collider"])
 	plantee = true
 	_t = 0.0
 	set_physics_process(true)

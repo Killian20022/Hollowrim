@@ -1,0 +1,414 @@
+{
+ "frames": [
+  {
+   "filename": "combat_brise 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 1",
+   "frame": {
+    "x": 161,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 2",
+   "frame": {
+    "x": 322,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 3",
+   "frame": {
+    "x": 483,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 4",
+   "frame": {
+    "x": 0,
+    "y": 86,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 5",
+   "frame": {
+    "x": 161,
+    "y": 86,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 6",
+   "frame": {
+    "x": 322,
+    "y": 86,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 7",
+   "frame": {
+    "x": 483,
+    "y": 86,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 8",
+   "frame": {
+    "x": 0,
+    "y": 172,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 9",
+   "frame": {
+    "x": 161,
+    "y": 172,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 10",
+   "frame": {
+    "x": 322,
+    "y": 172,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 11",
+   "frame": {
+    "x": 483,
+    "y": 172,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 12",
+   "frame": {
+    "x": 0,
+    "y": 258,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 13",
+   "frame": {
+    "x": 161,
+    "y": 258,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 14",
+   "frame": {
+    "x": 322,
+    "y": 258,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 15",
+   "frame": {
+    "x": 483,
+    "y": 258,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  },
+  {
+   "filename": "combat_brise 16",
+   "frame": {
+    "x": 0,
+    "y": 344,
+    "w": 161,
+    "h": 86
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 86
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 86
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "combat_brise.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 644,
+   "h": 430
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "combat_brise",
+    "from": 0,
+    "to": 16,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "impacts/crit-hit",
+   "name": "Critical hit",
+   "fps": 30,
+   "loop": false,
+   "frames": 17,
+   "frameSize": [
+    161,
+    86
+   ],
+   "pivot": [
+    61,
+    78
+   ],
+   "columns": 4,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

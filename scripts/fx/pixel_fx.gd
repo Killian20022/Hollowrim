@@ -21,6 +21,7 @@ extends MeshInstance3D
 const DOSSIER := "res://assets/fx/pixelfx/"
 const SH_MIX := preload("res://shaders/pixel_fx_mix.gdshader")
 const SH_ADD := preload("res://shaders/pixel_fx_add.gdshader")
+const SH_MONDE := preload("res://shaders/pixel_fx_monde.gdshader")   # combat : caméra du monde, sans couche fine
 
 const MAX_ACTIFS := 32
 const POOL_GARDE := 16
@@ -79,6 +80,7 @@ class Planche:
 	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
 	var m_px := 0.012
 	var eclat0 := 1.0               # éclat de base (le gain de lieu : PixelFxLoin.gain_sur le multiplie)
+	var monde := false              # combat : calque 1, la couche fine de la magie n'est pas réveillée
 	var mat: ShaderMaterial
 	func duree() -> float:
 		return cadres.size() / cadence
@@ -86,7 +88,7 @@ class Planche:
 # ---------------------------------------------------------------- chargement
 
 static func existe(nom: String) -> bool:
-	return CATALOGUE.has(nom) or PixelFxMagie.CATALOGUE.has(nom)
+	return CATALOGUE.has(nom) or PixelFxMagie.CATALOGUE.has(nom) or PixelFxCombat.CATALOGUE.has(nom)
 
 ## Charge (une fois) la planche et son matériau ; null si inconnue ou illisible.
 static func charger(nom: String) -> Planche:
@@ -95,9 +97,18 @@ static func charger(nom: String) -> Planche:
 	if not existe(nom):
 		push_warning("PixelFx : planche inconnue « %s »" % nom)
 		return null
-	var cfg: Dictionary = CATALOGUE[nom] if CATALOGUE.has(nom) else PixelFxMagie.CATALOGUE[nom]   # v3 : les planches de la magie sont dans pixel_fx_magie.gd
-	var f := FileAccess.open(DOSSIER + nom + ".json", FileAccess.READ)
-	var tex := load(DOSSIER + nom + ".png") as Texture2D
+	# magie (fx/pixelfx_v2) : catalogue dans pixel_fx_magie.gd ; combat (fx/pixelfx_combat) : catalogue et dossier à part, pixel_fx_combat.gd
+	var dossier := DOSSIER
+	var cfg: Dictionary
+	if CATALOGUE.has(nom):
+		cfg = CATALOGUE[nom]
+	elif PixelFxMagie.CATALOGUE.has(nom):
+		cfg = PixelFxMagie.CATALOGUE[nom]
+	else:
+		cfg = PixelFxCombat.CATALOGUE[nom]
+		dossier = PixelFxCombat.DOSSIER
+	var f := FileAccess.open(dossier + nom + ".json", FileAccess.READ)
+	var tex := load(dossier + nom + ".png") as Texture2D
 	if f == null or tex == null:
 		push_warning("PixelFx : planche illisible « %s » (JSON ou PNG manquant)" % nom)
 		return null
@@ -125,7 +136,8 @@ static func charger(nom: String) -> Planche:
 	p.pivot = Vector2(float(pv[0]), float(pv[1]))
 	p.m_px = float(cfg.get("m_px", 0.012))
 	p.mat = ShaderMaterial.new()
-	p.mat.shader = SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX
+	p.monde = bool(cfg.get("monde", false))
+	p.mat.shader = SH_MONDE if p.monde else (SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX)
 	p.mat.set_shader_parameter("planche", tex)
 	p.eclat0 = float(cfg.get("eclat", 1.0))
 	p.mat.set_shader_parameter("eclat", p.eclat0)
@@ -242,6 +254,7 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_p = p
 	PixelFxLoin.gain_sur(p)   # v3 : lieux sombres (crypte, nuit) plus lumineux, même lisibilité qu'en plein jour
 	material_override = p.mat
+	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_t = 0.0
 	_i = -1
 	_retard = float(opts.get("retard", 0.0))
@@ -311,6 +324,8 @@ func _poser_case(i: int) -> void:
 	set_instance_shader_parameter("cadre", _p.cadres[i])
 
 func _reveiller_couche() -> void:
+	if _p != null and _p.monde:
+		return
 	var g := GestionMagie.obtenir()
 	if g != null and g.couche != null:
 		g.couche.demander()
