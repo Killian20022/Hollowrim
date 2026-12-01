@@ -37,7 +37,7 @@ const CATALOGUE := {
 	"explosion_obscure": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
 	"orbe_esprit": {"mode": "add", "m_px": 0.0055, "eclat": 1.1},
 	"flamme_esprit": {"mode": "add", "m_px": 0.0075, "eclat": 1.1},
-	"soin_zone": {"mode": "mix", "m_px": 0.014, "eclat": 1.0},
+	"soin_zone": {"mode": "mix", "m_px": 0.014, "eclat": 0.7},
 	"etincelles_lame": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"parade_lames": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
 	"poussiere_sol": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
