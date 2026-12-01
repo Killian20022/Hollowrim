@@ -1,0 +1,656 @@
+{
+ "frames": [
+  {
+   "filename": "foudre_impact 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 1",
+   "frame": {
+    "x": 117,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 2",
+   "frame": {
+    "x": 234,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 3",
+   "frame": {
+    "x": 351,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 4",
+   "frame": {
+    "x": 468,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 5",
+   "frame": {
+    "x": 0,
+    "y": 67,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 6",
+   "frame": {
+    "x": 117,
+    "y": 67,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 7",
+   "frame": {
+    "x": 234,
+    "y": 67,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 8",
+   "frame": {
+    "x": 351,
+    "y": 67,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 9",
+   "frame": {
+    "x": 468,
+    "y": 67,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 10",
+   "frame": {
+    "x": 0,
+    "y": 134,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 11",
+   "frame": {
+    "x": 117,
+    "y": 134,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 12",
+   "frame": {
+    "x": 234,
+    "y": 134,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 13",
+   "frame": {
+    "x": 351,
+    "y": 134,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 14",
+   "frame": {
+    "x": 468,
+    "y": 134,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 15",
+   "frame": {
+    "x": 0,
+    "y": 201,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 16",
+   "frame": {
+    "x": 117,
+    "y": 201,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 17",
+   "frame": {
+    "x": 234,
+    "y": 201,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 18",
+   "frame": {
+    "x": 351,
+    "y": 201,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 19",
+   "frame": {
+    "x": 468,
+    "y": 201,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 20",
+   "frame": {
+    "x": 0,
+    "y": 268,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 21",
+   "frame": {
+    "x": 117,
+    "y": 268,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 22",
+   "frame": {
+    "x": 234,
+    "y": 268,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 23",
+   "frame": {
+    "x": 351,
+    "y": 268,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 24",
+   "frame": {
+    "x": 468,
+    "y": 268,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 25",
+   "frame": {
+    "x": 0,
+    "y": 335,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 26",
+   "frame": {
+    "x": 117,
+    "y": 335,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  },
+  {
+   "filename": "foudre_impact 27",
+   "frame": {
+    "x": 234,
+    "y": 335,
+    "w": 117,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 117,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 117,
+    "h": 67
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "foudre_impact.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 585,
+   "h": 402
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "foudre_impact",
+    "from": 0,
+    "to": 27,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "lightning/zap-hit",
+   "name": "Zap hit",
+   "fps": 30,
+   "loop": false,
+   "frames": 28,
+   "frameSize": [
+    117,
+    67
+   ],
+   "pivot": [
+    76,
+    35
+   ],
+   "columns": 5,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

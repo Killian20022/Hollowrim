@@ -1,0 +1,108 @@
+extends SceneTree
+## Test sans fenêtre du lecteur PixelFX (scripts/fx/pixel_fx.gd, docs/PIXELFX.md) :
+##   godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx.gd
+## - chaque planche du catalogue : PNG + JSON lisibles, cases dans la texture, pivot dans le cadre, cadence et durée sensées ;
+## - convention du projet : additif = premultiplié avec ALPHA = 0 (jamais blend_add), filtre au plus proche, calque de la couche fine ;
+## - cycle de vie : une passe se termine seule et revient au pool, le nœud est RÉUTILISÉ, boucle bornée par `duree`, `suit` libéré ;
+## - plafonds : MAX_ACTIFS respecté, refus comptés, pool borné (POOL_GARDE), aucun nœud ne fuit ;
+## - passerelle réseau : PixelFx.evenement("impact" | "projectile", école, ...) ; interrupteur `actif`.
+
+var echecs := 0
+var racine: Node3D
+
+func ok(cond: bool, msg: String) -> void:
+	print(("OK     " if cond else "ECHEC  ") + msg)
+	if not cond:
+		echecs += 1
+
+func _init() -> void:
+	_lancer.call_deferred()
+
+func _frames(n: int) -> void:
+	for k in n:
+		await process_frame
+
+func _nb_fx() -> int:
+	return racine.find_children("*", "PixelFx", true, false).size()
+
+func _lancer() -> void:
+	racine = Node3D.new()
+	root.add_child(racine)
+	current_scene = racine
+	await _frames(2)
+	# ---- planches
+	for nom: String in PixelFx.CATALOGUE.keys():
+		var p := PixelFx.charger(nom)
+		ok(p != null, "planche %s chargée" % nom)
+		if p == null:
+			continue
+		var tex: Texture2D = p.mat.get_shader_parameter("planche")
+		ok(tex != null and p.cadres.size() > 0, "%s : %d cases, texture %s" % [nom, p.cadres.size(), tex.get_size() if tex != null else "?"])
+		ok(p.cadence >= 10.0 and p.cadence <= 60.0, "%s : cadence %.0f i/s" % [nom, p.cadence])
+		ok(p.duree() > 0.2 and p.duree() < 4.0, "%s : durée %.2f s" % [nom, p.duree()])
+		ok(p.pivot.x >= 0 and p.pivot.y >= 0 and p.pivot.x <= p.taille.x and p.pivot.y <= p.taille.y, "%s : pivot %s dans le cadre %s" % [nom, p.pivot, p.taille])
+		var dans := true
+		for c in p.cadres:
+			dans = dans and c.x >= 0.0 and c.y >= 0.0 and c.x + c.z <= 1.0 and c.y + c.w <= 1.0
+		ok(dans, "%s : toutes les cases dans la texture" % nom)
+	ok(PixelFx.charger("inconnue") == null, "planche inconnue : null sans planter")
+	# ---- convention de shader
+	var mode_add := ""
+	for l in PixelFx.SH_ADD.code.split("\n"):
+		if l.begins_with("render_mode"):
+			mode_add = l
+	ok(mode_add.contains("blend_premul_alpha") and not mode_add.contains("blend_add") and PixelFx.SH_ADD.code.contains("ALPHA = 0.0"), "additif : premultiplié, ALPHA = 0 (pas de masse noire)")
+	ok(PixelFx.SH_MIX.code.contains("blend_mix"), "mélange : blend_mix")
+	var inc := FileAccess.get_file_as_string("res://shaders/pixel_fx.gdshaderinc")
+	ok(inc.contains("filter_nearest") and inc.contains("magie_occ.gdshaderinc") and PixelFx.SH_MIX.code.contains("magie_cachee") and PixelFx.SH_ADD.code.contains("magie_cachee"), "filtre au plus proche + occlusion par le monde")
+	ok(PixelFx.charger("foudre_impact").mat.shader == PixelFx.SH_ADD and PixelFx.charger("boule_feu").mat.shader == PixelFx.SH_MIX, "modes du catalogue appliqués (add / mix)")
+	# ---- cycle de vie
+	var base_noeuds := _nb_fx()
+	var e := PixelFx.jouer("etincelles_lame", Vector3(0, 1, -3), {"parent": racine})
+	ok(e != null and e.visible and e.layers == CoucheMagie.CALQUE, "jouer : nœud visible sur le calque de la couche fine")
+	ok(PixelFx.stats().actifs == 1, "1 effet actif")
+	await _frames(int(PixelFx.charger("etincelles_lame").duree() * 60.0) + 8)
+	ok(PixelFx.stats().actifs == 0 and not e.visible, "une passe se termine seule et se cache")
+	ok(PixelFx.stats().libres == 1, "nœud rendu au pool")
+	var e2 := PixelFx.jouer("etincelles_lame", Vector3(1, 1, -3), {"parent": racine})
+	ok(e2 == e and PixelFx.stats().crees == 1, "nœud réutilisé (aucune allocation)")
+	e2.arreter()
+	# case courante : mi-parcours
+	var e3 := PixelFx.jouer("boule_feu", Vector3(0, 1, -3), {"parent": racine, "boucle": true, "duree": 0.5})
+	await _frames(15)
+	ok(e3.visible and e3._i > 0, "animation : case %d après 0,25 s" % e3._i)
+	await _frames(25)
+	ok(not e3.visible, "boucle bornée par `duree` (0,5 s)")
+	# suit : cible libérée
+	var cible := Node3D.new()
+	racine.add_child(cible)
+	var e4 := PixelFx.jouer("orbe_esprit", Vector3.ZERO, {"parent": racine, "suit": cible, "boucle": true})
+	await _frames(3)
+	cible.queue_free()
+	await _frames(3)
+	ok(not e4.visible and PixelFx.stats().actifs == 0, "cible suivie libérée : effet libéré")
+	# ---- plafonds
+	var avant_refus: int = PixelFx.stats().refus
+	var nb := 0
+	for k in 50:
+		if PixelFx.jouer("parade_lames", Vector3(k * 0.1, 1, -3), {"parent": racine}) != null:
+			nb += 1
+	ok(nb == PixelFx.MAX_ACTIFS, "plafond : %d effets acceptés sur 50 demandes" % nb)
+	ok(PixelFx.stats().refus - avant_refus == 50 - PixelFx.MAX_ACTIFS, "refus comptés : %d" % (PixelFx.stats().refus - avant_refus))
+	await _frames(int(PixelFx.charger("parade_lames").duree() * 60.0) + 8)
+	await _frames(2)
+	var s := PixelFx.stats()
+	ok(s.actifs == 0 and s.libres <= PixelFx.POOL_GARDE, "tout est fini ; pool borné (%d <= %d)" % [s.libres, PixelFx.POOL_GARDE])
+	ok(_nb_fx() <= base_noeuds + PixelFx.POOL_GARDE, "aucun nœud ne fuit (%d nœuds PixelFx en place, plafond du pool %d)" % [_nb_fx(), PixelFx.POOL_GARDE])
+	# ---- passerelle réseau / sorts
+	var imp := PixelFx.evenement("impact", "feu", Vector3(0, 0, -4), Vector3.UP, 1.0)
+	ok(imp != null and imp._p.nom == "explosion_feu", "évènement impact feu -> explosion_feu")
+	ok(PixelFx.evenement("projectile", "tenebres", Vector3.ZERO) != null, "évènement projectile ténèbres -> rayon_noir")
+	ok(PixelFx.evenement("impact", "ecole_inconnue", Vector3.ZERO) == null, "école inconnue : null")
+	PixelFx.tout_arreter()
+	PixelFx.actif = false
+	ok(PixelFx.jouer("boule_feu", Vector3.ZERO) == null, "interrupteur actif=false : rien n'est joué")
+	PixelFx.actif = true
+	print("STATS ", PixelFx.stats())
+	print("TEST_PIXELFX ", "OK" if echecs == 0 else "%d ECHEC(S)" % echecs)
+	quit(0 if echecs == 0 else 1)

@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "soin_zone 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 1",
+   "frame": {
+    "x": 218,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 2",
+   "frame": {
+    "x": 436,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 3",
+   "frame": {
+    "x": 654,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 4",
+   "frame": {
+    "x": 872,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 5",
+   "frame": {
+    "x": 1090,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 6",
+   "frame": {
+    "x": 1308,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 7",
+   "frame": {
+    "x": 0,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 8",
+   "frame": {
+    "x": 218,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 9",
+   "frame": {
+    "x": 436,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 10",
+   "frame": {
+    "x": 654,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 11",
+   "frame": {
+    "x": 872,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 12",
+   "frame": {
+    "x": 1090,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 13",
+   "frame": {
+    "x": 1308,
+    "y": 111,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 14",
+   "frame": {
+    "x": 0,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 15",
+   "frame": {
+    "x": 218,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 16",
+   "frame": {
+    "x": 436,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 17",
+   "frame": {
+    "x": 654,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 18",
+   "frame": {
+    "x": 872,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 19",
+   "frame": {
+    "x": 1090,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 20",
+   "frame": {
+    "x": 1308,
+    "y": 222,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 21",
+   "frame": {
+    "x": 0,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 22",
+   "frame": {
+    "x": 218,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 23",
+   "frame": {
+    "x": 436,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 24",
+   "frame": {
+    "x": 654,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 25",
+   "frame": {
+    "x": 872,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 26",
+   "frame": {
+    "x": 1090,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 27",
+   "frame": {
+    "x": 1308,
+    "y": 333,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 28",
+   "frame": {
+    "x": 0,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 29",
+   "frame": {
+    "x": 218,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 30",
+   "frame": {
+    "x": 436,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 31",
+   "frame": {
+    "x": 654,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 32",
+   "frame": {
+    "x": 872,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 33",
+   "frame": {
+    "x": 1090,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 34",
+   "frame": {
+    "x": 1308,
+    "y": 444,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 35",
+   "frame": {
+    "x": 0,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 36",
+   "frame": {
+    "x": 218,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 37",
+   "frame": {
+    "x": 436,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 38",
+   "frame": {
+    "x": 654,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 39",
+   "frame": {
+    "x": 872,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 40",
+   "frame": {
+    "x": 1090,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 41",
+   "frame": {
+    "x": 1308,
+    "y": 555,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 42",
+   "frame": {
+    "x": 0,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 43",
+   "frame": {
+    "x": 218,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 44",
+   "frame": {
+    "x": 436,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 45",
+   "frame": {
+    "x": 654,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 46",
+   "frame": {
+    "x": 872,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 47",
+   "frame": {
+    "x": 1090,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 48",
+   "frame": {
+    "x": 1308,
+    "y": 666,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 49",
+   "frame": {
+    "x": 0,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 50",
+   "frame": {
+    "x": 218,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 51",
+   "frame": {
+    "x": 436,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 52",
+   "frame": {
+    "x": 654,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 53",
+   "frame": {
+    "x": 872,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 54",
+   "frame": {
+    "x": 1090,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 55",
+   "frame": {
+    "x": 1308,
+    "y": 777,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 56",
+   "frame": {
+    "x": 0,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 57",
+   "frame": {
+    "x": 218,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 58",
+   "frame": {
+    "x": 436,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 59",
+   "frame": {
+    "x": 654,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 60",
+   "frame": {
+    "x": 872,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 61",
+   "frame": {
+    "x": 1090,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 62",
+   "frame": {
+    "x": 1308,
+    "y": 888,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 63",
+   "frame": {
+    "x": 0,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 64",
+   "frame": {
+    "x": 218,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 65",
+   "frame": {
+    "x": 436,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 66",
+   "frame": {
+    "x": 654,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 67",
+   "frame": {
+    "x": 872,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 68",
+   "frame": {
+    "x": 1090,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 69",
+   "frame": {
+    "x": 1308,
+    "y": 999,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 70",
+   "frame": {
+    "x": 0,
+    "y": 1110,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  },
+  {
+   "filename": "soin_zone 71",
+   "frame": {
+    "x": 218,
+    "y": 1110,
+    "w": 218,
+    "h": 111
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 111
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 111
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "soin_zone.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1526,
+   "h": 1221
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "soin_zone",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "holy/heal-aoe",
+   "name": "Healing ring",
+   "fps": 30,
+   "loop": false,
+   "frames": 72,
+   "frameSize": [
+    218,
+    111
+   ],
+   "pivot": [
+    109,
+    86
+   ],
+   "columns": 7,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

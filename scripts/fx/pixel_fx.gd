@@ -1,0 +1,318 @@
+class_name PixelFx
+extends MeshInstance3D
+## Lecteur d'effets PixelFX (https://github.com/patch-gg/pixelfx, licence MIT, voir docs/PIXELFX.md et THIRD_PARTY.md) :
+## lit une planche de sprites + son JSON (format Aseprite, assets/fx/pixelfx/<nom>.png|json) et l'affiche en billboard animé,
+## recoloré en amont avec les rampes de la bible visuelle. ADDITIF : aucun effet existant n'est remplacé ni modifié.
+##
+## Rendu : carré de pixels entiers face à la caméra (shaders/pixel_fx_mix|add.gdshader), filtrage au plus proche voisin,
+## calque de la couche fine des sorts (CoucheMagie.CALQUE : en 1280x720 un pixel de sprite = 1 à 3 pixels de l'écran, en rétro
+## le même carré est dessiné dans le monde en 640x360) puis ps1_post comme tout le reste. Additif = convention du projet
+## (premultiplié, ALPHA = 0), jamais blend_add avec ALPHA : c'est ce qui donnait la masse noire.
+##
+## Coût : un nœud + un appel de dessin par effet, aucune lumière, aucun script par particule ; planches chargées une fois
+## (cache), matériau partagé par planche, nœuds recyclés (pool). Plafonds : MAX_ACTIFS effets à la fois.
+##
+## Exemples :
+##   PixelFx.jouer("etincelles_lame", point, {"echelle": 1.0})                        # une fois, puis recyclé
+##   var p := PixelFx.jouer("boule_feu", depart, {"boucle": true, "orienter_vitesse": true})   # projectile : la logique le déplace
+##   p.arreter()                                                                        # ... puis le libère (retour au pool)
+##   PixelFx.evenement("impact", "feu", point, normale, force)                          # depuis un message réseau (même signature qu'EffetsMagie.impact)
+
+const DOSSIER := "res://assets/fx/pixelfx/"
+const SH_MIX := preload("res://shaders/pixel_fx_mix.gdshader")
+const SH_ADD := preload("res://shaders/pixel_fx_add.gdshader")
+
+const MAX_ACTIFS := 32
+const POOL_GARDE := 16
+
+## Réglages par planche : mode « mix » (mélange alpha : fumée, poussière, ombre) ou « add » (lumière), mètres par pixel de
+## sprite (m), éclat (HDR, glow du dehors). Le pivot, la cadence et la boucle viennent du JSON de la planche.
+const CATALOGUE := {
+	"boule_feu": {"mode": "mix", "m_px": 0.026, "eclat": 1.2},
+	"explosion_feu": {"mode": "mix", "m_px": 0.024, "eclat": 1.2},
+	"lance_glace": {"mode": "mix", "m_px": 0.024, "eclat": 1.1},
+	"eclat_glace": {"mode": "mix", "m_px": 0.016, "eclat": 1.1},
+	"foudre_impact": {"mode": "add", "m_px": 0.02, "eclat": 1.2},
+	"rayon_noir": {"mode": "mix", "m_px": 0.018, "eclat": 1.0},
+	"explosion_obscure": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
+	"orbe_esprit": {"mode": "add", "m_px": 0.0055, "eclat": 1.1},
+	"flamme_esprit": {"mode": "add", "m_px": 0.0075, "eclat": 1.1},
+	"soin_zone": {"mode": "add", "m_px": 0.014, "eclat": 1.1},
+	"etincelles_lame": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
+	"parade_lames": {"mode": "add", "m_px": 0.012, "eclat": 1.2},
+	"poussiere_sol": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
+}
+
+## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
+const IMPACT_ECOLE := {
+	"feu": "explosion_feu", "glace": "eclat_glace", "electricite": "foudre_impact", "tenebres": "explosion_obscure",
+	"soin": "soin_zone", "protection": "parade_lames", "esprit": "orbe_esprit",
+}
+const PROJECTILE_ECOLE := {"feu": "boule_feu", "glace": "lance_glace", "tenebres": "rayon_noir", "esprit": "orbe_esprit"}
+
+## Coupe tout (comparaison A/B : --sans-pixelfx).
+static var actif := true
+static var _planches := {}        # nom -> Planche
+static var _libres: Array[PixelFx] = []
+static var _en_cours: Array[PixelFx] = []
+static var _crees := 0
+static var _refus := 0
+static var _quad: QuadMesh
+
+## Une planche chargée : texture, cases (UV), cadence, boucle, pivot, matériau partagé.
+class Planche:
+	var nom := ""
+	var cadres := PackedVector4Array()
+	var cadence := 30.0
+	var boucle := false
+	var taille := Vector2.ONE       # cadre en pixels de sprite
+	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
+	var m_px := 0.012
+	var mat: ShaderMaterial
+	func duree() -> float:
+		return cadres.size() / cadence
+
+# ---------------------------------------------------------------- chargement
+
+static func existe(nom: String) -> bool:
+	return CATALOGUE.has(nom)
+
+## Charge (une fois) la planche et son matériau ; null si inconnue ou illisible.
+static func charger(nom: String) -> Planche:
+	if _planches.has(nom):
+		return _planches[nom]
+	if not CATALOGUE.has(nom):
+		push_warning("PixelFx : planche inconnue « %s »" % nom)
+		return null
+	var cfg: Dictionary = CATALOGUE[nom]
+	var f := FileAccess.open(DOSSIER + nom + ".json", FileAccess.READ)
+	var tex := load(DOSSIER + nom + ".png") as Texture2D
+	if f == null or tex == null:
+		push_warning("PixelFx : planche illisible « %s » (JSON ou PNG manquant)" % nom)
+		return null
+	var j: Variant = JSON.parse_string(f.get_as_text())
+	if not (j is Dictionary) or not (j as Dictionary).has("frames"):
+		push_warning("PixelFx : JSON invalide « %s »" % nom)
+		return null
+	var p := Planche.new()
+	p.nom = nom
+	var meta: Dictionary = j["meta"]
+	var px: Dictionary = meta.get("pixelfx", {})
+	var sz := Vector2(float(meta["size"]["w"]), float(meta["size"]["h"]))
+	for fr in j["frames"]:
+		var r: Dictionary = fr["frame"]
+		# demi-pixel de marge : le plus proche voisin n'attrape pas la case voisine
+		p.cadres.append(Vector4((float(r["x"]) + 0.01) / sz.x, (float(r["y"]) + 0.01) / sz.y, (float(r["w"]) - 0.02) / sz.x, (float(r["h"]) - 0.02) / sz.y))
+	if p.cadres.is_empty():
+		return null
+	var d0: float = maxf(float(j["frames"][0].get("duration", 33)), 1.0)
+	p.cadence = 1000.0 / d0
+	p.boucle = bool(px.get("loop", false))
+	var fs: Array = px.get("frameSize", [j["frames"][0]["frame"]["w"], j["frames"][0]["frame"]["h"]])
+	p.taille = Vector2(float(fs[0]), float(fs[1]))
+	var pv: Array = px.get("pivot", [p.taille.x * 0.5, p.taille.y * 0.5])
+	p.pivot = Vector2(float(pv[0]), float(pv[1]))
+	p.m_px = float(cfg.get("m_px", 0.012))
+	p.mat = ShaderMaterial.new()
+	p.mat.shader = SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX
+	p.mat.set_shader_parameter("planche", tex)
+	p.mat.set_shader_parameter("eclat", float(cfg.get("eclat", 1.0)))
+	_planches[nom] = p
+	return p
+
+## À appeler au chargement d'un niveau : charge les planches (textures, matériaux) pour que le premier effet ne saccade pas.
+static func prechauffer(noms: Array = []) -> void:
+	for n in (noms if not noms.is_empty() else CATALOGUE.keys()):
+		charger(String(n))
+
+# ---------------------------------------------------------------- API statique
+
+## Joue une planche à `position` (monde). opts : parent (Node, scène courante par défaut), echelle (1), vitesse (1),
+## boucle (force la boucle ; sinon celle de la planche), duree (s, 0 = une passe, ou pour une boucle jusqu'à arreter()),
+## teinte (Color, multiplie ; alpha = opacité), fondu_oeil (false : pas de fondu près de la caméra, pour un effet tenu en main), axe (Vector3 : direction de l'axe +x du sprite), orienter_vitesse (bool :
+## l'axe suit le déplacement du nœud), suit (Node3D : colle l'effet), decalage (Vector3, avec suit), retard (s).
+## Renvoie le nœud (le garder pour arreter() une boucle) ou null (refusé : coupé, planche inconnue, plafond atteint).
+static func jouer(nom: String, position: Vector3, opts: Dictionary = {}) -> PixelFx:
+	if not actif:
+		return null
+	var p := charger(nom)
+	if p == null:
+		return null
+	if _en_cours.size() >= MAX_ACTIFS:
+		_refus += 1
+		return null
+	var parent: Node = opts.get("parent", null)
+	if parent == null:
+		var arbre := Engine.get_main_loop() as SceneTree
+		if arbre == null:
+			return null
+		parent = arbre.current_scene if arbre.current_scene != null else arbre.root
+	var n := _prendre()
+	if n.get_parent() != parent:
+		if n.get_parent() != null:
+			n.get_parent().remove_child(n)
+		parent.add_child(n)
+	n._demarrer(p, position, opts)
+	_en_cours.append(n)
+	return n
+
+## Version « école » : impact d'un sort (mêmes arguments qu'EffetsMagie.impact), pour un message réseau ou un sort.
+static func evenement(type: String, ecole: String, point: Vector3, normale := Vector3.UP, force := 1.0) -> PixelFx:
+	var nom := ""
+	match type:
+		"impact", "zone":
+			nom = String(IMPACT_ECOLE.get(ecole, ""))
+		"projectile":
+			nom = String(PROJECTILE_ECOLE.get(ecole, ""))
+	if nom == "":
+		return null
+	var o := {"echelle": clampf(force, 0.4, 2.0), "decalage": normale * 0.05}
+	if type == "projectile":
+		o = {"boucle": true, "orienter_vitesse": true, "echelle": clampf(force, 0.4, 2.0)}
+	return jouer(nom, point + normale * 0.05 if type != "projectile" else point, o)
+
+static func tout_arreter() -> void:
+	for n in _en_cours.duplicate():
+		n._liberer()
+
+static func stats() -> Dictionary:
+	_nettoyer()
+	return {"actifs": _en_cours.size(), "libres": _libres.size(), "crees": _crees, "refus": _refus, "planches": _planches.size()}
+
+static func _nettoyer() -> void:
+	_en_cours = _en_cours.filter(func(n: PixelFx) -> bool: return is_instance_valid(n) and n.is_inside_tree())
+	_libres = _libres.filter(func(n: PixelFx) -> bool: return is_instance_valid(n))
+
+static func _prendre() -> PixelFx:
+	while not _libres.is_empty():
+		var n: PixelFx = _libres.pop_back()
+		if is_instance_valid(n) and not n.is_queued_for_deletion():
+			return n
+	_crees += 1
+	return PixelFx.new()
+
+# ---------------------------------------------------------------- nœud
+
+var _p: Planche
+var _t := 0.0
+var _retard := 0.0
+var _i := -1
+var _vitesse := 1.0
+var _boucle := false
+var _duree := 0.0
+var _suit: Node3D
+var _a_suivre := false
+var _decalage := Vector3.ZERO
+var _oriente_vitesse := false
+var _prec := Vector3.INF
+var _axe_lisse := Vector3.ZERO
+
+func _init() -> void:
+	if _quad == null:
+		_quad = QuadMesh.new()
+		_quad.size = Vector2.ONE
+	mesh = _quad
+	layers = CoucheMagie.CALQUE
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	extra_cull_margin = 6.0   # le carré est placé dans le shader : la boîte du maillage ne dit rien de l'écran
+	visible = false
+	set_process(false)
+	process_priority = 110   # après GestionMagie (100) : la couche fine est réveillée dans la même image
+
+func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
+	_p = p
+	material_override = p.mat
+	_t = 0.0
+	_i = -1
+	_retard = float(opts.get("retard", 0.0))
+	_vitesse = maxf(float(opts.get("vitesse", 1.0)), 0.05)
+	_boucle = bool(opts.get("boucle", p.boucle))
+	_duree = float(opts.get("duree", 0.0))
+	_suit = opts.get("suit", null)
+	_a_suivre = _suit != null
+	_decalage = opts.get("decalage", Vector3.ZERO)
+	_oriente_vitesse = bool(opts.get("orienter_vitesse", false))
+	_prec = Vector3.INF
+	var e := float(opts.get("echelle", 1.0))
+	scale = Vector3.ONE * e
+	global_position = position + (_decalage if _suit == null else Vector3.ZERO)
+	set_instance_shader_parameter("geom", Vector4(p.taille.x, p.taille.y, p.pivot.x, p.pivot.y))
+	set_instance_shader_parameter("m_par_px", p.m_px)
+	# fondu de proximité : effet collé à l'œil (main du joueur) -> {"fondu_oeil": false} ; sinon invisible à moins de 0,6 m
+	set_instance_shader_parameter("oeil", Vector2(0.6, 1.6) if bool(opts.get("fondu_oeil", true)) else Vector2.ZERO)
+	var c: Color = opts.get("teinte", Color.WHITE)
+	set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a))
+	_axe_lisse = opts.get("axe", Vector3.ZERO)
+	set_instance_shader_parameter("axe", _axe_lisse)
+	visible = _retard <= 0.0
+	set_process(true)
+	if visible:
+		_poser_case(0)
+		_reveiller_couche()
+
+## Fin anticipée (projectile arrivé, sort interrompu) : l'effet est rendu au pool.
+func arreter() -> void:
+	_liberer()
+
+func _liberer() -> void:
+	set_process(false)
+	visible = false
+	_suit = null
+	_a_suivre = false
+	_en_cours.erase(self)
+	if is_inside_tree() and _libres.size() < POOL_GARDE:
+		_libres.append(self)
+	else:
+		if get_parent() != null:
+			get_parent().remove_child(self)
+		queue_free()
+
+func _exit_tree() -> void:
+	_en_cours.erase(self)
+	_libres.erase(self)
+
+func _poser_case(i: int) -> void:
+	_i = i
+	set_instance_shader_parameter("cadre", _p.cadres[i])
+
+func _reveiller_couche() -> void:
+	var g := GestionMagie.obtenir()
+	if g != null and g.couche != null:
+		g.couche.demander()
+
+func _process(dt: float) -> void:
+	if _p == null:
+		return
+	if _a_suivre:
+		if not is_instance_valid(_suit):   # (un objet libéré n'est pas toujours == null : toujours is_instance_valid)
+			_liberer()
+			return
+		global_position = _suit.global_position + _decalage
+	if _retard > 0.0:
+		_retard -= dt
+		if _retard > 0.0:
+			return
+		visible = true
+		dt = -_retard
+	if _oriente_vitesse:
+		if _prec != Vector3.INF and global_position.distance_squared_to(_prec) > 0.000001:
+			var d := (global_position - _prec).normalized()
+			_axe_lisse = (_axe_lisse.lerp(d, 0.6) if _axe_lisse != Vector3.ZERO else d)
+			set_instance_shader_parameter("axe", _axe_lisse)
+		_prec = global_position
+	_t += dt * _vitesse
+	var n := _p.cadres.size()
+	var i := int(_t * _p.cadence)
+	if _duree > 0.0 and _t >= _duree:
+		_liberer()
+		return
+	if i >= n:
+		if _boucle:
+			i = i % n
+		else:
+			_liberer()
+			return
+	if i != _i:
+		_poser_case(i)
+	_reveiller_couche()
