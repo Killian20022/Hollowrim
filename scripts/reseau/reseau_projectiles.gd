@@ -132,6 +132,7 @@ static func installer() -> void:
 	if r == null:
 		return
 	_pret = true
+	ReseauSol.installer()   # neige : traces de pas et jets des autres joueurs (scripts/reseau/reseau_sol.gd)
 	PvpCoop.installer()   # PvP : coups et états entre joueurs (scripts/reseau/pvp_coop.gd)
 	r.abonner(EV_SPAWN, ReseauProjectiles._sur_spawn)
 	r.abonner(EV_COUP, ReseauProjectiles._sur_coup)
@@ -146,6 +147,7 @@ static func installer() -> void:
 	r.abonner(EV_MECA, ReseauProjectiles._sur_meca)
 
 static func reinitialiser() -> void:
+	ReseauSol.reinitialiser()
 	_vivants.clear()
 	_derniers.clear()
 	_lanceurs.clear()
