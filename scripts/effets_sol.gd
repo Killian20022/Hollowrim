@@ -63,7 +63,8 @@ var _marcheurs := {}                 # id -> {pos: Vector3, reste: float, pied: 
 var _acc := 0.0
 var _eaux: Array = []                # nœuds Eau (groupe « eaux »), relus toutes les 2 s
 var _acc_eaux := 99.0
-var _jets := {}                      # id de la main -> {fin: Vector3, t: float, vapeur: float}
+var _jets := {}                      # id de la main (ou -pair pour un jet distant) -> {fin: Vector3, t: float, vapeur: float}
+var _acc_jets := 0.0
 var _rng := RandomNumberGenerator.new()
 
 # ------------------------------------------------------------------ cycle de vie
@@ -114,6 +115,10 @@ func _process(dt: float) -> void:
 	if _acc >= 0.1:
 		_acc = 0.0
 		_sonder_marcheurs()
+	_acc_jets += dt
+	if _acc_jets >= 10.0:
+		_acc_jets = 0.0
+		_purger_jets()
 	_gerer_couche(dt)
 	if _fin_vie > t:
 		if not _rect_actif:
@@ -162,6 +167,12 @@ func _gerer_couche(dt: float) -> void:
 		RenderingServer.global_shader_parameter_set("relief_boite", _boite)
 		_couche.visible = false
 		RenderingServer.global_shader_parameter_set("relief_zone", Vector4(0, 0, 0, 0))
+
+## Oublie les mains qui ne canalisent plus (le dictionnaire gardait l'id de chaque nœud, libéré ou non, jusqu'à la fin de la partie).
+func _purger_jets() -> void:
+	for cle in _jets.keys():
+		if t - float((_jets[cle] as Dictionary)["t"]) > 5.0:
+			_jets.erase(cle)
 
 ## Avance l'horloge de `s` secondes d'un coup (captures « 30 s plus tard », tests) : masque, blocs de glace.
 static func saut_de_temps(s: float) -> void:
@@ -348,7 +359,10 @@ static func empreinte_pas(j: Node3D, vitesse: Vector2, gauche: bool, court: bool
 	if e == null or not e.is_node_ready():
 		return
 	e._suivre_joueur(j)
-	e._empreinte(p, vitesse.normalized() if vitesse.length() > 0.05 else Vector2(0, 1), gauche, court)
+	var dir := vitesse.normalized() if vitesse.length() > 0.05 else Vector2(0, 1)
+	e._empreinte(p, dir, gauche, court)   # prédiction : tout de suite chez celui qui marche…
+	if _est_local(j):
+		ReseauSol.annoncer("pas", {"p": p, "dir": dir, "gauche": gauche, "court": court})   # …puis relayé aux autres joueurs
 
 ## Saut : deux empreintes côte à côte à l'appel et une gerbe.
 static func saut(j: Node3D) -> void:
@@ -365,6 +379,8 @@ static func saut(j: Node3D) -> void:
 	e._empreinte(p, dir, true, true)
 	e._empreinte(p, dir, false, true)
 	GerbePixels.emettre(e, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 2.4)
+	if _est_local(j):
+		ReseauSol.annoncer("saut", {"p": p, "dir": dir})
 
 ## Atterrissage à `vitesse` m/s de chute : cuvette plus marquée (anneau d'empreintes) et grosse gerbe.
 static func atterrissage(j: Node3D, vitesse: float) -> void:
@@ -380,6 +396,33 @@ static func atterrissage(j: Node3D, vitesse: float) -> void:
 	var force := clampf((vitesse - 3.0) / 8.0, 0.0, 1.0)
 	e._cuvette(p, lerpf(0.28, 0.6, force))
 	GerbePixels.emettre(e, p + Vector3(0, 0.05, 0), Vector3.UP, "neige", lerpf(2.0, 3.6, force))
+	if _est_local(j):
+		ReseauSol.annoncer("atterrissage", {"p": p, "v": vitesse})
+
+## Vrai pour le joueur de CETTE machine (jamais un avatar distant : ses effets arrivent par ReseauSol).
+static func _est_local(j: Node3D) -> bool:
+	return j.get("est_local") != false
+
+## Effets d'un AUTRE joueur, rejoués ici à la réception d'un « sol_fx » (ReseauSol) : même écriture que chez l'auteur, sans suivre ni annoncer.
+func pas_distant(p: Vector3, dir: Vector2, gauche: bool, court: bool) -> void:
+	if not actif or not est_neige(p.x, p.z):
+		return
+	_empreinte(p, dir, gauche, court)
+	GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 1.4 if court else 0.8)
+
+func saut_distant(p: Vector3, dir: Vector2) -> void:
+	if not actif or not est_neige(p.x, p.z):
+		return
+	_empreinte(p, dir, true, true)
+	_empreinte(p, dir, false, true)
+	GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 2.4)
+
+func atterrissage_distant(p: Vector3, vitesse: float) -> void:
+	if not actif or not est_neige(p.x, p.z):
+		return
+	var force := clampf((vitesse - 3.0) / 8.0, 0.0, 1.0)
+	_cuvette(p, lerpf(0.28, 0.6, force))
+	GerbePixels.emettre(self, p + Vector3(0, 0.05, 0), Vector3.UP, "neige", lerpf(2.0, 3.6, force))
 
 ## Marque une empreinte de botte (rectangle arrondi, 5×11 échantillons de 3 cm) au pied gauche ou droit.
 func _empreinte(pos: Vector3, dir: Vector2, gauche: bool, court: bool) -> void:
@@ -804,8 +847,23 @@ static func sort_jet(ecole: String, origine: Node3D, direction: Vector3, portee:
 		e._jets[id] = j
 		return
 	var sol: Vector3 = r["position"]
+	e._jet_au_sol(ecole, j, sol, largeur)   # prédiction : tout de suite chez celui qui canalise…
+	e._jets[id] = j
+	ReseauSol.annoncer("jet", {"ecole": ecole, "p": sol, "largeur": largeur})   # …puis relayé (≤ 10 /s : même cadence que ci-dessus)
+
+## Jet canalisé d'un AUTRE joueur (point du sol déjà résolu chez lui) : traînée de fonte, brûlure, ombre. Clé : -pair (jamais un id de nœud).
+func jet_distant(ecole: String, pair: int, sol: Vector3, largeur: float) -> void:
+	if not actif or ecole in ["soin", "protection", "glace"]:
+		return
+	var cle := -pair
+	var j: Dictionary = _jets.get(cle, {"t": -1.0, "fin": Vector3.INF, "vapeur": 0.0})
+	_jet_au_sol(ecole, j, sol, largeur)
+	_jets[cle] = j
+
+## Cœur d'un jet : `j` = {t, fin, vapeur} (état de la main), `sol` = point du sol touché. Partagé par l'auteur et les observateurs.
+func _jet_au_sol(ecole: String, j: Dictionary, sol: Vector3, largeur: float) -> void:
 	var prec: Vector3 = j["fin"]
-	j["t"] = e.t
+	j["t"] = t
 	j["fin"] = sol
 	match ecole:
 		"feu":
@@ -815,16 +873,15 @@ static func sort_jet(ecole: String, origine: Node3D, direction: Vector3, portee:
 			var pas_n := maxi(1, ceili(depart.distance_to(sol) / (rayon * 0.6)))
 			for k in pas_n:
 				var q := depart.lerp(sol, float(k + 1) / pas_n)
-				e.fondre(q.x, q.z, rayon, false, FONTE_MIN + 15.0)
-			e.chauffer(sol, rayon)
-			if e.t - float(j["vapeur"]) > 0.3:
-				j["vapeur"] = e.t
-				e.vapeur(sol, 0.8)
+				fondre(q.x, q.z, rayon, false, FONTE_MIN + 15.0)
+			chauffer(sol, rayon)
+			if t - float(j["vapeur"]) > 0.3:
+				j["vapeur"] = t
+				vapeur(sol, 0.8)
 		"electricite":
-			e.bruler(sol.x, sol.z, 0.22)
+			bruler(sol.x, sol.z, 0.22)
 		"tenebres":
-			e.ombrer(sol.x, sol.z, 0.5)
-	e._jets[id] = j
+			ombrer(sol.x, sol.z, 0.5)
 
 ## Fin d'une chaîne d'éclairs ou d'une décharge : brûlure là où ça touche le sol.
 static func sort_points(ecole: String, points: Array) -> void:
