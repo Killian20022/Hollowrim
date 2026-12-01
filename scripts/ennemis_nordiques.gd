@@ -181,7 +181,7 @@ static func lancer_prechauffe(specs: Array) -> int:
 		return -1
 	if anciens() and specs.all(func(sp: Dictionary) -> bool: return not sp.has("ia")):
 		return -1
-	return FilVerrou.lancer(prechauffer_fil.bind(specs), "ennemis")   # fil de travail seulement avec --fils (FilVerrou.sans_fil)
+	return FilVerrou.lancer(prechauffer_fil.bind(specs), "ennemis")   # fil de travail seulement sauf --sans-fils (FilVerrou.sans_fil)
 
 ## Spec d'un ennemi à IA propre pour lancer_prechauffe : modèle bâti dans le fil, script chargé en tâche de fond.
 static func spec_ia(nom: String, ident: String, chemin_script: String) -> Dictionary:
