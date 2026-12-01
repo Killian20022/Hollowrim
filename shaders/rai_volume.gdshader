@@ -12,6 +12,7 @@
 // Compté une seule fois par pixel : seules les faces de SORTIE de la boîte ajoutent de la lumière (test géométrique, robuste au cisaillement).
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled;
+#include "res://shaders/compat_gpu.gdshaderinc"
 
 uniform sampler2D tex_profondeur : hint_depth_texture, filter_nearest;
 uniform sampler2D tex_ecran : hint_screen_texture, filter_nearest;
@@ -104,7 +105,7 @@ void fragment() {
 	if (force > 0.001 && sb >= 0.995) {
 		float prof_frag = -VERTEX.z;
 		float zs = texture(tex_profondeur, SCREEN_UV).x;
-		vec4 vs = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, zs, 1.0);
+		vec4 vs = INV_PROJECTION_MATRIX * vec4(ndc_profondeur(SCREEN_UV, zs), 1.0);
 		float prof_scene = -vs.z / vs.w;
 		float s_scene = prof_scene / max(prof_frag, 1e-4);
 		float se = min(sb, s_scene);

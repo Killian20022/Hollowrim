@@ -34,7 +34,13 @@ uniform vec3 lueur = vec3(0.0);
 uniform vec4 motif_dessus : source_color = vec4(0.0);    // rgb = couleur, a = force
 uniform vec4 motif_fissure : source_color = vec4(0.0);
 uniform vec3 motif_lueur = vec3(0.0);                    // émission des fissures (braises)
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL : tampon de 4096 emplacements, 16 par instance à « instance uniform » (256 instances) : plus de flash de touche par instance
+// sur les corps, pour garder la réserve aux couleurs des personnages et aux sorts (docs/COMPAT_GPU.md).
+uniform float eclair = 0.0;
+#else
 instance uniform float eclair = 0.0;
+#endif
 
 varying vec3 uv_aff;
 

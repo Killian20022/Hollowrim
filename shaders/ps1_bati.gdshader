@@ -30,7 +30,13 @@ uniform float affine = 0.0;           // ignoré (gardé pour Palette.regler_ps1
 uniform vec3 emission : source_color = vec3(0.0);
 uniform bool emission_texture = false;
 uniform float saturation = 1.0;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL : chaque instance à paramètre « instance uniform » réserve 16 des 4096 emplacements du tampon (256 instances en tout, contre 1024 en
+// Vulkan) : le décor n'en prend pas, la réserve reste aux personnages et aux sorts. Plus de flash de touche sur ce décor (docs/COMPAT_GPU.md).
+uniform float eclair = 0.0;
+#else
 instance uniform float eclair = 0.0;
+#endif
 #include "res://shaders/neige_tient.gdshaderinc"
 
 varying vec3 p_obj;

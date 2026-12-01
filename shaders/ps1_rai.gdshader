@@ -8,6 +8,7 @@
 // Tramage par bruit d'écran (jamais de Bayer) pour garder le grain 32 bits.
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+#include "res://shaders/compat_gpu.gdshaderinc"
 
 uniform int mode = 0;
 uniform float intensite = 1.0;
@@ -71,7 +72,7 @@ void fragment() {
 	a *= mix(1.0, facing * facing, angle_fondu);
 	if (fondu_profondeur > 0.0) {
 		float zs = texture(tex_profondeur, SCREEN_UV).x;
-		vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, zs);
+		vec3 ndc = ndc_profondeur(SCREEN_UV, zs);
 		vec4 vs = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
 		float prof_scene = -vs.z / vs.w;
 		float prof_frag = -(VIEW_MATRIX * vec4(pw, 1.0)).z;

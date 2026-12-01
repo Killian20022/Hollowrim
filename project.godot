@@ -25,6 +25,7 @@ boot_splash/show_image=false
 
 [autoload]
 
+PiloteLancement="*res://scripts/pilote_lancement.gd"
 Fenetre="*res://scripts/fenetre.gd"
 Lancement="*res://scripts/lancement.gd"
 Reseau="*res://scripts/reseau/reseau.gd"
@@ -65,10 +66,17 @@ worker_pool/low_priority_thread_ratio=0.625
 3d/physics_engine="Jolt Physics"
 
 [rendering]
-driver/threads/thread_model=2
+driver/threads/thread_model=1
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
+rendering_device/driver.windows="vulkan"
+rendering_device/fallback_to_vulkan=true
+rendering_device/fallback_to_d3d12=true
+rendering_device/fallback_to_opengl3=true
+gl_compatibility/driver="opengl3"
+gl_compatibility/fallback_to_angle=true
+gl_compatibility/fallback_to_native=true
 textures/decals/filter=0
 limits/global_shader_variables/buffer_size=262144
 

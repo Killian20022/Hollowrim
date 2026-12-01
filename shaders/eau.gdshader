@@ -9,6 +9,7 @@
 //  - lumière : light() maison, éclats d'astre / de torche en pixels durs (pas de reflet spéculaire lisse).
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back, diffuse_lambert, specular_disabled;
+#include "res://shaders/compat_gpu.gdshaderinc"
 
 uniform sampler2D carte : filter_linear, repeat_disable;
 uniform vec4 carte_rect = vec4(0.0, 0.0, 0.01, 0.01);     // x0, z0 (m), 1/largeur, 1/hauteur
@@ -109,7 +110,7 @@ vec3 ciel_dans(vec3 d) {
 
 float lin_depth(vec2 uv, mat4 ip) {
 	float d = texture(profondeur_ecran, uv).r;
-	vec4 v = ip * vec4(uv * 2.0 - 1.0, d, 1.0);
+	vec4 v = ip * vec4(ndc_profondeur(uv, d), 1.0);
 	return -(v.z / v.w);
 }
 

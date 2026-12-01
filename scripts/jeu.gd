@@ -32,7 +32,7 @@ static func mode_outil() -> bool:
 	if "--script" in args or "-s" in args:
 		return true
 	for a in OS.get_cmdline_user_args():
-		if a != "--hors-ecran" and a != "--test-butin" and not a.begins_with("--test-titre"):
+		if a != "--hors-ecran" and a != "--test-butin" and not a.begins_with("--test-titre") and not a.begins_with("--pilote-relance") and not a.begins_with("--pilote-niveau") and a != "--pilote-fixe" and a != "--sans-fils":
 			return true
 	return false
 

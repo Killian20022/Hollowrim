@@ -19,6 +19,10 @@ extends RefCounted
 
 static var _m := Mutex.new()
 static var _actif := DisplayServer.get_name() == "headless"
+## Chantier compat_gpu : « chargement sûr ». Les minidumps de plantage sont tous dans des fils du WorkerThreadPool (docs/COMPAT_GPU.md § 3). Par défaut les
+## constructions restent en vrais fils (chargement rapide) ; `sans_fil` les exécute tout de suite sur le fil appelant (comme en --headless) :
+## argument --sans-fils, case « Chargement sûr » des Options, ou niveau 1 du repli après plantage (PiloteGraphique.sans_fil_voulu).
+static var sans_fil := PiloteGraphique.sans_fil_voulu()
 static var _en_ligne := 0       # > 0 : une construction « de fil » s'exécute en ce moment sur le fil principal (--headless, voir lancer)
 
 static func prendre() -> void:
@@ -38,7 +42,7 @@ static func fil_principal() -> bool:
 ## fil appelant. Renvoie toujours un vrai identifiant de tâche (en --headless, une tâche vide déjà lancée après coup), si bien que
 ## is_task_completed / attendre / wait_for_task_completion des appelants marchent sans changement.
 static func lancer(travail: Callable, nom := "") -> int:
-	if not _actif:
+	if not _actif and not sans_fil:
 		return WorkerThreadPool.add_task(travail, false, nom)
 	_en_ligne += 1
 	travail.call()

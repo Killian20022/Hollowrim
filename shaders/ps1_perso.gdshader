@@ -29,7 +29,13 @@ uniform vec3 contour_froid = vec3(0.20, 0.27, 0.40);   // nuit 2026-11-05 : lise
 // part de lumière retirée sur une face d'un matériau double face (intérieur d'une capuche vu autour du visage) : > 0 = faces
 // ARRIÈRE, < 0 = faces AVANT (maillages Quaternius à l'enroulement inversé : la capuche montre ses faces arrière dehors) ; 0 = inchangé
 uniform float dos_sombre = 0.0;
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL : tampon de 4096 emplacements, 16 par instance à « instance uniform » (256 instances) : plus de flash de touche par instance
+// sur les corps, pour garder la réserve aux couleurs des personnages et aux sorts (docs/COMPAT_GPU.md).
+uniform float eclair = 0.0;
+#else
 instance uniform float eclair = 0.0;
+#endif
 
 varying vec3 uv_aff;
 
