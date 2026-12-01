@@ -35,6 +35,8 @@ var _t_arbres := 0.0
 var _force := 0.0
 var _jour := 1.0
 var nuee: EnvNuee
+## Météo (scripts/meteo/meteo.gd) : 0 = aucune neige dans l'air (clair, pluie), 1 = pleine densité ; multiplie flocons, rideaux et bouffées.
+var densite_meteo := 1.0
 
 static func installer(monde_: Node) -> EnvMaison:
 	if _choix() == "":
@@ -169,13 +171,13 @@ func _process(dt: float) -> void:
 	# l'ancienne neige s'éteint (ses flocons finissent leur chute) ; monde.gd continue de piloter sa visibilité
 	if monde.neige != null:
 		monde.neige.emitting = false
-	flocons.visible = not dedans
+	flocons.visible = not dedans and densite_meteo > 0.01
 	rideaux.visible = not dedans
 	bouffees.visible = not dedans
 	if dedans:
 		return
 	var nd := dir.normalized() if force > 0.001 else Vector3.ZERO
-	flocons.emitting = true
+	flocons.emitting = densite_meteo > 0.01
 	flocons.global_position = p + Vector3(0, 10, 0) - nd * clampf(force * force * 20.0, 0.0, 16.0)
 	# rideaux : seulement sur la neige, d'autant plus que la rafale est forte ; la boîte est poussée vers le regard et contre le vent
 	var cam: Camera3D = j.camera if "camera" in j else null
@@ -185,7 +187,7 @@ func _process(dt: float) -> void:
 		avant.y = 0.0
 		avant = avant.normalized() if avant.length() > 0.01 else Vector3.ZERO
 	var sur_neige := Sol.est_neige(p.x, p.z)
-	var ratio := (smoothstep(0.25, 0.8, _force) if sur_neige else 0.0) * lerpf(0.55, 1.0, _jour)
+	var ratio := (smoothstep(0.25, 0.8, _force) if sur_neige else 0.0) * lerpf(0.55, 1.0, _jour) * smoothstep(0.0, 0.6, densite_meteo)
 	rideaux.emitting = ratio > 0.01
 	rideaux.amount_ratio = maxf(ratio, 0.01)
 	var cx := p.x + avant.x * 9.0
@@ -197,9 +199,9 @@ func _process(dt: float) -> void:
 		_t_arbres = 0.4
 		_maj_arbres(p, avant)
 	bouffees.global_position = p
-	bouffees.emitting = _nb_arbres_actifs > 0 and _force > 0.45
+	bouffees.emitting = _nb_arbres_actifs > 0 and _force > 0.45 and densite_meteo > 0.3
 	bouffees.amount_ratio = lerpf(0.5, 1.0, _jour)
-	flocons.amount_ratio = lerpf(0.65, 1.0, _jour)
+	flocons.amount_ratio = clampf(lerpf(0.65, 1.0, _jour) * densite_meteo, 0.02, 1.0)
 
 var _nb_arbres_actifs := 0
 var _dit := false

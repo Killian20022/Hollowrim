@@ -216,7 +216,11 @@ func exporter() -> Dictionary:
 	var c := _cycle()
 	if c == null:
 		return {}
-	return {"h": float(c.get("heure")), "j": int(c.get("jour")), "t": float(c.get("tempete"))}
+	var d := {"h": float(c.get("heure")), "j": int(c.get("jour")), "t": float(c.get("tempete"))}
+	var met = monde.get("meteo") if monde != null else null
+	if met != null:
+		d["m"] = met.exporter()   # météo (scripts/meteo/meteo.gd) : l'hôte décide, les invités suivent
+	return d
 
 func importer(d: Dictionary) -> void:
 	if d.is_empty() or _r().est_hote():
@@ -229,6 +233,9 @@ func importer(d: Dictionary) -> void:
 	c.set("jour", int(d["j"]))
 	c.set("heure", fposmod(float(d["h"]) if absf(err) > SEUIL_SAUT else h_loc + err * 0.5, 24.0))
 	c.set("tempete", float(d["t"]))
+	var met = monde.get("meteo") if monde != null else null
+	if met != null and d.has("m"):
+		met.importer(d["m"])
 
 func _sur_heure(expediteur: int, _id: Variant, d: Variant) -> void:
 	if expediteur == 1 and d is Dictionary:
