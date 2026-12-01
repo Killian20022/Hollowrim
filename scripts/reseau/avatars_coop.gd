@@ -39,6 +39,7 @@ func _r() -> Node:
 
 func _ready() -> void:
 	_r().abonner("avatar_equip", _sur_equip)
+	_r().abonner(RagdollJoueur.EV, _sur_ragdoll)
 	_r().joueur_deconnecte.connect(_sur_deconnecte)
 	if nom_local == "":
 		nom_local = "Joueur %d" % _r().mon_id()
@@ -47,6 +48,7 @@ func _exit_tree() -> void:
 	var r := _r()
 	if r != null:
 		r.desabonner("avatar_equip", _sur_equip)
+		r.desabonner(RagdollJoueur.EV, _sur_ragdoll)
 
 ## Avatar du pair `id` (créé au besoin) ; null pour soi-même.
 func avatar(id: int) -> AvatarDistant:
@@ -101,6 +103,19 @@ func _sur_equip(expediteur: int, id: Variant, d: Variant) -> void:
 		for autre in multiplayer.get_peers():
 			if autre != expediteur:
 				_r().envoyer_evenement("avatar_equip", pair, d, autre)
+
+## Un joueur projeté annonce son ragdoll (vol puis relevé) : rejoué chez nous sur son avatar ; l'hôte relaie aux autres invités.
+func _sur_ragdoll(expediteur: int, id: Variant, d: Variant) -> void:
+	var pair := int(id)
+	if not (d is Dictionary) or pair == _r().mon_id():
+		return
+	var a := avatar(pair)
+	if a != null and is_instance_valid(a.noeud):
+		RagdollJoueur.pour(a.noeud).recevoir(d)
+	if _r().est_hote():
+		for autre in multiplayer.get_peers():
+			if autre != expediteur:
+				_r().envoyer_evenement(RagdollJoueur.EV, pair, d, autre)
 
 func _envoyer_equipement(force: bool) -> void:
 	var d := AvatarDistant.capturer_equipement(joueur, nom_local)

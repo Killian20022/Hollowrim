@@ -23,6 +23,7 @@ const F_GARDE := 2
 const F_A_TERRE := 4
 const F_MORT := 8
 const F_SOL := 16
+const F_RAGDOLL := 32          # projeté par un autre joueur : ragdoll en vol (RagdollJoueur ; la victime simule, les autres rejouent)
 const NOM_PLEIN := 12.0        # m : nom pleinement visible en deçà
 const NOM_PORTEE := 28.0       # m : nom effacé au-delà
 const TOMBER_S := 2.4          # s : durée de Death01 (remplacée par sa vraie longueur si lue)
@@ -120,6 +121,8 @@ static func capturer(j: CharacterBody3D) -> Array:
 		fl |= F_MORT
 	if j.is_on_floor():
 		fl |= F_SOL
+	if RagdollJoueur.en_vol(j):
+		fl |= F_RAGDOLL
 	var etat := 0
 	var clip := -1
 	var t := 0.0
@@ -239,6 +242,16 @@ func avancer(dt: float) -> void:
 		noeud.degats_dernier_coup = 20.0
 	noeud.mort = mort
 	noeud.a_terre = a_terre or mort
+	# projeté par un autre joueur : ragdoll cosmétique chez nous (annonce « ragdoll_joueur » de la victime ; le drapeau sert de repli)
+	var rj := RagdollJoueur.de(noeud)
+	var rag := (fl & F_RAGDOLL) != 0
+	if rj != null and rj.phase != "":
+		if mort or a_terre:
+			rj.abandonner(mort)
+		else:
+			rj.suivre_drapeau(rag, dt)
+	elif rag and not mort and not a_terre and Time.get_ticks_msec() / 1000.0 - (rj.t_fin if rj != null else -100.0) > 1.0:
+		RagdollJoueur.pour(noeud).demarrer(r["vel"], true)
 	# mains : le geste en cours (clip + temps) et l'état de combat du propriétaire
 	var m: Node3D = noeud.mains
 	if int(r["etat"]) != m.combat.etat:
@@ -251,7 +264,7 @@ func avancer(dt: float) -> void:
 	else:
 		m.anim.clip = String(noms[ic])
 		m.anim.t = float(r["t"])
-	_corps_couche(a_terre and not mort, dt)
+	_corps_couche(a_terre and not mort and noeud.corps.get("ragdoll_joueur") == null, dt)
 	_nom_visible()
 
 ## Corps couché (animation de chute de corps_joueur tenue) / relevé (la même à l'envers) ; corps_joueur ne joue rien d'autre tant que _action est posée.

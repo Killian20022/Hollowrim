@@ -39,6 +39,8 @@ var _debug := ""
 var _mailles: Array[MeshInstance3D] = []
 var _pieds: PiedsAuSol
 var _ragdoll: Ragdoll
+## Ragdoll d'un joueur PROJETÉ par un autre joueur (reseau/ragdoll_joueur.gd) : tant qu'il est posé, ni locomotion ni geste ici (vol puis relevé).
+var ragdoll_joueur: Node
 ## Coups d'arme à la 3e personne (scripts/combat/corps_coups_tps.gd, branche tps/coups) : le corps joue le même geste que
 ## les bras FPS (combo, puissants, deux mains, armes lourdes, garde, parade). Branchement : création ici, et tant que
 ## coups_tps.pilote() est vrai, l'ancien coup (Sword_Attack) et la pose armée / garde tenue ne sont plus joués.
@@ -314,6 +316,8 @@ func _process(dt: float) -> void:
 		_lacet = lerp_angle(_lacet, 0.0, 1.0 - exp(-8.0 * dt))
 		modele.rotation.y = PI + _lacet
 		return
+	if ragdoll_joueur != null and not _mort_jouee:
+		return   # vol / relevé d'un joueur projeté : RagdollJoueur pilote le squelette (le modèle garde son orientation PI)
 	if _mort_jouee:
 		# résurrection : le corps ragdoll est remplacé par un modèle neuf
 		_mort_jouee = false
