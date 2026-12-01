@@ -122,3 +122,18 @@ Sources : docs.godotengine.org, « System requirements ».
 - Un ami qui installe DXVK (traducteur DirectX → Vulkan, pour d'autres jeux Steam) ne change rien au rendu de Hollowrim : DXVK vit dans le dossier de chaque jeu ; Hollowrim utilise le Vulkan du pilote directement.
 - Si le jeu plante au lancement d'une partie : relancer (le repli se fait seul), sinon double-cliquer sur `Hollowrim_sur.bat` puis, si ça replante, `Hollowrim_compat.bat`.
 - Envoyer `%APPDATA%\Hollowrim\logs\diagnostic_chargement_precedent.log` : la dernière ligne dit où le chargement s'est arrêté.
+
+## 10. Correctif de fond : plus de construction de rendu dans les fils (2026-12-01, 2e passe)
+
+- `FilVerrou.lancer` exécute désormais les constructions tout de suite sur le fil appelant (comme en `--headless`) ; `--fils` rétablit les vrais fils (A/B).
+  Sites déplacés sur le fil principal : donjon de la crypte (`tertre.gd`), extérieur et intérieur de la grotte (`grotte_acces.gd` ×3), intérieurs du village
+  et fil paresseux (`village.gd` ×2), préparation des ennemis (`ennemis_nordiques.gd`, via `FilVerrou.lancer`).
+  Restés en fil (calcul pur, aucun objet moteur) : `arriere_plan._calculer`, `casse_objets` (découpe en tableaux), `crypte_decor._peindre` et `grotte_decor._peindre_g`
+  (Image), sauvegarde automatique (écriture de fichier). `Prechargement` / `Sons.precharger` passent par le chargeur du moteur (`ResourceLoader.load_threaded_request`).
+- Pas de découpage « un gabarit par image » : chaque construction reste d'un bloc (le moteur ne dessine plus pendant ~2 à 9 s par bloc : l'écran de chargement s'anime moins).
+- Temps de chargement (éditeur, `--test-titre=nouvelle`, 3 paires alternées, machine partagée) : avec fils 52,0 / 48,5 / 44,5 s (moy. 48,3) ; sans fils 64,1 / 79,5 / 54,7 s (moy. 66,1) : **+37 %, au-dessus des 20 % visés**.
+  Où ça coûte (journal) : donjon 5 à 9 s, grotte 3 à 4 s, ennemis 2 s, intérieurs du village : ces blocs, avant en parallèle du fil principal, s'additionnent maintenant. L'exe exporté mesure 31 à 61 s (médiane ~40 s) sur 10 lancements.
+- Exe exporté, 10 « nouvelle partie » de suite (APPDATA isolé) : 10/10 OK, 0 marqueur de plantage restant (`Jeux/rendus/compat_gpu_2026-12-01/exe10/`). Le plantage Intel n'a jamais été reproduit sur l'Iris Xe, avant comme après : ce résultat ne prouve pas la correction.
+- `thread_model` 2 (fil séparé) contre 1 (séquentiel), banc FPS de l'éditeur, jour, 2 répétitions, machine partagée (2 à 4 autres jeux actifs) :
+  mode séquentiel : témoin 59 / 62 i/s, combat 86 / 62 ; mode séparé : témoin 47 / 35, combat 47 / 53 ; à-coups > 33 ms : 0, 0, 0, 4 contre 6, 15, 75, 12.
+  Aucun gain visible pour le fil séparé dans ces mesures (bruitées). Proposition : repasser `rendering/driver/threads/thread_model` à 1 (le moteur qualifie 2 d'expérimental). Non appliqué sans accord.
