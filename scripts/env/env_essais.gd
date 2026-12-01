@@ -469,7 +469,8 @@ func _brume(dedans: bool, j: Node3D) -> void:
 
 func _faune(dt: float, p: Vector3, dedans: bool, j: Node3D) -> void:
 	var t := Time.get_ticks_msec() * 0.001
-	var jour := FeuFixe.jour
+	var heure: float = monde.cycle.heure if monde.cycle != null else 12.0   # FeuFixe.jour n'est pas mis à jour en mode capture
+	var jour := smoothstep(7.5, 10.0, heure) * (1.0 - smoothstep(16.5, 18.5, heure))
 	# chauves-souris : sous terre seulement, en rond autour du joueur à hauteur de plafond
 	for c: Dictionary in chauves:
 		var n: Node3D = c["n"]
