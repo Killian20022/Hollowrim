@@ -84,4 +84,4 @@ static func chaine(ecole: String, points: Array[Vector3]) -> void:
 
 ## Échelle pour qu'une planche de `px` pixels de large (m_px mètres par pixel) couvre un diamètre de 2 x rayon.
 static func _echelle(rayon: float, px: float, m_px: float) -> float:
-	return clampf(2.0 * rayon / (px * m_px), 0.5, 3.0)
+	return clampf(2.8 * rayon / (px * m_px), 0.6, 4.0)   # 1,4 x le diamètre réel : lisible à 10-15 m
