@@ -17,7 +17,7 @@ const PROJECTILE := {"feu": "boule_feu", "glace": "lance_glace", "electricite": 
 ## statut du jeu -> planche (« corruption » : pas d'équivalent retenu).
 const STATUT := {"brulure": "statut_feu", "choc": "statut_choc"}   # « gel » (statut_gel) REJETÉ : socle de damier blanc, corps invisible sur la neige de jour, rien de mieux que le gel du jeu
 ## réglages par planche : echelle de base (1 = taille native de PixelFx.CATALOGUE).
-const ECHELLE_IMPACT := {"feu_gros": 0.4, "eclat_glace": 0.7, "foudre_tonnerre": 0.7, "soin_zone": 0.6}
+const ECHELLE_IMPACT := {"feu_gros": 0.55, "eclat_glace": 1.0, "foudre_tonnerre": 1.0, "soin_zone": 0.6}
 
 static var _etat := -1
 static var _statuts := {}   # id de la cible -> PixelFx
@@ -107,7 +107,7 @@ static var _lum_t := -10.0
 
 ## Gain d'éclat selon la lumière ambiante du lieu (caméra active) : 1 en plein jour, jusqu'à GAIN_MAX en crypte / de nuit.
 ## Les sprites sont non éclairés : sans gain, leurs tons moyens se noient dans le noir du ps1_post et paraissent minuscules.
-const GAIN_MAX := 2.1
+const GAIN_MAX := 2.6
 static func gain_lieu() -> float:
 	var t := Time.get_ticks_msec() / 1000.0
 	if t - _lum_t > 0.5:

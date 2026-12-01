@@ -8,6 +8,7 @@ extends "res://scripts/magie/galerie_magie.gd"
 
 const PLANS_V2 := [
 	["v2_feu", 3.4, 1.0], ["v2_glace", 3.4, 1.0], ["v2_electricite", 3.4, 1.0], ["v2_neige", 3.0, 2.0], ["v2_eau", 3.6, 2.0],
+	["v3_zones", 4.4, 1.0], ["v3_reactions", 3.4, 1.0], ["v3_planche", 3.0, 1.0],
 ]
 const FORME := {"feu": "boule", "glace": "lance", "electricite": "eclat"}
 const STATUT := {"feu": "brulure", "glace": "gel", "electricite": "choc"}
@@ -91,18 +92,18 @@ func _plan_eau() -> void:
 	var niveau := 0.12
 	_eau_demo = Node3D.new()
 	add_child(_eau_demo)
-	var zone := Rect2(-26.0, -40.0, 52.0, 32.0)   # x -26..26, z -40..-8
+	var zone := Rect2(-26.0, -40.0, 52.0, 35.0)   # x -26..26, z -40..-5
 	var eau := Eau.creer(&"lac", zone, niveau, func(_x: float, _z: float) -> float: return -3.0, {"variante": Eau.Variante.LIQUIDE})
 	_eau_demo.add_child(eau)
 	var cand := PackedVector3Array()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
 	for i in 80:
-		cand.append(Vector3(rng.randf_range(-24.0, 24.0), niveau, rng.randf_range(-38.0, -10.0)))
+		cand.append(Vector3(rng.randf_range(-24.0, 24.0), niveau, rng.randf_range(-38.0, -7.0)))
 	_pixel_eau = PixelFxEau.creer(self, func(x: float, z: float) -> float:
 		return niveau if zone.has_point(Vector2(x, z)) else NAN, cand)
 	# deux objets qui tombent dans l'eau : un rocher (0,3 s) et un tonneau (1,6 s)
-	for k in [[0.3, Vector3(-2.5, 6.0, -14.0), 0.35], [1.6, Vector3(3.0, 6.0, -19.0), 0.5]]:
+	for k in [[0.3, Vector3(-1.8, 5.0, -6.5), 0.35], [1.6, Vector3(2.4, 5.0, -9.5), 0.5], [2.6, Vector3(-4.0, 5.0, -14.0), 0.4]]:
 		get_tree().create_timer(float(k[0])).timeout.connect(func() -> void:
 			var rb := RigidBody3D.new()
 			var cs := CollisionShape3D.new()
@@ -123,7 +124,55 @@ func _plan_eau() -> void:
 			rb.global_position = k[1]
 			_corps.append(rb))
 
+## --planche=nom[,nom2] --dist=7 --plat : joue la planche seule à `dist` m devant la caméra (mise au point, lisibilité jour/nuit/crypte).
+func _plan_planche() -> void:
+	_texte.text = _mode_txt() + "planche " + _arg("planche")
+	var d := float(_arg("dist", "7"))
+	var cam: Vector3 = joueur.camera.global_position
+	var devant: Vector3 = -joueur.camera.global_basis.z
+	devant.y = 0.0
+	devant = devant.normalized()
+	var noms := _arg("planche").split(",")
+	for i in noms.size():
+		var lat: Vector3 = devant.cross(Vector3.UP) * (float(i) - (noms.size() - 1) * 0.5) * float(_arg("ecart", "3"))
+		var p := Vector3(cam.x, float(_arg("haut", "0")), cam.z) + devant * d + lat
+		var e := float(_arg("echelle", "1"))
+		if _arg("plat") != "":
+			PixelFxPlat.jouer(noms[i], p + Vector3(0, 0.03, 0), {"boucle": true, "ecrasement": 0.26, "echelle": e})
+		else:
+			PixelFx.jouer(noms[i], p, {"boucle": true, "echelle": e, "fondu_oeil": false})
+
+## Zones des sorts (feu, glace, électricité, soin) et réactions, posées au pied des trois ennemis puis entre eux.
+func _plan_zones() -> void:
+	_texte.text = _mode_txt() + "zones : feu, glace, électricité, soin"
+	var pos: Array = []
+	for c in cibles:
+		pos.append(Vector3(c.global_position.x, 0.0, c.global_position.z))
+	var suite := [[0.2, "feu", pos[0], 2.2], [1.0, "glace", pos[2], 2.2], [1.8, "electricite", pos[1], 2.4], [2.8, "soin", pos[1] + Vector3(0, 0, 2.0), 1.8]]
+	for k in suite:
+		get_tree().create_timer(float(k[0])).timeout.connect(func() -> void:
+			EffetsMagie.zone(String(k[1]), k[2], float(k[3]), 2.4))
+
+func _plan_reactions() -> void:
+	_texte.text = _mode_txt() + "réactions : vapeur, décharge, décharge incendiaire"
+	var pos: Array = []
+	for c in cibles:
+		pos.append(Vector3(c.global_position.x, 0.0, c.global_position.z))
+	var suite := [[0.2, "vapeur", pos[0]], [1.0, "decharge", pos[1]], [1.8, "decharge_incendiaire", pos[2]]]
+	for k in suite:
+		get_tree().create_timer(float(k[0])).timeout.connect(func() -> void:
+			EffetsMagie.reaction(String(k[1]), k[2], 2.0))
+
 func _debut(nom: String) -> void:
+	if nom == "v3_zones":
+		_plan_zones()
+		return
+	if nom == "v3_reactions":
+		_plan_reactions()
+		return
+	if nom == "v3_planche":
+		_plan_planche()
+		return
 	if nom == "v2_neige":
 		_plan_neige()
 		return
@@ -150,6 +199,10 @@ func _debut(nom: String) -> void:
 	super._debut(nom)
 
 func _fin(nom: String) -> void:
+	if nom == "v3_planche" or nom == "v3_zones" or nom == "v3_reactions":
+		PixelFx.tout_arreter()
+		EffetsMagie.tout_arreter()
+		return
 	if nom == "v2_neige" or nom == "v2_eau":
 		for n in [_neige_n, _eau_demo, _pixel_eau]:
 			if is_instance_valid(n):

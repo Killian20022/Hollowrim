@@ -30,7 +30,11 @@
    "#f2f8fc"
   ],
   "alpha_min": 0.15,
-  "t_max": 1.0
+  "t_max": 1.0,
+  "drop": {
+   "lum_below": 0.32,
+   "chaud": 25
+  }
  },
  {
   "name": "foudre_frappe",
@@ -46,7 +50,11 @@
    "#f2f8fc"
   ],
   "alpha_min": 0.15,
-  "t_max": 2.0
+  "t_max": 2.0,
+  "drop": {
+   "lum_below": 0.32,
+   "chaud": 25
+  }
  },
  {
   "name": "feu_pilier",

@@ -177,7 +177,9 @@ static func zone(ecole: String, position: Vector3, rayon: float, duree: float) -
 	if muet:
 		return
 	_lancer_zone(ecole, position)
-	_g().zone(ecole, position, rayon, duree)
+	var loin := PixelFxMagie.zone(ecole, position, rayon, duree)   # PixelFX v3 (feu, glace, électricité, soin) : de loin ; ténèbres/protection : jamais
+	if loin < 0.95:
+		_g().zone(ecole, position, rayon, duree)
 	EffetsSol.sort_zone(ecole, position, rayon, duree)
 
 ## Chaîne d'éclairs entre des points (0,45 s, redessinée toutes les 0,05 s). `ecole` "tenebres" = arcs violets.
@@ -189,6 +191,7 @@ static func chaine(ecole: String, points: Array[Vector3]) -> void:
 	if ecole == "electricite" and points.size() > 1:
 		LancerElec.tension(null, points[1], 1.0, 0.3, null, points[0])   # les arcs de la paume se tendent vers la première cible
 	_g().chaine(ecole, points)
+	PixelFxMagie.chaine(ecole, points)
 	EffetsSol.sort_points(ecole, points)
 
 ## Décharge d'un sort à charge, d'un coup, de `depart` (paume) à `fin` : forme "orage" = éclairs de Force ramifiés qui
@@ -204,6 +207,7 @@ static func decharge(ecole: String, forme: String, depart: Vector3, fin: Vector3
 		var l := LancerEcole.mains_de(ecole, depart, 0.5)
 		LancerElec.tension(l[0] if not l.is_empty() else null, fin, k, 0.55, l[1] if l.size() > 1 and bool(_g()._double.get(ecole, false)) else null, depart)
 	_g().decharge(ecole, forme, depart, fin, k, normale)
+	PixelFxMagie.decharge(ecole, fin, k)
 	EffetsSol.sort_impact(ecole, fin, normale, k)
 
 ## Statut visible sur une cible (statuts : "brulure", "gel", "choc", "corruption") pendant `duree` s (rappeler
@@ -231,7 +235,9 @@ static func reaction(nom: String, position: Vector3, rayon: float) -> void:
 	SonsMagie.reaction(nom, position)
 	if muet:
 		return
-	_g().reaction(nom, position, rayon)
+	var loin := PixelFxMagie.reaction(nom, position, rayon)   # PixelFX v3 : vapeur / décharge ; les réactions d'ombre restent celles du jeu
+	if loin < 0.95:
+		_g().reaction(nom, position, rayon)
 
 ## Double incantation (deux mains, même école) : jets élargis et plus denses, arcs épais, lance plus massive, lumière
 ## renforcée, et un effet entre les deux mains porteuses d'une aura de cette école (vortex obscur, couronne de cristaux,

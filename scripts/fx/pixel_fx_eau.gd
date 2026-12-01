@@ -126,5 +126,7 @@ func _surveiller() -> void:
 ## Gerbe + onde à plat en `point` (surface). `force` ~1.
 func gerber(point: Vector3, force: float) -> void:
 	gerbes += 1
-	PixelFx.jouer("eau_gerbe", point + Vector3(0, 0.02, 0), {"echelle": force, "parent": self})
-	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.0, "ecrasement": 0.26, "echelle": 0.8 * force})
+	# v3 : colonne d'eau « geyser » nettement plus grande (se lit à 5-10 m) + deux ondes à plat qui s'élargissent
+	PixelFx.jouer("eau_geyser", point + Vector3(0, 0.02, 0), {"echelle": force * 1.1, "parent": self, "vitesse": 1.3})
+	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.4, "ecrasement": 0.26, "echelle": 1.7 * force})
+	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.0, "ecrasement": 0.26, "echelle": 1.0 * force, "retard": -0.12})
