@@ -107,6 +107,8 @@ func _ready() -> void:
 		o_detail.disabled = true
 		o_detail.tooltip_text = "Indisponible en mode OpenGL (compatibilité)"
 	_ligne_pilote(g)
+	_case(g, "Chargement sûr (plus lent)", PiloteGraphique.chargement_sur_enregistre(), func(v: bool) -> void:
+		PiloteGraphique.regler_chargement_sur(v))   # constructions de chargement sur le fil principal, au prochain lancement
 	_curseur(g, "Volume général", 0, 100, 5, Jeu.option("son", "general") * 100.0, "%d %%", func(v: float) -> void:
 		Jeu.regler("son", "general", v / 100.0))
 	_curseur(g, "Musique", 0, 100, 5, Jeu.option("son", "musique") * 100.0, "%d %%", func(v: float) -> void:

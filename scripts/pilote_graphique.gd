@@ -96,6 +96,25 @@ static func choix_enregistre() -> String:
 	cfg.load(CHEMIN)
 	return String(cfg.get_value("pilote", "choix", "auto"))
 
+## Vrai si les constructions de chargement doivent se faire sur le fil principal : --sans-fils, case Options « Chargement sûr », ou repli niveau >= 1.
+static func sans_fil_voulu() -> bool:
+	if OS.get_cmdline_user_args().has("--sans-fils"):
+		return true
+	var cfg := ConfigFile.new()
+	cfg.load(CHEMIN)
+	return bool(cfg.get_value("pilote", "chargement_sur", false)) or int(cfg.get_value("pilote", "repli", 0)) >= 1
+
+static func chargement_sur_enregistre() -> bool:
+	var cfg := ConfigFile.new()
+	cfg.load(CHEMIN)
+	return bool(cfg.get_value("pilote", "chargement_sur", false))
+
+static func regler_chargement_sur(v: bool) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(CHEMIN)
+	cfg.set_value("pilote", "chargement_sur", v)
+	cfg.save(CHEMIN)
+
 ## Niveau de repli enregistré (0 = aucun).
 static func repli_enregistre() -> int:
 	var cfg := ConfigFile.new()

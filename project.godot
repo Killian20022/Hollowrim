@@ -66,7 +66,7 @@ worker_pool/low_priority_thread_ratio=0.625
 3d/physics_engine="Jolt Physics"
 
 [rendering]
-driver/threads/thread_model=2
+driver/threads/thread_model=1
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"

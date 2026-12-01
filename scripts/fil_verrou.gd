@@ -19,10 +19,10 @@ extends RefCounted
 
 static var _m := Mutex.new()
 static var _actif := DisplayServer.get_name() == "headless"
-## Chantier compat_gpu : PLUS aucune construction de maillages / matériaux / shaders dans un fil de travail (les 10 minidumps de plantage sont
-## tous dans des fils du WorkerThreadPool, dont un dans le pilote Vulkan Intel : docs/COMPAT_GPU.md § 3). `lancer` exécute donc la construction
-## tout de suite sur le fil appelant (comme en --headless) ; --fils rétablit les vrais fils (comparaisons A/B de temps de chargement).
-static var sans_fil := not OS.get_cmdline_user_args().has("--fils")
+## Chantier compat_gpu : « chargement sûr ». Les minidumps de plantage sont tous dans des fils du WorkerThreadPool (docs/COMPAT_GPU.md § 3). Par défaut les
+## constructions restent en vrais fils (chargement rapide) ; `sans_fil` les exécute tout de suite sur le fil appelant (comme en --headless) :
+## argument --sans-fils, case « Chargement sûr » des Options, ou niveau 1 du repli après plantage (PiloteGraphique.sans_fil_voulu).
+static var sans_fil := PiloteGraphique.sans_fil_voulu()
 static var _en_ligne := 0       # > 0 : une construction « de fil » s'exécute en ce moment sur le fil principal (--headless, voir lancer)
 
 static func prendre() -> void:
