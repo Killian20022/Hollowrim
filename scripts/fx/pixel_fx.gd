@@ -64,6 +64,19 @@ const CATALOGUE := {
 	"casse_gravats": {"mode": "mix", "monde": true, "m_px": 0.036, "eclat": 1.0},
 	"poussiere_crypte": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
 	"poussiere_tombe": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
+	# v3 créatures (fx/pixelfx_creatures) : morts, réveils, souffle des bêtes, respawn, butin, voir pixel_fx_creatures.gd
+	"poussiere_os": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.4},
+	"cendres": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.0},
+	"souffle": {"mode": "mix", "monde": true, "m_px": 0.012, "eclat": 1.4},
+	"respawn_pilier": {"mode": "add", "monde": true, "m_px": 0.012, "eclat": 2.2},
+	"colonne_esprit": {"fichier": "flamme_esprit", "mode": "add", "monde": true, "m_px": 0.0075, "eclat": 1.8},   # même planche que flamme_esprit, dessinée par le monde (respawn, âme)
+	"butin_eclat": {"mode": "add", "monde": true, "m_px": 0.02, "eclat": 1.1},
+	# v3 passe 3 (planches maison, outils/pixelfx/gen_creatures_v3.py) : gros pixels bien lisibles
+	"neige_gerbe": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 0.95},
+	"eclats_sol": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 0.95},
+	"buee_froide": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
+	"butin_or": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.7},
+	"respawn_lueur": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.5},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -119,8 +132,9 @@ static func charger(nom: String) -> Planche:
 	else:
 		cfg = PixelFxCombat.CATALOGUE[nom]
 		dossier = PixelFxCombat.DOSSIER
-	var f := FileAccess.open(dossier + nom + ".json", FileAccess.READ)
-	var tex := load(dossier + nom + ".png") as Texture2D
+	var fichier := String(cfg.get("fichier", nom))   # creatures : une planche peut en réutiliser une autre (colonne_esprit)
+	var f := FileAccess.open(dossier + fichier + ".json", FileAccess.READ)
+	var tex := load(dossier + fichier + ".png") as Texture2D
 	if f == null or tex == null:
 		push_warning("PixelFx : planche illisible « %s » (JSON ou PNG manquant)" % nom)
 		return null
@@ -248,6 +262,7 @@ var _teinte_base := Color.WHITE
 var _alpha_pose := -1.0
 var _e0 := 1.0                   # échelle demandée
 var _reduit := Vector3.ZERO      # v3 passe 3 : (d0, d1, fmin) : de près l'effet est réduit (x fmin à d0, taille pleine à d1) pour ne pas masquer la visée
+var _fondu_fin := 0.0            # fondu de sortie (s) sur la fin d'une passe (v3 créatures : pilier de respawn)
 
 func _init() -> void:
 	if _quad == null:
@@ -278,6 +293,8 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_decalage = opts.get("decalage", Vector3.ZERO)
 	_oriente_vitesse = bool(opts.get("orienter_vitesse", false))
 	_loin = opts.get("loin", Vector2.ZERO)
+	_fondu_fin = float(opts.get("fondu_fin", 0.0))
+	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_alpha = 1.0
 	_alpha_pose = -1.0
 	_prec = Vector3.INF
@@ -401,4 +418,8 @@ func _process(dt: float) -> void:
 			return
 	if i != _i:
 		_poser_case(i)
+	if _fondu_fin > 0.0 and not _boucle:
+		var k := clampf((float(n) / _p.cadence - _t) / _fondu_fin, 0.0, 1.0)
+		var c: Color = _teinte_base
+		set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a * k))
 	_reveiller_couche()

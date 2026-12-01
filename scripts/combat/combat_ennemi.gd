@@ -436,6 +436,7 @@ func effets_mort(r: Dictionary, sorte: String, joueur: Node) -> void:
 		RetourImpact.jouer(corps, p, CombatCoop.local_ou(joueur))   # coop : la secousse va au joueur LOCAL, pas à un avatar distant
 	if reaction_os:
 		reaction_os.active = false
+	PixelFxCreatures.mort(corps, profil, mat_g, r, sorte)   # PixelFX v3 : poussière / cendres / givre / âme (coupé : rien)
 	if debug:
 		_flottant("MORT " + sorte.to_upper(), point + Vector3(0, 0.45, 0), Color(1.0, 0.3, 0.25))
 

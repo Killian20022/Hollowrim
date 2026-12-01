@@ -52,6 +52,7 @@ void vertex() {
 	if (oriente && ax.x < 0.0) {
 		off.y = -off.y;
 	}
+	off.y *= (PROJECTION_MATRIX[1][1] < 0.0 ? -1.0 : 1.0);   // caméra du monde (Vulkan) : y d'écran inversé -> sans cela le sprite pend sous son pivot
 	vec2 p = pc;
 	if (!oriente) {
 		p = floor(p + 0.5);

@@ -1,0 +1,788 @@
+{
+ "frames": [
+  {
+   "filename": "cendres 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 1",
+   "frame": {
+    "x": 248,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 2",
+   "frame": {
+    "x": 496,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 3",
+   "frame": {
+    "x": 744,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 4",
+   "frame": {
+    "x": 992,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 5",
+   "frame": {
+    "x": 1240,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 6",
+   "frame": {
+    "x": 0,
+    "y": 185,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 7",
+   "frame": {
+    "x": 248,
+    "y": 185,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 8",
+   "frame": {
+    "x": 496,
+    "y": 185,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 9",
+   "frame": {
+    "x": 744,
+    "y": 185,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 10",
+   "frame": {
+    "x": 992,
+    "y": 185,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 11",
+   "frame": {
+    "x": 1240,
+    "y": 185,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 12",
+   "frame": {
+    "x": 0,
+    "y": 370,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 13",
+   "frame": {
+    "x": 248,
+    "y": 370,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 14",
+   "frame": {
+    "x": 496,
+    "y": 370,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 15",
+   "frame": {
+    "x": 744,
+    "y": 370,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 16",
+   "frame": {
+    "x": 992,
+    "y": 370,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 17",
+   "frame": {
+    "x": 1240,
+    "y": 370,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 18",
+   "frame": {
+    "x": 0,
+    "y": 555,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 19",
+   "frame": {
+    "x": 248,
+    "y": 555,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 20",
+   "frame": {
+    "x": 496,
+    "y": 555,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 21",
+   "frame": {
+    "x": 744,
+    "y": 555,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 22",
+   "frame": {
+    "x": 992,
+    "y": 555,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 23",
+   "frame": {
+    "x": 1240,
+    "y": 555,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 24",
+   "frame": {
+    "x": 0,
+    "y": 740,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 25",
+   "frame": {
+    "x": 248,
+    "y": 740,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 26",
+   "frame": {
+    "x": 496,
+    "y": 740,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 27",
+   "frame": {
+    "x": 744,
+    "y": 740,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 28",
+   "frame": {
+    "x": 992,
+    "y": 740,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 29",
+   "frame": {
+    "x": 1240,
+    "y": 740,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 30",
+   "frame": {
+    "x": 0,
+    "y": 925,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 31",
+   "frame": {
+    "x": 248,
+    "y": 925,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 32",
+   "frame": {
+    "x": 496,
+    "y": 925,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  },
+  {
+   "filename": "cendres 33",
+   "frame": {
+    "x": 744,
+    "y": 925,
+    "w": 248,
+    "h": 185
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 248,
+    "h": 185
+   },
+   "sourceSize": {
+    "w": 248,
+    "h": 185
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "cendres.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1488,
+   "h": 1110
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "cendres",
+    "from": 0,
+    "to": 33,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "explosions/dirt-explosion",
+   "name": "Dirt explosion",
+   "fps": 24,
+   "loop": false,
+   "frames": 34,
+   "frameSize": [
+    248,
+    185
+   ],
+   "pivot": [
+    129,
+    168
+   ],
+   "columns": 6,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

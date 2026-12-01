@@ -1,0 +1,88 @@
+[
+ {
+  "name": "poussiere_os",
+  "id": "explosions/dirt-explosion",
+  "fps": 24,
+  "t_max": 1.5,
+  "t_min": 0.3,
+  "alpha_min": 0.25,
+  "options": {
+   "palette": [
+    "#2a2620",
+    "#4a4136",
+    "#6e6454",
+    "#8c8270",
+    "#a89e88",
+    "#c4baa2",
+    "#d8cfb8"
+   ]
+  }
+ },
+ {
+  "name": "cendres",
+  "id": "explosions/dirt-explosion",
+  "fps": 24,
+  "t_max": 1.7,
+  "t_min": 0.3,
+  "alpha_min": 0.25,
+  "options": {
+   "palette": [
+    "#2a2420",
+    "#4a423c",
+    "#6e645a",
+    "#8f8478",
+    "#b0a498",
+    "#c9b9a6",
+    "#a8582c",
+    "#ec6a1f",
+    "#fcb53a"
+   ]
+  }
+ },
+ {
+  "name": "souffle",
+  "id": "ice/frost-breath",
+  "t_max": 1.2,
+  "alpha_min": 0.3,
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#3e546a",
+   "#58728a",
+   "#6f8aa0",
+   "#86a0b2",
+   "#98b0c0"
+  ]
+ },
+ {
+  "name": "respawn_pilier",
+  "id": "spawn/respawn-beam",
+  "t_max": 1.1,
+  "alpha_min": 0.2,
+  "palette": [
+   "#08203a",
+   "#0b3a52",
+   "#0f5e6e",
+   "#16908e",
+   "#3fd0d0",
+   "#86e6e6",
+   "#b6fbf0",
+   "#d8fff8"
+  ]
+ },
+ {
+  "name": "butin_eclat",
+  "id": "pickups/collect-burst",
+  "alpha_min": 0.2,
+  "palette": [
+   "#2a1a08",
+   "#6a4410",
+   "#a98638",
+   "#d3b25c",
+   "#fcb53a",
+   "#fdd978",
+   "#fff0a8",
+   "#e8e4ee"
+  ]
+ }
+]

@@ -370,6 +370,7 @@ func _jaillir(nb: int) -> void:
 	_pret = true
 	if not is_inside_tree():
 		return
+	PixelFxCreatures.butin(global_position + Vector3(0, 0.5, 0))   # PixelFX v3 : éclat doré
 	var rng := _rng()
 	var p0 := depart_global if depart_global != Vector3.INF else global_position + Vector3(0, 0.5, 0)
 	var sol0 := global_position.y

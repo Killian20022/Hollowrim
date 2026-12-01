@@ -107,3 +107,32 @@ jour comme sur l'eau sombre (les planches « water/splash » de PixelFX étaient
 Règle : JAMAIS d'effet permanent sur la surface de l'eau (`N_CLAPOTIS = 0`), tout est ponctuel (pas, chute, sortie). Pas de chute de neige des branches / toits :
 aucun effet de ce genre n'existe dans le jeu (rien n'a été inventé). Feux, torches, brasiers : inchangés (validés).
 `--sans-pixelfx-monde` coupe les bouffées ; `--sans-pixelfx-neige` garde la neige du jeu. Captures : `outils/capture_pixelfx_monde_v2.gd`.
+
+# PixelFX v3 : créatures (branche fx/pixelfx_creatures, 2026-12-01)
+
+Famille CRÉATURES : morts, réveils, souffle et course des bêtes, respawn du joueur, butin. Tout est dans `scripts/fx/pixel_fx_creatures.gd` (`PixelFxCreatures`) ;
+même interrupteur que PixelFxLoin (`--pixelfx` / `--sans-pixelfx` / Options > Affichage). Les effets du jeu restent (ragdoll, sang, os, gerbes) : PixelFX AJOUTE
+poussière, cendres, givre et âme, et remplace seulement le nuage de particules du dragon.
+
+| Événement | Crochet (1 ligne) | Effet |
+|---|---|---|
+| mort d'un ennemi / PNJ / bête (hôte ET invité : marionnettes) | `CombatEnnemi.effets_mort` | `poussiere_os` (neige/os/froid selon la matière) à la chute, `cendres` si sort de feu, `eclat_glace` si sort de glace, `flamme_esprit` qui monte (âme du draugr) |
+| réveil d'un draugr | `draugr._reveiller` | neige soulevée + buée froide |
+| bêtes (loup, cerf, cheval...) | `BeteQuat._process` | `souffle` toutes les 4-6 s à l'arrêt, poussière de neige à la course ; plafond 22 effets actifs, rien à plus de 26 m |
+| respawn du joueur | `joueur.ressusciter` | `respawn_pilier` (lueur d'esprit, fondu de sortie) |
+| butin qui jaillit | `butin._jaillir` | `butin_eclat` doré |
+| dragon (impact au sol) | `dragon._poudrerie` | `poussiere_os` géante à la place des particules |
+
+Planches : `outils/pixelfx/config_creatures.json` (dirt-explosion avec rampes os et cendres, frost-breath, respawn-beam, collect-burst). Lecteur : `fondu_fin` (fondu de sortie).
+Test / film / mesure : `outils/film_pixelfx_creatures.gd` (en-tête).
+
+### Créatures, passe 2
+
+- Perf : les planches `"monde": true` (shader `pixel_fx_monde`) sont dessinées dans la caméra du monde (calque 1) et ne réveillent jamais la couche fine magie. Écart FPS mesuré en A/B alterné : 7,5 %, -3,4 %, 4,4 % (machine bruitée).
+- Actif par défaut ; coupure : option `pixelfx_creatures` (menu Options) ou `--sans-pixelfx-creatures`.
+- `colonne_esprit` (âme du draugr, pilier de respawn, échelle 6) ; respawn aussi pour les avatars distants (mort → vivant).
+- Limites : souffle/poussière des bêtes peu lisibles de nuit sur la neige ; cadrage crypte non obtenu.
+
+## Passe 3 (creatures)
+- Nouvelles planches (generees par outils/pixelfx/gen_creatures_v3.py) : neige_gerbe, buee_froide, butin_or, respawn_lueur (mode monde).
+- Correctif shader pixel_fx_monde.gdshaderinc : sprites inverses verticalement en camera monde (PROJECTION_MATRIX[1][1] < 0 sous Vulkan).
