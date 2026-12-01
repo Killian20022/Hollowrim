@@ -149,6 +149,8 @@ static func gain_sur(p: PixelFx.Planche) -> void:
 	var e := p.eclat0 * gain_lieu()
 	if p.mat.shader == PixelFx.SH_MIX:
 		e = minf(e, 1.45)   # mélange alpha : au-delà, les blancs (eau, glace) saturent en aplat
+	if p.plafond > 0.0:
+		e = minf(e, p.plafond)   # v4 : planches « monde » (non plafonnées par le shader) : pas de surexposition de nuit
 	p.mat.set_shader_parameter("eclat", e)
 
 

@@ -17,18 +17,18 @@ const CATALOGUE := {
 	"vapeur_nuage": {"mode": "mix", "m_px": 0.04, "eclat": 1.2},   # passe 3 : nuage de vapeur (smoke-bomb sans la bombe)
 	"feu_tornade": {"mode": "mix", "m_px": 0.03, "eclat": 1.25},   # passe 3 : colonne de flammes tournante (décharge incendiaire)
 	# v4 (fx/magie_v4, scripts/fx/pixel_fx_v4.gd, outils/pixelfx/config_v4.json + gen_foudre_v4.gd) : foudre de zone / de corps, ténèbres (catégorie shadow)
-	"foudre_coup": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.3},
-	"foudre_arc": {"mode": "mix", "monde": true, "m_px": 0.012, "eclat": 1.35},
-	"foudre_etincelles": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.35},
-	"ombre_vortex": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.2},
-	"ombre_flammes": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25},
-	"ombre_tentacules": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25},
-	"ombre_mains": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25},
-	"ombre_sceau": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25},
-	"ombre_malediction": {"mode": "mix", "monde": true, "m_px": 0.03, "eclat": 1.25},
-	"ombre_aspiration": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25},
-	"comete_ombre": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25},
-	"explosion_obscure_m": {"fichier": "explosion_obscure", "mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.2},
+	"foudre_coup": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.3, "plafond": 1.2},
+	"foudre_arc": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.35, "plafond": 1.25},
+	"foudre_etincelles": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.35, "plafond": 1.25},
+	"ombre_vortex": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.2, "plafond": 1.0},
+	"ombre_flammes": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"ombre_tentacules": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"ombre_mains": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"ombre_sceau": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"ombre_malediction": {"mode": "mix", "monde": true, "m_px": 0.03, "eclat": 1.25, "plafond": 1.0},
+	"ombre_aspiration": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"comete_ombre": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"explosion_obscure_m": {"fichier": "explosion_obscure", "mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.2, "plafond": 1.0},
 }
 
 ## Luminosité de base (multiplie « eclat ») : les lieux sombres (crypte, nuit) montent pour garder la même lisibilité qu'en plein jour.

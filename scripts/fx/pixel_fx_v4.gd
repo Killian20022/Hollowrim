@@ -6,7 +6,7 @@ class_name PixelFxV4
 ## Sprites posés dans le monde : mode « monde » (caméra du monde, sans réveiller la couche fine de la magie).
 
 const FLASH := preload("res://shaders/pixel_fx_flash.gdshader")
-const COMETES := true   # « pluie de comètes d'ombre » sur la zone de ténèbres (voir docs/PIXELFX.md : verdict)
+const COMETES := false   # « pluie de comètes d'ombre » sur la zone de ténèbres (voir docs/PIXELFX.md : verdict)
 
 static var _etat := -1
 static var _dernier := {}      # id de corps -> instant du dernier impact (anti-rafale)
@@ -38,7 +38,7 @@ static func zone_foudre(centre: Vector3, rayon: float, duree: float) -> void:
 			"reduit_proche": Vector3(1.0, 5.0, 0.5)})
 		_coup_au_sol(p, retard + 0.33)
 
-## Impact au sol d'un éclair (gerbe, lumière, grondement, brûlure) à `delai` s : un seul minuteur par éclair.
+## Impact au sol d'un éclair (gerbe, lumière, grondement) à `delai` s : un seul minuteur par éclair.
 static func _coup_au_sol(p: Vector3, delai: float) -> void:
 	var arbre := _scene()
 	if arbre == null:
@@ -53,8 +53,7 @@ static func _coup_au_sol(p: Vector3, delai: float) -> void:
 			g.lumiere("foudre_zone%d" % (Time.get_ticks_msec() % 997), p + Vector3.UP * 1.5, Color(0.7, 0.72, 1.0), 6.5, 8.0, 9.0, 0.16)
 		var c := corps_proche(p, 1.2)
 		if c != null:
-			corps_foudre(c, p + Vector3.UP * 1.0, 1.0)
-		EffetsSol.sort_impact("electricite", p, Vector3.UP, 0.7))
+			corps_foudre(c, p + Vector3.UP * 1.0, 1.0))
 
 # ---------------------------------------------------------------- FOUDRE : corps
 
@@ -107,7 +106,7 @@ static func corps_foudre(cible: Node3D, point: Vector3, force: float) -> void:
 		return
 	_dernier[id] = t
 	var gros := clampf(force, 0.6, 1.5)
-	PixelFx.jouer("foudre_impact", point, {"echelle": 0.9 * gros, "fondu_oeil": false, "reduit_proche": Vector3(1.0, 4.0, 0.45)})
+	PixelFx.jouer("foudre_impact", point, {"echelle": 0.6 * gros, "fondu_oeil": false, "reduit_proche": Vector3(1.0, 4.0, 0.45)})
 	var seg := segments(cible)
 	var n := seg.size()
 	if n > 0:
@@ -120,7 +119,7 @@ static func corps_foudre(cible: Node3D, point: Vector3, force: float) -> void:
 			var dir: Vector3 = (s.b - s.a)
 			var longueur := maxf(float(s.l), 0.2) * 1.15
 			var o: Vector3 = s.a - dir.normalized() * 0.04
-			PixelFx.jouer("foudre_arc", o, {"suit": cible, "decalage": o - cible.global_position, "axe": dir, "echelle": longueur / (0.012 * 58.0),
+			PixelFx.jouer("foudre_arc", o, {"suit": cible, "decalage": o - cible.global_position, "axe": dir, "echelle": longueur / (0.016 * 58.0),
 				"retard": 0.02 + float(k) * 0.03 + randf() * 0.015, "fondu_oeil": false, "reduit_proche": Vector3(1.0, 4.0, 0.5)})
 			i += pas
 			k += 1
@@ -161,8 +160,8 @@ const TEN_STATUT := "ombre_malediction"
 static func impact_tenebres(point: Vector3, normale: Vector3, force: float) -> void:
 	var e := clampf(force, 0.5, 1.6)
 	var b := PixelFxLoin.boost(point)
-	PixelFx.jouer("explosion_obscure_m", point + normale * 0.1, {"echelle": 0.5 * e * b, "reduit_proche": PixelFxLoin.REDUIT, "fondu_oeil": true})
-	PixelFx.jouer("ombre_flammes", point + normale * 0.05, {"echelle": 0.7 * e * b, "retard": 0.12, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", point + normale * 0.05, {"echelle": 0.8 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", point + normale * 0.05 + Vector3(0.25, 0, 0.1), {"echelle": 0.55 * e * b, "retard": 0.1, "reduit_proche": PixelFxLoin.REDUIT})
 
 ## Arrivée du rayon noir v5 (touche un corps ou le décor) : petites flammes d'ombre, 1 fois / 0,4 s (le rayon, lui, reste celui du jeu).
 static func arrivee_rayon(fin: Vector3, normale: Vector3) -> void:
@@ -177,13 +176,12 @@ static func zone_tenebres(centre: Vector3, rayon: float, duree: float) -> void:
 	var b := PixelFxLoin.boost(centre)
 	var red := Vector3(1.0, 5.0, 0.4)
 	var c := centre + Vector3(0, 0.04, 0)
-	PixelFx.jouer("explosion_obscure_m", centre + Vector3(0, 0.1, 0), {"echelle": clampf(rayon * 0.38, 0.6, 1.5) * b, "reduit_proche": red})
 	var n := clampi(int(rayon) + 2, 3, 5)
 	for i in n:
 		var a := TAU * float(i) / n + randf() * 0.4
 		var r := rayon * randf_range(0.55, 0.85)
 		PixelFx.jouer("ombre_tentacules" if i % 2 == 0 else "ombre_mains", c + Vector3(cos(a) * r, 0, sin(a) * r),
-			{"echelle": clampf(rayon * 0.45, 0.6, 1.3) * b, "retard": 0.15 + i * 0.12, "reduit_proche": red})
+			{"echelle": clampf(rayon * 0.7, 0.9, 2.0) * b, "retard": 0.15 + i * 0.12, "reduit_proche": red})
 	if COMETES:
 		var m := clampi(3 + int(rayon * 0.6), 3, 5)
 		for i in m:

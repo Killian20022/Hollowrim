@@ -48,7 +48,7 @@ func _lancer() -> void:
 		ok(not PixelFxLoin.IMPACT.has(e) and not PixelFxLoin.PROJECTILE.has(e), "EXCLUSION %s : ni impact ni projectile PixelFX" % e)
 	ok(PixelFxV4.actif(), "PixelFxV4 actif (--pixelfx)")
 	PixelFxMagie.zone("tenebres", loin, 2.6, 2.0)
-	ok(PixelFx.stats().actifs >= 5, "v4 zone ténèbres : tentacules, mains, comètes, éruption (%d sprites)" % PixelFx.stats().actifs)
+	ok(PixelFx.stats().actifs >= 3, "v4 zone ténèbres : tentacules et mains (%d sprites)" % PixelFx.stats().actifs)
 	PixelFx.tout_arreter()
 	ok(PixelFxLoin.STATUT.has("corruption") and PixelFxLoin.STATUT.has("gel") and not PixelFxLoin.ENCHANT.has("tenebres"), "v4 : statut corruption repris ; enchant ombre non repris")
 	for r in ["cristaux_corrompus", "flammes_obscures", "arcs_violets"]:

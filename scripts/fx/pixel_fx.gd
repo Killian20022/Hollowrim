@@ -105,6 +105,7 @@ class Planche:
 	var pivot := Vector2.ZERO       # px de sprite depuis le haut gauche
 	var m_px := 0.012
 	var eclat0 := 1.0               # éclat de base (le gain de lieu : PixelFxLoin.gain_sur le multiplie)
+	var plafond := 0.0              # v4 : éclat maximal après le gain de lieu (0 = aucun) ; les sprites « monde » ne sont pas plafonnés par le shader
 	var monde := false              # combat : calque 1, la couche fine de la magie n'est pas réveillée
 	var mat: ShaderMaterial
 	func duree() -> float:
@@ -166,6 +167,7 @@ static func charger(nom: String) -> Planche:
 	p.mat.shader = SH_MONDE if p.monde else (SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX)
 	p.mat.set_shader_parameter("planche", tex)
 	p.eclat0 = float(cfg.get("eclat", 1.0))
+	p.plafond = float(cfg.get("plafond", 0.0))
 	p.mat.set_shader_parameter("eclat", p.eclat0)
 	_planches[nom] = p
 	return p
