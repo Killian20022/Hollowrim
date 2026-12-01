@@ -52,3 +52,23 @@ Palettes : rampes du projet (braise, glace, foudre = bible visuelle / DIRECTION_
 les planches de statut passent en mélange (`mix`) quand l'additif se lave sur la neige de jour. Tout passe par `ps1_post` (grain PS1).
 
 Verdicts effet par effet : voir `Jeux/rendus/pixelfx_v2_2026-12-01/RAPPORT.md`.
+
+---
+
+# PixelFX v3 : créatures (branche fx/pixelfx_creatures, 2026-12-01)
+
+Famille CRÉATURES : morts, réveils, souffle et course des bêtes, respawn du joueur, butin. Tout est dans `scripts/fx/pixel_fx_creatures.gd` (`PixelFxCreatures`) ;
+même interrupteur que PixelFxLoin (`--pixelfx` / `--sans-pixelfx` / Options > Affichage). Les effets du jeu restent (ragdoll, sang, os, gerbes) : PixelFX AJOUTE
+poussière, cendres, givre et âme, et remplace seulement le nuage de particules du dragon.
+
+| Événement | Crochet (1 ligne) | Effet |
+|---|---|---|
+| mort d'un ennemi / PNJ / bête (hôte ET invité : marionnettes) | `CombatEnnemi.effets_mort` | `poussiere_os` (neige/os/froid selon la matière) à la chute, `cendres` si sort de feu, `eclat_glace` si sort de glace, `flamme_esprit` qui monte (âme du draugr) |
+| réveil d'un draugr | `draugr._reveiller` | neige soulevée + buée froide |
+| bêtes (loup, cerf, cheval...) | `BeteQuat._process` | `souffle` toutes les 4-6 s à l'arrêt, poussière de neige à la course ; plafond 22 effets actifs, rien à plus de 26 m |
+| respawn du joueur | `joueur.ressusciter` | `respawn_pilier` (lueur d'esprit, fondu de sortie) |
+| butin qui jaillit | `butin._jaillir` | `butin_eclat` doré |
+| dragon (impact au sol) | `dragon._poudrerie` | `poussiere_os` géante à la place des particules |
+
+Planches : `outils/pixelfx/config_creatures.json` (dirt-explosion avec rampes os et cendres, frost-breath, respawn-beam, collect-burst). Lecteur : `fondu_fin` (fondu de sortie).
+Test / film / mesure : `outils/film_pixelfx_creatures.gd` (en-tête).

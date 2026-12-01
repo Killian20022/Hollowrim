@@ -440,6 +440,8 @@ func _eclair() -> void:
 				mi.set_instance_shader_parameter("eclair", v), 0.9, 0.0, 0.2)
 
 func _poudrerie(pos: Vector3, nombre := 40, force := 7.0) -> void:
+	if PixelFxCreatures.poudre(pos, nombre):   # PixelFX v3 actif : le nuage est un sprite (les particules restent le repli)
+		return
 	var p := GPUParticles3D.new()
 	p.one_shot = true
 	p.amount = nombre

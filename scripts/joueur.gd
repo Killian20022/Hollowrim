@@ -500,6 +500,7 @@ func ressusciter(lieu: Vector3, lacet: float) -> void:
 		victime.reinitialiser()   # PvP : mort pendant une saisie / un vol / un ragdoll -> `tenu`, `en_vol` et ragdoll remis à zéro
 	en_dialogue = PauseCoop.occupe()
 	potions.vider()
+	PixelFxCreatures.respawn(position)   # PixelFX v3 : colonne de lueur
 
 ## Surcharge (poids du sac > capacité) : avis au passage, et un rappel si on tente de courir.
 func _surcharge(dt: float) -> void:

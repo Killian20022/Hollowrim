@@ -372,6 +372,10 @@ func _choisir_repos() -> void:
 		_repos = "Idle"
 	_jouer(_repos, 0.4)
 
+## PixelFX v3 (scripts/fx/pixel_fx_creatures.gd) : souffle froid à l'arrêt, poussière de neige à la course ; sans effet si PixelFX est coupé.
+func _process(dt: float) -> void:
+	PixelFxCreatures.bete(self, dt)
+
 # ------------------------------------------------------------------ mort (sans ragdoll : clip Death, ou MortAraignee)
 
 ## Mort : clip Death (loup, gibier, domestiques) ; l'araignée bascule sur le dos, pattes repliées, par une animation calculée sur sa pose

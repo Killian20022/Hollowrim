@@ -343,6 +343,8 @@ func _ready() -> void:
 ## Le réveil : un dormeur allongé rejoue sa mort à l'envers et se relève.
 func _reveiller() -> void:
 	anim.speed_scale = 1.0
+	if not debout:
+		PixelFxCreatures.reveil(self)   # PixelFX v3 : neige soulevée, buée
 	if _zombie_ok() and not debout:
 		_anim = "Zombie_Reveil"
 		anim.play("Zombie_Reveil", 0.0)

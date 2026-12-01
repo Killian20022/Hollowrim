@@ -51,6 +51,12 @@ const CATALOGUE := {
 	"eau_ondes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_gouttes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_cascade": {"mode": "mix", "m_px": 0.03, "eclat": 1.1},
+	# v3 créatures (fx/pixelfx_creatures) : morts, réveils, souffle des bêtes, respawn, butin, voir pixel_fx_creatures.gd
+	"poussiere_os": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
+	"cendres": {"mode": "mix", "m_px": 0.016, "eclat": 1.0},
+	"souffle": {"mode": "mix", "m_px": 0.012, "eclat": 1.0},
+	"respawn_pilier": {"mode": "add", "m_px": 0.012, "eclat": 1.1},
+	"butin_eclat": {"mode": "add", "m_px": 0.02, "eclat": 1.1},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -220,6 +226,7 @@ var _loin := Vector2.ZERO        # fondu de DISTANCE (v2) : invisible à moins d
 var _alpha := 1.0
 var _teinte_base := Color.WHITE
 var _alpha_pose := -1.0
+var _fondu_fin := 0.0            # fondu de sortie (s) sur la fin d'une passe (v3 créatures : pilier de respawn)
 
 func _init() -> void:
 	if _quad == null:
@@ -248,6 +255,7 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_decalage = opts.get("decalage", Vector3.ZERO)
 	_oriente_vitesse = bool(opts.get("orienter_vitesse", false))
 	_loin = opts.get("loin", Vector2.ZERO)
+	_fondu_fin = float(opts.get("fondu_fin", 0.0))
 	_alpha = 1.0
 	_alpha_pose = -1.0
 	_prec = Vector3.INF
@@ -363,4 +371,8 @@ func _process(dt: float) -> void:
 			return
 	if i != _i:
 		_poser_case(i)
+	if _fondu_fin > 0.0 and not _boucle:
+		var k := clampf((float(n) / _p.cadence - _t) / _fondu_fin, 0.0, 1.0)
+		var c: Color = _teinte_base
+		set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a * k))
 	_reveiller_couche()

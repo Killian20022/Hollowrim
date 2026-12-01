@@ -1,0 +1,766 @@
+{
+ "frames": [
+  {
+   "filename": "respawn_pilier 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 1",
+   "frame": {
+    "x": 98,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 2",
+   "frame": {
+    "x": 196,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 3",
+   "frame": {
+    "x": 294,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 4",
+   "frame": {
+    "x": 392,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 5",
+   "frame": {
+    "x": 490,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 6",
+   "frame": {
+    "x": 588,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 7",
+   "frame": {
+    "x": 686,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 8",
+   "frame": {
+    "x": 0,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 9",
+   "frame": {
+    "x": 98,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 10",
+   "frame": {
+    "x": 196,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 11",
+   "frame": {
+    "x": 294,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 12",
+   "frame": {
+    "x": 392,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 13",
+   "frame": {
+    "x": 490,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 14",
+   "frame": {
+    "x": 588,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 15",
+   "frame": {
+    "x": 686,
+    "y": 155,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 16",
+   "frame": {
+    "x": 0,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 17",
+   "frame": {
+    "x": 98,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 18",
+   "frame": {
+    "x": 196,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 19",
+   "frame": {
+    "x": 294,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 20",
+   "frame": {
+    "x": 392,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 21",
+   "frame": {
+    "x": 490,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 22",
+   "frame": {
+    "x": 588,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 23",
+   "frame": {
+    "x": 686,
+    "y": 310,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 24",
+   "frame": {
+    "x": 0,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 25",
+   "frame": {
+    "x": 98,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 26",
+   "frame": {
+    "x": 196,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 27",
+   "frame": {
+    "x": 294,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 28",
+   "frame": {
+    "x": 392,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 29",
+   "frame": {
+    "x": 490,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 30",
+   "frame": {
+    "x": 588,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 31",
+   "frame": {
+    "x": 686,
+    "y": 465,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  },
+  {
+   "filename": "respawn_pilier 32",
+   "frame": {
+    "x": 0,
+    "y": 620,
+    "w": 98,
+    "h": 155
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 98,
+    "h": 155
+   },
+   "sourceSize": {
+    "w": 98,
+    "h": 155
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "respawn_pilier.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 784,
+   "h": 775
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "respawn_pilier",
+    "from": 0,
+    "to": 32,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "spawn/respawn-beam",
+   "name": "Respawn beam",
+   "fps": 30,
+   "loop": false,
+   "frames": 33,
+   "frameSize": [
+    98,
+    155
+   ],
+   "pivot": [
+    49,
+    138
+   ],
+   "columns": 8,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}
