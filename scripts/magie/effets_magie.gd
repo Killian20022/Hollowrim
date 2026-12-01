@@ -177,9 +177,8 @@ static func zone(ecole: String, position: Vector3, rayon: float, duree: float) -
 	if muet:
 		return
 	_lancer_zone(ecole, position)
-	var loin := PixelFxMagie.zone(ecole, position, rayon, duree)   # PixelFX v3 (feu, glace, électricité, soin) : de loin ; ténèbres/protection : jamais
-	if loin < 0.95:
-		_g().zone(ecole, position, rayon, duree)
+	PixelFxMagie.zone(ecole, position, rayon, duree)   # PixelFX v3 (feu, glace, électricité, soin) : s'AJOUTE à l'effet du jeu (jamais coupé) ; ténèbres/protection : jamais
+	_g().zone(ecole, position, rayon, duree)
 	EffetsSol.sort_zone(ecole, position, rayon, duree)
 
 ## Chaîne d'éclairs entre des points (0,45 s, redessinée toutes les 0,05 s). `ecole` "tenebres" = arcs violets.
@@ -227,6 +226,7 @@ static func enchant_arme(arme: Node3D, ecole: String, actif: bool) -> void:
 	if muet:
 		return
 	_g().enchant_arme(arme, ecole, actif)
+	PixelFxLoin.enchant(arme, ecole, actif)   # PixelFX v3 : feu / glace / électricité vus de loin (ténèbres exclu)
 
 ## Réaction entre deux écoles : "vapeur", "decharge", "decharge_incendiaire", "cristaux_corrompus",
 ## "flammes_obscures", "arcs_violets".
@@ -235,9 +235,8 @@ static func reaction(nom: String, position: Vector3, rayon: float) -> void:
 	SonsMagie.reaction(nom, position)
 	if muet:
 		return
-	var loin := PixelFxMagie.reaction(nom, position, rayon)   # PixelFX v3 : vapeur / décharge ; les réactions d'ombre restent celles du jeu
-	if loin < 0.95:
-		_g().reaction(nom, position, rayon)
+	PixelFxMagie.reaction(nom, position, rayon)   # PixelFX v3 : vapeur / décharge, s'AJOUTE à l'effet du jeu ; les réactions d'ombre restent celles du jeu
+	_g().reaction(nom, position, rayon)
 
 ## Double incantation (deux mains, même école) : jets élargis et plus denses, arcs épais, lance plus massive, lumière
 ## renforcée, et un effet entre les deux mains porteuses d'une aura de cette école (vortex obscur, couronne de cristaux,

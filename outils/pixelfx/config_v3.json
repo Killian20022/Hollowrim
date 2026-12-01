@@ -140,5 +140,20 @@
    "#e6f6f8"
   ],
   "alpha_min": 0.2
+ },
+ {
+  "name": "statut_gel",
+  "id": "ice/blizzard-vortex",
+  "palette": [
+   "#1c2540",
+   "#29354a",
+   "#33577f",
+   "#4f86ae",
+   "#86bfd3",
+   "#b6dde8",
+   "#cfeef0",
+   "#e6f6f8"
+  ],
+  "alpha_min": 0.2
  }
 ]

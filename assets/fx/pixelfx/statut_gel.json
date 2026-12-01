@@ -5,174 +5,174 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 1",
    "frame": {
-    "x": 67,
+    "x": 98,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 2",
    "frame": {
-    "x": 134,
+    "x": 196,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 3",
    "frame": {
-    "x": 201,
+    "x": 294,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 4",
    "frame": {
-    "x": 268,
+    "x": 392,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 5",
    "frame": {
-    "x": 335,
+    "x": 490,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 6",
    "frame": {
-    "x": 402,
+    "x": 588,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 7",
    "frame": {
-    "x": 469,
+    "x": 686,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -180,175 +180,175 @@
    "filename": "statut_gel 8",
    "frame": {
     "x": 0,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 9",
    "frame": {
-    "x": 67,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 10",
    "frame": {
-    "x": 134,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 11",
    "frame": {
-    "x": 201,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 12",
    "frame": {
-    "x": 268,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 392,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 13",
    "frame": {
-    "x": 335,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 490,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 14",
    "frame": {
-    "x": 402,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 588,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 15",
    "frame": {
-    "x": 469,
-    "y": 61,
-    "w": 67,
-    "h": 61
+    "x": 686,
+    "y": 101,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -356,175 +356,175 @@
    "filename": "statut_gel 16",
    "frame": {
     "x": 0,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 17",
    "frame": {
-    "x": 67,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 18",
    "frame": {
-    "x": 134,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 19",
    "frame": {
-    "x": 201,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 20",
    "frame": {
-    "x": 268,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 392,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 21",
    "frame": {
-    "x": 335,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 490,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 22",
    "frame": {
-    "x": 402,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 588,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 23",
    "frame": {
-    "x": 469,
-    "y": 122,
-    "w": 67,
-    "h": 61
+    "x": 686,
+    "y": 202,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -532,175 +532,175 @@
    "filename": "statut_gel 24",
    "frame": {
     "x": 0,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 25",
    "frame": {
-    "x": 67,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 26",
    "frame": {
-    "x": 134,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 27",
    "frame": {
-    "x": 201,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 28",
    "frame": {
-    "x": 268,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 392,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 29",
    "frame": {
-    "x": 335,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 490,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 30",
    "frame": {
-    "x": 402,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 588,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 31",
    "frame": {
-    "x": 469,
-    "y": 183,
-    "w": 67,
-    "h": 61
+    "x": 686,
+    "y": 303,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -708,175 +708,175 @@
    "filename": "statut_gel 32",
    "frame": {
     "x": 0,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 33",
    "frame": {
-    "x": 67,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 34",
    "frame": {
-    "x": 134,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 35",
    "frame": {
-    "x": 201,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 36",
    "frame": {
-    "x": 268,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 392,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 37",
    "frame": {
-    "x": 335,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 490,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 38",
    "frame": {
-    "x": 402,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 588,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 39",
    "frame": {
-    "x": 469,
-    "y": 244,
-    "w": 67,
-    "h": 61
+    "x": 686,
+    "y": 404,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -884,175 +884,175 @@
    "filename": "statut_gel 40",
    "frame": {
     "x": 0,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 41",
    "frame": {
-    "x": 67,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 42",
    "frame": {
-    "x": 134,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 43",
    "frame": {
-    "x": 201,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 44",
    "frame": {
-    "x": 268,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 392,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 45",
    "frame": {
-    "x": 335,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 490,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 46",
    "frame": {
-    "x": 402,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 588,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 47",
    "frame": {
-    "x": 469,
-    "y": 305,
-    "w": 67,
-    "h": 61
+    "x": 686,
+    "y": 505,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -1060,175 +1060,175 @@
    "filename": "statut_gel 48",
    "frame": {
     "x": 0,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 49",
    "frame": {
-    "x": 67,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 50",
    "frame": {
-    "x": 134,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 51",
    "frame": {
-    "x": 201,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 52",
    "frame": {
-    "x": 268,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 392,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 53",
    "frame": {
-    "x": 335,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 490,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 54",
    "frame": {
-    "x": 402,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 588,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 55",
    "frame": {
-    "x": 469,
-    "y": 366,
-    "w": 67,
-    "h": 61
+    "x": 686,
+    "y": 606,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
@@ -1236,87 +1236,87 @@
    "filename": "statut_gel 56",
    "frame": {
     "x": 0,
-    "y": 427,
-    "w": 67,
-    "h": 61
+    "y": 707,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 57",
    "frame": {
-    "x": 67,
-    "y": 427,
-    "w": 67,
-    "h": 61
+    "x": 98,
+    "y": 707,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 58",
    "frame": {
-    "x": 134,
-    "y": 427,
-    "w": 67,
-    "h": 61
+    "x": 196,
+    "y": 707,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   },
   {
    "filename": "statut_gel 59",
    "frame": {
-    "x": 201,
-    "y": 427,
-    "w": 67,
-    "h": 61
+    "x": 294,
+    "y": 707,
+    "w": 98,
+    "h": 101
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "sourceSize": {
-    "w": 67,
-    "h": 61
+    "w": 98,
+    "h": 101
    },
    "duration": 33
   }
@@ -1327,8 +1327,8 @@
   "image": "statut_gel.png",
   "format": "RGBA8888",
   "size": {
-   "w": 536,
-   "h": 488
+   "w": 784,
+   "h": 808
   },
   "scale": "1",
   "frameTags": [
@@ -1340,18 +1340,18 @@
    }
   ],
   "pixelfx": {
-   "id": "status/frozen",
-   "name": "Frozen",
+   "id": "ice/blizzard-vortex",
+   "name": "Blizzard vortex",
    "fps": 30,
    "loop": true,
    "frames": 60,
    "frameSize": [
-    67,
-    61
+    98,
+    101
    ],
    "pivot": [
-    32,
-    56
+    52,
+    96
    ],
    "columns": 8,
    "licence": "MIT, patch-gg/pixelfx"

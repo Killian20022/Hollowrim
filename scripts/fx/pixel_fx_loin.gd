@@ -15,7 +15,7 @@ const LOIN := 8.0
 const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_tonnerre", "soin": "soin_zone"}   # v3 : anneau électrique régulier (thunderclap) à la place du zap-hit bancal
 const PROJECTILE := {"feu": "boule_feu", "glace": "lance_glace", "electricite": "foudre_boule"}
 ## statut du jeu -> planche (« corruption » : pas d'équivalent retenu).
-const STATUT := {"brulure": "statut_feu", "choc": "statut_choc"}   # « gel » (statut_gel) REJETÉ : socle de damier blanc, corps invisible sur la neige de jour, rien de mieux que le gel du jeu
+const STATUT := {"brulure": "statut_feu", "choc": "statut_choc", "gel": "statut_gel"}   # v3 : gel = tourbillon de givre (ice/blizzard-vortex), plus le mannequin gelé de v2
 ## réglages par planche : echelle de base (1 = taille native de PixelFx.CATALOGUE).
 const ECHELLE_IMPACT := {"feu_gros": 0.55, "eclat_glace": 1.0, "foudre_tonnerre": 1.0, "soin_zone": 0.6}
 
@@ -132,3 +132,26 @@ static func gain_sur(p: PixelFx.Planche) -> void:
 	if p.mat.shader == PixelFx.SH_MIX:
 		e = minf(e, 1.45)   # mélange alpha : au-delà, les blancs (eau, glace) saturent en aplat
 	p.mat.set_shader_parameter("eclat", e)
+
+
+# ---------------------------------------------------------------- v3 passe 2 : enchantement d'arme vu de loin
+
+const ENCHANT := {"feu": "statut_feu", "glace": "statut_gel", "electricite": "statut_choc"}   # ténèbres : exclu
+static var _enchants := {}
+
+## Enchantement d'une arme (EffetsMagie.enchant_arme) : petit sprite qui suit l'arme, visible de loin (autre joueur, ennemi) ;
+## en main (< 6 m) c'est l'enchantement du jeu qui reste seul. Retiré à la désactivation.
+static func enchant(arme: Node3D, ecole: String, actif: bool) -> void:
+	if arme == null or not is_instance_valid(arme) or not ENCHANT.has(ecole):
+		return
+	var cle := arme.get_instance_id()
+	var ex: PixelFx = _enchants.get(cle, null)
+	if ex != null and is_instance_valid(ex):
+		ex.arreter()
+	_enchants.erase(cle)
+	if not actif or not actif():
+		return
+	var p := PixelFx.jouer(ENCHANT[ecole], arme.global_position, {"suit": arme, "boucle": true, "echelle": 0.3,
+		"loin": Vector2(PROCHE, LOIN), "fondu_oeil": false})
+	if p != null:
+		_enchants[cle] = p
