@@ -19,6 +19,10 @@ extends RefCounted
 
 static var _m := Mutex.new()
 static var _actif := DisplayServer.get_name() == "headless"
+## Chantier compat_gpu : PLUS aucune construction de maillages / matériaux / shaders dans un fil de travail (les 10 minidumps de plantage sont
+## tous dans des fils du WorkerThreadPool, dont un dans le pilote Vulkan Intel : docs/COMPAT_GPU.md § 3). `lancer` exécute donc la construction
+## tout de suite sur le fil appelant (comme en --headless) ; --fils rétablit les vrais fils (comparaisons A/B de temps de chargement).
+static var sans_fil := not OS.get_cmdline_user_args().has("--fils")
 static var _en_ligne := 0       # > 0 : une construction « de fil » s'exécute en ce moment sur le fil principal (--headless, voir lancer)
 
 static func prendre() -> void:
@@ -38,7 +42,7 @@ static func fil_principal() -> bool:
 ## fil appelant. Renvoie toujours un vrai identifiant de tâche (en --headless, une tâche vide déjà lancée après coup), si bien que
 ## is_task_completed / attendre / wait_for_task_completion des appelants marchent sans changement.
 static func lancer(travail: Callable, nom := "") -> int:
-	if not _actif:
+	if not _actif and not sans_fil:
 		return WorkerThreadPool.add_task(travail, false, nom)
 	_en_ligne += 1
 	travail.call()
