@@ -504,6 +504,55 @@ func avancer(dt: float) -> void:
 		joueur.retenir_mana()
 	_poser_mains(dt)
 
+## COOP : copie DISTANTE (avatar d'un autre joueur, mains.pas_manuel : avancer() ne tourne jamais). Pose l'état d'incantation reçu
+## (AvatarDistant.capturer_magie : [état, temps, charge, depuis le lancement, drapeaux] par main, gauche puis droite ; [] = repos) et ne rejoue
+## que le VISUEL : bras du corps (CorpsMainsTps lit `inc`), aura / runes / orbe dans la paume, grand cercle du rayon noir, jet, rayon noir.
+## Ni lancer, ni mana, ni dégât, ni télékinésie réelle ici : le propriétaire décide, les boules lancées et les objets saisis sont annoncés à part.
+var _dist_prec := {"gauche": [Incantation.REPOS, null], "droite": [Incantation.REPOS, null]}
+
+func appliquer_distant(recu: Array, dt: float) -> void:
+	horloge += dt
+	var vue := _vue_distante()
+	for k in MAINS.size():
+		var m: String = MAINS[k]
+		var i: Incantation = inc[m]
+		var s := eq.sort(m)
+		var e: Array = recu[k] if recu.size() > k and recu[k] is Array and (recu[k] as Array).size() >= 5 else []
+		var etat := int(e[0]) if (not e.is_empty() and s != null) else Incantation.REPOS
+		var prec: Array = _dist_prec[m]
+		var jet_avant := int(prec[0]) == Incantation.CANALISE and prec[1] != null
+		if etat != i.etat or s != i.sort:
+			if jet_avant and (etat != Incantation.CANALISE or prec[1] != s):
+				lanceur.arreter_jet(prec[1], _p(m), m)   # le jet s'éteint à la fin de la canalisation (ou au changement de sort)
+			i.changer(etat)
+		i.sort = s
+		if not e.is_empty() and s != null:
+			i.t = float(e[1])
+			i.charge = float(e[2])
+			i.depuis_lancement = float(e[3])
+			var fl := int(e[4])
+			i.double = (fl & 1) != 0
+			i.meneuse = (fl & 2) != 0
+			i.interrompue = (fl & 4) != 0
+			if i.etat == Incantation.CHARGE and i.pleine_t < 0.0 and ChargeSort.pleine(i.charge):
+				i.pleine_t = i.t
+		else:
+			i.depuis_lancement = 9.0
+		_dist_prec[m] = [i.etat, s]
+		if s == null:
+			_aura_vers(m, "", 0.0, dt)
+			continue
+		_aura_vers(m, s.ecole, _intensite(i, s), dt)
+		_cercle_neant(m, s, i)
+		if i.etat == Incantation.CANALISE and s.canalise() and not Telekinesie.est_sort(s) and not SortsEsprit.est_sort(s) and i.t >= 0.0:
+			lanceur.canaliser_visuel(LanceurSorts.version_double(s) if i.double else s, _p(m), vue[0], vue[1], dt, m)
+		_maj_transition(m, dt)
+
+## Œil et direction de visée de l'avatar (sa caméra de tête suit le lacet et le tangage répliqués ; jamais « la caméra courante »).
+func _vue_distante() -> Array:
+	var cam: Camera3D = joueur.camera
+	return [cam.global_position, -cam.global_transform.basis.z]
+
 func _avancer_main(m: String, dt: float, deux_canal: bool) -> void:
 	_avancer_main_etat(m, dt, deux_canal)
 	_maj_transition(m, dt)

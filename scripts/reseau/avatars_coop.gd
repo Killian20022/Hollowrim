@@ -127,6 +127,10 @@ func _envoyer_equipement(force: bool) -> void:
 
 # ------------------------------------------------------------------------------------------------ boucle
 
+func _process(dt: float) -> void:
+	for a: AvatarDistant in avatars.values():
+		a.visuels(dt)   # traînée de lame (images rendues : le squelette du corps est à jour)
+
 func _physics_process(dt: float) -> void:
 	var r := _r()
 	for a: AvatarDistant in avatars.values():
