@@ -1,17 +1,20 @@
 class_name PixelFxNeige
 extends RefCounted
-## Chute de neige PixelFX (fx/pixelfx_v2, variante de scripts/neige.gd) : mêmes particules, même zone, même vent que la neige du jeu,
-## mais chaque flocon est un des petits sprites de PixelFX « weather/snow » (étoile à 8 branches, croix, points) au lieu d'un carré uni.
-## Atlas assets/fx/pixelfx/flocons.png (10 cases 9x9 extraites de la planche par outils/pixelfx/glyphes_neige.mjs, MIT, voir THIRD_PARTY.md).
-## Cohérence plutôt que surcharge : moins de flocons que la neige du jeu (3200 contre 5000) et seulement ~1 sur 5 est une étoile.
+## Chute de neige PixelFX (fx/pixelfx_monde passe 2, variante de scripts/neige.gd) : même zone, même vent que la neige du jeu, mais chaque flocon est un
+## CARRÉ NET de 1 à 2 pixels (une petite croix de 3 pixels près de l'œil), accroché à la grille des pixels (shaders/pixel_fx_flocon.gdshader) :
+## plus de grésillement de demi-pixels, deux tons (blanc bleuté / bleu-gris) pour se lire sur la neige comme sur les sapins, de jour comme de nuit.
+## v1 (planche « weather/snow » en billboards) abandonnée : une étoile de 9 px réduite à 4 px donnait de la bouillie.
+## Blizzard : `PixelFxNeige.meteo(neige, tempete)` (monde.gd, cycle.tempete 0..1) : plus de flocons, plus rapides, vent horizontal.
 ## Option : `--pixelfx` active la variante dans monde.gd (--pixelfx=neige l'impose seule) ; réglage Options > Effets lointains PixelFX.
 
-const ATLAS := preload("res://assets/fx/pixelfx/flocons.png")
-const CASES := 10   # 2 étoiles + 4 petits points x2
+const SH := preload("res://shaders/pixel_fx_flocon.gdshader")
+const TOTAL := 8000          # flocons alloués (une fois) ; la densité calme/tempête passe par amount_ratio, sans réallocation
+const CALME := 0.6           # part visible par temps calme (4800 : des flocons de 2-3 px sont plus lisibles que les points de 2 px de la neige du jeu)
 
 static func creer(graine := -1) -> GPUParticles3D:
 	var neige := GPUParticles3D.new()
-	neige.amount = 3200
+	neige.amount = TOTAL
+	neige.amount_ratio = CALME
 	neige.lifetime = 9.0
 	neige.preprocess = 9.0
 	neige.local_coords = false
@@ -29,30 +32,32 @@ static func creer(graine := -1) -> GPUParticles3D:
 	pm.turbulence_noise_scale = 6.0
 	pm.turbulence_influence_min = 0.02
 	pm.turbulence_influence_max = 0.06
-	pm.scale_min = 0.7
-	pm.scale_max = 1.5
-	pm.anim_offset_min = 0.0   # une case de l'atlas au hasard par flocon (vitesse d'animation nulle)
-	pm.anim_offset_max = 0.999
+	pm.scale_min = 0.075   # le carré fait 1 m ; l'échelle de la particule = taille du flocon en mètres
+	pm.scale_max = 0.16
 	neige.process_material = pm
 	if graine >= 0:
 		neige.use_fixed_seed = true
 		neige.seed = graine
 	var q := QuadMesh.new()
-	q.size = Vector2(0.11, 0.11)
-	var mq := StandardMaterial3D.new()
-	mq.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mq.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mq.particles_anim_h_frames = CASES
-	mq.particles_anim_v_frames = 1
-	mq.particles_anim_loop = false
-	mq.albedo_texture = ATLAS
-	mq.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mq.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	mq.alpha_scissor_threshold = 0.5
-	mq.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
-	mq.distance_fade_min_distance = 0.4
-	mq.distance_fade_max_distance = 1.5
-	q.material = mq
+	q.size = Vector2.ONE
+	var mat := ShaderMaterial.new()
+	mat.shader = SH
+	q.material = mat
 	neige.draw_pass_1 = q
 	neige.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	neige.set_meta("pixelfx_neige", true)
+	neige.set_meta("tempete", -1.0)
 	return neige
+
+## Densité et vent selon la tempête (0 calme .. 1 blizzard) ; ne fait rien si la valeur n'a pas bougé (appel à chaque image possible).
+static func meteo(neige: GPUParticles3D, tempete: float) -> void:
+	if neige == null or not neige.has_meta("pixelfx_neige") or absf(float(neige.get_meta("tempete")) - tempete) < 0.01:
+		return
+	neige.set_meta("tempete", tempete)
+	var t := clampf(tempete, 0.0, 1.0)
+	neige.amount_ratio = lerpf(CALME, 1.0, t)
+	var pm := neige.process_material as ParticleProcessMaterial
+	pm.gravity = Vector3(lerpf(0.1, 3.2, t), lerpf(-0.25, -0.9, t), lerpf(0.0, 0.8, t))
+	pm.initial_velocity_min = lerpf(0.9, 1.8, t)
+	pm.initial_velocity_max = lerpf(1.5, 2.8, t)
+	pm.turbulence_influence_max = lerpf(0.06, 0.16, t)

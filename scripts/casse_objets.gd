@@ -853,6 +853,7 @@ static func effets(n: Node3D, centre: Vector3, pied: Vector3, origine: Vector3, 
 	GerbePixels.emettre(n, centre, dir.normalized(), String(prof.get("gerbe", "bois")), force)
 	if bool(prof.get("poussiere", false)):
 		GerbePixels.emettre(n, pied + Vector3(0, 0.08, 0), Vector3.UP, "poussiere", clampf(taille * 1.2, 0.5, 1.1))
+		PixelFxMonde.poussiere(pied + Vector3(0, 0.05, 0), clampf(taille * 1.2, 0.5, 1.1))
 	if liquide:
 		verser_liquide(n, centre, dir.normalized(), clampf(taille * 1.4, 0.5, 1.3), sorte, litres, vitesse, taille)
 	var sons: Array = prof.get("sons", ["impactWood_heavy_000"])

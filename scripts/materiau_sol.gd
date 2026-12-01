@@ -70,6 +70,7 @@ static func _dans_eau(monde: Node, pos: Vector3) -> bool:
 static func pas(parent: Node, mat: String, court: bool) -> void:
 	var v: float = VOLUME.get(mat, -12.0) + (4.0 if court else 0.0)
 	Sons.jouer(parent, PAS[mat], v, 0.1, Mixage.EFFETS)
+	_poussiere_ou_eau(parent, mat, 1.4 if court else 1.0, court)
 
 ## Départ d'un saut : effort de botte, très discret.
 static func saut(parent: Node) -> void:
@@ -79,3 +80,25 @@ static func saut(parent: Node) -> void:
 static func atterrissage(parent: Node, mat: String, vitesse: float) -> void:
 	var force := clampf((vitesse - 3.0) / 9.0, 0.0, 1.0)
 	Sons.jouer(parent, PAS[mat], VOLUME.get(mat, -12.0) + 2.0 + 6.0 * force, 0.05, Mixage.EFFETS, 0.82 - 0.12 * force)
+	if parent is Node3D and mat == EAU:
+		PixelFxMonde.eau_plouf(_devant_pieds(parent as Node3D), 0.8 + 1.2 * force)   # --pixelfx : réception dans l'eau
+	elif parent is Node3D and mat == PIERRE and _sous_terre(parent):
+		PixelFxMonde.crypte(_devant_pieds(parent as Node3D), 0.8 + 0.6 * force)
+
+## PixelFX monde : gouttes d'un pas dans l'eau, poussière d'un pas de pierre sous terre (crypte, grotte) ; rien sans --pixelfx.
+static func _poussiere_ou_eau(parent: Node, mat: String, force: float, court: bool) -> void:
+	if not (parent is Node3D) or not PixelFxMonde.actif():
+		return
+	var p := _devant_pieds(parent as Node3D)
+	if mat == EAU:
+		PixelFxMonde.eau_pas(p, force)
+	elif mat == PIERRE and _sous_terre(parent):
+		PixelFxMonde.crypte(p, 0.9 if court else 0.5)
+
+## Les pieds, 1,2 m devant : en vue à la première personne, les gouttes et la poussière du joueur restent dans le champ.
+static func _devant_pieds(n: Node3D) -> Vector3:
+	return n.global_position - n.global_transform.basis.z.slide(Vector3.UP).normalized() * 1.2
+
+static func _sous_terre(n: Node) -> bool:
+	var monde := n.get_parent()
+	return (monde != null and monde.get("_sous_terre_actif") == true) or (n as Node3D).global_position.y < -100.0

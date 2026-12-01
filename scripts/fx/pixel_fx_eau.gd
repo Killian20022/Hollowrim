@@ -9,7 +9,7 @@ extends Node3D
 ## `PixelFxEau.installer(monde, eau_village)` est appelé par monde.gd après la création de l'eau du village.
 
 const GROUPES := ["telekinesable", "cassables", "objets_vivants", "ennemis", "joueur_local", "corps_butin"]
-const N_CLAPOTIS := 6
+const N_CLAPOTIS := 0   # monde : plus de ronds ambiants sur la surface (l'utilisateur ne veut AUCUN effet sur l'eau elle-même) ; restent les gerbes ponctuelles
 const MIN_M := 7.0
 const MAX_M := 55.0
 
@@ -21,6 +21,19 @@ var _t_scan := 0.0
 var _dessus := {}                # id -> true : le nœud était au-dessus de l'eau au dernier relevé
 var _prec := {}                  # id -> Vector3 : position au dernier relevé
 var gerbes := 0                  # compteur (tests)
+var sorties := 0                 # compteur (tests) : sorties de l'eau
+var pas_eau := 0                 # compteur (tests) : pas d'un autre que le joueur local dans l'eau
+var _en_eau := {}                # id -> temps passé dans l'eau (s) : sortie de l'eau (joueur, bêtes, ennemis)
+var _pas_t := {}                 # id -> délai avant les prochaines gouttes de pas
+static var instance: PixelFxEau
+
+## Point `p` ramené sur la surface de l'eau libre (y de la surface) ; `p` tel quel hors eau libre.
+static func sur_surface(p: Vector3) -> Vector3:
+	if instance != null and is_instance_valid(instance) and instance.surface.is_valid():
+		var y: float = instance.surface.call(p.x, p.z)
+		if not is_nan(y):
+			return Vector3(p.x, y + 0.02, p.z)
+	return p
 
 static func installer(monde: Node, eau: Node) -> PixelFxEau:
 	if eau == null or not PixelFxLoin.actif():
@@ -52,7 +65,12 @@ static func installer(monde: Node, eau: Node) -> PixelFxEau:
 			n.candidats.append(Vector3(x, y2, z))
 		x += 1.2
 	monde.add_child(n)
+	instance = n
 	return n
+
+func _exit_tree() -> void:
+	if instance == self:
+		instance = null
 
 ## Version générique (démos, tests) : `surface` (x, z) -> hauteur d'eau libre ou NAN ; `candidats` : points de la surface où poser les clapotis.
 static func creer(parent: Node, surface_: Callable, candidats_: PackedVector3Array) -> PixelFxEau:
@@ -61,6 +79,7 @@ static func creer(parent: Node, surface_: Callable, candidats_: PackedVector3Arr
 	n.surface = surface_
 	n.candidats = candidats_
 	parent.add_child(n)
+	instance = n
 	return n
 
 func _process(dt: float) -> void:
@@ -97,6 +116,7 @@ func _replacer(c: Vector3) -> void:
 			_clapotis.append(n)
 
 ## Un nœud qui passe de « au-dessus » à « sous » la surface en descendant : gerbe, à l'échelle de sa taille et de sa vitesse.
+## Joueur local, bêtes et ennemis : gouttes de leurs pas dans l'eau (le pas du joueur local vient de MateriauSol) et gouttes de la sortie de l'eau.
 func _surveiller() -> void:
 	var vus := {}
 	for g in GROUPES:
@@ -107,6 +127,16 @@ func _surveiller() -> void:
 			vus[id] = true
 			var p: Vector3 = (o as Node3D).global_position
 			var y: float = surface.call(p.x, p.z)
+			var vivant: bool = o.is_in_group("joueur_local") or o.is_in_group("ennemis")
+			var dans: bool = (not is_nan(y)) and p.y < y + 0.1 and p.y > y - 1.6
+			if vivant:
+				if dans:
+					_en_eau[id] = float(_en_eau.get(id, 0.0)) + 0.1
+				elif _en_eau.has(id):
+					if float(_en_eau[id]) > 0.6:
+						sorties += 1
+						PixelFxMonde.eau_sortie(_prec.get(id, p))
+					_en_eau.erase(id)
 			if is_nan(y):
 				_dessus.erase(id)
 				_prec[id] = p
@@ -118,15 +148,25 @@ func _surveiller() -> void:
 			var vit := (avant.y - p.y) / 0.1
 			if etait_dessus and p.y <= y and vit > 1.2:
 				gerber(Vector3(p.x, y, p.z), clampf(0.5 + vit * 0.08, 0.6, 1.5))
+			elif dans and vivant and not o.is_in_group("joueur_local"):
+				var vh := Vector2(p.x - avant.x, p.z - avant.z).length() / 0.1
+				_pas_t[id] = float(_pas_t.get(id, 0.0)) - 0.1
+				if vh > 0.7 and float(_pas_t[id]) <= 0.0:
+					_pas_t[id] = 0.45
+					pas_eau += 1
+					PixelFxMonde.eau_pas(Vector3(p.x, y, p.z), clampf(vh / 2.5, 0.8, 1.4))
 	for id: int in _prec.keys():
 		if not vus.has(id):
 			_prec.erase(id)
 			_dessus.erase(id)
+			_en_eau.erase(id)
+			_pas_t.erase(id)
 
-## Gerbe + onde à plat en `point` (surface). `force` ~1.
+## Plouf en `point` (surface). `force` ~1.
 func gerber(point: Vector3, force: float) -> void:
 	gerbes += 1
 	# v3 : colonne d'eau « geyser » nettement plus grande (se lit à 5-10 m) + deux ondes à plat qui s'élargissent
 	PixelFx.jouer("eau_geyser", point + Vector3(0, 0.02, 0), {"echelle": force * 1.1, "parent": self, "vitesse": 1.3})
 	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.4, "ecrasement": 0.26, "echelle": 1.7 * force})
 	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.0, "ecrasement": 0.26, "echelle": 1.0 * force, "retard": -0.12})
+	PixelFxMonde.eau_plouf(point, force)

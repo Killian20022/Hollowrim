@@ -27,6 +27,12 @@ for (const c of cfgs) {
     const r = f.clear[i], g = f.clear[i + 1], b = f.clear[i + 2], lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
     if ((c.drop.lum_below && lum < c.drop.lum_below) || (c.drop.blanc && mn > c.drop.blanc && mx - mn < 40) || (c.drop.rouille && r < c.drop.rouille && r > g && g > b && lum < 0.5) || (c.drop.chaud && r > b + c.drop.chaud)) f.clear[i + 3] = 0;
   }
+  // monde : retire les pixels très saturés (étincelles jaunes du « poof ») ; c.sans_eclat = n premières images (flash blanc)
+  if (c.sat_max) for (const f of frames) for (let i = 0; i < f.clear.length; i += 4) {
+    if (f.clear[i + 3] === 0) continue;
+    const mx = Math.max(f.clear[i], f.clear[i + 1], f.clear[i + 2]), mn = Math.min(f.clear[i], f.clear[i + 1], f.clear[i + 2]);
+    if (mx > 0 && (mx - mn) / mx > c.sat_max && (mx - mn) > 60) f.clear[i + 3] = 0;
+  }
   // v2 : retire les images où le corps du mannequin est plein (masse opaque nettement plus dense que la médiane)
   if (c.dense) {
     const cnt = frames.map((f) => { let n = 0; for (let i = 3; i < f.clear.length; i += 4) if (f.clear[i] > 0) n++; return n; });

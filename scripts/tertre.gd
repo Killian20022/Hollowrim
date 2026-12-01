@@ -969,6 +969,13 @@ func _tirer_levier() -> Array:
 	t.tween_property(herse, "position:y", 2.9, 2.5).set_trans(Tween.TRANS_SINE)
 	Sons.jouer_a(self, ["impactMetal_heavy_000", "impactPlate_medium_000"], herse.global_position, 2.0)
 	joueur.secousse = 0.3
+	# --pixelfx : poussière du levier, puis poussière qui tombe de la herse pendant qu'elle monte
+	PixelFxMonde.crypte(_manche.global_position, 0.25)
+	for dx in [-1.0, 0.0, 1.0]:   # linteau : la poussière se détache le long du passage
+		PixelFxMonde.tombe(herse.global_position + Vector3(dx, 1.6, 0.0), 2.6)
+	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+		if is_instance_valid(herse) and herse.is_inside_tree():
+			PixelFxMonde.tombe(Vector3(herse.global_position.x, herse.global_position.y - herse.position.y + 0.05, herse.global_position.z), 2.0))
 	return []
 
 func _rendre_anneau() -> Array:

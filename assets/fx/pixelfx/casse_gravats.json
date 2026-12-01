@@ -1,0 +1,524 @@
+{
+ "frames": [
+  {
+   "duration": 42,
+   "filename": "casse_gravats 0",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 1",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 72,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 2",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 144,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 3",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 216,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 4",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 288,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 5",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 360,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 6",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 7",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 72,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 8",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 144,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 9",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 216,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 10",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 288,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 11",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 360,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 12",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 120
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 13",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 72,
+    "y": 120
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 14",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 144,
+    "y": 120
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 15",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 216,
+    "y": 120
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 16",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 288,
+    "y": 120
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 17",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 360,
+    "y": 120
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 18",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 180
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 19",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 72,
+    "y": 180
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 20",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 144,
+    "y": 180
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "casse_gravats 21",
+   "frame": {
+    "h": 60,
+    "w": 72,
+    "x": 216,
+    "y": 180
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 60,
+    "w": 72
+   },
+   "spriteSourceSize": {
+    "h": 60,
+    "w": 72,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "gen_monde_v2.gd",
+  "format": "RGBA8888",
+  "frameTags": [
+   {
+    "direction": "forward",
+    "from": 0,
+    "name": "casse_gravats",
+    "to": 21
+   }
+  ],
+  "image": "casse_gravats.png",
+  "pixelfx": {
+   "columns": 6,
+   "fps": 24.0,
+   "frameSize": [
+    72,
+    60
+   ],
+   "frames": 22,
+   "id": "monde/casse_gravats",
+   "licence": "original (procédural)",
+   "loop": false,
+   "name": "casse_gravats",
+   "pivot": [
+    36.0,
+    55.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 240,
+   "w": 432
+  },
+  "version": "1"
+ }
+}

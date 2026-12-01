@@ -1,0 +1,392 @@
+{
+ "frames": [
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 0",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 1",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 36,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 2",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 72,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 3",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 108,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 4",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 144,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 5",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 180,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 6",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 7",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 36,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 8",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 72,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 9",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 108,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 10",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 144,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 11",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 180,
+    "y": 30
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 12",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 13",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 36,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 14",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 72,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "poussiere_crypte 15",
+   "frame": {
+    "h": 30,
+    "w": 36,
+    "x": 108,
+    "y": 60
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 30,
+    "w": 36
+   },
+   "spriteSourceSize": {
+    "h": 30,
+    "w": 36,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "gen_monde_v2.gd",
+  "format": "RGBA8888",
+  "frameTags": [
+   {
+    "direction": "forward",
+    "from": 0,
+    "name": "poussiere_crypte",
+    "to": 15
+   }
+  ],
+  "image": "poussiere_crypte.png",
+  "pixelfx": {
+   "columns": 6,
+   "fps": 24.0,
+   "frameSize": [
+    36,
+    30
+   ],
+   "frames": 16,
+   "id": "monde/poussiere_crypte",
+   "licence": "original (procédural)",
+   "loop": false,
+   "name": "poussiere_crypte",
+   "pivot": [
+    18.0,
+    25.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 90,
+   "w": 216
+  },
+  "version": "1"
+ }
+}

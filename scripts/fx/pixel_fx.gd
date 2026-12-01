@@ -48,10 +48,22 @@ const CATALOGUE := {
 	"statut_gel": {"mode": "mix", "m_px": 0.04, "eclat": 1.2},
 	"statut_choc": {"mode": "mix", "m_px": 0.065, "eclat": 1.2},
 	"foudre_boule": {"mode": "mix", "m_px": 0.012, "eclat": 1.2},
-	"eau_gerbe": {"mode": "mix", "m_px": 0.02, "eclat": 1.1},
+	"eau_gerbe": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.1},
 	"eau_ondes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_gouttes": {"mode": "mix", "m_px": 0.04, "eclat": 1.1},
 	"eau_cascade": {"mode": "mix", "m_px": 0.03, "eclat": 1.1},
+	# monde (fx/pixelfx_monde) : bouffées de neige / poussière / pierre, voir pixel_fx_monde.gd
+	"puff_neige": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
+	"puff_poussiere": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
+	"puff_pierre": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.0},
+	# monde passe 2 : sprites procéduraux contrastés (outils/pixelfx/gen_monde_v2.gd) : eau (pas, plouf, sortie), casse, crypte
+	"eau_pas": {"mode": "mix", "monde": true, "m_px": 0.04, "eclat": 1.0},
+	"eau_plouf": {"mode": "mix", "monde": true, "m_px": 0.04, "eclat": 1.0},
+	"eau_sortie": {"mode": "mix", "monde": true, "m_px": 0.04, "eclat": 1.0},
+	"casse_poussiere": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
+	"casse_gravats": {"mode": "mix", "monde": true, "m_px": 0.036, "eclat": 1.0},
+	"poussiere_crypte": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
+	"poussiere_tombe": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.0},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -242,7 +254,7 @@ func _init() -> void:
 		_quad = QuadMesh.new()
 		_quad.size = Vector2.ONE
 	mesh = _quad
-	layers = CoucheMagie.CALQUE
+	layers = CoucheMagie.CALQUE   # (monde : calque 1, posé à chaque _demarrer)
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	extra_cull_margin = 6.0   # le carré est placé dans le shader : la boîte du maillage ne dit rien de l'écran
