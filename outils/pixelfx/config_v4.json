@@ -1,0 +1,148 @@
+[
+ {
+  "name": "foudre_coup",
+  "id": "lightning/lightning-strike",
+  "palette": [
+   "#1b1740",
+   "#2e2670",
+   "#4a3aa0",
+   "#4275b8",
+   "#70b9ed",
+   "#b6e4f8",
+   "#dff2fc",
+   "#f2f8fc"
+  ],
+  "alpha_min": 0.15,
+  "t_min": 0.5,
+  "t_max": 2.0,
+  "drop": {
+   "lum_below": 0.32,
+   "chaud": 25
+  }
+ },
+ {
+  "name": "ombre_vortex",
+  "id": "shadow/void-orb",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.4
+ },
+ {
+  "name": "ombre_flammes",
+  "id": "shadow/shadow-flames",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2
+ },
+ {
+  "name": "ombre_tentacules",
+  "id": "shadow/shadow-tendrils",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.9
+ },
+ {
+  "name": "ombre_mains",
+  "id": "shadow/grasping-hands",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.8
+ },
+ {
+  "name": "ombre_sceau",
+  "id": "shadow/hex-sigil",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 3.4
+ },
+ {
+  "name": "ombre_malediction",
+  "id": "status/cursed",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2
+ },
+ {
+  "name": "ombre_aspiration",
+  "id": "shadow/soul-drain",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2
+ },
+ {
+  "name": "comete_ombre",
+  "id": "fire/meteor",
+  "palette": [
+   "#120a24",
+   "#2a1646",
+   "#4d2a7a",
+   "#6a3c9c",
+   "#8a5cc0",
+   "#a07ee0",
+   "#c8b0f4",
+   "#ece4fc"
+  ],
+  "alpha_min": 0.2,
+  "t_max": 2.6
+ }
+]

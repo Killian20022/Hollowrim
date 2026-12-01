@@ -3210,7 +3210,7 @@ func _maj_zones() -> void:
 			continue
 		var scint := 0.85 + 0.3 * sin(horloge * 17.0) * sin(horloge * 5.3)
 		lumiere("zone_p%d" % i, pos + Vector3.UP * 0.9, c, 2.2 * scint * (0.5 if z.ecole == "soin" else 1.0), r * 2.0 + 2.0, 3.0)
-		if z.ecole == "electricite" and horloge >= float(z.prochain):
+		if z.ecole == "electricite" and horloge >= float(z.prochain) and not PixelFxV4.actif():   # v4 : les éclairs du ciel sont ceux de PixelFX (pixel_fx_v4.gd)
 			# tempête statique : éclairs du ciel sur un point du disque
 			z.prochain = horloge + rng.randf_range(0.08, 0.22)
 			var a := rng.randf() * TAU

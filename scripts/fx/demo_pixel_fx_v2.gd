@@ -10,6 +10,8 @@ const PLANS_V2 := [
 	["v2_feu", 3.4, 1.0], ["v2_glace", 3.4, 1.0], ["v2_electricite", 3.4, 1.0], ["v2_neige", 3.0, 2.0], ["v2_eau", 3.6, 2.0],
 	["v3_zones", 4.4, 1.0], ["v3_reactions", 3.4, 1.0], ["v3_planche", 3.0, 1.0],
 	["v3_soin", 3.6, 1.0], ["v3_gel", 3.6, 1.0], ["v3_enchant", 3.6, 1.0],
+	# v4 (fx/magie_v4) : AVANT = --sans-v4, APRES = défaut
+	["v4_zone_foudre", 4.2, 1.8], ["v4_corps_foudre", 4.2, 1.3], ["v4_tenebres", 5.2, 2.6], ["v4_cometes", 4.2, 1.6],
 ]
 const FORME := {"feu": "boule", "glace": "lance", "electricite": "eclat"}
 const STATUT := {"feu": "brulure", "glace": "gel", "electricite": "choc"}
@@ -204,7 +206,44 @@ func _plan_enchant() -> void:
 		_armes.append(arme)
 		EffetsMagie.enchant_arme(arme, ecoles[i], true)
 
+func _pos_sol(i: int) -> Vector3:
+	return Vector3(cibles[i].global_position.x, 0.0, cibles[i].global_position.z)
+
+func _apres(t: float, f: Callable) -> void:
+	get_tree().create_timer(t).timeout.connect(f)
+
+func _debut_v4(nom: String) -> void:
+	_texte.text = ("APRES  " if PixelFxV4.actif() else "AVANT  ") + nom.trim_prefix("v4_")
+	match nom:
+		"v4_zone_foudre":
+			_apres(0.2, func() -> void: EffetsMagie.zone("electricite", _pos_sol(1) + Vector3(0, 0, 0.8), 3.2, 2.6))
+		"v4_corps_foudre":
+			# éclair direct sur l'ennemi du milieu, puis chaîne d'éclairs sur les trois
+			_apres(0.1, func() -> void:
+				EffetsMagie.aura_main(paume_g, "electricite", 1.0)
+				_tirer("electricite", "eclat", _vise(1), 0.7))
+			_apres(1.0, func() -> void: EffetsMagie.aura_main(paume_g, "electricite", 0.0))
+			_apres(1.9, func() -> void:
+				var pts: Array[Vector3] = [paume_g.global_position, _vise(0), _vise(1), _vise(2)]
+				EffetsMagie.chaine("electricite", pts)
+				for i in 3:
+					EffetsMagie.impact("electricite", pts[i + 1], Vector3(0, 0, 1), 0.8))
+		"v4_tenebres":
+			_apres(1.5, func() -> void:
+				EffetsMagie.impact("tenebres", _vise(0), Vector3(0, 0, 1), 1.0)
+				EffetsMagie.statut_cible(cibles[0], "corruption", 2.6)
+				EffetsMagie.statut_cible(cibles[2], "corruption", 2.6))
+			_apres(2.3, func() -> void: EffetsMagie.zone("tenebres", _pos_sol(1), 2.6, 2.4))
+			_apres(3.6, func() -> void: EffetsMagie.reaction("flammes_obscures", _pos_sol(0), 2.0))
+			_apres(3.8, func() -> void: EffetsMagie.reaction("cristaux_corrompus", _pos_sol(2), 2.0))
+			_apres(4.1, func() -> void: EffetsMagie.reaction("arcs_violets", _pos_sol(1), 2.0))
+		"v4_cometes":
+			_apres(0.2, func() -> void: EffetsMagie.zone("tenebres", _pos_sol(1) + Vector3(0, 0, 0.5), 3.4, 3.0))
+
 func _debut(nom: String) -> void:
+	if nom.begins_with("v4_"):
+		_debut_v4(nom)
+		return
 	if nom == "v3_soin":
 		_plan_soin()
 		return
@@ -249,6 +288,13 @@ func _debut(nom: String) -> void:
 	super._debut(nom)
 
 func _fin(nom: String) -> void:
+	if nom.begins_with("v4_"):
+		for c in cibles:
+			EffetsMagie.statut_cible(c, "corruption", 0.0)
+		EffetsMagie.rayon_noir(paume_g, Vector3.ZERO, Vector3.FORWARD, Vector3.UP, false, null, 0.3, 1.0, false)
+		PixelFx.tout_arreter()
+		EffetsMagie.tout_arreter()
+		return
 	var sol := EffetsSol.obtenir()   # les blocs de glace de l'impact précédent ne doivent pas masquer le plan suivant
 	if sol != null:
 		sol.reinitialiser()
@@ -289,6 +335,13 @@ func _fin(nom: String) -> void:
 	super._fin(nom)
 
 func _pendant(nom: String, t: float) -> void:
-	if nom.begins_with("v2_"):
+	if nom == "v4_tenebres" and t > 0.15 and t < 1.35:
+		var dep: Vector3 = paume_g.global_position
+		EffetsMagie.rayon_noir(paume_g, dep, _vise(1), Vector3(0, 0, 1), false, cibles[1], 0.3, 1.0, true)
+		return
+	if nom == "v4_tenebres" and t >= 1.35 and t < 1.45:
+		EffetsMagie.rayon_noir(paume_g, paume_g.global_position, _vise(1), Vector3(0, 0, 1), false, cibles[1], 0.3, 1.0, false)
+		return
+	if nom.begins_with("v2_") or nom.begins_with("v4_"):
 		return
 	super._pendant(nom, t)

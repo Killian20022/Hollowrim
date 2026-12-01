@@ -133,6 +133,8 @@ static func rayon_noir(origine: Node3D, depart: Vector3, fin: Vector3, normale: 
 	var dir := (fin - depart).normalized() if fin.distance_to(depart) > 0.01 else Vector3.FORWARD
 	if actif:
 		RayonNoir.maj(origine, depart, fin, normale, touche_decor, cible, largeur, puissance)
+		if (touche_decor or cible != null) and PixelFxV4.actif():
+			PixelFxV4.arrivee_rayon(fin, normale)   # v4 : petites flammes d'ombre à l'arrivée (le rayon v5 reste celui du jeu)
 		if touche_decor and cible == null:
 			EffetsSol.sort_jet("tenebres", origine, dir, depart.distance_to(fin), largeur, true)   # ombre laissée au sol (monde réactif)
 	elif RayonNoir.existe(origine):

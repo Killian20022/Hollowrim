@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "ombre_vortex 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 1",
+   "frame": {
+    "x": 124,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 2",
+   "frame": {
+    "x": 248,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 3",
+   "frame": {
+    "x": 372,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 4",
+   "frame": {
+    "x": 496,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 5",
+   "frame": {
+    "x": 620,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 6",
+   "frame": {
+    "x": 744,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 7",
+   "frame": {
+    "x": 868,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 8",
+   "frame": {
+    "x": 992,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 9",
+   "frame": {
+    "x": 0,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 10",
+   "frame": {
+    "x": 124,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 11",
+   "frame": {
+    "x": 248,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 12",
+   "frame": {
+    "x": 372,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 13",
+   "frame": {
+    "x": 496,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 14",
+   "frame": {
+    "x": 620,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 15",
+   "frame": {
+    "x": 744,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 16",
+   "frame": {
+    "x": 868,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 17",
+   "frame": {
+    "x": 992,
+    "y": 137,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 18",
+   "frame": {
+    "x": 0,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 19",
+   "frame": {
+    "x": 124,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 20",
+   "frame": {
+    "x": 248,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 21",
+   "frame": {
+    "x": 372,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 22",
+   "frame": {
+    "x": 496,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 23",
+   "frame": {
+    "x": 620,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 24",
+   "frame": {
+    "x": 744,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 25",
+   "frame": {
+    "x": 868,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 26",
+   "frame": {
+    "x": 992,
+    "y": 274,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 27",
+   "frame": {
+    "x": 0,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 28",
+   "frame": {
+    "x": 124,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 29",
+   "frame": {
+    "x": 248,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 30",
+   "frame": {
+    "x": 372,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 31",
+   "frame": {
+    "x": 496,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 32",
+   "frame": {
+    "x": 620,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 33",
+   "frame": {
+    "x": 744,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 34",
+   "frame": {
+    "x": 868,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 35",
+   "frame": {
+    "x": 992,
+    "y": 411,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 36",
+   "frame": {
+    "x": 0,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 37",
+   "frame": {
+    "x": 124,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 38",
+   "frame": {
+    "x": 248,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 39",
+   "frame": {
+    "x": 372,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 40",
+   "frame": {
+    "x": 496,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 41",
+   "frame": {
+    "x": 620,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 42",
+   "frame": {
+    "x": 744,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 43",
+   "frame": {
+    "x": 868,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 44",
+   "frame": {
+    "x": 992,
+    "y": 548,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 45",
+   "frame": {
+    "x": 0,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 46",
+   "frame": {
+    "x": 124,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 47",
+   "frame": {
+    "x": 248,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 48",
+   "frame": {
+    "x": 372,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 49",
+   "frame": {
+    "x": 496,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 50",
+   "frame": {
+    "x": 620,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 51",
+   "frame": {
+    "x": 744,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 52",
+   "frame": {
+    "x": 868,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 53",
+   "frame": {
+    "x": 992,
+    "y": 685,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 54",
+   "frame": {
+    "x": 0,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 55",
+   "frame": {
+    "x": 124,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 56",
+   "frame": {
+    "x": 248,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 57",
+   "frame": {
+    "x": 372,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 58",
+   "frame": {
+    "x": 496,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 59",
+   "frame": {
+    "x": 620,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 60",
+   "frame": {
+    "x": 744,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 61",
+   "frame": {
+    "x": 868,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 62",
+   "frame": {
+    "x": 992,
+    "y": 822,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 63",
+   "frame": {
+    "x": 0,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 64",
+   "frame": {
+    "x": 124,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 65",
+   "frame": {
+    "x": 248,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 66",
+   "frame": {
+    "x": 372,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 67",
+   "frame": {
+    "x": 496,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 68",
+   "frame": {
+    "x": 620,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 69",
+   "frame": {
+    "x": 744,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 70",
+   "frame": {
+    "x": 868,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_vortex 71",
+   "frame": {
+    "x": 992,
+    "y": 959,
+    "w": 124,
+    "h": 137
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 137
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 137
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "ombre_vortex.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1116,
+   "h": 1096
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "ombre_vortex",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "shadow/void-orb",
+   "name": "Void orb",
+   "fps": 30,
+   "loop": false,
+   "frames": 72,
+   "frameSize": [
+    124,
+    137
+   ],
+   "pivot": [
+    63,
+    131
+   ],
+   "columns": 9,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

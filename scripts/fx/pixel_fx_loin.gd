@@ -21,7 +21,7 @@ const REDUIT := Vector3(1.0, 5.0, 0.35)
 const IMPACT := {"feu": "feu_gros", "glace": "eclat_glace", "electricite": "foudre_tonnerre", "soin": "soin_zone"}   # v3 : anneau électrique régulier (thunderclap) à la place du zap-hit bancal
 const PROJECTILE := {"feu": "boule_feu", "glace": "lance_glace", "electricite": "foudre_boule"}
 ## statut du jeu -> planche (« corruption » : pas d'équivalent retenu).
-const STATUT := {"brulure": "statut_feu", "choc": "statut_choc", "gel": "statut_gel"}   # v3 : gel = tourbillon de givre (ice/blizzard-vortex), plus le mannequin gelé de v2
+const STATUT := {"brulure": "statut_feu", "choc": "statut_choc", "gel": "statut_gel", "corruption": "ombre_malediction"}   # v4 : corruption (ombre) seulement si PixelFxV4.actif()   # v3 : gel = tourbillon de givre (ice/blizzard-vortex), plus le mannequin gelé de v2
 ## réglages par planche : echelle de base (1 = taille native de PixelFx.CATALOGUE).
 const ECHELLE_IMPACT := {"feu_gros": 0.55, "eclat_glace": 1.0, "foudre_tonnerre": 1.0, "soin_zone": 0.6}
 
@@ -66,6 +66,15 @@ static func poids(p: Vector3) -> float:
 
 ## Impact d'un sort. Renvoie le poids de PixelFX : l'appelant réduit d'autant l'effet du jeu (EffetsMagie.impact).
 static func impact(ecole: String, point: Vector3, normale: Vector3, force: float) -> float:
+	if actif() and PixelFxV4.actif():
+		if ecole == "tenebres":
+			PixelFxV4.impact_tenebres(point, normale, force)
+			return 0.0
+		if ecole == "electricite":
+			var c := PixelFxV4.corps_proche(point, 0.75)
+			if c != null:
+				PixelFxV4.corps_foudre(c, point, force)
+				return 0.0   # sur un corps : arcs le long du squelette à la place de l'anneau
 	if not IMPACT.has(ecole) or not actif():
 		return 0.0
 	var k := poids(point)
@@ -86,7 +95,7 @@ static func projectile(visuel: Node3D, ecole: String, taille: float) -> void:
 ## Statut sur une cible (rappelé par EffetsMagie.statut_cible) : flammes, gel, arcs autour du corps, visibles de loin.
 ## duree <= 0 : retire. Rappeler prolonge.
 static func statut(cible: Node3D, nom: String, duree: float) -> void:
-	if cible == null or not is_instance_valid(cible) or not STATUT.has(nom):
+	if cible == null or not is_instance_valid(cible) or not STATUT.has(nom) or (nom == "corruption" and not PixelFxV4.actif()):
 		return
 	var planche: String = STATUT[nom]
 	var cle := "%d_%s" % [cible.get_instance_id(), nom]

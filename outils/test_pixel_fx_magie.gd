@@ -2,7 +2,7 @@ extends SceneTree
 ## Test sans fenêtre de PixelFX v3 (magie) :
 ##   godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_magie.gd -- --pixelfx
 ## - les planches de PixelFxMagie.CATALOGUE se chargent ; - zones / réactions / décharges / chaînes ne jouent que feu, glace, électricité, soin ;
-## - EXCLUSIONS : ténèbres, protection, esprit (force) ne déclenchent JAMAIS de PixelFX ; - --sans-pixelfx / actif=false coupe tout ;
+## - EXCLUSIONS : protection, esprit (force) ne déclenchent JAMAIS de PixelFX ; v4 (2026-12-01) : l'exclusion « ombre » est LEVÉE (shadow du pack) ; - --sans-pixelfx / actif=false coupe tout ;
 ## - le gain de lieu reste dans [1 ; GAIN_MAX] ; - rien ne fuit après les effets.
 
 var echecs := 0
@@ -41,14 +41,58 @@ func _lancer() -> void:
 		PixelFx.tout_arreter()
 		ok(PixelFxMagie.zone(e, proche, 2.0, 2.0) < 0.05 and PixelFx.stats().actifs > 0, "zone %s à 2 m : PixelFX joué aussi (passe 3), effet du jeu entier" % e)
 		PixelFx.tout_arreter()
-	# exclusions
-	for e in ["tenebres", "protection", "esprit"]:
+	# exclusions (force, protection) ; l'ombre est reprise depuis v4
+	for e in ["protection", "esprit"]:
 		var k2 := PixelFxMagie.zone(e, loin, 2.0, 2.0)
 		ok(PixelFx.stats().actifs == 0 and k2 >= 0.0, "EXCLUSION zone %s : aucun PixelFX" % e)
 		ok(not PixelFxLoin.IMPACT.has(e) and not PixelFxLoin.PROJECTILE.has(e), "EXCLUSION %s : ni impact ni projectile PixelFX" % e)
-	ok(not PixelFxLoin.STATUT.has("corruption") and PixelFxLoin.STATUT.has("gel") and not PixelFxLoin.ENCHANT.has("tenebres"), "statut corruption (ombre) et enchant ombre : non repris ; gel repris")
+	ok(PixelFxV4.actif(), "PixelFxV4 actif (--pixelfx)")
+	PixelFxMagie.zone("tenebres", loin, 2.6, 2.0)
+	ok(PixelFx.stats().actifs >= 5, "v4 zone ténèbres : tentacules, mains, comètes, éruption (%d sprites)" % PixelFx.stats().actifs)
+	PixelFx.tout_arreter()
+	ok(PixelFxLoin.STATUT.has("corruption") and PixelFxLoin.STATUT.has("gel") and not PixelFxLoin.ENCHANT.has("tenebres"), "v4 : statut corruption repris ; enchant ombre non repris")
 	for r in ["cristaux_corrompus", "flammes_obscures", "arcs_violets"]:
-		ok(PixelFxMagie.reaction(r, loin, 2.0) == 0.0 and PixelFx.stats().actifs == 0, "EXCLUSION réaction %s (ombre)" % r)
+		ok(PixelFxMagie.reaction(r, loin, 2.0) > 0.95 and PixelFx.stats().actifs > 0, "v4 réaction %s (ombre) : PixelFX joué" % r)
+		PixelFx.tout_arreter()
+	PixelFxLoin.impact("tenebres", proche, Vector3.UP, 1.0)
+	ok(PixelFx.stats().actifs == 2, "v4 impact ténèbres à 2 m : éruption + flammes d'ombre")
+	PixelFx.tout_arreter()
+	# v4 foudre de zone : 4 à 6 éclairs décalés
+	PixelFxMagie.zone("electricite", loin, 3.0, 2.4)
+	var nz: int = PixelFx.stats().actifs
+	ok(nz >= 4 and nz <= 6, "v4 zone d'électricité : %d éclairs (4 à 6)" % nz)
+	PixelFx.tout_arreter()
+	# v4 foudre sur un corps : arcs le long du squelette + zap + étincelles, flash de silhouette rendu ensuite
+	var corps := Node3D.new()
+	var sq := Skeleton3D.new()
+	corps.add_child(sq)
+	var prec := -1
+	for i in 8:
+		sq.add_bone("os%d" % i)
+		if prec >= 0:
+			sq.set_bone_parent(i, prec)
+		sq.set_bone_rest(i, Transform3D(Basis.IDENTITY, Vector3(0, 0.3, 0)))
+		prec = i
+	sq.reset_bone_poses()
+	var mi := MeshInstance3D.new()
+	mi.mesh = BoxMesh.new()
+	corps.add_child(mi)
+	corps.add_to_group("ennemis")
+	racine.add_child(corps)
+	corps.global_position = Vector3(0, 0, -4)
+	await _frames(2)
+	ok(PixelFxV4.segments(corps).size() >= 6, "v4 segments de squelette : %d os utilisables" % PixelFxV4.segments(corps).size())
+	PixelFxLoin.impact("electricite", Vector3(0, 1.0, -4), Vector3.UP, 1.0)
+	ok(PixelFx.stats().actifs >= 6, "v4 impact d'électricité sur un corps : arcs + zap + étincelles (%d sprites)" % PixelFx.stats().actifs)
+	ok(mi.material_overlay != null, "v4 flash de silhouette posé")
+	await create_timer(0.4).timeout
+	ok(mi.material_overlay == null, "v4 flash retiré, matériau d'origine rendu")
+	PixelFx.tout_arreter()
+	corps.queue_free()
+	PixelFxV4._etat = 0
+	PixelFxMagie.zone("tenebres", loin, 2.6, 2.0)
+	ok(PixelFx.stats().actifs == 0, "--sans-v4 : plus de ténèbres PixelFX (état du jeu d'avant)")
+	PixelFxV4._etat = 1
 	for r in ["vapeur", "decharge", "decharge_incendiaire"]:
 		ok(PixelFxMagie.reaction(r, loin, 2.0) > 0.95 and PixelFx.stats().actifs > 0, "réaction %s : PixelFX joué" % r)
 		PixelFx.tout_arreter()
@@ -57,7 +101,7 @@ func _lancer() -> void:
 		PixelFxLoin.impact(e, proche, Vector3.UP, 1.0)
 		ok(PixelFx.stats().actifs > 0, "impact %s à 2 m : PixelFX joué" % e)
 		PixelFx.tout_arreter()
-	for e in ["tenebres", "protection", "force"]:
+	for e in ["protection", "force"]:
 		PixelFxLoin.impact(e, proche, Vector3.UP, 1.0)
 		ok(PixelFx.stats().actifs == 0, "EXCLUSION impact %s à 2 m" % e)
 	var main := Node3D.new()
@@ -70,7 +114,7 @@ func _lancer() -> void:
 		PixelFxLoin.aura(main, e, 1.0)
 		ok(PixelFx.stats().actifs == 0, "aura de main %s : aucun PixelFX" % e)
 	PixelFxMagie.decharge("tenebres", loin, 1.0)
-	ok(PixelFx.stats().actifs == 0, "EXCLUSION décharge ténèbres")
+	ok(PixelFx.stats().actifs == 0, "décharge ténèbres : rien (pas d'éclair du ciel)")
 	PixelFxMagie.decharge("electricite", loin, 1.0)
 	ok(PixelFx.stats().actifs == 1, "décharge électrique : 1 éclair du ciel")
 	PixelFx.tout_arreter()
