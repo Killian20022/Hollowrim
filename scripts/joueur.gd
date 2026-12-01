@@ -492,6 +492,13 @@ func ressusciter(lieu: Vector3, lacet: float) -> void:
 	mana = mana_max
 	mort = false
 	a_terre = false
+	# « À terre » (ATerre._tomber) gèle les contrôles via en_dialogue ; la mort (30 s sans secours) ne le rend jamais -> joueur FIGÉ
+	# après la réapparition (seul « tomber puis être relevé » le débloquait). Même chose pour un maintien PvP / un menu fermé pendant la mort.
+	# Seule une fenêtre coop encore ouverte garde le joueur « occupé ».
+	var victime := get_node_or_null("PvpVictime") as PvpVictime
+	if victime != null:
+		victime.reinitialiser()   # PvP : mort pendant une saisie / un vol / un ragdoll -> `tenu`, `en_vol` et ragdoll remis à zéro
+	en_dialogue = PauseCoop.occupe()
 	potions.vider()
 
 ## Surcharge (poids du sac > capacité) : avis au passage, et un rappel si on tente de courir.

@@ -23,7 +23,7 @@ de l'avatar qui perd le contrôle (`en_dialogue`) et suit le point ; sans nouvel
 ## Limites connues
 - Statuts de sort (brûlure, gel prolongé, etc.) non appliqués aux joueurs : seuls dégâts, recul, ralenti (gel) et secousse (choc).
 - Mêlée entre joueurs et armes lancées « à la main » (`arme_lancee.gd`) non traitées (hors chantier) ; armes/objets télékinésés : oui.
-- Pas de ragdoll de l'avatar visé (le joueur n'en a pas) : vol balistique + chocs.
+- Ragdoll du joueur projeté : voir « Ragdoll des joueurs » ci-dessous (le vol balistique ne sert plus que de repli : `--sans-ragdoll-joueur`, squelette incomplet, lâcher sans impulsion ni saisie).
 - Jamais testé sur 2 PC / Internet (localhost, headless).
 
 ## Tests
@@ -36,3 +36,20 @@ saisie + lancer par lévitation, coups falsifiés refusés/plafonnés) puis pass
 - Objets / armes TK et lancés : `ImpactsLances._appliquer` envoie les dégâts d'un avatar vers `PvpCoop.coup` (courbe `DegatsObjets` × règle PvP), la lame se plante (jamais « traverse ») ; `DegatsObjets.apres_impact` projette l'avatar via `pvp_op`. Sans PvP : l'objet traverse l'avatar.
 - Brûlure (dégâts sur la durée, 50 %, jamais mortelle, `pvp_statut`) et gel prolongé (ralenti >= 2,5 s) appliqués aux joueurs.
 - `test_projectiles` (flèche fichée chez l'invité) et `test_monde_vivant` échouent aussi sur 7ef957db seul (vérifié) : pas de régression.
+
+## Ragdoll des joueurs (net/ragdoll_joueurs)
+Un joueur projeté (`projeter`, ou `lacher` après une saisie : télékinésie, Lévitation, Répulsion, Attraction, explosion…) passe en RAGDOLL comme les ennemis
+(`scripts/reseau/ragdoll_joueur.gd`, `RagdollJoueur`, enfant du joueur ; mêmes briques que `scripts/magie/ragdoll_esprit.gd` : vol, repos « posé et immobile »,
+relevé Releve_Dos / Releve_Ventre capturé avec fondu depuis la pose du ragdoll).
+- **Autorité = la victime** : son client simule son corps. Sa capsule suit le bassin (la caméra aussi : vue 3e personne le temps de la chute, vue d'avant rendue
+  ensuite), les contrôles restent coupés (`en_dialogue`) jusqu'à la fin du relevé, puis `PvpVictime._ragdoll_fini` rend le contrôle (comme `_arreter`).
+- **Réplication** : évènement fiable `ragdoll_joueur` (`vol {v, w}`, puis `releve {pos, lacet, clip}`), relayé par l'hôte (`avatars_coop.gd`) ; drapeau
+  `F_RAGDOLL` dans l'état compact (repli : démarrage sans annonce, ou relevé local si le drapeau retombe sans `releve`). Les observateurs rejouent un
+  ragdoll cosmétique (sans dégâts) rappelé par un ressort vers le bassin répliqué, puis le même relevé au même endroit.
+- **Dégâts** : inchangés (`PvpVictime._choc`) : impact mur/objet (perte de vitesse brutale > 7 m/s) et arrivée au sol (vitesse de chute) ; jamais mortels
+  (1 PV minimum, 35 % de la vie max au plus). Les dégâts de coup du sort restent résolus par `PvpCoop` (× 0,6, plafond 40 %).
+- Mort / à terre pendant la chute : la gestion s'arrête (mort : le corps reste en ragdoll = cadavre ; à terre : retour à l'animation). `Joueur.ressusciter`
+  appelle `PvpVictime.reinitialiser()` : `tenu`, `en_vol`, brûlure et ragdoll remis à zéro (avant : un joueur mort pendant une saisie gardait `tenu`).
+- Pendant le ragdoll (vol ou relevé), une nouvelle saisie (`tenir`) est ignorée ; une nouvelle projection s'ajoute à la vitesse du corps.
+- Limites : trajectoires des observateurs proches, pas identiques (ressort) ; place finale = celle de la victime ; jamais testé sur 2 PC / Internet.
+- Test : `bash outils/test_ragdoll_joueurs.sh` (2 instances headless ; `EXTRA=--sans-ragdoll-joueur` = comportement d'avant, doit échouer).
