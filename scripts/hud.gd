@@ -22,6 +22,7 @@ const ENNEMI := preload("res://assets/ui/indicateur_degat.svg")
 const HUD_COMBAT := preload("res://scripts/hud_combat.gd")
 const HUD_FURTIVITE := preload("res://scripts/hud_furtivite.gd")
 const CUIR := preload("res://scripts/hud_cuir.gd")
+const REPERES_ALLIES := preload("res://scripts/reseau/reperes_allies.gd")
 ## Opti cpu_scripts (2026-11-20) : le bandeau de la boussole (~80 draw_rect / textures, fixe) coûtait ~0,25 ms à chaque redessin du
 ## HUD ; il vit dans un nœud enfant dessiné DERRIÈRE le HUD (même place, même ordre : il était dessiné en premier) et n'est redessiné
 ## que si la taille ou le style changent. Graduations, lettres et marqueurs restent dessinés à chaque image. `--sans-opti-hud` : avant.
@@ -200,6 +201,12 @@ func _ready() -> void:
 	furtif.set_script(HUD_FURTIVITE)
 	furtif.joueur = joueur
 	add_child(furtif)
+	var reperes := Control.new()   # repères des alliés (multijoueur, inerte en solo) : losange + distance, flèche au bord de l'écran
+	reperes.name = "ReperesAllies"
+	reperes.set_script(REPERES_ALLIES)
+	reperes.joueur = joueur
+	reperes.hud = self
+	add_child(reperes)
 	var args := OS.get_cmdline_user_args()
 	_demo = args.has("--hud-demo")
 	_demo_cible = args.has("--hud-cible")
