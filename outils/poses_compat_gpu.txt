@@ -1,0 +1,11 @@
+# Vues communes de la comparaison des pilotes graphiques (outils/captures_compat_gpu.sh, docs/COMPAT_GPU.md).
+# Mêmes poses, mêmes heures : seul --rendering-driver change entre les lancements.
+village_jour monde 21.80,19.82,-132.3,0.3 heure=12
+village_nuit monde 21.80,19.82,-132.3,0.3 heure=21
+place_jour monde 35,30,221,-8 heure=12
+camp_nuit monde 2.5,8.5,16,4 heure=21
+crepuscule monde 21.80,19.82,-132.3,0.3 heure=17.5
+crypte_entree crypte 0,3,0,-5
+crypte_salle crypte 0,-19.5,0,-5
+crypte_sarco crypte 0,-47.2,0,-12
+crypte_arene crypte 0,-60,0,-8

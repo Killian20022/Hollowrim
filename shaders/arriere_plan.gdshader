@@ -7,6 +7,7 @@
 // (0 terrain, 1 sapin, 2 pierre, 3 glace, 4 roche massive, 5 fenêtre allumée).
 shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled, depth_draw_opaque;
+#include "res://shaders/compat_gpu.gdshaderinc"
 
 uniform vec3 horizon : source_color = vec3(0.05, 0.075, 0.13);
 uniform vec3 horizon_chaud : source_color = vec3(0.05, 0.075, 0.13);
@@ -38,7 +39,7 @@ float vnoise(vec2 p) {
 void vertex() {
 	vec4 vp = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	vec4 cp = PROJECTION_MATRIX * vp;
-	cp.z = cp.w * (0.02 / max(cp.w, 40.0));
+	cp.z = z_clip_lointain(cp.w);
 	POSITION = cp;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);

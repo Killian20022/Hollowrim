@@ -102,6 +102,7 @@ var _t_audio := 0.0
 
 func _ready() -> void:
 	Chrono.demarre()
+	DiagCharge.etape("Monde : _ready commence")
 	PropsQuaternius.prechauffer_pq()      # matériaux des props texturés (pq_*) créés ici, pas dans les fils de construction
 	Prechargement.lancer()
 	Sons.precharger()                     # opti saccades : bruitages lus en tâche de fond (--sans-opti-sons : A/B)
@@ -253,11 +254,14 @@ func _ready() -> void:
 	_cacher_particules()
 	_rendre_paisible()
 	_capture()
+	DiagCharge.etape("Monde : attente des travaux de fond (donjon, grotte, village, ennemis en fil)")
 	await _terminer_fonds()        # chargement étalé : donjon, ennemis, grotte et préchauffages FINIS ici, derrière l'écran de chargement
+	DiagCharge.etape("Monde : préchauffage du rendu (vues dans des SubViewport)")
 	_prechauffer_rendu()
 	await _attendre_prechauffes()
 	if DisplayServer.get_name() != "headless" and not _arguments().has("sans-opti-runes"):
 		SonsMagie._n()   # opti saccades : nœud des sons de magie (20 lecteurs 3D) créé au chargement, pas au 1er sort
+	DiagCharge.etape("Monde : couche de neige")
 	EffetsSol.preparer_couche(self)   # opti saccades : couche de neige (variante de shader, 36 tuiles) sous l'écran de chargement
 	# bugs/pnj_popin (2026-11-26) : aucun villageois ne doit rester « à naître » quand le joueur prend la main ; sinon il naissait en jeu
 	# seulement HORS de la vue (_naissances_differees) : rue vide devant soi, puis tout le village présent après un demi-tour.
@@ -266,6 +270,7 @@ func _ready() -> void:
 		await _souffle()
 	Chrono.total()
 	pret = true
+	PiloteGraphique.monde_pret()   # lancement jugé réussi (repli après plantage : voir PiloteGraphique)
 	if joueur != null and joueur.mains != null and joueur.mains.get("magie") != null and joueur.mains.magie.get("eq") != null:
 		joueur.mains.magie.eq.precharger_modeles()   # opti saccades : modèles des armes équipables lus en fil (--sans-opti-armes : A/B)
 	_brancher_rejoindre()   # lot 2a : instantané pour un invité qui rejoint en cours de partie
@@ -309,6 +314,7 @@ func _sur_evenement_histoire(evt: String) -> void:
 
 func _chrono(etape: String) -> void:
 	Chrono.marque(etape)
+	DiagCharge.etape("Chargement : " + etape.strip_edges())   # journal vidé à chaque étape (plantage : dernière étape atteinte)
 	Jeu.etapes_chargement += 1
 	Jeu.etape_chargement = etape
 

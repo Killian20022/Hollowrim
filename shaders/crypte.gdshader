@@ -31,7 +31,13 @@ uniform float ambiant = 1.0;         // < 1 : n'assombrit QUE la lumière ambian
 // C4b : lueur d'hémisphère sans lumière (statues) : froide vers le haut, tiède vers le bas, x albédo ; 0 = inactive
 uniform vec3 lueur_haut = vec3(0.0);
 uniform vec3 lueur_bas = vec3(0.0);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL : chaque instance à paramètre « instance uniform » réserve 16 des 4096 emplacements du tampon (256 instances en tout, contre 1024 en
+// Vulkan) : le décor n'en prend pas, la réserve reste aux personnages et aux sorts. Plus de flash de touche sur ce décor (docs/COMPAT_GPU.md).
+uniform float eclair = 0.0;
+#else
 instance uniform float eclair = 0.0;
+#endif
 // C1 matières : 1 = couleur inchangée ; < 1 rapproche la couleur de sa luminance (bois de la crypte moins orange)
 uniform float saturation = 1.0;
 uniform float usure = 0.0;          // props/realisme_v5 : patine (taches de crasse) des props texturés ; 0 = décor inchangé

@@ -99,9 +99,14 @@ func _ready() -> void:
 	_case(g, "Réduire les mouvements", Jeu.option("affichage", "reduire_mouvements"), func(v: bool) -> void:
 		Jeu.regler("affichage", "reduire_mouvements", v))
 	# détail des sorts : couche fine de la magie (pixels plus petits que le monde) ; Rétro = tout en 640x360 comme avant
-	_choix(g, "Détail des sorts", ["Rétro", "Moyen", "Élevé"], int(Jeu.option("affichage", "detail_sorts")), func(v: int) -> void:
+	var o_detail := _choix(g, "Détail des sorts", ["Rétro", "Moyen", "Élevé"], int(Jeu.option("affichage", "detail_sorts")), func(v: int) -> void:
 		Jeu.regler("affichage", "detail_sorts", v)
 		GestionMagie.regler_detail(v))
+	if PiloteGraphique.est_opengl():   # la couche fine des sorts demande le moteur Mobile/Forward+ (compute + Compositor) : Rétro en OpenGL
+		o_detail.select(0)
+		o_detail.disabled = true
+		o_detail.tooltip_text = "Indisponible en mode OpenGL (compatibilité)"
+	_ligne_pilote(g)
 	_curseur(g, "Volume général", 0, 100, 5, Jeu.option("son", "general") * 100.0, "%d %%", func(v: float) -> void:
 		Jeu.regler("son", "general", v / 100.0))
 	_curseur(g, "Musique", 0, 100, 5, Jeu.option("son", "musique") * 100.0, "%d %%", func(v: float) -> void:
@@ -456,6 +461,34 @@ func _case(g: GridContainer, texte: String, valeur: bool, quand: Callable) -> Ch
 	g.add_child(c)
 	g.add_child(Control.new())
 	return c
+
+## Pilote graphique (PiloteGraphique) : Auto / Vulkan / Direct3D 12 / OpenGL (compatibilité). Un pilote ne change qu'au redémarrage
+## du jeu ; la 3e colonne dit ce qui tourne en ce moment (et si un repli après plantage est actif).
+func _ligne_pilote(g: GridContainer) -> void:
+	var courant := PiloteGraphique.CHOIX.find(PiloteGraphique.choix_enregistre())
+	var noms: Array = []
+	for c: String in PiloteGraphique.CHOIX:
+		noms.append(PiloteGraphique.NOMS[c])
+	g.add_child(MenuStyle.etiquette("Pilote graphique"))
+	var o := OptionButton.new()
+	for n: String in noms:
+		o.add_item(n)
+	o.select(maxi(courant, 0))
+	o.focus_mode = Control.FOCUS_ALL
+	o.mouse_entered.connect(func() -> void: o.grab_focus())
+	g.add_child(o)
+	var note := MenuStyle.etiquette("")
+	g.add_child(note)
+	var texte_actuel := func() -> String:
+		var t: String = "En cours : %s" % PiloteGraphique.NOMS.get(PiloteGraphique.pilote_actuel, PiloteGraphique.pilote_actuel)
+		var repli: int = PiloteGraphique.repli_enregistre()
+		if repli > 0:
+			t += " - mode sûr niveau %d après un plantage (choisir un pilote puis Auto pour le lever)" % repli
+		return t
+	note.text = texte_actuel.call()
+	o.item_selected.connect(func(i: int) -> void:
+		PiloteGraphique.regler_choix(PiloteGraphique.CHOIX[i])
+		note.text = "Au prochain lancement : %s. Redémarre le jeu." % PiloteGraphique.NOMS[PiloteGraphique.CHOIX[i]])
 
 ## Liste déroulante (valeur = indice de l'élément).
 func _choix(g: GridContainer, texte: String, elements: Array, valeur: int, quand: Callable) -> OptionButton:

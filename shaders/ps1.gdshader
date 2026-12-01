@@ -39,7 +39,13 @@ uniform sampler2DArray sol_index2 : filter_nearest;
 uniform sampler2D sol_details2 : filter_nearest, repeat_enable;   // 160² (Scale2x des détails)
 uniform vec2 sol_proche = vec2(3.0, 11.0);
 uniform int sol_debug = 0;   // diagnostic du sol (--sol-debug=N) : 1 = grilles 0,25 m / 1/16 m, 2 = décalage de ton, 3 = texels par pixel
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL : chaque instance à paramètre « instance uniform » réserve 16 des 4096 emplacements du tampon (256 instances en tout, contre 1024 en
+// Vulkan) : le décor n'en prend pas, la réserve reste aux personnages et aux sorts. Plus de flash de touche sur ce décor (docs/COMPAT_GPU.md).
+uniform float eclair = 0.0;
+#else
 instance uniform float eclair = 0.0; // flash quand l'objet est touché (par instance)
+#endif
 #include "res://shaders/neige_tient.gdshaderinc"
 
 // Effets du monde sur le sol enneigé (scripts/effets_sol.gd) : masque basse résolution, 1 texel = 1/16 m, fenêtre torique de

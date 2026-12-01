@@ -34,7 +34,13 @@ uniform bool emission_texture = false;
 uniform float saturation = 1.0;
 uniform vec3 ambiant : source_color = vec3(0.2, 0.17, 0.2);   // lumière ambiante PROPRE à l'intérieur (l'ambiante du ciel est coupée)
 global uniform float interieur_jour;   // lumière v2 (RaisInterieur) : 0 la nuit (et sans la v2), 1 en plein jour : le jour des fenêtres relève l'ambiante
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+// OpenGL : chaque instance à paramètre « instance uniform » réserve 16 des 4096 emplacements du tampon (256 instances en tout, contre 1024 en
+// Vulkan) : le décor n'en prend pas, la réserve reste aux personnages et aux sorts. Plus de flash de touche sur ce décor (docs/COMPAT_GPU.md).
+uniform float eclair = 0.0;
+#else
 instance uniform float eclair = 0.0;
+#endif
 uniform float usure = 0.0;          // props/realisme_v5 : patine des props texturés (0 = rien, décor inchangé)
 uniform float ao_gamma = 1.0;       // > 1 : creux de l'occlusion cuite (COLOR.rgb) plus sombres, arêtes adoucies
 

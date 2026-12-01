@@ -160,11 +160,13 @@ static func prechauffer(specs: Array) -> void:
 
 ## Version pour WorkerThreadPool.add_task (fil d'exécution de chargement) : sérialisée par FilVerrou comme les autres fils qui bâtissent des maillages.
 static func prechauffer_fil(specs: Array) -> void:
+	DiagCharge.etape("Ennemis : préparation de %d modèles (fil d'exécution) commence" % specs.size())
 	FilVerrou.prendre()
 	var t0 := Time.get_ticks_msec()
 	prechauffer(specs)
 	FilVerrou.rendre()
 	print("Ennemis : %d modèles préparés en %d ms (fil d'exécution)" % [nb_gabarits(), Time.get_ticks_msec() - t0])
+	DiagCharge.etape("Ennemis : %d modèles préparés" % nb_gabarits())
 
 ## Lance la préparation dans un fil d'exécution ; renvoie l'identifiant de la tâche, ou -1 s'il n'y a rien à lancer. Sans fenêtre (--headless : tests),
 ## le serveur de rendu factice ne supporte pas deux fils qui créent des maillages en même temps (le monde se bâtit sur le fil principal pendant ce

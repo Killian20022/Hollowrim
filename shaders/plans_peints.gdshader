@@ -7,6 +7,7 @@
 // - Profondeur truquée comme arriere_plan.gdshader : derrière le monde, devant le ciel, tri exact entre plans.
 shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled, depth_draw_opaque;
+#include "res://shaders/compat_gpu.gdshaderinc"
 
 uniform float rayon = 1000.0;
 uniform float niveau0 = 0.0;
@@ -37,7 +38,7 @@ float wrapd(float a) {
 void vertex() {
 	vec4 vp = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	vec4 cp = PROJECTION_MATRIX * vp;
-	cp.z = cp.w * (0.02 / max(cp.w, 40.0));
+	cp.z = z_clip_lointain(cp.w);
 	POSITION = cp;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }

@@ -94,7 +94,11 @@ TOUCHES (clavier AZERTY ; manette : menus seulement)
 CONFIGURATION
 - Minimale (estimation) : Windows 10/11 64 bits, carte graphique intégrée récente
   (type Intel Iris Xe), 8 Go de mémoire, ~1 Go d'espace disque.
-- Pilote graphique compatible Vulkan ; à défaut le jeu bascule seul en OpenGL.
+- Le jeu choisit seul le pilote : Vulkan, sinon Direct3D 12, sinon OpenGL 3.3 (mode compatibilité, un peu moins de détails).
+- Si le jeu plante au lancement ou au chargement d'une partie : au lancement d'après il passe seul en mode sûr (rendu en fil séquentiel,
+  puis OpenGL si ça replante). À la main : double-cliquer sur ${NOM}_sur.bat (Vulkan, mode sûr) ou ${NOM}_compat.bat (OpenGL),
+  ou Options > Affichage > Pilote graphique.
+- En cas de plantage, joindre le fichier %APPDATA%\\$NOM\\logs\\diagnostic_chargement_precedent.log (dernière étape atteinte).
 
 JOUER PAR INTERNET (facultatif)
 - Menu Multijoueur > « Héberger par Internet (code) » / « Rejoindre avec un code ». Il faut le fichier eos.cfg
@@ -124,10 +128,14 @@ EOF
 	for ofl in "$ICI"/assets/polices/OFL_*.txt; do echo; echo "----- $(basename "$ofl" .txt) -----"; cat "$ofl"; done
 } > "$BUILD/CREDITS.txt"
 sed -i 's/$/\r/' "$BUILD/LISEZMOI.txt" "$BUILD/CREDITS.txt"
+# lanceurs de secours graphique (Hollowrim.exe doit s'appeler comme dans les .bat : on les réécrit au nom du jeu)
+for b in Hollowrim_compat Hollowrim_sur; do
+	sed "s/Hollowrim\.exe/$NOM.exe/" "$ICI/outils/$b.bat" > "$BUILD/${b/Hollowrim/$NOM}.bat"
+done
 
 ZIP="$DIST/$NOM-$VERSION-windows.zip"
 rm -f "$ZIP"
-FICHIERS=("$NOM.exe" LISEZMOI.txt CREDITS.txt eos.cfg.exemple)
+FICHIERS=("$NOM.exe" LISEZMOI.txt CREDITS.txt eos.cfg.exemple "${NOM}_compat.bat" "${NOM}_sur.bat")
 [[ -f "$BUILD/EOS_PAS_A_PAS.txt" ]] && FICHIERS+=(EOS_PAS_A_PAS.txt)
 FICHIERS+=("${DLL_EOS[@]}")
 [[ -f "$BUILD/$NOM.pck" ]] && FICHIERS+=("$NOM.pck")
