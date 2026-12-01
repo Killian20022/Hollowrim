@@ -5,7 +5,7 @@ render_mode cull_disabled, diffuse_burley, specular_disabled;
 
 uniform vec3 corps : source_color = vec3(0.04, 0.036, 0.048);
 uniform vec3 reflet_chaud : source_color = vec3(1.0, 0.55, 0.25);
-uniform float force_reflet = 0.9;
+uniform float force_reflet = 0.63;
 uniform float puissance = 2.2;
 
 void fragment() {

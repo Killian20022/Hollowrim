@@ -28,7 +28,7 @@ Rien d'actif par défaut. `--env-qualite=bas|moyen|haut` règle la densité (flo
 - Essais : `--env-vent=F|ramp`, `--env-rafale-film=1` (rafale déterministe), `--env-nuee-declenche=S`, `--env-nuee-boucle`, `--env-nuee-debug=1`. Outil : `outils/env_maison.sh`.
 
 ### Environnement v2, retouches (2e passage)
-- Traits au sol : courts, fins, longueur/opacité variées, fondu aux deux bouts (tramé), regroupés en filets ondulants par rafales ; densité /2 (qualités bas/moyen/haut : 220/480/780 rideaux).
+- Traits au sol : courts, fins, longueur/opacité variées, fondu aux deux bouts (tramé), regroupés en filets ondulants par rafales ; densité intermédiaire (400/860/1400 rideaux, longueur x1,4), reflet des chauves-souris à 0,63.
 - Nuit : taille à l'écran plafonnée, densités réduites (flocons x0,65, rideaux x0,55, bouffées x0,5).
 - Bouffées de sapins : petit nuage qui tombe et se disperse (mode 2 du shader).
 - Chauves-souris : matériau `chauve_reflet.gdshader` (reflet chaud sur le bord des ailes), colonie placée près d'une lumière visible, proximité minimale en vol 2,5 m.

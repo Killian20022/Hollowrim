@@ -15,9 +15,9 @@ const SHADER_TRAIT := preload("res://third_party/env_effets/shaders/neige_maison
 
 ## nb = particules par couche (flocons, rideaux, bouffées), arbres = arbres alimentant les bouffées, chauves = nuée
 const QUALITES := {
-	"bas": {"flocons": 2600, "rideaux": 220, "bouffees": 500, "arbres": 8, "chauves": 6},
-	"moyen": {"flocons": 4200, "rideaux": 480, "bouffees": 1000, "arbres": 14, "chauves": 9},
-	"haut": {"flocons": 5200, "rideaux": 780, "bouffees": 1600, "arbres": 22, "chauves": 12},
+	"bas": {"flocons": 2600, "rideaux": 400, "bouffees": 500, "arbres": 8, "chauves": 6},
+	"moyen": {"flocons": 4200, "rideaux": 860, "bouffees": 1000, "arbres": 14, "chauves": 9},
+	"haut": {"flocons": 5200, "rideaux": 1400, "bouffees": 1600, "arbres": 22, "chauves": 12},
 }
 
 var monde: Node
@@ -95,10 +95,10 @@ func _creer_vent() -> void:
 	_mat_f = r[1]
 	# rideaux de poudrerie : filets courts et fins au ras du sol, regroupés en rubans qui ondulent et avancent avec le vent
 	r = _couche(int(qualite["rideaux"]), 1.8, {"mode": 1, "boite": Vector3(30, 0.8, 30), "chute": 0.0, "vent_gain": 9.0, "vent_puissance": 1.2,
-		"flottement": 0.2, "soulevement": 0.6, "echelle_min": 0.8, "echelle_max": 1.5}, 0.04, 0.05, 1.0)
+		"flottement": 0.2, "soulevement": 0.6, "echelle_min": 0.8, "echelle_max": 1.5}, 0.04, 0.07, 1.4)
 	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_min", 0.004)
 	(r[1] as ShaderMaterial).set_shader_parameter("larg_rel_max", 0.008)
-	(r[1] as ShaderMaterial).set_shader_parameter("lon_rel_max", 0.12)
+	(r[1] as ShaderMaterial).set_shader_parameter("lon_rel_max", 0.17)
 	rideaux = r[0]
 	_mat_r = r[1]
 	rideaux.emitting = false
