@@ -52,3 +52,22 @@ Palettes : rampes du projet (braise, glace, foudre = bible visuelle / DIRECTION_
 les planches de statut passent en mélange (`mix`) quand l'additif se lave sur la neige de jour. Tout passe par `ps1_post` (grain PS1).
 
 Verdicts effet par effet : voir `Jeux/rendus/pixelfx_v2_2026-12-01/RAPPORT.md`.
+
+---
+
+# PixelFX v3 : magie complète + correctifs (branche fx/pixelfx_v2, 2026-12-01)
+
+**Bug du lecteur corrigé** (`shaders/pixel_fx.gdshaderinc`) : sous Vulkan l'espace de projection est retourné (`PROJECTION_MATRIX[1][1] < 0`), les sprites étaient
+dessinés À L'ENVERS autour de leur pivot ; un effet posé au sol pendait sous le sol, était jeté par l'occlusion et seuls ~10 px du bas restaient visibles
+(d'où les éclaboussures et les effets « minuscules » du film v2). Le signe est maintenant pris en compte. Tout effet PixelFX posé au sol en profite.
+
+**Lumière des lieux sombres** : `PixelFxLoin.gain_lieu()` lit l'ambiance de la caméra active et multiplie l'éclat des planches (1 en plein jour, jusqu'à 2,6 en crypte / de nuit),
+car les sprites ne sont pas éclairés et leurs tons moyens se noyaient dans le noir. Statuts un peu plus grands (m_px 0,065).
+
+**Magie** (`scripts/fx/pixel_fx_magie.gd`, `PixelFxMagie`, 8 nouvelles planches `outils/pixelfx/config_v3.json`) : zones (feu : anneau de flammes ; glace : nova + pics ; électricité : éclairs du ciel ;
+soin : cercle), réactions (vapeur, décharge, décharge incendiaire), décharge « orage », chaîne d'éclairs, impact électrique en anneau régulier (thunderclap, remplace zap-hit).
+Même règle de distance que v2 (jeu seul < 6 m, PixelFX seul > 8 m, fondu entre) ; à plus de 8 m l'effet du jeu de la zone / réaction n'est plus dessiné.
+**Exclusions (jamais d'appel)** : ténèbres (rayon noir, explosion obscure, corruption, réactions d'ombre), force (télékinésie, répulsion, attraction = « esprit »), protection (boucliers).
+Eau : l'éclaboussure d'un objet qui tombe est un geyser (`eau_geyser`) ~2,5 fois plus haut, avec deux ondes à plat plus larges.
+**Option** : Options > Affichage > « Effets lointains PixelFX » (défaut : activé) ; `--sans-pixelfx` coupe ; `--sans-pixelfx-neige` garde la neige du jeu.
+Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_magie.gd -- --pixelfx`.

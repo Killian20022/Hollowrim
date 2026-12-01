@@ -17,6 +17,9 @@ var _ecole_v2 := ""
 
 func _ready() -> void:
 	super._ready()
+	if _arg("fps") != "":   # mesure : ni plafond d'images (options du jeu) ni synchro verticale
+		Engine.max_fps = 0
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var filtre := _arg("plans")
 	_plans.clear()
 	for p in PLANS_V2:
