@@ -138,6 +138,7 @@ static func flamme_fixe(parent: Node3D, pos: Vector3, echelle := 1.0, phase := 0
 	var mi := _carte(parent, pos, sm)
 	(mi.mesh as QuadMesh).center_offset = Vector3(0, 0.5, 0)
 	mi.extra_cull_margin = 3.0
+	PixelFxFeux.poser(parent, pos, echelle, [mi])   # fx/feux_pixel : la flamme devient un sprite PixelFX (la flamme en gros pixels reste en option)
 	return mi
 
 ## Construit la torche sous `parent`. Renvoie {"flamme": Array[GPUParticles3D] (étincelles), "lumiere": OmniLight3D,
@@ -206,6 +207,9 @@ static func construire(parent: Node3D) -> Dictionary:
 	flamme.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	flamme.extra_cull_margin = 2.0
 	pilote.add_child(flamme)
+	# fx/feux_pixel : flamme PixelFX (planche torche, 0,2 m de haut comme HAUT_M) ; la flamme en gros pixels est masquée tant que l'option est active.
+	# Le pilote reste le témoin (visible = torche sortie) et garde son ressort / sa lumière.
+	PixelFxFeux.poser(pilote, Vector3.ZERO, 0.38, [flamme], {"type": "torche", "ratio": 0.38, "temoin": pilote})
 	var hm := ShaderMaterial.new()
 	hm.shader = HALO_SHADER
 	hm.set_shader_parameter("halo", ObjetsTextures.tex("halo"))

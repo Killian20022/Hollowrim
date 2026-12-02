@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "feu_brasero 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 1",
+   "frame": {
+    "x": 49,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 2",
+   "frame": {
+    "x": 98,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 3",
+   "frame": {
+    "x": 147,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 4",
+   "frame": {
+    "x": 196,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 5",
+   "frame": {
+    "x": 245,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 6",
+   "frame": {
+    "x": 294,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 7",
+   "frame": {
+    "x": 343,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 8",
+   "frame": {
+    "x": 392,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 9",
+   "frame": {
+    "x": 441,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 10",
+   "frame": {
+    "x": 490,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 11",
+   "frame": {
+    "x": 539,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 12",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 13",
+   "frame": {
+    "x": 49,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 14",
+   "frame": {
+    "x": 98,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 15",
+   "frame": {
+    "x": 147,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 16",
+   "frame": {
+    "x": 196,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 17",
+   "frame": {
+    "x": 245,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 18",
+   "frame": {
+    "x": 294,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 19",
+   "frame": {
+    "x": 343,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 20",
+   "frame": {
+    "x": 392,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 21",
+   "frame": {
+    "x": 441,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 22",
+   "frame": {
+    "x": 490,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 23",
+   "frame": {
+    "x": 539,
+    "y": 96,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 24",
+   "frame": {
+    "x": 0,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 25",
+   "frame": {
+    "x": 49,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 26",
+   "frame": {
+    "x": 98,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 27",
+   "frame": {
+    "x": 147,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 28",
+   "frame": {
+    "x": 196,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 29",
+   "frame": {
+    "x": 245,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 30",
+   "frame": {
+    "x": 294,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 31",
+   "frame": {
+    "x": 343,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 32",
+   "frame": {
+    "x": 392,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 33",
+   "frame": {
+    "x": 441,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 34",
+   "frame": {
+    "x": 490,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 35",
+   "frame": {
+    "x": 539,
+    "y": 192,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 36",
+   "frame": {
+    "x": 0,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 37",
+   "frame": {
+    "x": 49,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 38",
+   "frame": {
+    "x": 98,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 39",
+   "frame": {
+    "x": 147,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 40",
+   "frame": {
+    "x": 196,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 41",
+   "frame": {
+    "x": 245,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 42",
+   "frame": {
+    "x": 294,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 43",
+   "frame": {
+    "x": 343,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 44",
+   "frame": {
+    "x": 392,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 45",
+   "frame": {
+    "x": 441,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 46",
+   "frame": {
+    "x": 490,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 47",
+   "frame": {
+    "x": 539,
+    "y": 288,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 48",
+   "frame": {
+    "x": 0,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 49",
+   "frame": {
+    "x": 49,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 50",
+   "frame": {
+    "x": 98,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 51",
+   "frame": {
+    "x": 147,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 52",
+   "frame": {
+    "x": 196,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 53",
+   "frame": {
+    "x": 245,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 54",
+   "frame": {
+    "x": 294,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 55",
+   "frame": {
+    "x": 343,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 56",
+   "frame": {
+    "x": 392,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 57",
+   "frame": {
+    "x": 441,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 58",
+   "frame": {
+    "x": 490,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 59",
+   "frame": {
+    "x": 539,
+    "y": 384,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 60",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 61",
+   "frame": {
+    "x": 49,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 62",
+   "frame": {
+    "x": 98,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 63",
+   "frame": {
+    "x": 147,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 64",
+   "frame": {
+    "x": 196,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 65",
+   "frame": {
+    "x": 245,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 66",
+   "frame": {
+    "x": 294,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 67",
+   "frame": {
+    "x": 343,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 68",
+   "frame": {
+    "x": 392,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 69",
+   "frame": {
+    "x": 441,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 70",
+   "frame": {
+    "x": 490,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_brasero 71",
+   "frame": {
+    "x": 539,
+    "y": 480,
+    "w": 49,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 49,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 49,
+    "h": 96
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "feu_brasero.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 588,
+   "h": 576
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "feu_brasero",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/flamme_brasero",
+   "name": "Flamme de brasero / foyer (seule)",
+   "fps": 24,
+   "loop": true,
+   "frames": 72,
+   "frameSize": [
+    49,
+    96
+   ],
+   "pivot": [
+    25,
+    92
+   ],
+   "columns": 12,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

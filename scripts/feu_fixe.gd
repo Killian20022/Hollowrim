@@ -197,10 +197,14 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 		[Vector3(0.05, 0.10, -0.22), 0.072, 1.35, 0.1],
 		[Vector3(-0.1, 0.12, -0.08), 0.096, 1.55, 0.2],
 	]
+	var anciennes: Array = []
 	for i in langues.size():
 		var l: Array = langues[i]
 		var m := langue(f, l[0], l[1], 0.9 + i * 1.37, l[2], l[3])
 		f.cachables.append(m)
+		anciennes.append(m)
+	# fx/feux_pixel : un seul sprite de grand feu (PixelFX, planche sans bûches) remplace les cinq langues ; elles restent en option
+	PixelFxFeux.poser(f, Vector3(0, 0.12, 0), 1.0, anciennes, {"type": "camp", "ratio": 1.0})
 	# braises qui montent et dérivent (jaune → orange → rouge), carrés de 2 à 4 px
 	var br := particules(f, Vector3(0, 0.45, 0), 26, 2.8, 0.7, 1.7, 0.22, Vector2(0.014, 0.026), Vector2(2.0, 4.0),
 		PackedColorArray([Color("#fff0a0"), Color("#ffc83a"), Color("#f07319"), Color("#e04418")]),

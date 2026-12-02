@@ -1,0 +1,1624 @@
+{
+ "frames": [
+  {
+   "filename": "feu_camp 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 1",
+   "frame": {
+    "x": 56,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 2",
+   "frame": {
+    "x": 112,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 3",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 4",
+   "frame": {
+    "x": 224,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 5",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 6",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 7",
+   "frame": {
+    "x": 392,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 8",
+   "frame": {
+    "x": 448,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 9",
+   "frame": {
+    "x": 504,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 10",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 11",
+   "frame": {
+    "x": 0,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 12",
+   "frame": {
+    "x": 56,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 13",
+   "frame": {
+    "x": 112,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 14",
+   "frame": {
+    "x": 168,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 15",
+   "frame": {
+    "x": 224,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 16",
+   "frame": {
+    "x": 280,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 17",
+   "frame": {
+    "x": 336,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 18",
+   "frame": {
+    "x": 392,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 19",
+   "frame": {
+    "x": 448,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 20",
+   "frame": {
+    "x": 504,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 21",
+   "frame": {
+    "x": 560,
+    "y": 92,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 22",
+   "frame": {
+    "x": 0,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 23",
+   "frame": {
+    "x": 56,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 24",
+   "frame": {
+    "x": 112,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 25",
+   "frame": {
+    "x": 168,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 26",
+   "frame": {
+    "x": 224,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 27",
+   "frame": {
+    "x": 280,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 28",
+   "frame": {
+    "x": 336,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 29",
+   "frame": {
+    "x": 392,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 30",
+   "frame": {
+    "x": 448,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 31",
+   "frame": {
+    "x": 504,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 32",
+   "frame": {
+    "x": 560,
+    "y": 184,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 33",
+   "frame": {
+    "x": 0,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 34",
+   "frame": {
+    "x": 56,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 35",
+   "frame": {
+    "x": 112,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 36",
+   "frame": {
+    "x": 168,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 37",
+   "frame": {
+    "x": 224,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 38",
+   "frame": {
+    "x": 280,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 39",
+   "frame": {
+    "x": 336,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 40",
+   "frame": {
+    "x": 392,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 41",
+   "frame": {
+    "x": 448,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 42",
+   "frame": {
+    "x": 504,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 43",
+   "frame": {
+    "x": 560,
+    "y": 276,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 44",
+   "frame": {
+    "x": 0,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 45",
+   "frame": {
+    "x": 56,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 46",
+   "frame": {
+    "x": 112,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 47",
+   "frame": {
+    "x": 168,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 48",
+   "frame": {
+    "x": 224,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 49",
+   "frame": {
+    "x": 280,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 50",
+   "frame": {
+    "x": 336,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 51",
+   "frame": {
+    "x": 392,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 52",
+   "frame": {
+    "x": 448,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 53",
+   "frame": {
+    "x": 504,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 54",
+   "frame": {
+    "x": 560,
+    "y": 368,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 55",
+   "frame": {
+    "x": 0,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 56",
+   "frame": {
+    "x": 56,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 57",
+   "frame": {
+    "x": 112,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 58",
+   "frame": {
+    "x": 168,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 59",
+   "frame": {
+    "x": 224,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 60",
+   "frame": {
+    "x": 280,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 61",
+   "frame": {
+    "x": 336,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 62",
+   "frame": {
+    "x": 392,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 63",
+   "frame": {
+    "x": 448,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 64",
+   "frame": {
+    "x": 504,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 65",
+   "frame": {
+    "x": 560,
+    "y": 460,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 66",
+   "frame": {
+    "x": 0,
+    "y": 552,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 67",
+   "frame": {
+    "x": 56,
+    "y": 552,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 68",
+   "frame": {
+    "x": 112,
+    "y": 552,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 69",
+   "frame": {
+    "x": 168,
+    "y": 552,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 70",
+   "frame": {
+    "x": 224,
+    "y": 552,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_camp 71",
+   "frame": {
+    "x": 280,
+    "y": 552,
+    "w": 56,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 92
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "feu_camp.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 616,
+   "h": 644
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "feu_camp",
+    "from": 0,
+    "to": 71,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/flamme_camp",
+   "name": "Flamme de feu de camp (seule)",
+   "fps": 24,
+   "loop": true,
+   "frames": 72,
+   "frameSize": [
+    56,
+    92
+   ],
+   "pivot": [
+    27,
+    91
+   ],
+   "columns": 11,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

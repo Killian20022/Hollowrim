@@ -145,3 +145,33 @@ Interrupteur unique : Options > Affichage > « Effets PixelFX » (`affichage/pix
 Sous-options (actives par défaut) : « Effets PixelFX : combat » (`pixelfx_combat`) et « Effets PixelFX : créatures » (`pixelfx_creatures`).
 `--sans-pixelfx` coupe tout, `--pixelfx` force tout (combat : `--pixelfx-combat` / `--sans-pixelfx-combat` ; créatures : `--sans-pixelfx-creatures`).
 Un seul chargeur (`PixelFx.charger`) : catalogue du lecteur + `PixelFxMagie.CATALOGUE` + `PixelFxCombat.CATALOGUE` (dossier `assets/fx/pixelfx_combat/`), clé `fichier` pour réutiliser une planche.
+
+---
+
+# PixelFX FEUX : toutes les flammes du monde (branche fx/feux_pixel, 2026-12-01)
+
+Feux de camp, braseros, foyers, torches murales, torches TENUES (joueur, gardes), bougies et lustres : la flamme en gros pixels de `shaders/flamme_*.gdshader` est remplacée par un
+sprite du pack (planches « flamme seule »). Les foyers 3D du jeu (bûches, vasques, appliques), les lumières (OmniLight), les halos et la fumée du jeu ne changent pas.
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/fx/pixel_fx_feux.gd` (`PixelFxFeux`) | registre de SOURCES + gestionnaire (nœud à la racine) : classement 4 fois par seconde, au plus 24 sprites (les plus proches, à portée), masquage des anciennes flammes |
+| `outils/pixelfx/fx_feux/*.js` + `config_feux.json` | recettes « flamme seule » (bûches, manche, vasque, halo retirés ; `glow: 0` ; fumée grise retirée ; braises gardées), palette de la bible (`#3a0f10` .. `#fff0a8`) ; copiées dans la source PixelFX par `export_game.mjs` |
+| `assets/fx/pixelfx_feux/feu_{torche,bougie,brasero,camp}.png|json` | les 4 planches (24 i/s, boucles 2 à 4 s) |
+| `outils/test_pixel_fx_feux.gd`, `outils/film_feux_pixel.gd` | test sans fenêtre, film / planche / mesure FPS |
+
+Régénérer : `bun outils/pixelfx/export_game.mjs <pixelfx_src> outils/pixelfx/config_feux.json assets/fx/pixelfx_feux` puis `--import`. Nouvelle option d'export : `grey_drop` (retire les pixels gris).
+
+## Branchements (une ligne chacun)
+- `Torche.flamme_fixe` (appliques du village, braseros du mécanisme, brasiers des étals) : `PixelFxFeux.poser(parent, pos, échelle, [flamme])`.
+- `Torche.construire` (torche TENUE : 1re et 3e personne, gardes) : sprite sur le pilote `flamme_torche.gd` (échelle 0,44 = la hauteur de l'ancienne flamme), le pilote garde son ressort et sa lumière.
+- `FeuFixe.camp` : un sprite de grand feu (planche camp) à la place des cinq langues ; lit de braises, halos, braises, fumée et distorsion de chaleur du jeu restent.
+- `CrypteDecor.finir` (crypte, grotte) et `Interieurs.finir` (maisons, forge, halle, bougies) : un sprite par flamme du MultiMesh ; le MultiMesh est masqué, le lot sert de témoin.
+- Types d'après l'échelle de l'ancienne flamme : < 0,6 bougie (`feu_bougie`) ; < 1,65 torche (`feu_torche`, échelle = échelle / 1) ; au-delà brasero / foyer (`feu_brasero`, échelle / 1,7) ; camp (`feu_camp`).
+
+## Règles
+- Masquer l'ancienne flamme = `layers = 0` (pas `visible`) : la visibilité reste celle de la logique du jeu (brasero du mécanisme éteint / allumé, torche rangée, salle masquée, coupure par distance du camp) et sert de TÉMOIN : un sprite n'existe que si son témoin est visible dans l'arbre.
+- Portées (m) : bougie 16, torche 38, brasero 48, camp 80 ; hystérésis 15 % ; plafond `MAX_SPRITES` = 24, compté à part (les sorts gardent leurs 32 places). Départs décalés (`t0`) et vitesse 0,9-1,1 : les torches ne battent pas toutes ensemble.
+- Sprites dans la caméra du monde (`monde`, shader `pixel_fx_monde`), JAMAIS dans la couche fine magie. Pas de gain de lieu (`sans_gain`) : une flamme ne s'éclaire pas. `priorite` 1 : dessinés après la distorsion de chaleur du camp (qui relit l'image sans les transparents et coupait la flamme à 1 m).
+- Coupure : `--sans-pixelfx-feux` (les anciennes flammes reviennent, rien d'autre ne change), `--sans-pixelfx`, ou Options > Affichage > « Effets PixelFX » (prise en compte en moins d'une demi-seconde). La lumière existante n'est pas modifiée.
+- `export_presets.cfg` : `assets/fx/pixelfx_feux/*.json` ajouté à `include_filter` (seule modification de ce fichier).

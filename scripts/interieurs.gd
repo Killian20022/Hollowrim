@@ -1229,6 +1229,9 @@ func finir() -> void:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.name = "Flammes"
 		ip.racine.add_child(mmi)
+		# fx/feux_pixel : une flamme PixelFX par source (foyers, appliques, bougies) ; le MultiMesh, masqué, reste en option
+		for k in _flammes.size():
+			PixelFxFeux.poser(mmi, _flammes[k][0], _flammes[k][1], [mmi] if k == 0 else [], {"temoin": mmi})   # parent = le lot : le contenu est bâti dans un intérieur temporaire puis déplacé
 	_flammes.clear()
 	# lumière volumétrique (shader ps1_rai) : halos au sol, halos muraux, rais ; chaque groupe = un maillage fusionné
 	for nom in ["sol", "mur", "rai"]:
