@@ -103,6 +103,10 @@ func _go() -> void:
 	var ips := root.get_node_or_null("CompteurIps")
 	if ips != null:
 		ips.set_process(false)
+		if _arg("sans-hud") != "":      # fx/feux_buches : film propre (ni compteur ni étiquette)
+			ips.set("visible", false)
+			for c in ips.find_children("*", "CanvasItem", true, false):
+				(c as CanvasItem).visible = false
 	cam = Camera3D.new()
 	cam.fov = 60.0
 	cam.near = 0.05
@@ -116,6 +120,7 @@ func _go() -> void:
 	etiq.add_theme_color_override("font_outline_color", Color.BLACK)
 	etiq.add_theme_constant_override("outline_size", 6)
 	cl.add_child(etiq)
+	cl.visible = _arg("sans-hud") == ""
 	root.add_child(cl)
 	j.set_process(false)           # plans à caméra fixe : le joueur ne reprend pas la caméra (plan torche_main : rallumé)
 	j.set_physics_process(false)
@@ -163,6 +168,8 @@ func _plan_approche() -> void:
 		az = _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
 	if is_nan(az):
 		az = 0.9
+	if _arg("az") != "":      # fx/feux_buches : azimut imposé (degrés)
+		az = deg_to_rad(float(_arg("az")))
 	for k in int(_duree * 30):
 		var f := float(k) / (_duree * 30.0)
 		var d := lerpf(15.0, 2.0, f)
@@ -190,6 +197,9 @@ func _plan_vues() -> void:
 		var azd := _azimut_oeil(c + Vector3(0, 0.6, 0), d)
 		if is_nan(azd):
 			azd = az
+		if _arg("az") != "":      # fx/feux_buches : azimut imposé (degrés) : les branches des sapins n'ont pas de collision
+			azd = deg_to_rad(float(_arg("az")))
+		print("  vue %d m : azimut %.0f deg" % [int(d), rad_to_deg(azd)])
 		for cote: String in ["face", "biais"]:
 			var a := azd
 			if cote == "biais":

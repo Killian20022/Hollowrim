@@ -162,6 +162,13 @@ const BIVOUAC_PQ := [["pq_tonneau", Vector3(-2.3, 0, -4.5), 0.0], ["pq_tonneau",
 ## Parties des anciens modules gardées avec leur remplaçant (braises émissives des foyers : aucun équivalent Quaternius lumineux).
 const SUBST_GARDE := {"forge_foyer": ["braises"], "feu_camp": ["braises"]}
 
+## fx/feux_buches : le foyer maison (FeuBuches) a son propre lit de charbon et de braises ; les braises de l'ancien module
+## faisaient une tache orange plate sous les bûches, elles ne sont plus gardées pour le feu de camp.
+static func _garde(mod: String) -> Array:
+	if mod == "feu_camp" and FeuBuches.actif:
+		return []
+	return SUBST_GARDE.get(mod, [])
+
 static func _fit(nom: String, pos: Vector3, lacet: float, taille: Vector3) -> Transform3D:
 	var bb := PropsQuaternius.boite(nom)
 	var sc := Vector3.ONE
@@ -441,7 +448,7 @@ static func poser_dans(v, parent: Node3D, mod: String, xf: Transform3D, mats := 
 		mats = mats_village(v)
 	var pre := mod + "/"
 	var sub := substitut(mod)
-	var garde: Array = SUBST_GARDE.get(mod, [])
+	var garde: Array = _garde(mod)
 	if mod == "enclos_lisse" and xf.origin.y > 0.75:
 		return      # les deux lisses d'une barrière Quaternius n'en font qu'une
 	var ents: Array = sub
@@ -505,7 +512,7 @@ static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> No
 	for p: Array in poses:
 		var pre: String = String(p[0]) + "/"
 		var sub := substitut(String(p[0]))
-		var garde: Array = SUBST_GARDE.get(String(p[0]), [])
+		var garde: Array = _garde(String(p[0]))
 		for e: Array in sub:
 			if e[0] == "" or not PropsQuaternius.existe(e[0]):
 				continue
@@ -614,7 +621,7 @@ func _construire() -> void:
 		var sub := substitut(mod)
 		if _capter_meubles(sub, xf):      # cassables partout : tonneaux, caisses, bancs, sacs PHYSIQUES (leur corps tient lieu de collision)
 			continue
-		var garde: Array = SUBST_GARDE.get(mod, [])
+		var garde: Array = _garde(mod)
 		# Retours exe 5 (« des drapeaux suspendus, d'un certain angle ») : le mât d'une bannière n'est plus fondu dans le maillage de
 		# TOUT le mobilier. Ce maillage unique est masqué à PORTEE de SON centre (le milieu du village) alors que chaque tissu l'est à
 		# PORTEE de sa propre hampe : vus du bord du village, les mâts disparaissaient et les tissus restaient en l'air. Mât et tissu
