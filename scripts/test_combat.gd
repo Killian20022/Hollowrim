@@ -30,6 +30,7 @@ var draugr: CharacterBody3D
 var mur: StaticBody3D
 var zone: ZoneCollisions
 var hud: Control
+var post: ShaderMaterial   # post-traitement ps1 (RetourImpact.post : éclat rouge, arrêt du temps…)
 var inventaire_ui: InventaireMains
 var soleil: DirectionalLight3D
 var env: Environment
@@ -134,7 +135,7 @@ func _interface() -> void:
 	var rect := ColorRect.new()
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var post := ShaderMaterial.new()
+	post = ShaderMaterial.new()
 	post.shader = POST
 	rect.material = post
 	calque.add_child(rect)

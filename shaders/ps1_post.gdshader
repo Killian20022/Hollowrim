@@ -67,8 +67,8 @@ void fragment() {
 		float front = arret_onde < 0.0 ? 0.0 : (1.0 - smoothstep(0.0, 0.035, abs(d - arret_onde))) * step(arret_onde, 1.6);
 		c = mix(c, vec3(1.0) - c, arret_inv * (arret_onde < 0.0 ? 1.0 : max(dans, 0.35)));
 		float lg = dot(c, vec3(0.3, 0.55, 0.15));
-		vec3 gris = vec3(lg * 0.82 + 0.03, lg * 0.95 + 0.06, lg * 1.12 + 0.13);   // gris-bleu froid
-		gris = floor(gris * 14.0 + 0.5) / 14.0;                                      // paliers : reste « pixel », pas un voile lisse
+		vec3 gris = vec3(lg) * vec3(0.74, 0.84, 0.98) + vec3(0.0, 0.01, 0.035);   // gris-bleu froid, plus sombre : le ciel clair ne vire pas au bleu pastel
+		gris = mix(gris, gris * gris * (3.0 - 2.0 * gris), 0.4);                    // contraste : les silhouettes sombres ressortent
 		c = mix(c, gris, arret_gel * dans * 0.93);
 		c += vec3(0.55, 0.78, 1.0) * front * arret_gel;                              // anneau lumineux du front
 		c = mix(c, vec3(1.0), arret_flash);

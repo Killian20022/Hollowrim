@@ -118,6 +118,7 @@ func _ready() -> void:
 	if Telekinesie.actif:
 		tk = Telekinesie.new(self)
 		add_child(tk)
+	ArretTemps.obtenir()   # le gestionnaire du sort spécial écoute le réseau dès le chargement (l'hôte valide les demandes des invités)
 	if SortsEsprit.actif:
 		esprit = SortsEsprit.new(self)
 		add_child(esprit)

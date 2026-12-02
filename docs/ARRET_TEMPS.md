@@ -1,0 +1,39 @@
+# Sort « Arrêt du temps » (branche sort/arret_temps, 2026-12-02)
+
+Sort spécial de l'école **esprit** : coûte TOUTE la mana, fige le monde ennemi 5 s. Code : `scripts/magie/arret_temps.gd` (`ArretTemps`).
+
+## Obtenir et lancer
+- **Sort de départ** : `data/magie/inventaire.json` > `sorts_depart` contient `arret_temps` (nouvelle partie = connu d'office, aussi en période de test `PERIODE_TEST_EQUIPEMENT` / `--test-butin`).
+- Il se trouve dans l'écran du sac (I) > onglet Sorts, à mettre dans une main ; ou **raccourci Z** (touche physique Z du QWERTY, `Touches` > « Arrêt du temps », remappable) : met le sort en main gauche, un 2e appui rend la main d'avant. Puis clic de la main.
+- Conditions : barre de mana **pleine** (sinon « Pas assez de mana : la barre doit être pleine. »), pas déjà actif, pas en recharge. Coût = toute la barre (`mana_max`, perks de coût sans effet). Recharge 65 s depuis le lancement (= 60 s après la fin). Incantation 0,45 s, récupération 1,2 s, jamais interrompu.
+- `data/sorts/arret_temps.tres` (`portee_mode = 11`, nouvelle valeur `DonneesSort.Portee.ARRET_TEMPS`).
+
+## Ce qui est figé (5 s, `ArretTemps.DUREE`) — jamais de `Engine.time_scale`
+| Cible | Comment | Reprise |
+|---|---|---|
+| Ennemis, bêtes, faune (groupes `ennemis`, `bete_quat`, `faune`, vivants) | `process_mode = DISABLED` (IA, animation, physique, tweens, statuts), collision gardée (`disable_mode = KEEP_ACTIVE` : on peut les frapper), particules `speed_scale 0`, sons 3D en pause | modes rendus ; ceux gelés par SalleActive pendant l'arrêt gardent leur état (`_mode_avant` corrigé) |
+| Projectiles ENNEMIS en vol (flèche, givre, sorts du mage : `Projectile`, `ProjectileSort.vise == "joueur"`) | `process_mode = DISABLED` | repartent où ils sont |
+| Ragdolls en mouvement (`PhysicalBone3D`), objets physiques en mouvement (`RigidBody3D`, hors objet tenu en télékinésie) | passage en statique / `freeze`, vitesses mémorisées | vitesses rendues |
+| Particules du monde (hors joueur, ses sorts et ses alliés), planches PixelFX en cours | `speed_scale 0` / `set_process(false)` | rendues |
+| Ennemis et projectiles ennemis APPARUS pendant l'arrêt | figés à leur arrivée (`SceneTree.node_added`) | idem |
+
+Libres : le lanceur, ses alliés (avatars), les flèches et sorts du joueur et des alliés, les objets qu'on lance pendant l'arrêt, les PNJ non hostiles, l'eau, le cycle jour / nuit.
+**Coups sur un figé** (choix : le plus fiable et lisible) : les dégâts s'appliquent tout de suite (PV, chiffres, sang, mort immédiate avec ragdoll libre) ; l'élan de recul (`_recul` des draugr) reste mémorisé et les projette à la reprise ; l'animation de réaction ne se joue qu'à la reprise.
+
+## Coop
+L'hôte décide. Invité : `arret_demande` -> l'hôte valide (pair connu, pas déjà actif, 4 s mini entre deux demandes) -> diffuse `arret_debut` à TOUS (lanceur compris). Seul l'hôte peut émettre `arret_debut`. Chaque machine fige ses propres ennemis (les marionnettes de l'invité aussi) et ses copies de projectiles ennemis ; les avatars restent libres. Solo : même code sans réseau. La mana est payée chez le lanceur.
+
+## Visuel et sons
+- Planche PixelFX `assets/fx/pixelfx/arret_temps.*` (pack, `arcane/time-stop`, palette froide + or, `outils/pixelfx/config_arret_temps.json`) : l'horloge qui s'ouvre, ralentit, se fige, se fêle, éclate, à 3,4 m devant l'œil. Coupée par l'option PixelFX / `--sans-pixelfx` (l'effet de jeu reste).
+- Post-traitement (`shaders/ps1_post.gdshader`, uniforms `arret_gel`, `arret_onde`, `arret_inv`, `arret_flash`) : inversion 0,32 s au déclenchement, onde qui part du centre de l'écran (0,85 s) et laisse derrière elle un monde gris-bleu à contraste relevé, anneau lumineux au front ; reprise : retrait du gris puis flash blanc 0,3 s. Compte à rebours « TEMPS ARRÊTÉ 4,3 s » en haut de l'écran du lanceur.
+- Sons `assets/sons/arret_temps/` (générés par `outils/gen_sons_arret_temps.py`) : `lancement`, `bourdon` (5 s, bourdon + tic-tac), `reprise`.
+- **CRI** : `cri_arret_temps.ogg` (ou `.wav`) déposé dans `assets/sons/arret_temps/` est joué au lancement ; sinon `cri_arret_temps_provisoire.wav` (voix de synthèse). Texte prévu : « TÍMI… STÖÐVAAA ! » (surtout pas la réplique protégée « ZA WARUDO »). Après dépôt : `godot --headless --path . --import`.
+
+## Tests
+- `outils/test_arret_temps.gd` (dans `tous_les_tests.sh`) : refus mana non pleine, coût total, recharge, ennemi / flèche ennemie / objet physique / particules figés 5 s, lanceur et flèche du joueur libres, coup sur un figé, reprise (modes rendus), recast refusé, coop simulée (début accepté seulement de l'hôte, demande d'un pair inconnu refusée), ennemi apparu pendant l'arrêt.
+- Film : `outils/video_arret_temps.gd` (`--decor=jour|crypte`, voir l'en-tête).
+
+## Limites connues
+- Les `await get_tree().create_timer()` d'un ennemi (coroutines) ne sont pas suspendus par `process_mode` ; les shaders animés par `TIME` (fourrure, eau) continuent.
+- Un ragdoll créé par une mort PENDANT l'arrêt reste libre (voulu : le coup final se voit).
+- Pas de capteur « barre pleine » dans le HUD : le refus s'affiche comme les autres refus de mana.
