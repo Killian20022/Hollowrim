@@ -32,6 +32,8 @@ var lumiere: OmniLight3D
 var energie := 3.0
 var haut_lum := 0.9      # hauteur de la lumière (feu de camp, fx/feux_v2 passe 2 : 1,3 m, les bûches ne sont plus brûlées de blanc)
 var portee_lum := 14.0
+## fx/feux_buches : hauteur du pied d'une langue au-dessus du dessus de la bûche couchée qui la porte (le bas du sprite est vide).
+const PIED_LANGUE_BUCHE := 0.04
 var phase := 0.0
 var cachables: Array[Node3D] = []        # tout ce qui disparaît au-delà de dist_max
 var chaleur: Node3D
@@ -180,7 +182,8 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 	f.dist_max = 60.0
 	parent.add_child(f)
 	# lit de braises + halos
-	var lit := lit_de_braises(f, Vector3(0, 0.115, 0), Vector2(1.0, 1.0), 0.05)
+	# fx/feux_buches : sous le tas maison (bûches fines, on voit entre elles), le lit de braises reste dans le cœur du foyer
+	var lit := lit_de_braises(f, Vector3(0, 0.012, 0), Vector2(0.4, 0.4), 0.04) if FeuBuches.actif else lit_de_braises(f, Vector3(0, 0.115, 0), Vector2(1.0, 1.0), 0.05)
 	f.braises_mats.append(lit.material_override as ShaderMaterial)
 	f.cachables.append(lit)
 	var hs := halo_sol(f, Vector3(0, 0.07, 0), 12.0, 0.60)
@@ -217,9 +220,15 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 	PixelFxFeux.poser(f, Vector3(0.03, 0.24, 0.0), 1.0, anciennes, {"type": "camp", "ratio": 0.46})
 	PixelFxFeux.poser(f, Vector3(0.02, 0.34, 0.02), 1.0, [], {"type": "langue_b", "ratio": 0.80, "temoin": anciennes[0]})
 	# deux langues sur les bûches de droite et de gauche, une troisième plus petite derrière (de biais, elle se détache de la centrale)
-	PixelFxFeux.poser(f, Vector3(0.36, 0.30, 0.04), 1.0, [], {"type": "langue_a", "ratio": 0.62, "penche": 0.30, "temoin": anciennes[0]})
-	PixelFxFeux.poser(f, Vector3(-0.34, 0.30, -0.14), 1.0, [], {"type": "langue_c", "ratio": 0.70, "penche": 0.30, "temoin": anciennes[0]})
-	PixelFxFeux.poser(f, Vector3(0.12, 0.30, -0.34), 1.0, [], {"type": "langue_a", "ratio": 0.50, "penche": 0.30, "temoin": anciennes[0]})
+	# fx/feux_buches : sur le tas maison (FeuBuches), les trois langues sont calées sur le dessus des trois bûches couchées
+	var pieds: Array = [Vector3(0.36, 0.30, 0.04), Vector3(-0.34, 0.30, -0.14), Vector3(0.12, 0.30, -0.34)]
+	if FeuBuches.actif:
+		pieds.clear()
+		for p: Vector3 in FeuBuches.pieds_langues():
+			pieds.append(p + Vector3(0, PIED_LANGUE_BUCHE, 0))
+	PixelFxFeux.poser(f, pieds[0], 1.0, [], {"type": "langue_a", "ratio": 0.62, "penche": 0.30, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, pieds[1], 1.0, [], {"type": "langue_c", "ratio": 0.70, "penche": 0.30, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, pieds[2], 1.0, [], {"type": "langue_a", "ratio": 0.50, "penche": 0.30, "temoin": anciennes[0]})
 	# braises qui montent et dérivent (jaune → orange → rouge), carrés de 2 à 4 px
 	# fx/feux_v2 passe 2 : plafonnées à ~1,5 m au-dessus du foyer (vie 1,2 s, 0,4-0,85 m/s, sans poussée) : plus de carrés qui flottent à 4 m
 	var br := particules(f, Vector3(0, 0.45, 0), 16, 1.2, 0.4, 0.85, 0.22, Vector2(0.014, 0.026), Vector2(2.0, 4.0),

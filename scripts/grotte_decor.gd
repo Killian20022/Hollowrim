@@ -1635,7 +1635,13 @@ func feu_camp(pos: Vector3) -> void:
 	var x0 := _incliner(pz)
 	_prof_pose += 1
 	PropsQuaternius.preparer_crypte()
-	if PropsQuaternius.remplace and _modeles_de.has("q_brique_1") and _modeles_de.has("q_bucher"):
+	if FeuBuches.actif:
+		# fx/feux_buches : foyer maison (6 bûches écorcées, charbon rougeoyant, couronne de 10 pierres) ; braises, flammes, halo et lumière inchangés
+		if not muet:
+			var foyer := FeuBuches.noeud(true, true, 11)
+			foyer.transform = xf * Transform3D(Basis(Vector3.UP, 0.5).scaled(Vector3.ONE * 0.85), pos)
+			racine.add_child(foyer)
+	elif PropsQuaternius.remplace and _modeles_de.has("q_brique_1") and _modeles_de.has("q_bucher"):
 		# props/remplacement : couronne de briques Quaternius (9) + bûcher Woodfire (Modular Dungeon) au lieu des cailloux et des bûches procédurales
 		for k in 9:
 			var a := TAU * k / 9.0 + 0.2

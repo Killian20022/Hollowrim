@@ -80,7 +80,7 @@ func _go() -> void:
 	if _images != "":
 		DirAccess.make_dir_recursive_absolute(_images)
 	_duree = float(_arg("duree", "6"))
-	_apres = PixelFxFeux.actif()
+	_apres = PixelFxFeux.actif() and FeuBuches.actif      # fx/feux_buches : AVANT = --feu-buches-ancien (bûches Quaternius)
 	m = SCENE.instantiate()
 	root.add_child(m)
 	current_scene = m
@@ -103,6 +103,10 @@ func _go() -> void:
 	var ips := root.get_node_or_null("CompteurIps")
 	if ips != null:
 		ips.set_process(false)
+		if _arg("sans-hud") != "":      # fx/feux_buches : film propre (ni compteur ni étiquette)
+			ips.set("visible", false)
+			for c in ips.find_children("*", "CanvasItem", true, false):
+				(c as CanvasItem).visible = false
 	cam = Camera3D.new()
 	cam.fov = 60.0
 	cam.near = 0.05
@@ -116,6 +120,7 @@ func _go() -> void:
 	etiq.add_theme_color_override("font_outline_color", Color.BLACK)
 	etiq.add_theme_constant_override("outline_size", 6)
 	cl.add_child(etiq)
+	cl.visible = _arg("sans-hud") == ""
 	root.add_child(cl)
 	j.set_process(false)           # plans à caméra fixe : le joueur ne reprend pas la caméra (plan torche_main : rallumé)
 	j.set_physics_process(false)
@@ -163,6 +168,8 @@ func _plan_approche() -> void:
 		az = _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
 	if is_nan(az):
 		az = 0.9
+	if _arg("az") != "":      # fx/feux_buches : azimut imposé (degrés)
+		az = deg_to_rad(float(_arg("az")))
 	for k in int(_duree * 30):
 		var f := float(k) / (_duree * 30.0)
 		var d := lerpf(15.0, 2.0, f)
@@ -176,7 +183,9 @@ func _plan_approche() -> void:
 ## fx/feux_v2 : planche de contrôle « vue joueur » du feu de camp : œil à 1,65 m, à 2, 5 et 12 m, de face (azimut libre) et de biais (+55°),
 ## de nuit ; chaque vue avec la flamme puis SANS sprite (le bois seul, pour juger si la flamme épouse le tas). Images : <images>/vue_<d>m_<face|biais>_<avec|bois>.png
 func _plan_vues() -> void:
-	_heure(23.0)
+	var hv := float(_arg("heure", "23"))      # fx/feux_buches : --heure=12 pour la planche de jour (images suffixées _jour)
+	var sfx := "_jour" if hv > 7.0 and hv < 18.0 else ""
+	_heure(hv)
 	var c := Vector3(0, m.hauteur(0, 0) + 0.1, 0)
 	j.global_position = c + Vector3(30, 0, 30)
 	var az := _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
@@ -188,6 +197,9 @@ func _plan_vues() -> void:
 		var azd := _azimut_oeil(c + Vector3(0, 0.6, 0), d)
 		if is_nan(azd):
 			azd = az
+		if _arg("az") != "":      # fx/feux_buches : azimut imposé (degrés) : les branches des sapins n'ont pas de collision
+			azd = deg_to_rad(float(_arg("az")))
+		print("  vue %d m : azimut %.0f deg" % [int(d), rad_to_deg(azd)])
 		for cote: String in ["face", "biais"]:
 			var a := azd
 			if cote == "biais":
@@ -201,14 +213,14 @@ func _plan_vues() -> void:
 			_txt("Feu de camp %d m, %s" % [int(d), cote])
 			for i in 12:
 				await process_frame
-			await _snap("vue_%02dm_%s_avec" % [int(d), cote])
+			await _snap("vue_%02dm_%s_avec%s" % [int(d), cote, sfx])
 			var caches: Array = []
 			for fx: PixelFx in root.find_children("*", "PixelFx", true, false):
 				if fx.visible and fx.en_cours():
 					fx.visible = false
 					caches.append(fx)
 			await process_frame
-			await _snap("vue_%02dm_%s_bois" % [int(d), cote])
+			await _snap("vue_%02dm_%s_bois%s" % [int(d), cote, sfx])
 			for fx in caches:
 				if is_instance_valid(fx):
 					fx.visible = true

@@ -162,6 +162,13 @@ const BIVOUAC_PQ := [["pq_tonneau", Vector3(-2.3, 0, -4.5), 0.0], ["pq_tonneau",
 ## Parties des anciens modules gardées avec leur remplaçant (braises émissives des foyers : aucun équivalent Quaternius lumineux).
 const SUBST_GARDE := {"forge_foyer": ["braises"], "feu_camp": ["braises"]}
 
+## fx/feux_buches : le foyer maison (FeuBuches) a son propre lit de charbon et de braises ; les braises de l'ancien module
+## faisaient une tache orange plate sous les bûches, elles ne sont plus gardées pour le feu de camp.
+static func _garde(mod: String) -> Array:
+	if mod == "feu_camp" and FeuBuches.actif:
+		return []
+	return SUBST_GARDE.get(mod, [])
+
 static func _fit(nom: String, pos: Vector3, lacet: float, taille: Vector3) -> Transform3D:
 	var bb := PropsQuaternius.boite(nom)
 	var sc := Vector3.ONE
@@ -253,11 +260,13 @@ static func substitut(mod: String) -> Array:
 			var foyer_q := false
 			if foyer_q:
 				r.append(["pq_foyer_pierres", _fit("pq_foyer_pierres", Vector3.ZERO, 0.4, Vector3(2.0, 0.0, 0.0)), {}])
-			for i in (0 if foyer_q else 9):
+			# fx/feux_buches : foyer maison (FeuBuches : 6 bûches écorcées, charbon rougeoyant, couronne de pierres) posé par monde._feu_de_camp ;
+			# ni briques ni bûches Quaternius ici (`--feu-buches-ancien` les remet)
+			for i in (0 if (foyer_q or FeuBuches.actif) else 9):
 				var a := i * TAU / 9.0
 				r.append(["q_brique_" + str(1 + i % 4), Transform3D(Basis(Vector3.UP, -a) * Basis.from_scale(Vector3(1.5, 1.2, 1.3)), Vector3(cos(a), 0, sin(a)) * 0.85), {}])
 			if PropsQuaternius.lot4 and PropsQuaternius.existe("q_feu_bois"):      # lot 4 : bûches de feu de camp Quaternius (Survival) à la place du bûcher
-				if not foyer_q:
+				if not foyer_q and not FeuBuches.actif:
 					r.append(["q_feu_bois", _fit("q_feu_bois", Vector3.ZERO, 0.6, Vector3(0.95, 0.5, 0.95)), {}])
 				# marmite de camp posée contre la couronne, tas de rondins et hache plantée dans un rondin (sobre : 3 pièces + la tente un peu plus loin)
 				r.append(["q_marmite_camp", Transform3D(Basis(Vector3.UP, 2.2), Vector3(-1.35, 0, 0.55)), {}])
@@ -439,7 +448,7 @@ static func poser_dans(v, parent: Node3D, mod: String, xf: Transform3D, mats := 
 		mats = mats_village(v)
 	var pre := mod + "/"
 	var sub := substitut(mod)
-	var garde: Array = SUBST_GARDE.get(mod, [])
+	var garde: Array = _garde(mod)
 	if mod == "enclos_lisse" and xf.origin.y > 0.75:
 		return      # les deux lisses d'une barrière Quaternius n'en font qu'une
 	var ents: Array = sub
@@ -503,7 +512,7 @@ static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> No
 	for p: Array in poses:
 		var pre: String = String(p[0]) + "/"
 		var sub := substitut(String(p[0]))
-		var garde: Array = SUBST_GARDE.get(String(p[0]), [])
+		var garde: Array = _garde(String(p[0]))
 		for e: Array in sub:
 			if e[0] == "" or not PropsQuaternius.existe(e[0]):
 				continue
@@ -612,7 +621,7 @@ func _construire() -> void:
 		var sub := substitut(mod)
 		if _capter_meubles(sub, xf):      # cassables partout : tonneaux, caisses, bancs, sacs PHYSIQUES (leur corps tient lieu de collision)
 			continue
-		var garde: Array = SUBST_GARDE.get(mod, [])
+		var garde: Array = _garde(mod)
 		# Retours exe 5 (« des drapeaux suspendus, d'un certain angle ») : le mât d'une bannière n'est plus fondu dans le maillage de
 		# TOUT le mobilier. Ce maillage unique est masqué à PORTEE de SON centre (le milieu du village) alors que chaque tissu l'est à
 		# PORTEE de sa propre hampe : vus du bord du village, les mâts disparaissaient et les tissus restaient en l'air. Mât et tissu
