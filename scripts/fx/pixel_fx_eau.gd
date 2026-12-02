@@ -153,7 +153,13 @@ func _surveiller() -> void:
 			_prec[id] = p
 			var vit := (avant.y - p.y) / 0.1
 			if etait_dessus and p.y <= y and vit > 1.2:
-				gerber(Vector3(p.x, y, p.z), clampf(0.5 + vit * 0.08, 0.6, 1.5))
+				# force : vitesse de chute + masse (un caillou < un tonneau < un corps ou un objet lourd)
+				var lourd := 0.0
+				if o is RigidBody3D:
+					lourd = clampf(log((o as RigidBody3D).mass + 1.0) * 0.16, 0.0, 0.7)
+				elif o is CharacterBody3D:
+					lourd = 0.55
+				gerber(Vector3(p.x, y, p.z), clampf(0.5 + vit * 0.08, 0.6, 1.5) + lourd)
 			elif dans and vivant and not o.is_in_group("joueur_local"):
 				var vh := Vector2(p.x - avant.x, p.z - avant.z).length() / 0.1
 				_pas_t[id] = float(_pas_t.get(id, 0.0)) - 0.1

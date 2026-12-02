@@ -33,13 +33,38 @@ static func pierre(point: Vector3, taille := 1.0) -> void:
 ## EAU (passe 2) : gouttes d'un pas dans l'eau peu profonde (force 1 = marche, ~1,4 = course), plouf d'une chute, gouttes d'une sortie de l'eau.
 ## `point` = pied ; la surface réelle est cherchée par PixelFxEau. Jamais d'effet permanent sur l'eau : tout est ponctuel.
 static func eau_pas(point: Vector3, force := 1.0) -> void:
-	_puff("eau_pas", PixelFxEau.sur_surface(point), 0.85 + 0.3 * force)
+	if not actif():
+		return
+	var p := PixelFxEau.sur_surface(point)
+	if PixelFxLoin.eau_pixel():
+		PixelFxEclaboussure.jouer("course" if force > 1.2 else "pas", p, force)
+	else:
+		_puff("eau_pas", p, 0.85 + 0.3 * force)
 
+## Plouf : `force` ~0,6 (caillou) / ~0,8-1,2 (saut) / ~1,5-2,4 (chute du joueur, d'un corps, d'un objet lourd). Un second appel au même endroit
+## dans les 0,7 s (réception du joueur ET détection de la chute) ne rejoue pas.
 static func eau_plouf(point: Vector3, force := 1.0) -> void:
-	_puff("eau_plouf", PixelFxEau.sur_surface(point), clampf(0.55 + 0.6 * force, 0.6, 1.7))
+	if not actif():
+		return
+	var p := PixelFxEau.sur_surface(point)
+	var t := Time.get_ticks_msec()
+	if PixelFxEclaboussure.derniere.has("t") and t - int(PixelFxEclaboussure.derniere["t"]) < 700 \
+			and Vector2(p.x, p.z).distance_to(Vector2(PixelFxEclaboussure.derniere["p"].x, PixelFxEclaboussure.derniere["p"].z)) < 2.2:
+		return
+	PixelFxEclaboussure.derniere = {"t": t, "p": p}
+	if PixelFxLoin.eau_pixel():
+		PixelFxEclaboussure.jouer("plouf", p, force)
+	else:
+		_puff("eau_plouf", p, clampf(0.55 + 0.6 * force, 0.6, 1.7))
 
 static func eau_sortie(point: Vector3) -> void:
-	_puff("eau_sortie", PixelFxEau.sur_surface(point), 1.0)
+	if not actif():
+		return
+	var p := PixelFxEau.sur_surface(point)
+	if PixelFxLoin.eau_pixel():
+		PixelFxEclaboussure.jouer("sortie", p, 1.0)
+	else:
+		_puff("eau_sortie", p, 1.0)
 
 ## Poussière de pierre d'un pas en crypte (taille ~0,5 marche, ~1 course / réception) et poussière qui tombe (herse, plafond).
 static func crypte(point: Vector3, taille := 0.6) -> void:

@@ -291,6 +291,11 @@ func _synchroniser() -> void:
 	materiau.set_shader_parameter("ciel_haut", cycle.get("_haut"))
 	materiau.set_shader_parameter("ciel_dir", cycle.get("_dir_h"))
 	materiau.set_shader_parameter("ciel_chaleur", cycle.get("_crep"))
+	# surface pixel (option PixelFX, --sans-pixelfx-eau garde l'ancienne eau) : réseau de reflets, éclats, liseré ; nuit = lune / aurore
+	var h: float = cycle.get("heure")
+	var jour := smoothstep(6.5, 10.0, h) * (1.0 - smoothstep(16.0, 19.0, h))
+	materiau.set_shader_parameter("pixel_eau", PixelFxLoin.eau_pixel())
+	materiau.set_shader_parameter("nuit_k", 1.0 - jour)
 	if brume != null:
 		var mb: StandardMaterial3D = brume.draw_pass_1.material
 		var fb: Color = cycle.call("couleur_brume")

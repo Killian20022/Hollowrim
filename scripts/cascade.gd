@@ -4,12 +4,21 @@ extends Node3D
 ## + gouttelettes + écume au pied + brume discrète. Origine du nœud = LÈVRE (haut de l'eau amont) ; l'eau coule vers +X local
 ## (tourner le nœud pour l'orienter) et tombe de `hauteur` m ; `largeur` m de large.
 ## Le bassin d'arrivée est une Eau à part : lui passer `zone_turbulence()` dans ses options "turbulences".
+## fx/eau_v2 (option PixelFX) : la nappe de Blender et les particules lisses laissent la place à un rideau PIXEL (maillage procédural à la
+## largeur exacte du canal, shaders/eau_chute.gdshader), un pied d'écume et d'anneaux posé sur le bassin (shaders/eau_pied.gdshader) et des
+## jets d'écume + de la bruine en carrés pixel (shaders/eau_bruine.gdshader, calculés par le GPU). Sans PixelFX : l'ancienne cascade.
 
 const MODELE := "res://assets/modeles/eau/cascade.glb"
 const SHADER := preload("res://shaders/eau_chute.gdshader")
+const SH_PIED := preload("res://shaders/eau_pied.gdshader")
+const SH_BRUINE := preload("res://shaders/eau_bruine.gdshader")
+const DECALAGE_PIED := 0.45     # m : le rideau pixel se plaque contre la paroi, son pied est à cette distance de la lèvre
+const N_JETS := 64
+const N_BRUINE := 56
 const H_MODELE := 1.5
 const L_MODELE := 3.0
 
+static var forcer_ancienne := false   # mesures A/B : garde l'ancienne cascade même avec l'eau pixel
 var hauteur := 1.5
 var largeur := 3.0
 var cycle: Node = null
@@ -21,19 +30,30 @@ var gouttes: GPUParticles3D
 var ecume: GPUParticles3D
 var brume: GPUParticles3D
 var _t_ciel := 0.0
+# rideau pixel (fx/eau_v2)
+var nappe_px: MeshInstance3D
+var materiau_px: ShaderMaterial
+var plan_pied: MeshInstance3D
+var mat_pied: ShaderMaterial
+var jets: MultiMeshInstance3D
+var bruine: MultiMeshInstance3D
+var _mode_px := false
+var longueur_arc := 3.4
+var pied_ext := 0.0
 
 static func creer(h: float, l: float, options := {}) -> Cascade:
 	var c := Cascade.new()
 	c.name = "Cascade"
 	c.hauteur = h
 	c.largeur = l
+	c.pied_ext = float(options.get("pied_ext", 0.0))
 	c.construire(options)
 	return c
 
 ## [centre Vector2 (monde), rayon, force] du pied de chute, à passer à Eau.creer (options "turbulences").
-func zone_turbulence(rayon := 2.2) -> Array:
+func zone_turbulence(rayon := 2.2, force := 1.0) -> Array:
 	var p := global_transform * Vector3(0.55, 0.0, 0.0)
-	return [Vector2(p.x, p.z), rayon, 1.0]
+	return [Vector2(p.x, p.z), rayon, force]
 
 func construire(options := {}) -> void:
 	var scene := load(MODELE) as PackedScene
@@ -53,6 +73,8 @@ func construire(options := {}) -> void:
 	chute.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	falaise.material_override = TexturesBati.m_roche()
 	_particules()
+	_construire_pixel()
+	_appliquer_mode(PixelFxLoin.eau_pixel() and not forcer_ancienne)
 
 func _particules() -> void:
 	var h := hauteur
@@ -166,10 +188,142 @@ func _particules() -> void:
 	brume.position = Vector3(0.9, -h + 0.5, 0)
 	add_child(brume)
 
+## Nappe procédurale : course sur la lèvre à y = 0 (aucune bande en amont : le bief s'arrête exactement à la lèvre, rien ne se chevauche),
+## chute qui se plaque contre la paroi (x = DECALAGE_PIED au pied), largeur = celle du canal. Sommets : R = distance au bord latéral (m / 0,5),
+## G = progression 0 → 1, UV = (z, longueur d'arc) en mètres.
+func _mesh_nappe() -> ArrayMesh:
+	var nv := 26
+	var nu := maxi(8, int(ceil(largeur * 6.0)))
+	var pts: Array = []
+	var arc := 0.0
+	var prev := Vector2.ZERO
+	for j in nv + 1:
+		var s := float(j) / float(nv)
+		var p := Vector2(DECALAGE_PIED * (1.0 - pow(1.0 - s, 3.0)), -hauteur * pow(s, 1.35))
+		if j > 0:
+			arc += p.distance_to(prev)
+		prev = p
+		pts.append([p.x, p.y, s, arc])
+	longueur_arc = arc
+	var verts := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var cols := PackedColorArray()
+	var norms := PackedVector3Array()
+	var idx := PackedInt32Array()
+	for e: Array in pts:
+		var demi := largeur * 0.5 * (1.0 + 0.04 * float(e[2]))
+		for i in nu + 1:
+			var z := (float(i) / float(nu) * 2.0 - 1.0) * demi
+			verts.append(Vector3(e[0], e[1], z))
+			uvs.append(Vector2(z, e[3]))
+			cols.append(Color(clampf((demi - absf(z)) / 0.5, 0.0, 1.0), e[2], 0.0, 1.0))
+			norms.append(Vector3(1, 0, 0))
+	for j in nv:
+		for i in nu:
+			var a := j * (nu + 1) + i
+			idx.append_array([a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	arrays[Mesh.ARRAY_COLOR] = cols
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return m
+
+func _construire_pixel() -> void:
+	var l := largeur
+	var h := hauteur
+	nappe_px = MeshInstance3D.new()
+	nappe_px.name = "NappePixel"
+	nappe_px.mesh = _mesh_nappe()
+	materiau_px = ShaderMaterial.new()
+	materiau_px.shader = SHADER
+	materiau_px.set_shader_parameter("ruido", Eau.texture_ruido())
+	materiau_px.set_shader_parameter("pixel_eau", true)
+	materiau_px.set_shader_parameter("longueur", longueur_arc)
+	nappe_px.material_override = materiau_px
+	nappe_px.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(nappe_px)
+	# pied : plan d'écume et d'anneaux posé sur le bassin (le nœud tourne avec la cascade, la grille de texels reste celle du monde)
+	plan_pied = MeshInstance3D.new()
+	plan_pied.name = "PiedPixel"
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(3.8 + pied_ext, l + 3.2)
+	plan_pied.mesh = pm
+	mat_pied = ShaderMaterial.new()
+	mat_pied.shader = SH_PIED
+	mat_pied.render_priority = 5
+	mat_pied.set_shader_parameter("demi", l * 0.5)
+	mat_pied.set_shader_parameter("ext", pied_ext)
+	plan_pied.material_override = mat_pied
+	plan_pied.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	plan_pied.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	plan_pied.position = Vector3(1.55 + pied_ext * 0.5, -h + 0.035, 0.0)
+	add_child(plan_pied)
+	jets = _carres("JetsPixel", 0, N_JETS)
+	bruine = _carres("BruinePixel", 1, N_BRUINE)
+	for n: Node3D in [nappe_px, plan_pied, jets, bruine]:
+		(n as GeometryInstance3D).visibility_range_end = 90.0
+
+## Carrés pixel dont le GPU calcule les positions (shaders/eau_bruine.gdshader) : `mode` 0 = jets d'écume, 1 = bruine.
+func _carres(nom: String, mode: int, n: int) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE
+	mm.mesh = q
+	mm.instance_count = n
+	for i in n:
+		mm.set_instance_transform(i, Transform3D.IDENTITY)
+	var mi := MultiMeshInstance3D.new()
+	mi.name = nom
+	mi.multimesh = mm
+	var m := ShaderMaterial.new()
+	m.shader = SH_BRUINE
+	m.render_priority = 6
+	m.set_shader_parameter("mode", mode)
+	m.set_shader_parameter("larg", largeur)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	mi.custom_aabb = AABB(Vector3(-0.5, -0.6, -largeur * 0.5 - 1.5), Vector3(4.5, hauteur + 2.0, largeur + 3.0))
+	mi.position = Vector3(0.0, -hauteur + 0.03, 0.0)
+	add_child(mi)
+	return mi
+
+## Bascule ancienne cascade (nappe de Blender + particules lisses) / rideau pixel selon l'option PixelFX.
+func _appliquer_mode(pix: bool) -> void:
+	_mode_px = pix
+	chute.visible = not pix
+	for pe: GPUParticles3D in [gouttes, ecume, brume]:
+		pe.visible = not pix
+		pe.emitting = not pix
+	nappe_px.visible = pix
+	plan_pied.visible = pix
+	jets.visible = pix
+	bruine.visible = pix
+	if pix:
+		_regler_pixel()
+
+func _regler_pixel() -> void:
+	var lum := clampf(PixelFxMonde.lum * 1.12, 0.0, 1.0)
+	mat_pied.set_shader_parameter("lum", lum)
+	for mi: MultiMeshInstance3D in [jets, bruine]:
+		(mi.material_override as ShaderMaterial).set_shader_parameter("lum", lum)
+	if is_inside_tree():
+		var o := Vector2(global_transform.basis.x.x, global_transform.basis.x.z).normalized()
+		var p := global_transform * Vector3(DECALAGE_PIED, 0.0, 0.0)
+		mat_pied.set_shader_parameter("pied", Vector4(p.x, p.z, o.x, o.y))
+
 func _ready() -> void:
 	if cycle == null and get_parent() != null and get_parent().get("cycle") is Node:
 		cycle = get_parent().get("cycle")
 	_synchroniser()
+	if _mode_px:
+		_regler_pixel()
 
 func _process(dt: float) -> void:
 	_t_ciel -= dt
@@ -178,10 +332,22 @@ func _process(dt: float) -> void:
 		_synchroniser()
 	if temps_force >= 0.0:
 		materiau.set_shader_parameter("temps_force", temps_force)
+		materiau_px.set_shader_parameter("temps_force", temps_force)
+		mat_pied.set_shader_parameter("temps_force", temps_force)
+		for mi: MultiMeshInstance3D in [jets, bruine]:
+			(mi.material_override as ShaderMaterial).set_shader_parameter("temps_force", temps_force)
 
 func _synchroniser() -> void:
 	if cycle == null or brume == null:
 		return
+	var pix := PixelFxLoin.eau_pixel() and not forcer_ancienne
+	var h_c: float = cycle.get("heure") if cycle.get("heure") != null else 12.0
+	var jour_k := smoothstep(6.5, 10.0, h_c) * (1.0 - smoothstep(16.0, 19.0, h_c))
+	if pix != _mode_px:
+		_appliquer_mode(pix)
+	materiau_px.set_shader_parameter("nuit_k", 1.0 - jour_k)
+	if pix:
+		_regler_pixel()
 	var fb: Color = cycle.call("couleur_brume")
 	var mb: StandardMaterial3D = brume.draw_pass_1.material
 	mb.albedo_color = Color(fb.r * 1.2 + 0.03, fb.g * 1.2 + 0.03, fb.b * 1.2 + 0.04, 1.0)

@@ -364,7 +364,7 @@ func _moulin(modele: Node) -> void:
 	_piece(modele, "Seuil_Roches", self, "roche_mouillee", xf, false)
 	_collision_maillage(modele, "Seuil_Taille", xf)
 	_comble_pied_seuil()
-	cascade_moulin = Cascade.creer(LEVRE_MOULIN.y - LAC_NIVEAU, 4.0)
+	cascade_moulin = Cascade.creer(LEVRE_MOULIN.y - LAC_NIVEAU, 5.6, {"pied_ext": 1.3})   # 5,6 m = largeur du bief à la lèvre (seuil de 6,2 m)
 	cascade_moulin.name = "CascadeMoulin"
 	cascade_moulin.transform = xf
 	_relier_cycle(cascade_moulin)
@@ -640,7 +640,7 @@ func _lac() -> void:
 	_masque_lac()
 	await _souffle()
 	lac = Eau.creer(&"lac", LAC_RECT, LAC_NIVEAU, fond_lac, {"resolution": _lac_res, "variantes": glace_lac,
-		"params": {"glace_ton_plaques": 1.0},
+		"params": {"glace_ton_plaques": 1.0}, "turbulences": [cascade_moulin.zone_turbulence(2.6, 0.55)] if PixelFxLoin.eau_pixel() else [],
 		"brume_zone": Rect2(LAC_ARRIVEE.x - 14.0, LAC_ARRIVEE.y - 10.0, 16.0, 20.0)})
 	lac.name = "EauLac"
 	_relier_cycle(lac)
