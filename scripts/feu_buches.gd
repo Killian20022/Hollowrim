@@ -22,14 +22,14 @@ const TEXELS_ECORCE := 64.0
 ## Bûches : [azimut (°), départ (dist. au centre, hauteur de l'axe), arrivée, rayon, effilement, écorce, teinte].
 ## Étoile : départ = bout extérieur (coupé, clair), arrivée = bout intérieur (charbonné). Tipi : départ = pied, arrivée = tête.
 const ETOILE := [
-	[8.0, Vector2(0.7, 0.135), Vector2(0.10, 0.225), 0.135, 0.88, "pin_pied", Color(1.60, 1.39, 1.14)],
-	[128.0, Vector2(0.69, 0.14), Vector2(0.11, 0.235), 0.14, 0.86, "pin_pied", Color(1.79, 1.56, 1.27)],
-	[247.0, Vector2(0.68, 0.13), Vector2(0.09, 0.215), 0.13, 0.88, "pin_pied", Color(1.69, 1.46, 1.19)]]
+	[8.0, Vector2(0.7, 0.135), Vector2(0.10, 0.225), 0.135, 0.88, "pile", Color(1.12, 1.08, 1.04)],
+	[128.0, Vector2(0.69, 0.14), Vector2(0.11, 0.235), 0.14, 0.86, "pile", Color(1.22, 1.16, 1.10)],
+	[247.0, Vector2(0.68, 0.13), Vector2(0.09, 0.215), 0.13, 0.88, "pile", Color(1.16, 1.10, 1.06)]]
 const TIPI := [
-	[68.0, Vector2(0.52, 0.07), Vector2(-0.05, 0.78), 0.104, 0.78, "pin_pied", Color(1.66, 1.44, 1.19)],
-	[158.0, Vector2(0.5, 0.07), Vector2(-0.06, 0.72), 0.096, 0.78, "pin_pied", Color(1.92, 1.66, 1.34)],
-	[218.0, Vector2(0.51, 0.07), Vector2(-0.06, 0.75), 0.1, 0.78, "pin_pied", Color(1.86, 1.61, 1.30)],
-	[308.0, Vector2(0.53, 0.07), Vector2(-0.04, 0.76), 0.102, 0.78, "pin_pied", Color(1.54, 1.34, 1.11)]]
+	[68.0, Vector2(0.52, 0.07), Vector2(-0.05, 0.78), 0.104, 0.78, "pile", Color(1.18, 1.12, 1.06)],
+	[158.0, Vector2(0.5, 0.07), Vector2(-0.06, 0.72), 0.096, 0.78, "pile", Color(1.28, 1.20, 1.12)],
+	[218.0, Vector2(0.51, 0.07), Vector2(-0.06, 0.75), 0.1, 0.78, "pile", Color(1.24, 1.18, 1.10)],
+	[308.0, Vector2(0.53, 0.07), Vector2(-0.04, 0.76), 0.102, 0.78, "pile", Color(1.10, 1.06, 1.02)]]
 const BRINDILLES := [
 	[38.0, Vector2(0.38, 0.04), Vector2(-0.02, 0.47), 0.034, 0.75, "pin_haut", Color(0.8, 0.7, 0.62)],
 	[278.0, Vector2(0.36, 0.04), Vector2(0.0, 0.43), 0.032, 0.75, "pin_haut", Color(0.8, 0.7, 0.62)]]
@@ -37,7 +37,7 @@ const CHAR_ETOILE := 0.66      # fraction de longueur (depuis le bout extérieur
 const CHAR_TIPI := 0.58        # tipi : face intérieure au-delà, tout le tour au-delà de 0,82
 const R_COURONNE := 0.84
 const N_PIERRES := 15
-const ECORCES := ["pin_haut", "pin_pied", "bouleau_haut"]
+const ECORCES := ["pin_haut", "pile"]      # "pile" : écorce maison du foyer, tons du rondin de la pile voisine (atlas pq_bois)
 
 static var _verrou := Mutex.new()
 static var _tex := {}      # "charbon" / "cendre" / "bout" / "granit" -> ImageTexture
@@ -139,6 +139,8 @@ static func texture(cle: String) -> ImageTexture:
 			return _peindre(cle, 32, _img_granit)
 		"cendre_claire":
 			return _peindre(cle, 32, _img_cendre_claire)
+		"ecorce_pile":
+			return _peindre(cle, 32, _img_ecorce_pile)
 	return _peindre(cle, 32, func(n: int) -> Image: return _img_charbon(n, cle == "charbon"))
 
 ## Croûte de charbon : écailles noir-brun séparées de fentes ; allumé, les fentes et quelques écailles rougeoient (rampe braise,
@@ -188,6 +190,38 @@ static func _img_bout(n: int) -> Image:
 				if r > 0.3 and absf(wrapf(a + 2.2, -PI, PI)) < 0.09:
 					k = 2
 			img.set_pixel(x, y, Color(bois[k]))
+	return img
+
+## Écorce du foyer (32 px, 40 texels/m ; x autour de la bûche, y le long) : les tons du rondin de la pile voisine (atlas pq_bois des
+## props, brun chaud) en lanières de 2-4 px séparées de sillons sombres, fil le long de la bûche, quelques reflets clairs et nœuds.
+static func _img_ecorce_pile(n: int) -> Image:
+	var tons := ["#251b20", "#47322a", "#513a2d", "#614537", "#6d4e3c", "#8f6e52"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8401
+	var larg := PeintureBati._decouper(rng, n, 2, 4)
+	var fil := PeintureBati.bruit(n, n, 16, 3, 8402)
+	var gros := PeintureBati.bruit(n, n, 4, 2, 8403)
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var x0 := 0
+	for w: int in larg:
+		var base := rng.randi_range(2, 4)
+		var coupe := rng.randi_range(0, n - 1)      # sillon transversal (écorce qui se fend en plaques)
+		for x in range(x0, x0 + w):
+			for y in n:
+				var i := y * n + x
+				var k := clampi(base + int(round((fil[i] - 0.5) * 2.2 + (gros[i] - 0.5) * 1.6)), 1, 5)
+				if x == x0:
+					k = 0 if fil[i] < 0.7 else 1      # sillon entre deux lanières
+				elif absi(y - coupe) == 0 and w > 2:
+					k = 1
+				img.set_pixel(x, y, Color(tons[k]))
+		x0 += w
+	for q in 2:      # nœuds
+		var cx := rng.randi_range(2, n - 3)
+		var cy := rng.randi_range(2, n - 3)
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				img.set_pixel((cx + dx) % n, (cy + dy) % n, Color(tons[0 if dx == 0 and dy == 0 else 1]))
 	return img
 
 ## Cendre claire (couronne du lit) : gris pâle poudreux, mouchetures de charbon noir, quelques tisons sombres.
@@ -253,10 +287,10 @@ static func _materiau(cle: String, allume_: bool) -> ShaderMaterial:
 	elif cle == "pierre":
 		m = _base(texture("granit"), 64.0)
 	else:      # écorce : "ecorce_<tuile>"
-		m = _base(Ecorces.tuile(cle.trim_prefix("ecorce_")), TEXELS_ECORCE)
+		m = _base(texture("ecorce_pile") if cle == "ecorce_pile" else Ecorces.tuile(cle.trim_prefix("ecorce_")), 40.0 if cle == "ecorce_pile" else TEXELS_ECORCE)
 		m.set_shader_parameter("uv_metres", true)
-		if cle == "ecorce_pin_haut" or cle == "ecorce_pin_pied":
-			m.set_shader_parameter("saturation", 0.48 if cle == "ecorce_pin_haut" else 0.6)      # l'écorce orangée du fût, sous la lueur du feu, virait au rouge flamme
+		if cle == "ecorce_pin_haut":
+			m.set_shader_parameter("saturation", 0.48)      # l'écorce orangée du fût, sous la lueur du feu, virait au rouge flamme
 	m.set_shader_parameter("neige_tient", 0.0 if allume_ else 1.0)      # pas de neige sur un foyer allumé ni sur ses pierres chaudes
 	Palette._appliquer(m, Palette._ps1_actif)
 	Palette.suivre(m)
@@ -359,6 +393,19 @@ static func _buche(r: Dictionary, b: Array, rng: RandomNumberGenerator, genre: i
 		anneaux.append(ring)
 		normales.append(nr)
 		centres.append(c)
+	# bout coupé de départ (clair) taillé en biais, plan tourné vers le haut et vers l'extérieur du foyer : le disque à cernes se voit
+	# d'en haut (œil du joueur) au lieu de regarder le sol ou l'horizon ; étoile ~37°, tipi : plan presque vertical face au dehors
+	var dehors_h := Vector3(d.x, 0.0, d.z)
+	var n_coupe := (dehors_h * (0.8 if genre == 0 else 0.99) + Vector3.UP * (0.6 if genre == 0 else 0.14)).normalized()
+	if genre != 2:
+		var r0: PackedVector3Array = anneaux[0]
+		var c0: Vector3 = centres[0]
+		var den := axe.dot(n_coupe)
+		for q in pans:
+			var tt := -(r0[q] - c0).dot(n_coupe) / den
+			r0[q] = r0[q] + axe * tt
+			r0[q].y = maxf(r0[q].y, 0.0)
+		anneaux[0] = r0
 	var tour := TAU * ray
 	var vers_axe := Vector2(-d.x, -d.z)      # horizontal, du pied vers le centre du feu
 	for s in ts.size() - 1:
@@ -418,7 +465,7 @@ static func _buche(r: Dictionary, b: Array, rng: RandomNumberGenerator, genre: i
 				u2 = Vector2(o2.dot(cote), o2.dot(haut))
 			# bout coupé : normale relevée vers le ciel (et le feu) pour l'éclairage seulement, sinon le disque clair tourné vers
 			# l'extérieur ne reçoit que l'ambiance et se lit gris-bleu ; la tête charbonnée garde une normale arrondie
-			var nc := (dehors * 0.45 + Vector3.UP * 0.75).normalized()
+			var nc := ((n_coupe if genre != 2 else dehors) * 0.5 + Vector3.UP * 0.6).normalized()
 			var n1 := nc if clair else (dehors + nr[q]).normalized()
 			var n2 := nc if clair else (dehors + nr[q2]).normalized()
 			_tri(cible, ring[q], ring[q2], pointe, n1, n2, nc if clair else dehors, cc, cc, cc, u1, u2, Vector2(0.5, 0.5) if clair else Vector2.ZERO, dehors)
@@ -489,8 +536,8 @@ static func _couronne(m: BatiGeo.Maillage, rng: RandomNumberGenerator) -> void:
 		var rr := R_COURONNE + rng.randf_range(-0.05, 0.06)
 		var centre := Vector3(cos(a) * rr, taille.y * 0.45, sin(a) * rr)
 		var bas := Basis(Vector3.UP, -a + rng.randf_range(-0.3, 0.3))
-		var gris := rng.randf_range(0.62, 1.1)
-		var chaud := rng.randf_range(-0.08, -0.01)
+		var gris := rng.randf_range(1.0, 1.45)
+		var chaud := rng.randf_range(-0.14, -0.06)
 		var bosses: Array = []
 		for i in (lat + 1) * lon:
 			bosses.append(rng.randf_range(0.88, 1.1))
@@ -512,6 +559,7 @@ static func _couronne(m: BatiGeo.Maillage, rng: RandomNumberGenerator) -> void:
 			var nn: Vector3 = nrm[i]
 			var suie := maxf(Vector2(nn.x, nn.z).dot(vers), 0.0) * smoothstep(-0.2, 0.5, nn.y + 0.3)
 			var kk := lerpf(gris, 0.4, suie * 0.85)
+			kk *= lerpf(0.42, 1.0, smoothstep(-0.55, 0.45, nn.y))      # pied sombre : chaque pierre se détache du sol et de ses voisines
 			cols.append(Color(kk * (1.0 + chaud), kk, kk * (1.0 - chaud), 1.0))
 		for i in lat:
 			for j in lon:
