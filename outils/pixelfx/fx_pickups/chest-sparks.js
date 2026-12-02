@@ -13,7 +13,7 @@ export const meta = {
   loop: false,
   fps: 24,
   bg: "ground",
-  options: { palette: ["#5a5448", "#7a7262", "#948a76", "#b0a58e", "#c8bca4", "#ddd2ba", "#f0e8d4", "#fff8ec"], count: 20, seed: 5 },
+  options: { palette: ["#34302a", "#4c473e", "#665f52", "#807868", "#9a917f", "#b3a995", "#c8bea9", "#dcd2bc"], count: 20, seed: 5 },
 };
 
 export function draw(p, t, o) {

@@ -7,21 +7,21 @@ export const meta = {
   name: "Collect orb",
   desc: "A fat glowing orb with a short tapering tail and a few shed flecks, outlined, for a pickup flying to the player.",
   tags: ["pickup", "orb", "loop"],
-  size: [64, 36],
-  origin: [52, 18],
+  size: [72, 40],
+  origin: [58, 20],
   duration: 0.4,
   loop: true,
   fps: 24,
   bg: "ground",
-  options: { palette: ["#5a5448", "#7a7262", "#948a76", "#b0a58e", "#c8bca4", "#ddd2ba", "#f0e8d4", "#fff8ec"], seed: 7 },
+  options: { palette: ["#34302a", "#4c473e", "#665f52", "#807868", "#9a917f", "#b3a995", "#c8bea9", "#dcd2bc"], seed: 7 },
 };
 
 const INK = hex("#0a0810");
-const TAIL = 36;
+const TAIL = 40;
 
 export function draw(p, t, o) {
   const C = fit(o.palette, 8), ph = t / meta.duration, beat = 0.5 + 0.5 * Math.sin(ph * TAU);
-  const R = 5.2 + 0.5 * beat;
+  const R = 6.6 + 0.5 * beat;
   const seg = (i) => { const u = i / TAIL; return [-i, 0.8 * Math.sin(i * 0.35 + ph * TAU) * u, R * 0.9 * Math.pow(1 - u, 1.25)]; };
   // 1) contour sombre (queue puis tête)
   for (let i = TAIL; i >= 0; i -= 1) { const [x, y, r] = seg(i); if (r > 0.5) p.circle(x, y, r + 1.3, INK); }
@@ -40,7 +40,7 @@ export function draw(p, t, o) {
     p.rect(Math.round(x), Math.round(y), 1, 1, C[7], 1.2);
   });
   // 4) tête : coque, cœur blanc, reflet
-  p.circle(0, 0, R, (d, a) => (d > 0.7 ? (Math.cos(a + 2.4) > 0.2 ? C[3] : C[2]) : d > 0.4 ? C[4] : C[6]));
-  p.rect(-3, -3, 2, 1, C[6], 1.3);
-  p.dot(-3, -2, C[5], 1.3);
+  p.circle(0, 0, R, (d, a) => (d > 0.7 ? (Math.cos(a + 2.4) > 0.2 ? C[3] : C[2]) : d > 0.4 ? C[5] : C[6]));
+  p.rect(-4, -4, 2, 1, C[6], 1.3);
+  p.dot(-4, -3, C[5], 1.3);
 }

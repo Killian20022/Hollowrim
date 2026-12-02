@@ -13,11 +13,11 @@ class_name PixelFxPickups
 
 const TEINTES := {
 	"commun": Color(0.92, 0.86, 0.74),
-	"peu_commun": Color(0.45, 0.82, 0.42),
-	"rare": Color(0.32, 0.62, 1.0),
-	"epique": Color(0.68, 0.40, 1.0),
-	"unique": Color(1.0, 0.70, 0.18),
-	"legendaire": Color(1.0, 0.70, 0.18),
+	"peu_commun": Color(0.30, 0.92, 0.28),
+	"rare": Color(0.16, 0.48, 1.0),
+	"epique": Color(0.64, 0.20, 1.0),
+	"unique": Color(1.0, 0.60, 0.06),
+	"legendaire": Color(1.0, 0.60, 0.06),
 }
 const RANG := {"commun": 0, "peu_commun": 1, "rare": 2, "epique": 3, "unique": 4, "legendaire": 4}
 ## Lueurs au sol vivantes en même temps (le reste attend la place) : 10 cadavres au plus, mais PixelFx plafonne à 32 effets pour tout le jeu.
@@ -139,7 +139,7 @@ static func ramassage(res: Array) -> void:
 	# le trajet reste dans le plan de l'écran (jamais droit vers l'œil : la queue de comète serait vue par le bout)
 	if premiere:
 		a = cam.global_position + avant * 1.45 + base.x * 0.30 + base.y * 0.05
-		b = cam.global_position + avant * 1.05 + base.x * 0.02 - base.y * 0.70
+		b = cam.global_position + avant * 1.05 + base.x * 0.02 - base.y * 1.05
 	else:
 		b = j.global_position + Vector3(0, 1.15, 0)
 		a = b + base.x * 1.2 + base.y * 0.15

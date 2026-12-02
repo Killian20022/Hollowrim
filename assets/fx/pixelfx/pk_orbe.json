@@ -5,130 +5,130 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 1",
    "frame": {
-    "x": 47,
+    "x": 49,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 2",
    "frame": {
-    "x": 0,
-    "y": 18,
-    "w": 47,
-    "h": 18
+    "x": 98,
+    "y": 0,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 3",
    "frame": {
-    "x": 47,
-    "y": 18,
-    "w": 47,
-    "h": 18
+    "x": 0,
+    "y": 22,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 4",
    "frame": {
-    "x": 0,
-    "y": 36,
-    "w": 47,
-    "h": 18
+    "x": 49,
+    "y": 22,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 5",
    "frame": {
-    "x": 47,
-    "y": 36,
-    "w": 47,
-    "h": 18
+    "x": 98,
+    "y": 22,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
@@ -136,87 +136,87 @@
    "filename": "pk_orbe 6",
    "frame": {
     "x": 0,
-    "y": 54,
-    "w": 47,
-    "h": 18
+    "y": 44,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 7",
    "frame": {
-    "x": 47,
-    "y": 54,
-    "w": 47,
-    "h": 18
+    "x": 49,
+    "y": 44,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 8",
    "frame": {
-    "x": 0,
-    "y": 72,
-    "w": 47,
-    "h": 18
+    "x": 98,
+    "y": 44,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 9",
    "frame": {
-    "x": 47,
-    "y": 72,
-    "w": 47,
-    "h": 18
+    "x": 0,
+    "y": 66,
+    "w": 49,
+    "h": 22
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "sourceSize": {
-    "w": 47,
-    "h": 18
+    "w": 49,
+    "h": 22
    },
    "duration": 42
   }
@@ -227,8 +227,8 @@
   "image": "pk_orbe.png",
   "format": "RGBA8888",
   "size": {
-   "w": 94,
-   "h": 90
+   "w": 147,
+   "h": 88
   },
   "scale": "1",
   "frameTags": [
@@ -246,14 +246,14 @@
    "loop": true,
    "frames": 10,
    "frameSize": [
-    47,
-    18
+    49,
+    22
    ],
    "pivot": [
     38,
-    9
+    11
    ],
-   "columns": 2,
+   "columns": 3,
    "licence": "MIT, patch-gg/pixelfx"
   }
  }
