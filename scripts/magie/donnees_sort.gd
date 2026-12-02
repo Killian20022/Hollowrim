@@ -13,9 +13,10 @@ enum Type { RAPIDE, CANALISE, CHARGE, ZONE, ENCHANT }
 ## qui frappent le point visé et ses abords).
 ## TELEKINESIE : sort canalisé de l'école « esprit » (scripts/magie/telekinesie.gd) : maintenir en visant un objet du groupe
 ## `telekinesable` le saisit et le fait léviter devant la main, relâcher le lance (docs/MAGIE.md, « Télékinésie »).
+## ARRET_TEMPS : sort spécial de l'esprit qui coûte TOUTE la mana (barre pleine exigée) et fige le monde ennemi 5 s (scripts/magie/arret_temps.gd).
 ## REPULSION / LEVITATION / ATTRACTION : sorts de l'esprit autour de la télékinésie (scripts/magie/sorts_esprit.gd) : onde de choc
 ## en cône (type CHARGE), lévitation d'un ennemi (CANALISE), point qui aspire puis relâche (RAPIDE) — docs/MAGIE.md.
-enum Portee { PROJECTILE, JET, CHAINE, ZONE_VISEE, ZONE_SOI, SOI, DECHARGE, TELEKINESIE, REPULSION, LEVITATION, ATTRACTION }
+enum Portee { PROJECTILE, JET, CHAINE, ZONE_VISEE, ZONE_SOI, SOI, DECHARGE, TELEKINESIE, REPULSION, LEVITATION, ATTRACTION, ARRET_TEMPS }
 
 @export var id := ""
 @export var nom := ""

@@ -13,6 +13,16 @@ uniform float fondu = 0.0;  // fondu au noir (mort, entrées de la crypte et de 
 // lumières tiennent jusqu'au bout) ; false = l'ancien fondu multiplicatif. D'après AnalogFeelings/godot-psx
 // (Shaders/psx_fade.gdshader), MIT, Copyright (c) 2022 Analog Feelings — voir THIRD_PARTY.md.
 uniform bool fondu_psx = true;
+// Sort « Arrêt du temps » (scripts/magie/arret_temps.gd) : arret_gel = monde gris-bleu figé (0..1), arret_onde = rayon de l'onde partie du
+// centre de l'écran (fraction de la hauteur ; < 0 = pas d'onde : tout l'écran est figé), arret_inv = inversion brève au déclenchement,
+// arret_flash = flash blanc de la reprise.
+uniform float arret_gel = 0.0;
+uniform float arret_onde = -1.0;
+uniform float arret_inv = 0.0;
+uniform float arret_flash = 0.0;
+// masque des mains et de l'arme du joueur (SubViewport d'ArretTemps, calque ArretTemps.CALQUE_MASQUE, fond transparent) :
+// alpha > 0 = pixel du joueur, gardé en couleur pendant l'arrêt. Sans masque : transparent, tout l'écran passe au gris.
+uniform sampler2D arret_masque : hint_default_transparent, filter_nearest;
 uniform float eclat_rouge = 0.0;  // voile rouge bref plein écran : gros coups, morts brutales, finishers (scripts/combat/retour_impact.gd)
 // Lot 2 : étalonnage fixé par cycle.gd selon l'heure (sous terre, monde.gd baisse `etal_mix`)
 uniform vec3 etal_ombre = vec3(0.88, 0.96, 1.14);
@@ -53,6 +63,22 @@ void fragment() {
 	// éclat rouge : l'image vire au sang (les clairs gardent leur lecture), bords plus marqués
 	float lum = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(c, vec3(lum * 1.25 + 0.08, lum * 0.18, lum * 0.14), eclat_rouge * (0.55 + 0.45 * smoothstep(0.0, 0.5, dot(v, v) * 2.0)));
+	if (arret_gel > 0.0 || arret_inv > 0.0 || arret_flash > 0.0) {
+		vec2 asp = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+		float d = length((SCREEN_UV - 0.5) * asp);
+		float dans = arret_onde < 0.0 ? 1.0 : 1.0 - smoothstep(arret_onde - 0.03, arret_onde + 0.01, d);   // derrière le front de l'onde : figé
+		float front = arret_onde < 0.0 ? 0.0 : (1.0 - smoothstep(0.0, 0.035, abs(d - arret_onde))) * step(arret_onde, 1.6);
+		c = mix(c, vec3(1.0) - c, arret_inv * (arret_onde < 0.0 ? 1.0 : max(dans, 0.35)));
+		float lg = dot(c, vec3(0.3, 0.55, 0.15));
+		vec3 gris = vec3(lg) * vec3(0.74, 0.84, 0.98) + vec3(0.0, 0.01, 0.035);   // gris-bleu froid, plus sombre : le ciel clair ne vire pas au bleu pastel
+		gris = mix(gris, gris * gris * (3.0 - 2.0 * gris), 0.4);                    // contraste : les silhouettes sombres ressortent
+		gris = min(gris, vec3(0.62) + (gris - vec3(0.62)) * 0.4);                 // hautes lumières tassées : neige et ciel de jour virent nettement (relecture du 2026-12-02), la crypte ne change pas
+		float joueur = step(0.5, texture(arret_masque, SCREEN_UV).a);                // mains et arme : restent en couleur (hors du temps)
+		float sang = step(0.10, c.r) * step(2.4 * max(c.g, c.b), c.r);               // rouges francs (sang) gardés : seul accent chaud du monde figé
+		c = mix(c, gris, arret_gel * dans * 0.93 * (1.0 - joueur) * (1.0 - 0.75 * sang));
+		c += vec3(0.55, 0.78, 1.0) * front * arret_gel;                              // anneau lumineux du front
+		c = mix(c, vec3(1.0), arret_flash);
+	}
 	if (fondu_psx) {
 		c = max(c - vec3(floor(fondu * 32.0 + 0.001) / 32.0), vec3(0.0));
 	} else {

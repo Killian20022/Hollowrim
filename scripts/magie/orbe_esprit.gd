@@ -17,6 +17,7 @@ const VARIANTES := {
 	"telekinesie": {"teinte": Color("#73bfff"), "clair": Color("#ebfaff"), "iris": Color("#d99cff"), "sens": 1.0, "vit": 1.0, "graine": 0.0},
 	"repulsion": {"teinte": Color("#9a8cff"), "clair": Color("#f2eeff"), "iris": Color("#ff8fd0"), "sens": -1.0, "vit": 1.35, "graine": 0.31, "onde": 1.0},
 	"levitation": {"teinte": Color("#66ffe0"), "clair": Color("#eafff9"), "iris": Color("#8fd4ff"), "sens": 1.0, "vit": 0.7, "graine": 0.62, "flotte": 1.0},
+	"arret_temps": {"teinte": Color("#9fd0ff"), "clair": Color("#fff6d6"), "iris": Color("#ffd86a"), "sens": 1.0, "vit": 0.45, "graine": 0.5},
 	"attraction": {"teinte": Color("#8c70ff"), "clair": Color("#e8e4ff"), "iris": Color("#5fd8ff"), "sens": -1.0, "vit": 1.1, "graine": 0.83, "spirale": 1.0},
 }
 ## Anneaux : rayon (m), inclinaison (euler, rad), vitesse de précession, largeur relative.
