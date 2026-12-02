@@ -762,6 +762,10 @@ func _feu_de_camp() -> void:
 	var vivants_camp: Array = []
 	var racine_camp := MobilierVillage.noeud_modules(poses, "FeuDeCamp", vivants_camp if ObjetsVivants.regle_unique else null)
 	add_child(racine_camp)
+	if FeuBuches.actif:      # fx/feux_buches : tas de bûches maison + couronne de pierres (à la place des bûches et briques Quaternius)
+		var foyer := FeuBuches.noeud(true, true)
+		foyer.position = sol
+		racine_camp.add_child(foyer)
 	if not vivants_camp.is_empty():
 		ObjetsVivants.peupler(racine_camp, vivants_camp, "camp")
 	if PropsQuaternius.lot4 and PropsQuaternius.existe("q_tente"):      # lot 4 : tente du camp (posée par MobilierVillage.substitut("feu_camp"), lacet 0 : entrée vers le feu)

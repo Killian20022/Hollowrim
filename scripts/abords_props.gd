@@ -469,6 +469,18 @@ static func _poser(monde: Node3D, racine: Node3D, nom: String, items: Array, o: 
 			xf.origin.y += y - dessous.y
 		else:
 			xf.origin.y = y - _bas(id, xf)
+		if FeuBuches.actif and nom == "camp_chasseur" and (id == "q_feu_bois" or id.begins_with("q_brique_")):
+			# fx/feux_buches : foyer ÉTEINT maison (bûches écorcées, charbon et cendre, couronne de pierres) à la place des bûches
+			# Quaternius et des 8 briques ; leur emprise reste celle des items (essai, grappe, registre d'audit inchangés)
+			if id == "q_feu_bois":
+				var foyer := FeuBuches.noeud(false, true, 23)
+				foyer.transform = Transform3D(xf.basis, Vector3(xf.origin.x, y, xf.origin.z))
+				FeuBuches.portee(foyer, PORTEE)
+				racine.add_child(foyer)
+			registre.append([nom, id, xf, 0.0, bool(it[5]), infos[ii][3], infos[ii][4]])
+			pieds.append([Vector2(xf.origin.x, xf.origin.z), y])
+			posees.append([centre, maxf((mx - mn).length() * 0.5, 0.15)])
+			continue
 		var bv := PropsQuaternius.buche_v5(id)      # v5 : bûche kitbash maison -> rondin Quaternius, même boîte
 		poses.append([PropsQuaternius.ext_v5(bv[0]), xf * (bv[1] as Transform3D), bool(it[5]), sol])      # sol : congère au pied (v5)
 		registre.append([nom, id, xf, 0.0, bool(it[5]), infos[ii][3], infos[ii][4]])

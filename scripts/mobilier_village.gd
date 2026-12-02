@@ -253,11 +253,13 @@ static func substitut(mod: String) -> Array:
 			var foyer_q := false
 			if foyer_q:
 				r.append(["pq_foyer_pierres", _fit("pq_foyer_pierres", Vector3.ZERO, 0.4, Vector3(2.0, 0.0, 0.0)), {}])
-			for i in (0 if foyer_q else 9):
+			# fx/feux_buches : foyer maison (FeuBuches : 6 bûches écorcées, charbon rougeoyant, couronne de pierres) posé par monde._feu_de_camp ;
+			# ni briques ni bûches Quaternius ici (`--feu-buches-ancien` les remet)
+			for i in (0 if (foyer_q or FeuBuches.actif) else 9):
 				var a := i * TAU / 9.0
 				r.append(["q_brique_" + str(1 + i % 4), Transform3D(Basis(Vector3.UP, -a) * Basis.from_scale(Vector3(1.5, 1.2, 1.3)), Vector3(cos(a), 0, sin(a)) * 0.85), {}])
 			if PropsQuaternius.lot4 and PropsQuaternius.existe("q_feu_bois"):      # lot 4 : bûches de feu de camp Quaternius (Survival) à la place du bûcher
-				if not foyer_q:
+				if not foyer_q and not FeuBuches.actif:
 					r.append(["q_feu_bois", _fit("q_feu_bois", Vector3.ZERO, 0.6, Vector3(0.95, 0.5, 0.95)), {}])
 				# marmite de camp posée contre la couronne, tas de rondins et hache plantée dans un rondin (sobre : 3 pièces + la tente un peu plus loin)
 				r.append(["q_marmite_camp", Transform3D(Basis(Vector3.UP, 2.2), Vector3(-1.35, 0, 0.55)), {}])

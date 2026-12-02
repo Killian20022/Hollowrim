@@ -80,7 +80,7 @@ func _go() -> void:
 	if _images != "":
 		DirAccess.make_dir_recursive_absolute(_images)
 	_duree = float(_arg("duree", "6"))
-	_apres = PixelFxFeux.actif()
+	_apres = PixelFxFeux.actif() and FeuBuches.actif      # fx/feux_buches : AVANT = --feu-buches-ancien (bûches Quaternius)
 	m = SCENE.instantiate()
 	root.add_child(m)
 	current_scene = m
@@ -176,7 +176,9 @@ func _plan_approche() -> void:
 ## fx/feux_v2 : planche de contrôle « vue joueur » du feu de camp : œil à 1,65 m, à 2, 5 et 12 m, de face (azimut libre) et de biais (+55°),
 ## de nuit ; chaque vue avec la flamme puis SANS sprite (le bois seul, pour juger si la flamme épouse le tas). Images : <images>/vue_<d>m_<face|biais>_<avec|bois>.png
 func _plan_vues() -> void:
-	_heure(23.0)
+	var hv := float(_arg("heure", "23"))      # fx/feux_buches : --heure=12 pour la planche de jour (images suffixées _jour)
+	var sfx := "_jour" if hv > 7.0 and hv < 18.0 else ""
+	_heure(hv)
 	var c := Vector3(0, m.hauteur(0, 0) + 0.1, 0)
 	j.global_position = c + Vector3(30, 0, 30)
 	var az := _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
@@ -201,14 +203,14 @@ func _plan_vues() -> void:
 			_txt("Feu de camp %d m, %s" % [int(d), cote])
 			for i in 12:
 				await process_frame
-			await _snap("vue_%02dm_%s_avec" % [int(d), cote])
+			await _snap("vue_%02dm_%s_avec%s" % [int(d), cote, sfx])
 			var caches: Array = []
 			for fx: PixelFx in root.find_children("*", "PixelFx", true, false):
 				if fx.visible and fx.en_cours():
 					fx.visible = false
 					caches.append(fx)
 			await process_frame
-			await _snap("vue_%02dm_%s_bois" % [int(d), cote])
+			await _snap("vue_%02dm_%s_bois%s" % [int(d), cote, sfx])
 			for fx in caches:
 				if is_instance_valid(fx):
 					fx.visible = true
