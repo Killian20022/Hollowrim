@@ -171,7 +171,7 @@ static func _img_charbon(n: int, braise_: bool) -> Image:
 
 ## Bout coupé (UV 0..1 du disque) : bois clair crème à cernes, cœur plus foncé, fentes de séchage, liseré d'écorce.
 static func _img_bout(n: int) -> Image:
-	var bois := ["#4a3324", "#9a7448", "#c09a68", "#d8b886", "#ead0a2", "#f4e2bc"]
+	var bois := ["#3e2a1e", "#7a5a3a", "#94714c", "#a8845a", "#b89466", "#c4a274"]      # bois clair MAT (bouts de la pile voisine), pas crème : ne vire pas au blanc sous la lueur
 	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
 	for y in n:
 		for x in n:
