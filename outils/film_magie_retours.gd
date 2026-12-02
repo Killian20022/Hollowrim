@@ -21,14 +21,14 @@ func _film() -> void:
 	for e in [["boule_feu", "feu"], ["eclat_glace", "glace"], ["arc_electrique", "électricité"]]:
 		magie.equiper("gauche", e[0])
 		for k in 60:
-			_texte("%s en main : aura PixelFX seule  (auras actives : %d)" % [e[1], PixelFxLoin.auras_actives()])
+			_texte("%s en main  (auras PixelFX actives : %d)" % [e[1], _n_px(["boule_feu", "eclat_glace", "foudre_boule"])])
 			await _image()
 	# 2. changements d'équipement
 	for e in [["eclat_glace", "boule_feu", "deux sorts"], ["boule_feu", "epee", "sort + épée"], ["vide", "epee", "épée seule"], ["vide", "vide", "mains nues"]]:
 		magie.equiper("droite", e[1])
 		magie.equiper("gauche", e[0])
 		for k in 21:
-			_texte("changement -> %s  (auras actives : %d)" % [e[2], PixelFxLoin.auras_actives()])
+			_texte("changement -> %s  (auras PixelFX : %d)" % [e[2], _n_px(["boule_feu", "eclat_glace", "foudre_boule"])])
 			await _image()
 	# 3. rayon noir : balayage au sol, puis on regarde les flammes s'éteindre
 	magie.equiper("gauche", RayonNoir.ID)
@@ -41,15 +41,29 @@ func _film() -> void:
 	for k in n:
 		var u := float(k) / float(n - 1)
 		var c := a.lerp(b, smoothstep(0.0, 1.0, u))
-		var d := c - j.camera.global_position
+		var d: Vector3 = c - (j.camera.global_position as Vector3)
 		j.rotation.y = atan2(-d.x, -d.z)
 		j.tete.rotation.x = atan2(d.y, Vector2(d.x, d.z).length())
-		_texte("rayon noir : balayage  (flammes d'ombre : %d)" % PixelFxV4.flammes_ombre())
+		_texte("rayon noir : balayage  (flammes d'ombre : %d)" % _n_px(["ombre_flammes"]))
 		await _image()
 	magie.relacher("gauche")
 	await _regarder(o + Vector3(0, -1.7, -10.0), 0.3)
 	var t := 0.0
 	while t < 5.6:
-		_texte("relâché, t = %.1f s : flammes d'ombre %d (plus aucune à 5 s)" % [t, PixelFxV4.flammes_ombre()])
+		_texte("relâché, t = %.1f s : flammes d'ombre %d" % [t, _n_px(["ombre_flammes"])])
 		await _image()
 		t += DT
+
+## Effets PixelFX en cours jouant ces planches (compté sur PixelFx._en_cours : marche aussi sur la base, pour le film « avant »).
+func _n_px(noms: Array) -> int:
+	var n := 0
+	for e in PixelFx._en_cours:
+		if e != null and is_instance_valid(e) and e._p != null and noms.has(e._p.nom):
+			n += 1
+	return n
+
+## --avant : même film sur la base (exe 10), étiqueté.
+func _texte(t: String) -> void:
+	if l != null:
+		l.text = "" if t == "" else ("AVANT (exe 10) : " if _arg("avant") != "" else "APRES : ") + t
+
