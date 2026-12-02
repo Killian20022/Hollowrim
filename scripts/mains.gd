@@ -2027,6 +2027,16 @@ func _poser_deux_mains(dt: float) -> void:
 		dec.origin = v.normalized() * minf(manque, AVANCE_EPAULE_G_MAX)
 	_avance_epaule_g.set("decalage", _bras_base.affine_inverse() * dec * _bras_base)
 	_coude_g.position = _pole_coude_g_2m(main_g, _epaule_g + dec.origin, dt)
+	# torche et objet gauche (bouclier) RANGÉS tant que l'arme occupe les deux mains. Ce bloc était resté après le `return` de
+	# _pole_coude_g_2m depuis la claymore v6 (be37542, 2026-11-12) : code mort, le bouclier restait affiché à la claymore.
+	porte_torche.visible = false
+	for fl in flammes:
+		fl.emitting = false
+	for n: Node3D in _visuels_torche:
+		n.visible = false
+	torche_lumiere.visible = false
+	if is_instance_valid(_modele_gauche):
+		_modele_gauche.visible = false
 
 ## Claymore v6 (coup 2, retour utilisateur 2026-11-12 : « le coup de gauche à droite casse encore le poignet ») : POIGNET GAUCHE DANS
 ## L'AXE DE L'AVANT-BRAS. La main gauche est orientée par la fusée (orienteur de poignet) ; avec un pôle de coude FIXE
@@ -2056,14 +2066,6 @@ func _pole_coude_g_2m(main_g: Transform3D, epaule: Vector3, dt: float) -> Vector
 	_pole_g_2m = voulu if not _pole_g_2m_ok else _pole_g_2m.lerp(voulu, k)
 	_pole_g_2m_ok = true
 	return _pole_g_2m
-	porte_torche.visible = false
-	for fl in flammes:
-		fl.emitting = false
-	for n: Node3D in _visuels_torche:
-		n.visible = false
-	torche_lumiere.visible = false
-	if is_instance_valid(_modele_gauche):
-		_modele_gauche.visible = false
 
 ## Bouclier : gestes de GestesBouclier (repos, garde levée, impact, coup de bouclier, garde brisée, contrepoids des coups,
 ## sprint) + mouvements passifs ; rangé avec T (il descend sous l'écran), caché quand la main gauche incante.
