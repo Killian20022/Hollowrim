@@ -64,6 +64,9 @@ var nombre := NB_RUNES
 var vitesse_k := 1.0
 var taille_k := 1.0
 var clair := false   # v4 : noyau des ténèbres sans masse noire (rayon noir)
+## Retour exe 10 (2026-12-02) : vrai quand l'aura PixelFX remplace l'effet de main (PixelFxLoin.aura_remplace : feu, glace,
+## électricité) : ni runes, ni fils, ni noyau 3D ; seules les lueurs courtes des avant-bras restent (aucun dessin en plus de l'aura).
+var sans_visuel := false
 var lumi_k := 1.0
 ## Réutilisation hors main (projectile lancé, pont de la double magie) : échelle des orbites et des runes, hauteur du centre
 ## (-1 = celle de l'école), sans les lueurs d'avant-bras, apparition progressive (orbites qui s'ouvrent en `germe` s).
@@ -116,6 +119,10 @@ func _ready() -> void:
 	_mat_fil = _mat_rune.duplicate()
 	_mat_fil.set_shader_parameter("ligne", true)
 	var mj: Dictionary = MODE_JET.get(ecole, {})
+	if sans_visuel:
+		_ready_lueurs(e)
+		_suivre()
+		return
 	if mj.get("jet", false) and avec_lueurs:
 		var mesh_a := _ruban(1.0, LARGEUR_ANNEAU_JET)
 		for h in int(mj.anneaux):
@@ -170,23 +177,7 @@ func _ready() -> void:
 	if not avec_lueurs:
 		_suivre()
 		return
-	lueur = OmniLight3D.new()
-	lueur.light_color = (e.couleur as Color).lerp(e.coeur, 0.35)
-	lueur.light_cull_mask = AvantBras.CALQUE
-	lueur.shadow_enabled = false
-	lueur.light_specular = 0.25
-	lueur.omni_range = 0.32
-	lueur.light_energy = LUEUR
-	add_child(lueur)
-	lueur_bras = OmniLight3D.new()
-	lueur_bras.light_color = (e.couleur as Color).lerp(Color(0.8, 0.7, 0.62), 0.5)
-	lueur_bras.light_cull_mask = AvantBras.CALQUE
-	lueur_bras.shadow_enabled = false
-	lueur_bras.light_specular = 0.12
-	lueur_bras.omni_range = 0.5
-	lueur_bras.omni_attenuation = 1.6
-	lueur_bras.light_energy = LUEUR_BRAS
-	add_child(lueur_bras)
+	_ready_lueurs(e)
 	if NoyauEcole.possede(ecole):
 		noyau = NoyauEcole.new()
 		noyau.ecole = ecole
@@ -208,6 +199,26 @@ func _ready() -> void:
 		lueur.light_color = Color(0.86, 0.92, 1.0)   # reflet blanc-bleuté faible : la peau reste naturelle, quel que soit le sort
 		lueur_bras.light_color = Color(0.86, 0.92, 1.0)
 	_suivre()
+
+## Lueurs courtes de l'énergie tenue (n'éclairent que les avant-bras).
+func _ready_lueurs(e: Dictionary) -> void:
+	lueur = OmniLight3D.new()
+	lueur.light_color = (e.couleur as Color).lerp(e.coeur, 0.35)
+	lueur.light_cull_mask = AvantBras.CALQUE
+	lueur.shadow_enabled = false
+	lueur.light_specular = 0.25
+	lueur.omni_range = 0.32
+	lueur.light_energy = LUEUR
+	add_child(lueur)
+	lueur_bras = OmniLight3D.new()
+	lueur_bras.light_color = (e.couleur as Color).lerp(Color(0.8, 0.7, 0.62), 0.5)
+	lueur_bras.light_cull_mask = AvantBras.CALQUE
+	lueur_bras.shadow_enabled = false
+	lueur_bras.light_specular = 0.12
+	lueur_bras.omni_range = 0.5
+	lueur_bras.omni_attenuation = 1.6
+	lueur_bras.light_energy = LUEUR_BRAS
+	add_child(lueur_bras)
 
 func _h(i: int) -> float:
 	var x := (i * 73856093) ^ 19349663

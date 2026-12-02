@@ -113,6 +113,16 @@ func _lancer() -> void:
 	for e in ["tenebres", "protection", "soin"]:
 		PixelFxLoin.aura(main, e, 1.0)
 		ok(PixelFx.stats().actifs == 0, "aura de main %s : aucun PixelFX" % e)
+	# retour exe 10 : changer de sort / d'arme ÉTEINT l'aura (une école sans aura, ou "", ne doit plus être ignorée)
+	for e in ["tenebres", "", "soin", "glace"]:
+		PixelFxLoin.aura(main, "feu", 0.8)
+		PixelFxLoin.aura(main, e, 1.0 if e != "" else 0.0)
+		var attendu := 1 if e == "glace" else 0
+		ok(PixelFx.stats().actifs == attendu and PixelFxLoin.auras_actives() == attendu, "aura feu puis « %s » : %d aura (attendu %d)" % [e, PixelFx.stats().actifs, attendu])
+	PixelFxLoin.aura(main, "", 0.0)
+	ok(PixelFx.stats().actifs == 0, "mains nues : aura rendue")
+	ok(PixelFxLoin.aura_remplace("feu") and PixelFxLoin.aura_remplace("glace") and PixelFxLoin.aura_remplace("electricite") and not PixelFxLoin.aura_remplace("tenebres"), "aura PixelFX seule pour feu, glace, électricité (pas ténèbres)")
+	await _flammes_ombre()
 	PixelFxMagie.decharge("tenebres", loin, 1.0)
 	ok(PixelFx.stats().actifs == 0, "décharge ténèbres : rien (pas d'éclair du ciel)")
 	PixelFxMagie.decharge("electricite", loin, 1.0)
@@ -135,3 +145,55 @@ func _lancer() -> void:
 	print("STATS ", PixelFx.stats())
 	print("TEST_PIXELFX_MAGIE ", "OK" if echecs == 0 else "%d ECHEC(S)" % echecs)
 	quit(0 if echecs == 0 else 1)
+
+## Retour exe 10 : flammes d'ombre du rayon noir. Elles bouclent (planche du pack) : vie bornée (<= 5 s), fondu sur la dernière
+## seconde (opacité qui baisse, pas de coupure), et un balayage long n'en accumule pas (plafond).
+func _flammes_ombre() -> void:
+	PixelFx.tout_arreter()
+	PixelFxV4._etat = 1
+	PixelFxV4._arrivee_t = -10.0
+	PixelFxV4.arrivee_rayon(Vector3(0, 0, -6), Vector3.UP)
+	var f: PixelFx = PixelFxV4._flammes.back() if not PixelFxV4._flammes.is_empty() else null
+	ok(f != null and PixelFxV4.flammes_ombre() == 1, "rayon noir : une flamme d'ombre à l'arrivée")
+	var t := 0.0
+	var alpha_35 := -1.0
+	var alpha_42 := -1.0
+	var vivante_39 := false
+	var fin := -1.0
+	while t < 6.5:
+		await process_frame
+		t += 1.0 / 60.0
+		if f != null and f.en_cours():
+			var a: float = (f.get_instance_shader_parameter("teinte") as Vector4).w
+			if t >= 3.4 and alpha_35 < 0.0:
+				alpha_35 = a
+			if t >= 4.2 and alpha_42 < 0.0:
+				alpha_42 = a
+			if t >= 3.9:
+				vivante_39 = true
+		elif fin < 0.0:
+			fin = t
+	ok(vivante_39 and fin > 0.0 and fin <= 5.0, "flamme d'ombre : éteinte à %.2f s (<= 5 s), encore là à 3,9 s" % fin)
+	ok(alpha_35 > 0.95 and alpha_42 > 0.05 and alpha_42 < 0.6, "fondu sur la dernière seconde : opacité %.2f à 3,4 s, %.2f à 4,2 s" % [alpha_35, alpha_42])
+	# balayage long : 30 s de rayon tenu (une flamme / 0,4 s), le compte reste borné, et tout s'éteint 5 s après
+	var pic := 0
+	var nees := 0
+	t = 0.0
+	var k := 0
+	while t < 30.0:
+		if k % 24 == 0:   # cadence du jeu (1 / 0,4 s), en temps simulé : l'anti-rafale compte en temps réel
+			PixelFxV4._arrivee_t = -10.0
+			PixelFxV4.arrivee_rayon(Vector3(randf_range(-8, 8), 0, randf_range(-12, -4)), Vector3.UP)
+			nees += 1
+		k += 1
+		await process_frame
+		t += 1.0 / 60.0
+		pic = maxi(pic, PixelFxV4.flammes_ombre())
+	ok(nees >= 70 and pic >= 8, "balayage 30 s : %d flammes nées, jusqu'à %d à la fois" % [nees, pic])
+	ok(pic <= PixelFxV4.FLAMME_MAX + 2, "balayage 30 s : au plus %d flammes à la fois (plafond %d)" % [pic, PixelFxV4.FLAMME_MAX])
+	t = 0.0
+	while t < 5.05:
+		await process_frame
+		t += 1.0 / 60.0
+	ok(PixelFxV4.flammes_ombre() == 0 and PixelFx.stats().actifs == 0, "5 s après le balayage : plus aucune flamme (%d)" % PixelFxV4.flammes_ombre())
+
