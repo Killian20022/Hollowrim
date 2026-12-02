@@ -1,5 +1,18 @@
 {
 	"discards": {
+		"shaders/eau_anneaux.gdshader": 1.0,   
+		"shaders/eau_bruine.gdshader": 3.0,   
+		"shaders/eau_chute.gdshader": 1.0,   
+		"shaders/eau_gouttes.gdshader": 3.0,   
+		"shaders/eau_pied.gdshader": 2.0,   
+		"shaders/pixel_fx_add.gdshader": 2.0,   
+		"shaders/pixel_fx_brume.gdshader": 1.0,   
+		"shaders/pixel_fx_flocon.gdshader": 2.0,   
+		"shaders/pixel_fx_goutte.gdshader": 2.0,   
+		"shaders/pixel_fx_impact.gdshader": 2.0,   
+		"shaders/pixel_fx_mix.gdshader": 2.0,   
+		"shaders/pixel_fx_monde.gdshader": 1.0,   
+		"shaders/pixel_fx_plat.gdshader": 1.0,   
 		"outils/lookdev_ps1.gdshader": 1.0,
 		"shaders/crypte.gdshader": 1.0,
 		"shaders/crypte_flamme.gdshader": 1.0,

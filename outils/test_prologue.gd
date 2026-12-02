@@ -144,7 +144,11 @@ func _tester() -> void:
 	for c: Dictionary in Lieux.cibles_quetes(q, m):
 		if c["quete"] == "horizon_sud" and c["lieu"] == "chateau":
 			vers_chateau = true
-	_verif(vers_chateau and String(q.objectifs()[-1][1]).contains("Kaldborg"), "objectif « À suivre » + boussole vers le château")
+	var obj_kaldborg := false   # sans factions, d'autres quêtes s'ouvrent ici aussi (la cendre du givre) : l'objectif n'est plus forcément le dernier
+	for o: Array in q.objectifs():
+		if o[0] == "La lueur du sud" and String(o[1]).contains("Kaldborg"):
+			obj_kaldborg = true
+	_verif(vers_chateau and obj_kaldborg, "objectif « À suivre » + boussole vers le château")
 	_verif(_contient(q.apres("chef"), "Kaldborg"), "Gunnar commente le château ensuite")
 	var fini_avant: bool = q.fini("anneau_givre")
 	q.importer(JSON.parse_string(JSON.stringify(q.exporter())))
