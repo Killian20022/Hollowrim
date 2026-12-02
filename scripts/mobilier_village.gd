@@ -486,6 +486,14 @@ static func _sol_local(v, vers_l: Transform3D, x: float) -> float:
 ## Nœud autonome (hors du village : feu de camp du cercle) : poses [module, Transform3D] fusionnées par matière, matières C7a.
 ## `vivants` (facultatif, sortie) : specs ObjetsVivants des props MOBILES (règle unique ObjetsVivants.mobile : tonneau, caisse, sac, seau, marmite,
 ## rondin, tronc-banc…) au lieu de les fondre ; l'appelant les peuple (ObjetsVivants.peupler) sous le nœud rendu. Sans `vivants` : tout est fondu.
+## fx/feux_v2 passe 2 : foyer du feu de camp NOIRCI (maillage à part, matériau ps1 copié : [teinte, émission]) : sous la lumière du feu,
+## à 2 m, les bûches et la couronne de pierres se lisaient blanches (neige qui tient sur leur dessus + atlas clair surexposé). Bûches brunes à lueur rouge, pierres de couronne
+## enfumées. Par pose : les mêmes modèles ailleurs gardent leur matériau partagé.
+const CALCINES := {"feu_camp": {
+	"pq_feu_bois": [Color(0.24, 0.15, 0.10), Color(0.15, 0.03, 0.0)],
+	"pq_brique_1": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)], "pq_brique_2": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)],
+	"pq_brique_3": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)], "pq_brique_4": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)]}}
+
 static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> Node3D:
 	var racine := Node3D.new()
 	racine.name = nom_noeud
@@ -510,6 +518,8 @@ static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> No
 			PropsQuaternius.fondu(nq, "camp_depart")
 			for t: Array in PropsQuaternius.triangles(nq, e[2]):
 				var mq: String = (e[2] as Dictionary).get(t[0], MATS_Q.get(t[0], "planches_h"))
+				if (CALCINES.get(String(p[0]), {}) as Dictionary).has(nq):
+					mq += "#" + String(p[0]) + "#" + nq
 				if not st_par.has(mq):
 					var stq := SurfaceTool.new()
 					stq.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -536,12 +546,21 @@ static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> No
 				(st_par[mat] as SurfaceTool).add_vertex(xf * pos[k])
 	for mat: String in st_par:
 		var st: SurfaceTool = st_par[mat]
-		if not PropsQuaternius.est_pq(mat):      # pq_* : normales lissées du glb gardées
+		var base_mat := mat.get_slice("#", 0)
+		if not PropsQuaternius.est_pq(base_mat):      # pq_* : normales lissées du glb gardées
 			st.generate_normals()
 		var mi := MeshInstance3D.new()
-		mi.name = "Mobilier_" + mat
+		mi.name = "Mobilier_" + mat.replace("#", "_")
 		mi.mesh = st.commit()
-		mi.material_override = _materiau(mat)
+		mi.material_override = _materiau(base_mat)
+		if mat.contains("#") and mi.material_override is ShaderMaterial:      # bûches calcinées (CALCINES)
+			var cal: Array = CALCINES[mat.get_slice("#", 1)][mat.get_slice("#", 2)]
+			var mc := (mi.material_override as ShaderMaterial).duplicate() as ShaderMaterial
+			mc.set_shader_parameter("teinte", cal[0])
+			mc.set_shader_parameter("emission", Vector3(cal[1].r, cal[1].g, cal[1].b))
+			mc.set_shader_parameter("neige_tient", 0.0)      # la neige ne tient pas sur un foyer allumé (elle blanchissait le dessus des bûches)
+			Palette.suivre(mc)
+			mi.material_override = mc
 		racine.add_child(mi)
 	return racine
 

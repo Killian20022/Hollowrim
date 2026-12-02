@@ -22,6 +22,10 @@ instance uniform float m_par_px = 0.012;                      // mètres par pix
 instance uniform vec4 teinte = vec4(1.0);                     // rgb multiplie la couleur, a = opacité
 instance uniform vec2 oeil = vec2(0.6, 1.6);                  // fondu de proximité (m) : invisible en dessous de x, plein au-delà de y (rien de parasite à moins de 1,5 m de la caméra)
 instance uniform vec3 axe = vec3(0.0);                        // direction monde de l'axe +x du sprite ; nul = pas d'orientation
+instance uniform vec4 penche = vec4(0.0);                     // feux (fx/feux_v2 passe 2) : xyz = point monde (centre du foyer), w = cisaillement (px d'écran par px de hauteur) : la langue se couche VERS ce point à l'écran (lèche la bûche)
+uniform float haut_max = 0.0;         // feux : m au-dessus du pied au-delà desquels la planche s'efface (braises qui montaient à 2,5 m) ; 0 = pas de plafond
+
+varying float v_haut;
 
 varying float v_fondu;
 
@@ -54,6 +58,13 @@ void vertex() {
 	}
 	// coin du cadre depuis le pivot (px de sprite, y vers le haut) ; sprite orienté vers la gauche : miroir vertical (la tête reste en haut)
 	vec2 off = (VERTEX.xy + 0.5) * geom.xy - vec2(geom.z, geom.y - geom.w);
+	v_haut = off.y * m_par_px * k;
+	if (penche.w > 0.0) {
+		vec4 cf = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(penche.xyz, 1.0));
+		float dx = (cf.x / max(cf.w, 0.0001) * 0.5 + 0.5) * vp.x - pc.x;
+		float u = clamp(dx / max(0.12 * foc / w, 1.0), -1.0, 1.0);   // ±1 dès 12 cm d'écart à l'écran ; de face / de dos (centre derrière la langue) : droite
+		off.x += max(off.y, 0.0) * penche.w * u;
+	}
 	if (oriente && ax.x < 0.0) {
 		off.y = -off.y;
 	}

@@ -198,6 +198,8 @@ static func charger(nom: String) -> Planche:
 	p.mat.set_shader_parameter("planche", tex)
 	if p.monde and bool(cfg.get("taille_fixe", false)):
 		p.mat.set_shader_parameter("taille_fixe", 1.0)   # feux : même hauteur en mètres à toute distance (voir pixel_fx_monde.gdshaderinc)
+	if p.monde and cfg.has("haut_max"):
+		p.mat.set_shader_parameter("haut_max", float(cfg["haut_max"]))   # feux de camp (fx/feux_v2 passe 2) : braises plafonnées
 	if p.monde and cfg.has("avance"):
 		p.mat.set_shader_parameter("avance", float(cfg["avance"]))   # feux (fx/feux_v2) : 0,05 m au lieu de 0,3 : le bois devant le pied de la flamme le cache
 	p.eclat0 = float(cfg.get("eclat", 1.0))
@@ -358,6 +360,7 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a))
 	_axe_lisse = opts.get("axe", Vector3.ZERO)
 	set_instance_shader_parameter("axe", _axe_lisse)
+	set_instance_shader_parameter("penche", opts.get("penche", Vector4.ZERO))   # feux : langue couchée vers le centre du foyer (remis à zéro pour le pool)
 	visible = _retard <= 0.0
 	set_process(true)
 	_maj_loin()

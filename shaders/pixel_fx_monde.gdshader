@@ -6,6 +6,9 @@ render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, fog_disabled, 
 void fragment() {
 	vec4 t = texture(planche, UV * cadre.zw + cadre.xy);
 	float a = t.a * teinte.a * v_fondu;
+	if (haut_max > 0.0) {
+		a *= 1.0 - smoothstep(haut_max - 0.2, haut_max, v_haut);
+	}
 	if (a <= 0.004) {
 		discard;
 	}

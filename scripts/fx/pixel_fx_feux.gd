@@ -28,7 +28,7 @@ const CATALOGUE := {
 	"feu_torche": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.019, "eclat": 1.1},
 	"feu_bougie": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.011, "eclat": 1.1},
 	"feu_brasero": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.030, "eclat": 1.1},
-	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
+	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "haut_max": 1.3, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
 }
 ## Type -> planche, échelle de référence (l'échelle des anciennes flammes : 1 = torche, 1,7 = brasero, 0,4 = bougie), portée (m).
 const TYPES := {
@@ -50,6 +50,7 @@ class Source:
 	var fx: PixelFx
 	var d2 := 0.0
 	var fondu_oeil := false
+	var penche := 0.0         # cisaillement de la langue vers le centre du parent (feu de camp : langues qui lèchent les bûches)
 	var mobile := false       # le parent bouge (torche tenue) : le sprite le suit à chaque image ; sinon position posée au classement (4 fois par seconde)
 
 static var _sources: Array[Source] = []
@@ -91,6 +92,7 @@ static func poser(parent: Node3D, local: Vector3, echelle: float, anciens: Array
 	s.temoin = opts.get("temoin", anciens[0] if not anciens.is_empty() else null)
 	s.fondu_oeil = bool(opts.get("fondu_oeil", false))
 	s.mobile = bool(opts.get("mobile", false))
+	s.penche = float(opts.get("penche", 0.0))
 	_verrou.lock()
 	s.id = _suivant
 	_suivant += 1
@@ -238,7 +240,8 @@ func _prendre(s: Source) -> void:
 	var pos := s.parent.global_transform * s.local
 	var t: Dictionary = TYPES[s.type]
 	s.fx = PixelFx.jouer(String(t["planche"]), pos, {"boucle": true, "echelle": s.ratio, "suit": (s.parent if s.mobile else null), "decalage": (pos - s.parent.global_position if s.mobile else Vector3.ZERO),
-		"t0": s.phase, "vitesse": s.vitesse, "fondu_oeil": s.fondu_oeil, "cle": s.id})
+		"t0": s.phase, "vitesse": s.vitesse, "fondu_oeil": s.fondu_oeil, "cle": s.id,
+		"penche": (Vector4(s.parent.global_position.x, pos.y + 0.6, s.parent.global_position.z, s.penche) if s.penche > 0.0 else Vector4.ZERO)})
 
 static func _lacher(s: Source) -> void:
 	if s.fx != null and is_instance_valid(s.fx) and s.fx.cle == s.id and s.fx.en_cours():
