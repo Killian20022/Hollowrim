@@ -810,8 +810,7 @@ func _runes_vers(m: String, ecole: String, k: float) -> void:
 	var sm_id := ""
 	if eq.sort(m) != null:
 		sm_id = eq.sort(m).id
-	var sans_visuel := PixelFxLoin.aura_remplace(ecole)   # retour exe 10 : l'aura PixelFX seule (feu, glace, électricité)
-	if r != null and (not voulu or r.ecole != ecole or (ecole == "esprit" and r.sort != sm_id) or r.sans_visuel != sans_visuel):
+	if r != null and (not voulu or r.ecole != ecole or (ecole == "esprit" and r.sort != sm_id)):
 		r.queue_free()
 		r = null
 		_runes[m] = null
@@ -822,7 +821,6 @@ func _runes_vers(m: String, ecole: String, k: float) -> void:
 		r.name = "Runes_" + m
 		r.ecole = ecole
 		r.sort = sm_id
-		r.sans_visuel = sans_visuel
 		r.suivi = _p(m)
 		r.cote = 1.0 if m == "gauche" else -1.0
 		(mains if paumes_effets[m] == null else _p(m)).add_child(r)   # 3e personne : les mains FPS sont cachées

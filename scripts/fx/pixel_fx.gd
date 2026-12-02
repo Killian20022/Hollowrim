@@ -480,10 +480,8 @@ func _process(dt: float) -> void:
 			return
 	if i != _i:
 		_poser_case(i)
-	if _fondu_fin > 0.0 and (not _boucle or _duree > 0.0):
-		# boucle à durée (flammes d'ombre du rayon noir) : fondu sur la fin de `duree` ; une passe : sur la fin de la planche
-		var reste := (_duree - _t) if (_boucle and _duree > 0.0) else (float(n) / _p.cadence - _t)
-		var k := clampf(reste / _fondu_fin, 0.0, 1.0)
+	if _fondu_fin > 0.0 and not _boucle:
+		var k := clampf((float(n) / _p.cadence - _t) / _fondu_fin, 0.0, 1.0)
 		var c: Color = _teinte_base
 		set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a * k))
 	_reveiller_couche()

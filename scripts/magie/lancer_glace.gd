@@ -256,7 +256,7 @@ func _fin() -> void:
 ## Le repos se reforme dans la main : givre et petits cristaux reviennent des abords vers leurs orbites du repos, brume qui
 ## retombe sur la paume. À appeler à la fin du lancer (récupération). `centre` : centre de l'énergie tenue (RunesOrbite.global_position).
 static func reformer(main: Node3D, centre := Vector3.INF) -> LancerGlace:
-	if main == null or not is_instance_valid(main) or PixelFxLoin.aura_remplace("glace"):   # retour exe 10 : l'aura PixelFX seule dans la main
+	if main == null or not is_instance_valid(main):
 		return null
 	var n := LancerGlace.new()
 	n.ecole = "glace"

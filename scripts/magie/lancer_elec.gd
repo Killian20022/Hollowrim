@@ -276,7 +276,7 @@ static func tension(main: Node3D, vers: Vector3, k := 1.0, duree := 0.5, main2: 
 
 ## Les arcs refluent dans la main (retour au repos).
 static func reformer(main: Node3D, centre := Vector3.INF) -> LancerElec:
-	if main == null or not is_instance_valid(main) or PixelFxLoin.aura_remplace("electricite"):   # retour exe 10 : l'aura PixelFX seule dans la main
+	if main == null or not is_instance_valid(main):
 		return null
 	var n := LancerElec.new()
 	n.ecole = "electricite"

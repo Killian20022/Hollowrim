@@ -163,8 +163,8 @@ static func impact_tenebres(point: Vector3, normale: Vector3, force: float) -> v
 	var e := clampf(force, 0.6, 1.6)
 	var b := minf(PixelFxLoin.boost(point), 1.5)
 	var p := point + normale * 0.05 - Vector3(0, 0.45 * e, 0)   # le pied de la flamme sous le point touché : la gerbe l'enveloppe au lieu de poser une étagère
-	_flamme_ombre(p, {"echelle": 1.5 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
-	_flamme_ombre(p + Vector3(0.55, 0.1, 0.2), {"echelle": 1.05 * e * b, "retard": 0.1, "reduit_proche": PixelFxLoin.REDUIT})   # écartée : deux flammes ne se superposent plus en tache
+	PixelFx.jouer("ombre_flammes", p, {"echelle": 1.5 * e * b, "reduit_proche": PixelFxLoin.REDUIT})
+	PixelFx.jouer("ombre_flammes", p + Vector3(0.55, 0.1, 0.2), {"echelle": 1.05 * e * b, "retard": 0.1, "reduit_proche": PixelFxLoin.REDUIT})   # écartée : deux flammes ne se superposent plus en tache
 	if normale.y > 0.7:   # au sol : touffe de tentacules ; sur un corps elle poserait une « étagère » à hauteur de poitrine
 		PixelFx.jouer("ombre_tentacules", point + normale * 0.05 + Vector3(0, 0.1 * e, 0), {"echelle": 0.6 * e * b, "retard": 0.05, "reduit_proche": PixelFxLoin.REDUIT})
 
@@ -174,53 +174,7 @@ static func arrivee_rayon(fin: Vector3, normale: Vector3) -> void:
 	if t - _arrivee_t < 0.4:
 		return
 	_arrivee_t = t
-	_flamme_ombre(fin + normale * 0.06, {"echelle": 0.85, "reduit_proche": Vector3(1.0, 4.0, 0.4)})
-
-## Flammes d'ombre laissées par les ténèbres (retour exe 10, 2026-12-02) : la planche du pack BOUCLE, elles restaient donc
-## partout sur le passage du rayon noir (et occupaient le plafond de PixelFx). Gardées, mais éteintes : FLAMME_VIE s au total,
-## fondu sur la dernière FLAMME_FONDU s ; au plus FLAMME_MAX à la fois (la plus ancienne s'efface plus tôt, en fondu court).
-const FLAMME_VIE := 4.5
-const FLAMME_FONDU := 1.0
-const FLAMME_MAX := 10
-const FLAMME_FONDU_COURT := 0.5
-static var _flammes: Array[PixelFx] = []
-
-static func _flamme_ombre(p: Vector3, opts: Dictionary) -> PixelFx:
-	var vivantes: Array[PixelFx] = []
-	for f in _flammes:
-		if f != null and is_instance_valid(f) and f.en_cours() and f._p != null and f._p.nom == "ombre_flammes":
-			vivantes.append(f)
-	_flammes = vivantes
-	# plafond : la plus ancienne encore pleine s'efface en fondu court (jamais de coupure sèche)
-	var pleines := 0
-	for f in _flammes:
-		if f._duree - f._t > FLAMME_FONDU_COURT + 0.01:
-			pleines += 1
-	for f in _flammes:
-		if pleines < FLAMME_MAX:
-			break
-		var reste := f._duree - f._t
-		if reste > FLAMME_FONDU_COURT + 0.01:
-			# raccourcie : le fondu repart du niveau courant (reste / FLAMME_FONDU) sur FLAMME_FONDU_COURT s
-			f._fondu_fin = FLAMME_FONDU_COURT / minf(reste / FLAMME_FONDU, 1.0) if reste < FLAMME_FONDU else FLAMME_FONDU_COURT
-			f.prolonger(FLAMME_FONDU_COURT)
-			pleines -= 1
-	var o := opts.duplicate()
-	o["boucle"] = true
-	o["duree"] = FLAMME_VIE
-	o["fondu_fin"] = FLAMME_FONDU
-	var n := PixelFx.jouer("ombre_flammes", p, o)
-	if n != null:
-		_flammes.append(n)
-	return n
-
-## Flammes d'ombre vivantes (tests).
-static func flammes_ombre() -> int:
-	var n := 0
-	for f in _flammes:
-		if f != null and is_instance_valid(f) and f.en_cours() and f._p != null and f._p.nom == "ombre_flammes":
-			n += 1
-	return n
+	PixelFx.jouer("ombre_flammes", fin + normale * 0.06, {"echelle": 0.85, "reduit_proche": Vector3(1.0, 4.0, 0.4)})
 
 ## Zone de ténèbres : le sol se FISSURE d'ombre (à plat), des tentacules et des mains jaillissent des fissures (un grand tentacule au centre),
 ## des volutes montent entre eux. Les pics du jeu sont réduits (GestionMagie.zone) : ce sont ces éléments qu'on voit, à bonne taille.
