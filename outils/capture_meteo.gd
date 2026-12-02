@@ -105,7 +105,7 @@ func _cas(cas: String) -> void:
 	if cas == "transition":
 		await _transition(rep)
 		return
-	if cas.begins_with("toit_") or cas.begins_with("rocher_") or cas.begins_with("lacloin_") or cas.begins_with("lacproche_"):
+	if cas.begins_with("toit_") or cas.begins_with("rocher_") or cas.begins_with("lacloin_") or cas.begins_with("lacproche_") or cas.begins_with("riviere_") or cas.begins_with("cascade_"):
 		# fx/meteo_v2 : points de vue de la pluie qui ruisselle ; « _nuit » à la fin = 23 h
 		var lieu := cas.get_slice("_", 0)
 		var ok := false
@@ -118,6 +118,14 @@ func _cas(cas: String) -> void:
 			"lacproche":
 				ok = _viser_eau()
 				_poser(_s_eau.x, _s_eau.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -38.0)
+			"riviere": ok = _viser_riviere(float(_arg("rx", "34")))
+			"cascade":
+				# berge du disque d'eau libre au pied de la cascade du moulin, regard vers l'eau, de près
+				ok = _viser_eau()
+				var c2: Vector2 = eau_v.LAC_ARRIVEE
+				var v: Vector2 = Vector2(_s_eau.x, _s_eau.z) - c2
+				var pp: Vector2 = c2 + v.normalized() * (float(eau_v.LAC_LIBRE) + 0.6)
+				_poser(pp.x, pp.y, rad_to_deg(atan2(v.x, v.y)), -24.0)
 		if not ok:
 			print("PAS DE POINT DE VUE ", cas)
 			return
@@ -143,6 +151,11 @@ func _cas(cas: String) -> void:
 		_poser(2.5, 8.5, 16, 4)
 		_heure(12.0 if jour else 23.0)
 		m.meteo.forcer(etat, true)
+	if _arg("sans") != "" and m.meteo.ruisseau_fx != null:
+		# « avant » de la planche avant/après : mêmes vues SANS les effets de fx/meteo_v2
+		m.meteo.ruisseau_fx.set_process(false)
+		m.meteo.ruisseau_fx.visible = false
+		PixelFxEclair.sans_araignee = true
 	await _stabiliser(150)
 	var mt: Meteo = m.meteo
 	print("ETAT %s : neige=%.2f pluie=%.2f vent=%.2f brume=%.2f froid=%.2f h_sol=%.1f gouttes=%s impacts=%s bancs=%s" % [cas, mt.neige_amt, mt.pluie_amt, mt.vent, mt.brume_amt,
@@ -154,46 +167,70 @@ func _cas(cas: String) -> void:
 		await process_frame
 		if i % pas_c == 0:
 			await _enregistrer(rep, i, pas_c)
+	if _arg("debug") != "":
+		var rfd: PixelFxRuisseau = m.meteo.ruisseau_fx
+		var camd := j.get_viewport().get_camera_3d()
+		print("DEBUG cam=", camd.global_position if camd != null else Vector3.ZERO, " rf._cam=", rfd._cam, " egouts=", rfd._egouts.size(), " 1er=", rfd._egouts.slice(0, 2), " jets=", rfd._jets.slice(0, 2), " rochers=", rfd._rochers.slice(0, 1),
+			" vis chutes=", rfd.chutes.visible, " eau=", rfd.eau.visible, " pack=", rfd.pack.visible, " rf.visible=", rfd.is_visible_in_tree(), " nb_pack=", rfd.nb_pack, " rigoles=", rfd._rigoles.size())
 	var pe: PixelFxEau = m.get_node_or_null("PixelFxEau")
 	var rf: PixelFxRuisseau = m.meteo.ruisseau_fx if m.meteo != null else null
 	print("CAS_OK ", cas, " anneaux_pluie=", pe.anneaux_pluie if pe != null else -1, " ruisseau: eau=", rf.nb_eau if rf != null else -1, " cache_eau=", rf._eaux.size() if rf != null else -1,
 		" gouttes=", rf.nb_gouttes if rf != null else -1, " filets=", rf.nb_filets if rf != null else -1, " flaques=", rf.nb_flaques if rf != null else -1, " mouille=", rf.mouille if rf != null else -1)
 
+## Toit : parmi les maisons, la plus proche du village dont l'égout se voit SANS obstacle depuis 5,5 m (rayon œil -> égout) ; on la regarde, légèrement en contre-plongée.
 func _viser_toit() -> bool:
-	var meilleur: Node3D = null
-	var d_min := 1e9
+	var cands: Array = []
 	for n in get_nodes_in_group("egouts_toit"):
-		var d := Vector2(n.global_position.x - 2.5, n.global_position.z - 8.5).length()
-		if d < d_min and n.has_meta("egouts"):
-			d_min = d
-			meilleur = n
-	if meilleur == null:
-		return false
-	var e: Array = meilleur.get_meta("egouts")[0]
-	var a: Vector3 = meilleur.global_transform * (e[0] as Vector3)
-	var b: Vector3 = meilleur.global_transform * (e[1] as Vector3)
-	var sortie: Vector3 = (meilleur.global_transform.basis * Vector3(0, 0, float(e[2]))).normalized()
-	var mid := (a + b) * 0.5
-	var p := mid + sortie * 5.0
-	print("TOIT ", meilleur.name, " egout=", mid, " sortie=", sortie)
-	_poser(p.x, p.z, rad_to_deg(atan2(sortie.x, sortie.z)), 12.0)
-	return true
+		if n.has_meta("egouts"):
+			cands.append([Vector2(n.global_position.x - 2.5, n.global_position.z - 8.5).length(), n])
+	cands.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var espace := j.get_world_3d().direct_space_state
+	for c: Array in cands:
+		var n: Node3D = c[1]
+		for e: Array in n.get_meta("egouts"):
+			var a: Vector3 = n.global_transform * (e[0] as Vector3)
+			var b: Vector3 = n.global_transform * (e[1] as Vector3)
+			var sortie: Vector3 = (n.global_transform.basis * Vector3(0, 0, float(e[2]))).normalized()
+			var mid := (a + b) * 0.5
+			for recul: float in [5.5, 4.5, 6.5]:
+				var p := mid + sortie * recul
+				var g := _sol(p.x, p.z, m.hauteur(p.x, p.z) + 4.0)
+				var oeil := g + Vector3(0, 1.7, 0)
+				if absf(g.y - (mid.y - 2.6)) > 1.6:
+					continue   # pente : on serait sous ou au-dessus du toit
+				var q := PhysicsRayQueryParameters3D.create(oeil, mid - sortie * 0.3)
+				var h := espace.intersect_ray(q)
+				if not h.is_empty() and (h["position"] as Vector3).distance_to(mid) > 0.8:
+					continue
+				var tang := rad_to_deg(atan2(mid.y - oeil.y, recul)) - 6.0
+				print("TOIT ", n.name, " egout=", mid, " sortie=", sortie, " recul=", recul)
+				_poser(p.x, p.z, rad_to_deg(atan2(sortie.x, sortie.z)), clampf(tang, -5.0, 22.0))
+				return true
+	return false
 
+## Rocher : le plus HAUT (sommet - sol) des gros rochers, vu de 3,5 m ; l'œil vise un peu sous son sommet.
 func _viser_rocher() -> bool:
 	var cand: Array = m.get_meta("rochers_pluie", [])
 	var meilleur := Vector4.ZERO
-	var d_min := 1e9
+	var h_max := -1e9
 	for r: Vector4 in cand:
-		var d := Vector2(r.x - 2.5, r.y - 8.5).length()
-		if d < d_min and r.w > 0.55:
-			d_min = d
+		var hr: float = r.z - float(m.hauteur(r.x, r.y))
+		if hr > h_max:
+			h_max = hr
 			meilleur = r
-	if d_min > 1e8:
+	if h_max < -1e8:
 		return false
-	var dir := Vector2(2.5 - meilleur.x, 8.5 - meilleur.y).normalized()
-	var p := Vector2(meilleur.x, meilleur.y) + dir * 4.0
-	print("ROCHER ", meilleur, " vu de ", p)
-	_poser(p.x, p.y, rad_to_deg(atan2(dir.x, dir.y)), 6.0)
+	var dir := Vector2(1, 0.4).normalized()
+	for k in 8:
+		var a := k * TAU / 8.0
+		var dd := Vector2(cos(a), sin(a))
+		var pp := Vector2(meilleur.x, meilleur.y) + dd * (meilleur.w + 3.2)
+		if absf(m.hauteur(pp.x, pp.y) - m.hauteur(meilleur.x, meilleur.y)) < 0.8:
+			dir = dd
+			break
+	var p := Vector2(meilleur.x, meilleur.y) + dir * (meilleur.w + 3.2)
+	print("ROCHER ", meilleur, " hauteur=", h_max, " vu de ", p)
+	_poser(p.x, p.y, rad_to_deg(atan2(dir.x, dir.y)), -8.0)
 	return true
 
 func _transition(rep: String) -> void:
@@ -247,6 +284,26 @@ func _viser_eau() -> bool:
 	_poser(_s_eau.x, _s_eau.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -22.0)
 	return true
 
+## Rivière : à l'abscisse `x`, on cherche la berge (premier point hors de l'eau en s'écartant de l'axe), on s'y pose et on regarde l'eau un peu vers l'amont.
+func _viser_riviere(x: float) -> bool:
+	if eau_v == null:
+		return false
+	var z0: float = eau_v.z_axe(x)
+	if is_nan(_surface(x, z0)):
+		print("RIVIERE : pas d'eau libre sur l'axe en x=", x)
+		return false
+	for cote: float in [1.0, -1.0]:
+		for k in 30:
+			var z := z0 + cote * (0.5 + 0.25 * k)
+			if is_nan(_surface(x, z)):
+				var zb := z + cote * 0.9
+				var cible := Vector2(x - 5.0, eau_v.z_axe(x - 5.0))
+				var d := cible - Vector2(x, zb)
+				print("RIVIERE berge x=%.1f z=%.1f (axe %.1f)" % [x, zb, z0])
+				_poser(x, zb, rad_to_deg(atan2(-d.x, -d.y)), -24.0)
+				return true
+	return false
+
 # ------------------------------------------------------------------ FPS
 
 func _fps() -> void:
@@ -293,10 +350,13 @@ func _fps_ab() -> void:
 	var duree := float(_arg("duree", "10"))
 	var res := {}
 	for p in passes:
-		for etat in ["base", "clair", "blizzard", "orage"]:
+		for etat: String in _arg("etats", "base,clair,blizzard,orage").split(","):
 			if etat == "base":
 				mt.set_process(false)
 				mt.pluie_fx.visible = false
+				if mt.ruisseau_fx != null:
+					mt.ruisseau_fx.set_process(false)
+					mt.ruisseau_fx.visible = false
 				PixelFxEau.pluie(0.0)
 				m.meteo = null
 				m.cycle.tempete = 0.0
@@ -310,7 +370,16 @@ func _fps_ab() -> void:
 				m.meteo = mt
 				mt.set_process(true)
 				mt.pluie_fx.visible = true
-				mt.forcer(etat, true)
+				# « <état>_sans » : même état SANS les effets de fx/meteo_v2 (ruissellement, impacts sur l'eau, éclair araignée) : l'A/B demandé
+				var sans := etat.ends_with("_sans")
+				mt.forcer(etat.trim_suffix("_sans"), true)
+				if mt.ruisseau_fx != null:
+					mt.ruisseau_fx.set_process(not sans)
+					mt.ruisseau_fx.visible = not sans
+					if sans:
+						for c in mt.ruisseau_fx.get_children():
+							(c as Node3D).visible = false
+				PixelFxEclair.sans_araignee = sans
 			await _stabiliser(240)
 			var dts: Array = []
 			var t := 0.0

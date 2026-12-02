@@ -137,6 +137,7 @@ func _ready() -> void:
 		var inst := PixelFxEau.instance
 		return float(inst.surface.call(x, z)) if inst != null and is_instance_valid(inst) and inst.surface.is_valid() else NAN
 	ruisseau_fx = PixelFxRuisseau.creer(monde, hauteur, niveau_eau)
+	PixelFx.prechauffer(["foudre_ciel", "eau_pas"])   # planches lues au chargement : le premier éclair ne lit pas de JSON
 	_audio()
 	var r := _reseau()
 	if r != null:

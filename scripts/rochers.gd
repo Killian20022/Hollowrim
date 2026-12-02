@@ -42,6 +42,7 @@ static func creer(monde: Node) -> void:
 	var parts: Array[Array] = [[], [], [], []]
 	var echelles: Array[Array] = [[], [], [], []]
 	var pluie: Array[Vector4] = []
+	var pluie_hy := PackedFloat32Array()
 	for i in NB_ROCHERS:
 		if souffle and i % 32 == 31: await monde._souffle()   # avant les tirages du rocher : suite de `rng` inchangée
 		var x := rng.randf_range(-112.0, 112.0)
@@ -67,11 +68,13 @@ static func creer(monde: Node) -> void:
 		if sur_arbre:
 			continue
 		parts[i % 4].append(Transform3D(b, Vector3(x, monde.hauteur(x, z) - minf(s * 0.25, 0.45), z)))
-		if s >= 0.9 and pluie.size() < 90:   # météo (fx/meteo_v2) : les gros rochers ruissellent sous la pluie : [x, z, haut y, rayon]
-			var oy: float = monde.hauteur(x, z) - minf(s * 0.25, 0.45)
-			pluie.append(Vector4(x, z, oy + 0.5 * b.y.length(), 0.42 * 0.5 * (b.x.length() + b.z.length())))   # enfouissement plafonné (gros rochers : 1,1 m sinon)
+		if s >= 0.9 and pluie.size() < 90:   # météo (fx/meteo_v2) : les gros rochers ruissellent sous la pluie : [x, z, haut y, rayon] + demi-hauteur à part
+			var oy: float = monde.hauteur(x, z) - minf(s * 0.25, 0.45)   # enfouissement plafonné (gros rochers : 1,1 m sinon)
+			pluie.append(Vector4(x, z, oy + 0.5 * b.y.length(), 0.25 * (b.x.length() + b.z.length())))
+			pluie_hy.append(0.5 * b.y.length())
 		echelles[i % 4].append(s)
 	monde.set_meta("rochers_pluie", pluie)
+	monde.set_meta("rochers_pluie_hy", pluie_hy)
 	if souffle: await monde._souffle()
 	var corps := StaticBody3D.new()
 	corps.name = "CollisionsRochers"

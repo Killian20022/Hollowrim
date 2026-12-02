@@ -6,14 +6,22 @@ extends Node3D
 ##  - GOUTTIÈRES : sur les égouts des toits (groupe « egouts_toit », méta « egouts » posée par VillageBati) : gouttes qui chutent (pixel_fx_chute) avec éclaboussure
 ##    au sol à l'arrivée, et un jet continu au coin de chaque toit ; FILETS pointillés qui coulent sur les gros rochers (méta « rochers_pluie » du monde).
 ##  - FLAQUES : taches de pixels au sol sous les égouts et semées autour du joueur, qui grandissent avec `mouille` (monte sous la pluie, redescend après) ; anneaux d'impacts.
-## Coût : 4 MultiMesh d'au plus 150 instances ; le mouvement est dans les shaders (le script n'écrit qu'à la NAISSANCE d'une goutte) ; émetteurs choisis toutes les 1,1 s,
+##  - PACK PixelFX : de près (< PORTEE_PACK m), l'impact sur l'eau et l'éclaboussure dans les flaques et au pied des jets sont la planche `eau_pas` du pack
+##    (assets/fx/pixelfx, couronne + anneau pointillé), jouée par un MultiMesh (shaders/pixel_fx_planche_mm) ; plus loin, l'anneau procédural reprend le même dessin à 2 tons.
+##  - RIGOLES : sur les pentes autour du joueur, l'eau descend en traits pointillés le long de la plus grande pente (traces sombres de sol mouillé, tête claire).
+## Coût : 5 MultiMesh d'au plus 150 instances ; le mouvement est dans les shaders (le script n'écrit qu'à la NAISSANCE d'une goutte) ; émetteurs choisis toutes les 1,1 s,
 ## cache d'eau toutes les 0,4 s ; rien au-delà de PORTEE_* ; tout est caché hors pluie. Aucun dégât, aucun réseau (effets locaux, l'état météo seul est synchronisé).
 
 const SH_CHUTE := preload("res://shaders/pixel_fx_chute.gdshader")
 const SH_EAU := preload("res://shaders/pixel_fx_impact_eau.gdshader")
 const SH_FLAQUE := preload("res://shaders/pixel_fx_flaque.gdshader")
 const SH_IMPACT := preload("res://shaders/pixel_fx_impact.gdshader")
-const MAX_CHUTES := 150
+const SH_PLANCHE := preload("res://shaders/pixel_fx_planche_mm.gdshader")
+const PLANCHE_PACK := "eau_pas"
+const MAX_CHUTES := 220
+const MAX_PACK := 48
+const PORTEE_PACK := 6.5           # m : en deçà, impacts = planche du pack (1 pixel de sprite >= 1 pixel du monde)
+const PORTEE_RIGOLES := 14.0
 const MAX_EAU := 150
 const MAX_SOL := 100
 const MAX_FLAQUES := 22
@@ -37,6 +45,16 @@ var nb_eau := 0                    # compteurs (tests)
 var nb_gouttes := 0
 var nb_filets := 0
 var nb_flaques := 0
+var nb_pack := 0
+var nb_rigoles := 0
+var pack: MultiMeshInstance3D
+var _mm_p: MultiMesh
+var _mat_p: ShaderMaterial
+var _pp := 0
+var _acc_flaq := 0.0
+var _acc_rig := 0.0
+var _rigoles: Array = []           # [Vector3 départ, Vector3 trajet] actives
+var _flaques_pos: Array[Vector3] = []
 var _mm_c: MultiMesh
 var _mm_e: MultiMesh
 var _mm_s: MultiMesh
@@ -62,7 +80,7 @@ var _cd_emet := 0.0
 var _eaux: Array[Vector3] = []     # points d'eau libre autour de la caméra (cache)
 var _egouts: Array = []            # [Vector3 a, Vector3 b, float hauteur_chute_moyenne] actifs (monde)
 var _jets: Array = []              # [Vector3 point de départ, float hauteur]
-var _rochers: Array = []           # [Vector4(x, z, haut, rayon)] actifs
+var _rochers: Array = []           # [Vector4(x, z, haut, rayon), float demi-hauteur] actifs
 var _flaq_cand_vus := {}
 var rng := RandomNumberGenerator.new()
 
@@ -109,6 +127,11 @@ func _ready() -> void:
 	_mat_s.set_shader_parameter("duree", 0.4)
 	_mat_f = ShaderMaterial.new()
 	_mat_f.shader = SH_FLAQUE
+	# l'eau (shaders/eau) est transparente : sans priorité, elle se dessine PAR-DESSUS ses impacts selon le tri des transparents (impacts invisibles en jeu)
+	_mat_e.render_priority = 7
+	_mat_c.render_priority = 7
+	_mat_s.render_priority = 7
+	_mat_f.render_priority = 1
 	chutes = _mm(MAX_CHUTES, _mat_c, grand)
 	eau = _mm(MAX_EAU, _mat_e, grand)
 	sol = _mm(MAX_SOL, _mat_s, grand)
@@ -117,6 +140,22 @@ func _ready() -> void:
 	_mm_e = eau.multimesh
 	_mm_s = sol.multimesh
 	_mm_f = flaques.multimesh
+	_mat_p = ShaderMaterial.new()
+	_mat_p.shader = SH_PLANCHE
+	var pl := PixelFx.charger(PLANCHE_PACK)
+	if pl != null:
+		var tex: Texture2D = pl.mat.get_shader_parameter("planche")
+		_mat_p.set_shader_parameter("planche", tex)
+		_mat_p.set_shader_parameter("taille_px", pl.taille)
+		_mat_p.set_shader_parameter("pivot_px", pl.pivot)
+		_mat_p.set_shader_parameter("grille", Vector2(roundf(tex.get_width() / pl.taille.x), roundf(tex.get_height() / pl.taille.y)))
+		_mat_p.set_shader_parameter("nb_images", float(pl.cadres.size()))
+		_mat_p.set_shader_parameter("ips", pl.cadence)
+	_mat_p.set_shader_parameter("m_par_px", 0.016)
+	_mat_p.set_shader_parameter("distance_max", PORTEE_PACK)
+	_mat_p.render_priority = 8
+	pack = _mm(MAX_PACK, _mat_p, grand)
+	_mm_p = pack.multimesh
 
 ## Réglage de l'image : `pluie` 0..1, `jour` 0..1 (teintes), `cam` position de l'œil, `avant` direction horizontale du regard.
 func regler(pluie: float, jour: float, cam: Vector3, avant: Vector3) -> void:
@@ -131,9 +170,11 @@ func regler(pluie: float, jour: float, cam: Vector3, avant: Vector3) -> void:
 		_mat_c.set_shader_parameter("ombre", ombre)
 		_mat_e.set_shader_parameter("clair", Color(0.86, 0.94, 1.0))
 		_mat_e.set_shader_parameter("moyen", Color(0.58, 0.72, 0.92).lerp(Color(0.64, 0.78, 0.96), jour))
-		_mat_e.set_shader_parameter("ombre", Color(0.34, 0.48, 0.72).lerp(Color(0.40, 0.55, 0.80), jour))
 		_mat_s.set_shader_parameter("clair", clair)
 		_mat_s.set_shader_parameter("ombre", ombre)
+		_mat_e.set_shader_parameter("ombre", Color(0.16, 0.30, 0.56).lerp(Color(0.18, 0.34, 0.62), jour))
+		_mat_c.set_shader_parameter("mouille", Color(0.24, 0.31, 0.46).lerp(Color(0.50, 0.60, 0.78), jour))
+		_mat_p.set_shader_parameter("teinte", Color(0.82, 0.88, 1.0).lerp(Color(1, 1, 1), jour))
 		_mat_f.set_shader_parameter("fond", Color(0.12, 0.17, 0.28).lerp(Color(0.24, 0.31, 0.44), jour))
 		_mat_f.set_shader_parameter("reflet", Color(0.42, 0.54, 0.74).lerp(Color(0.62, 0.72, 0.88), jour))
 		_mat_f.set_shader_parameter("bord", Color(0.26, 0.35, 0.54).lerp(Color(0.46, 0.56, 0.74), jour))
@@ -151,12 +192,14 @@ func _process(dt: float) -> void:
 	chutes.visible = actif
 	eau.visible = actif
 	sol.visible = actif
+	pack.visible = actif
 	flaques.visible = visible_
 	if not visible_:
 		return
 	_mat_c.set_shader_parameter("maintenant", _t)
 	_mat_e.set_shader_parameter("maintenant", _t)
 	_mat_s.set_shader_parameter("maintenant", _t)
+	_mat_p.set_shader_parameter("maintenant", _t)
 	_mat_f.set_shader_parameter("maintenant", _t)
 	_mat_f.set_shader_parameter("mouille", mouille)
 	_mat_f.set_shader_parameter("pluie", _pluie)
@@ -182,9 +225,10 @@ func _process(dt: float) -> void:
 	# gouttières : la gouttière ne coule qu'une fois le toit trempé
 	var coule := clampf(mouille * 2.2 - 0.2, 0.0, 1.0)
 	if not _egouts.is_empty() and coule > 0.02:
-		_acc_toit += dt * 10.0 * _pluie * coule * minf(float(_egouts.size()), 6.0)
+		# un RIDEAU de gouttes le long des égouts proches (liste triée par distance, tirage penché vers les plus proches) : ~9 gouttes/s par égout vu
+		_acc_toit += dt * 9.0 * _pluie * coule * minf(float(_egouts.size()), 6.0)
 		var n2 := 0
-		while _acc_toit >= 1.0 and n2 < 5:
+		while _acc_toit >= 1.0 and n2 < 8:
 			_acc_toit -= 1.0
 			n2 += 1
 			_goutte_toit()
@@ -194,15 +238,38 @@ func _process(dt: float) -> void:
 		while _acc_jet >= 1.0 and n3 < 6:
 			_acc_jet -= 1.0
 			n3 += 1
-			var j: Array = _jets[rng.randi() % _jets.size()]
+			var j: Array = _jets[_proche(_jets.size())]
 			_chute(j[0] + Vector3(rng.randf_range(-0.04, 0.04), 0, rng.randf_range(-0.04, 0.04)), float(j[1]), 2.0, rng.randf(), true)
+			if n3 == 1 and rng.randf() < 0.35:
+				_eclat_pack((j[0] as Vector3) - Vector3(0, float(j[1]) - 0.03, 0), rng.randf_range(0.6, 0.85))
 	if not _rochers.is_empty():
-		_acc_roc += dt * 1.1 * _pluie * minf(float(_rochers.size()), 10.0) * clampf(mouille * 2.5, 0.0, 1.0)
+		_acc_roc += dt * 3.0 * _pluie * minf(float(_rochers.size()), 6.0) * clampf(mouille * 2.5, 0.0, 1.0)
 		var n4 := 0
-		while _acc_roc >= 1.0 and n4 < 3:
+		while _acc_roc >= 1.0 and n4 < 4:
 			_acc_roc -= 1.0
 			n4 += 1
 			_filet_rocher()
+	# éclaboussures du pack dans les flaques proches (sol trempé)
+	if not _flaques_pos.is_empty() and mouille > 0.35:
+		_acc_flaq += dt * 7.0 * _pluie * minf(float(_flaques_pos.size()), 4.0) * 0.25
+		var n5 := 0
+		while _acc_flaq >= 1.0 and n5 < 3:
+			_acc_flaq -= 1.0
+			n5 += 1
+			var fp: Vector3 = _flaques_pos[rng.randi() % _flaques_pos.size()]
+			_eclat_pack(fp + Vector3(rng.randf_range(-0.45, 0.45), 0.02, rng.randf_range(-0.45, 0.45)), rng.randf_range(0.55, 0.8))
+	# rigoles sur les pentes
+	if not _rigoles.is_empty() and mouille > 0.25:
+		_acc_rig += dt * 2.2 * _pluie * minf(float(_rigoles.size()), 14.0) * clampf(mouille * 1.6 - 0.3, 0.0, 1.0)
+		var n6 := 0
+		while _acc_rig >= 1.0 and n6 < 4:
+			_acc_rig -= 1.0
+			n6 += 1
+			var rg: Array = _rigoles[rng.randi() % _rigoles.size()]
+			_mm_c.set_instance_transform(_pc, Transform3D(Basis(rg[1], Vector3.UP, Vector3.BACK), rg[0]))
+			_mm_c.set_instance_custom_data(_pc, Color(_t, 0.0, 3.0, rng.randf()))
+			_pc = (_pc + 1) % MAX_CHUTES
+			nb_rigoles += 1
 
 # ------------------------------------------------------------------------------------------------ eau
 
@@ -234,10 +301,27 @@ func _maj_eau() -> void:
 func _impact_eau() -> void:
 	var p := _eaux[rng.randi() % _eaux.size()]
 	p += Vector3(rng.randf_range(-0.5, 0.5), 0, rng.randf_range(-0.5, 0.5))
+	if p.distance_to(_cam) < PORTEE_PACK - 0.5 and rng.randf() < 0.8:
+		_eclat_pack(p, rng.randf_range(0.7, 1.05))
+		nb_eau += 1
+		return
 	_mm_e.set_instance_transform(_pe, Transform3D(Basis(), p))
 	_mm_e.set_instance_custom_data(_pe, Color(_t, rng.randf_range(0.75, 1.3), rng.randf(), 0))
 	_pe = (_pe + 1) % MAX_EAU
 	nb_eau += 1
+
+## Indice tiré dans une liste TRIÉE par distance, penché vers le début : ce qui est près du joueur ruisselle le plus (ce qui se voit).
+func _proche(n: int) -> int:
+	return mini(int(pow(rng.randf(), 2.4) * n), n - 1)
+
+## Une éclaboussure de la planche du pack (couronne + anneau) posée en `p`.
+func _eclat_pack(p: Vector3, echelle: float) -> void:
+	if p.distance_to(_cam) > PORTEE_PACK:
+		return
+	_mm_p.set_instance_transform(_pp, Transform3D(Basis(), p))
+	_mm_p.set_instance_custom_data(_pp, Color(_t, echelle, rng.randf_range(0.85, 1.25), 1.0 if rng.randf() < 0.5 else 0.0))
+	_pp = (_pp + 1) % MAX_PACK
+	nb_pack += 1
 
 # ------------------------------------------------------------------------------------------------ gouttes et filets
 
@@ -255,21 +339,27 @@ func _chute(p: Vector3, h: float, genre: float, graine: float, eclabousse: bool)
 		_ps = (_ps + 1) % MAX_SOL
 
 func _goutte_toit() -> void:
-	var e: Array = _egouts[rng.randi() % _egouts.size()]
+	var e: Array = _egouts[_proche(_egouts.size())]
 	var p: Vector3 = (e[0] as Vector3).lerp(e[1], rng.randf())
 	var sol_y: float = float(hauteur.call(p.x, p.z)) if hauteur.is_valid() else p.y - 3.0
 	_chute(p, p.y - sol_y, 0.0, rng.randf(), true)
 	nb_gouttes += 1
 
+## Un filet qui part près du sommet d'un rocher et SUIT sa surface jusqu'au sol (le shader trace le profil de l'ellipsoïde).
 func _filet_rocher() -> void:
-	var r: Vector4 = _rochers[rng.randi() % _rochers.size()]
+	var e: Array = _rochers[_proche(_rochers.size())]
+	var r: Vector4 = e[0]
+	var hy: float = e[1]
 	var a := rng.randf() * TAU
-	var haut := r.w * rng.randf_range(0.0, 0.6)
-	var sol_y: float = float(hauteur.call(r.x, r.y)) if hauteur.is_valid() else r.z - 1.0
-	var h := (r.z - sol_y) - 0.1 - rng.randf_range(0.05, 0.4)
-	var rr := r.w * rng.randf_range(0.95, 1.05)
-	var p := Vector3(r.x + cos(a) * (rr - haut * 0.25), r.z - 0.1, r.y + sin(a) * (rr - haut * 0.25))
-	_chute(p, h, 1.0, rng.randf(), true)
+	var c := Vector3(r.x, r.z - hy, r.y)
+	var rad := Vector3(cos(a), 0, sin(a)) * r.w
+	# les filets tombent plutôt du côté vu par le joueur
+	var vers := Vector3(_cam.x - r.x, 0, _cam.z - r.y)
+	if vers.length() > 0.1 and rad.dot(vers) < 0.0 and rng.randf() < 0.7:
+		rad = -rad
+	_mm_c.set_instance_transform(_pc, Transform3D(Basis(rad, Vector3(0, hy, 0), Vector3.BACK), c))
+	_mm_c.set_instance_custom_data(_pc, Color(_t, rng.randf_range(0.12, 0.55), 1.0, rng.randf()))
+	_pc = (_pc + 1) % MAX_CHUTES
 	nb_filets += 1
 
 # ------------------------------------------------------------------------------------------------ émetteurs et flaques
@@ -305,11 +395,21 @@ func _maj_emetteurs() -> void:
 				var q: Vector3 = a.lerp(b, f) + sortie * 0.5
 				cand.append([q, 1.1 + 0.9 * fposmod(q.x * 0.37 + q.z * 0.61, 1.0), fposmod(q.x * 1.7 + q.z * 2.3, 1.0), 0.6 + 0.4 * fposmod(q.x * 0.9, 1.0)])
 	if monde != null and monde.has_meta("rochers_pluie"):
+		var hys: PackedFloat32Array = monde.get_meta("rochers_pluie_hy", PackedFloat32Array())
+		var k := 0
 		for r: Vector4 in monde.get_meta("rochers_pluie"):
 			if Vector2(r.x, r.y).distance_to(c2) < 24.0:
-				_rochers.append(r)
-				if _rochers.size() >= 14:
-					break
+				_rochers.append([r, hys[k] if k < hys.size() else r.w * 0.6])
+			k += 1
+	_maj_rigoles(maisons)
+	var c3 := _cam
+	_egouts.sort_custom(func(a: Array, b: Array) -> bool:
+		return ((a[0] as Vector3) + (a[1] as Vector3)).distance_squared_to(c3 * 2.0) < ((b[0] as Vector3) + (b[1] as Vector3)).distance_squared_to(c3 * 2.0))
+	_jets.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Vector3).distance_squared_to(c3) < (b[0] as Vector3).distance_squared_to(c3))
+	_rochers.sort_custom(func(a: Array, b: Array) -> bool:
+		return Vector2((a[0] as Vector4).x - c3.x, (a[0] as Vector4).y - c3.z).length_squared() < Vector2((b[0] as Vector4).x - c3.x, (b[0] as Vector4).y - c3.z).length_squared())
+	if _rochers.size() > 14:
+		_rochers.resize(14)
 	# flaques semées sur une grille de 7 m autour du joueur (déterministes : elles ne bougent pas d'une seconde à l'autre)
 	var gx0 := floori(_cam.x / 7.0)
 	var gz0 := floori(_cam.z / 7.0)
@@ -334,6 +434,7 @@ func _poser_flaques(cand: Array) -> void:
 	cand.sort_custom(func(a: Array, b: Array) -> bool:
 		return Vector2((a[0] as Vector3).x - _cam.x, (a[0] as Vector3).z - _cam.z).length_squared() < Vector2((b[0] as Vector3).x - _cam.x, (b[0] as Vector3).z - _cam.z).length_squared())
 	var n := 0
+	_flaques_pos.clear()
 	for c: Array in cand:
 		if n >= MAX_FLAQUES:
 			break
@@ -348,8 +449,51 @@ func _poser_flaques(cand: Array) -> void:
 		if dh > 0.16:
 			continue
 		_mm_f.set_instance_transform(n, Transform3D(Basis(), Vector3(p.x, y + 0.05, p.z)))
+		_flaques_pos.append(Vector3(p.x, y + 0.05, p.z))
 		_mm_f.set_instance_custom_data(n, Color(0, c[1], c[2], c[3]))
 		n += 1
 	for i in range(n, MAX_FLAQUES):
 		_mm_f.set_instance_transform(i, Transform3D(Basis(), Vector3(0, -1000, 0)))
 	nb_flaques = n
+
+## Rigoles : grille de 2,5 m autour de la caméra ; une case sur trois (hachage fixe : les rigoles ne bougent pas) qui est en PENTE (> 9 %), hors eau et hors maisons,
+## donne un trajet de 1,4 à 2,2 m le long de la plus grande pente, posé 4 cm au-dessus du sol (le bout suit la vraie hauteur).
+func _maj_rigoles(maisons: Array[Vector2]) -> void:
+	_rigoles.clear()
+	if not hauteur.is_valid():
+		return
+	var pas := 2.5
+	var gx0 := floori(_cam.x / pas)
+	var gz0 := floori(_cam.z / pas)
+	var n := int(ceil(PORTEE_RIGOLES / pas))
+	for ix in range(gx0 - n, gx0 + n + 1):
+		for iz in range(gz0 - n, gz0 + n + 1):
+			var hh := fposmod(sin(float(ix) * 39.346 + float(iz) * 11.135) * 24634.6345, 1.0)
+			if hh > 0.34:
+				continue
+			var x := (float(ix) + fposmod(hh * 9.1, 1.0)) * pas
+			var z := (float(iz) + fposmod(hh * 5.7, 1.0)) * pas
+			if Vector2(x - _cam.x, z - _cam.z).length() > PORTEE_RIGOLES:
+				continue
+			var dedans := false
+			for cm: Vector2 in maisons:
+				if cm.distance_to(Vector2(x, z)) < 6.0:
+					dedans = true
+					break
+			if dedans:
+				continue
+			var y: float = hauteur.call(x, z)
+			var gxv := (float(hauteur.call(x + 0.4, z)) - float(hauteur.call(x - 0.4, z))) / 0.8
+			var gzv := (float(hauteur.call(x, z + 0.4)) - float(hauteur.call(x, z - 0.4))) / 0.8
+			var g := Vector2(gxv, gzv)
+			if g.length() < 0.09 or g.length() > 1.4:
+				continue
+			if niveau_eau.is_valid() and not is_nan(float(niveau_eau.call(x, z))):
+				continue
+			var d := -g.normalized() * lerpf(1.4, 2.2, fposmod(hh * 3.3, 1.0))
+			var fin := Vector3(x + d.x, 0, z + d.y)
+			fin.y = float(hauteur.call(fin.x, fin.z)) + 0.04
+			var dep := Vector3(x, y + 0.04, z)
+			_rigoles.append([dep, fin - dep])
+			if _rigoles.size() >= 40:
+				return

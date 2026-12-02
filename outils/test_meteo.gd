@@ -225,6 +225,7 @@ func _lancer() -> void:
 	var v2: PackedVector3Array = (e2.mi.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	var e3 := PixelFxEclair.lancer(m2, Vector3.ZERO, 0.4, 70.0, 778, Vector3.ZERO)
 	var v3: PackedVector3Array = (e3.mi.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	ok(not PixelFx.actif or (e1.araignee != null and e1.araignee._p != null and e1.araignee._p.nom == "foudre_ciel"), "éclair : araignée du pack (planche foudre_impact) sous les nuages")
 	ok(v1.size() > 100 and v1 == v2 and v1 != v3, "même graine = même éclair chez tous (%d sommets), graine différente = autre tracé" % v1.size())
 	# ---- pluie sur l'eau (les deux météos se taisent : elles réécriraient l'intensité à chaque image)
 	me.set_process(false)
@@ -263,6 +264,8 @@ func _lancer() -> void:
 	ok(rf.nb_eau > 60, "impacts d'eau : %d en 4 s (averse pleine)" % rf.nb_eau)
 	ok(rf.nb_gouttes > 20 and rf.nb_filets > 0, "gouttières et filets : %d gouttes, %d filets" % [rf.nb_gouttes, rf.nb_filets])
 	ok(rf.nb_flaques > 0 and rf.nb_flaques <= PixelFxRuisseau.MAX_FLAQUES, "flaques posées : %d (max %d)" % [rf.nb_flaques, PixelFxRuisseau.MAX_FLAQUES])
+	ok(rf.nb_pack > 10, "impacts proches = planche eau_pas du pack : %d en 4 s" % rf.nb_pack)
+	ok(rf._mm_p.instance_count == PixelFxRuisseau.MAX_PACK, "pool du pack à taille fixe (%d)" % PixelFxRuisseau.MAX_PACK)
 	ok(rf._eaux.size() <= PixelFxRuisseau.N_CACHE_EAU, "cache d'eau borné (%d)" % rf._eaux.size())
 	ok(rf._mm_c.instance_count == PixelFxRuisseau.MAX_CHUTES and rf._mm_e.instance_count == PixelFxRuisseau.MAX_EAU, "pools à taille fixe (aucune allocation en cours de pluie)")
 	ok(rf.eau.visible and rf.chutes.visible, "pluie 1 : effets visibles")
@@ -276,5 +279,17 @@ func _lancer() -> void:
 		rf.regler(0.0, 0.5, cam_p, Vector3(1, 0, 0))
 		await process_frame
 	ok(not rf.flaques.visible, "sol sec : plus de flaque")
+	# rigoles : sur une pente de 20 %, l'eau descend le long de la plus grande pente
+	var rf2 := PixelFxRuisseau.creer(racine, func(x: float, _z: float) -> float: return -0.2 * x, func(_x: float, _z: float) -> float: return NAN)
+	rf2.monde = racine
+	rf2.tremper(1.0)
+	for i in 180:
+		rf2.regler(1.0, 0.5, Vector3(30, 1.7, 30), Vector3(1, 0, 0))
+		await process_frame
+	var vers_bas := true
+	for r: Array in rf2._rigoles:
+		if (r[1] as Vector3).x <= 0.0 or (r[1] as Vector3).y >= 0.0:
+			vers_bas = false
+	ok(rf2._rigoles.size() > 5 and vers_bas and rf2.nb_rigoles > 5, "rigoles : %d trajets, tous vers le bas de la pente, %d filets lancés" % [rf2._rigoles.size(), rf2.nb_rigoles])
 	print("TEST_METEO_FIN echecs=%d" % echecs)
 	quit(1 if echecs > 0 else 0)

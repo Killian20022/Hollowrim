@@ -12,6 +12,7 @@ const SH := preload("res://shaders/pixel_fx_eclair.gdshader")
 const MOTIF := [[0.0, 0.08, 1.0], [0.14, 0.2, 0.5], [0.29, 0.45, 0.85], [0.55, 0.6, 0.35]]
 const PROCHE_M := 45.0
 static var _mat_halo: ShaderMaterial
+static var sans_araignee := false   # banc A/B (outils/capture_meteo.gd fps_ab « orage_sans »)
 static var _mat_coeur: ShaderMaterial
 
 var age := 0.0
@@ -22,6 +23,7 @@ var proche := false
 var mi_halo: MeshInstance3D
 var mi_coeur: MeshInstance3D
 var mi: MeshInstance3D          # = mi_halo (nom d'avant, lu par les tests)
+var araignee: PixelFx = null      # fx/meteo_v2 : sprite du pack sous les nuages (tests)
 var _px := 1.0                 # largeur monde d'un pixel d'écran à la distance de l'éclair
 
 static func lancer(parent: Node, centre: Vector3, azimut: float, distance_: float, graine: int, camera_pos := Vector3.INF) -> PixelFxEclair:
@@ -41,7 +43,21 @@ static func lancer(parent: Node, centre: Vector3, azimut: float, distance_: floa
 	var haut_px := maxf(vp.get_visible_rect().size.y if vp != null else 360.0, 180.0)
 	e._px = 2.0 * distance_ * tan(fov * 0.5) / haut_px
 	e._construire(base, cam, rng)
+	e._araignee(base, cam, rng, parent)
 	return e
+
+## fx/meteo_v2 : éclair « araignée » du pack PixelFX (planche foudre_impact) qui court sous la base des nuages, à côté du sommet du trait : il prolonge le trait
+## dans le ciel (le vrai éclair d'orage se ramifie AUSSI à l'horizontale) ; dessiné par la caméra du monde (pas de couche fine), une seule fois par éclair.
+func _araignee(base: Vector3, cam: Vector3, rng: RandomNumberGenerator, parent: Node) -> void:
+	if sans_araignee or not PixelFx.actif or not PixelFx.existe("foudre_ciel"):
+		return
+	var vers_cam := cam - base
+	vers_cam.y = 0
+	vers_cam = vers_cam.normalized() if vers_cam.length() > 0.01 else Vector3.BACK
+	var droite := Vector3.UP.cross(vers_cam).normalized()
+	var haut_nuage := clampf(distance * 1.2, 46.0, 100.0)
+	var p := base + Vector3(0, haut_nuage * rng.randf_range(0.78, 0.92), 0) + droite * distance * rng.randf_range(-0.22, 0.22) + vers_cam * 4.0
+	araignee = PixelFx.jouer("foudre_ciel", p, {"parent": parent, "echelle": distance * (0.17 if proche else 0.13), "vitesse": 1.25, "fondu_oeil": false})
 
 func _construire(base: Vector3, cam: Vector3, rng: RandomNumberGenerator) -> void:
 	if _mat_halo == null:

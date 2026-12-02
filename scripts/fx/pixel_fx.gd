@@ -77,6 +77,8 @@ const CATALOGUE := {
 	"buee_froide": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
 	"butin_or": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.7},
 	"respawn_lueur": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.5},
+	# météo (fx/meteo_v2) : la planche foudre_impact du pack, vue de très loin, sert d'éclair « araignée » qui court sous les nuages au moment du trait
+	"foudre_ciel": {"fichier": "foudre_impact", "mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.5},
 	# petites bêtes d'ambiance (fx/critters, outils/pixelfx/gen_critters.py + config_critters.json) : chaque planche existe en deux sens (« nom » = vers la droite
 	# de l'écran, « nom_g » = vers la gauche), voir pixel_critters.gd
 	"corbeau_pose": {"mode": "mix", "monde": true, "m_px": 0.021, "eclat": 1.0},

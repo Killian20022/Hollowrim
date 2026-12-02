@@ -78,7 +78,11 @@ void fragment() {
 	float e1 = 1.0 - (1.0 - k) * (1.0 - k);
 	if (anneau(D, max(R * e1, 0.0), sq) > 0.5) {
 		pt = true;
-		c = k < 0.5 ? clair : moyen;
+		// deux tons comme l'anneau de la planche eau_pas du pack : moitié lointaine claire, moitié proche sombre (lisible sur l'eau claire de jour ET sombre de nuit)
+		c = D.y > 0.0 ? (k < 0.5 ? clair : moyen) : (k < 0.45 ? ombre : moyen);
+		if (D.y <= 0.0 && k > 0.45 && mod(D.x, 2.0) != 0.0) {
+			pt = false;   // anneau proche en pointillé en fin de vie (le dessin du pack)
+		}
 	}
 	float k2 = k - 0.16;
 	if (k2 > 0.0) {
