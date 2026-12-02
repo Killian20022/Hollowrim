@@ -3,7 +3,7 @@ extends Node3D
 ## Eau PixelFX (fx/pixelfx_v2) : clapotis visibles de loin sur l'eau LIBRE (lacs, rivières), et gerbe quand un objet ou un corps y tombe.
 ## - Clapotis : quelques sprites « water/ripples » POSÉS À PLAT sur la surface (PixelFxPlat : le sprite écrasé de PixelFX est remis à
 ##   l'échelle en profondeur), déplacés de temps en temps vers des points d'eau libre situés entre MIN_M et MAX_M de la caméra ; fondu de distance.
-## - Gerbe : « water/splash » face caméra (couronne + gouttes) + onde à plat, quand un nœud des groupes surveillés passe sous la surface à
+## - Gerbe : gouttes pixel basses et larges (PixelFxEclaboussure « plouf ») + ondes à plat, quand un nœud des groupes surveillés passe sous la surface à
 ##   vitesse verticale suffisante. Surveillance : toutes les 0,1 s, sur les nœuds des groupes GROUPES seulement (aucun script par objet).
 ## L'eau gelée n'a ni clapotis ni gerbe (la fonction `surface(x, z)` renvoie NAN hors eau libre). Rien n'est posé sans --pixelfx.
 ## `PixelFxEau.installer(monde, eau_village)` est appelé par monde.gd après la création de l'eau du village.
@@ -190,8 +190,8 @@ func _surveiller() -> void:
 ## Plouf en `point` (surface). `force` ~1.
 func gerber(point: Vector3, force: float) -> void:
 	gerbes += 1
-	# v3 : colonne d'eau « geyser » nettement plus grande (se lit à 5-10 m) + deux ondes à plat qui s'élargissent
-	PixelFx.jouer("eau_geyser", point + Vector3(0, 0.02, 0), {"echelle": force * 1.1, "parent": self, "vitesse": 1.3})
+	# fx/eau_plouf_1202 : plus de colonne « geyser » (retour exe 10 : « c'est trop ») ; deux ondes à plat qui s'élargissent + la gerbe basse
+	# et large de PixelFxEclaboussure (eau_plouf).
 	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.4, "ecrasement": 0.26, "echelle": 1.7 * force})
 	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.0, "ecrasement": 0.26, "echelle": 1.0 * force, "retard": -0.12})
 	PixelFxMonde.eau_plouf(point, force)
