@@ -37,6 +37,7 @@ var _y := 0.0
 var _age := 0.0
 var _duree := 1.0
 var _g := G                    # gravité de cette éclaboussure
+var _type := ""                # cause (pas, course, plouf, sortie)
 var _fin_sources := 0.0
 # gouttes : tableaux parallèles
 var _gp := PackedVector3Array()
@@ -136,6 +137,7 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 	_mmi.global_transform = Transform3D.IDENTITY
 	_gp.clear(); _gv.clear(); _gs.clear(); _gton.clear(); _gdelai.clear(); _gvie.clear(); _gmicro.clear()
 	_src.clear()
+	_type = type
 	_g = G_PLOUF if type == "plouf" else G
 	var rmax := 0.5
 	match type:

@@ -7,6 +7,8 @@ var obs: Camera3D
 var _h_max := 0.0
 var _t_fin := 0.0
 var _t0 := 0
+var _nb_plouf := 0
+var _vus := {}
 
 func _go() -> void:
 	m = SCENE.instantiate()
@@ -62,7 +64,8 @@ func _saut(nom: String, cote: bool) -> void:
 	DirAccess.make_dir_recursive_absolute(rep)
 	_h_max = 0.0
 	_t_fin = 0.0
-	var n0 := PixelFxEclaboussure.lancees
+	_nb_plouf = 0
+	_vus.clear()
 	for i in 84:   # 2,8 s à 30 IPS
 		if i == 4:
 			Input.action_press("avant")
@@ -76,7 +79,7 @@ func _saut(nom: String, cote: bool) -> void:
 		_mesurer(i)
 		root.get_viewport().get_texture().get_image().save_png(rep.path_join("%04d.png" % i))
 	j.velocity = Vector3.ZERO
-	print("PLOUF_MESURE %s eclaboussures=%d h_max=%.2f m fin_gouttes=%.2f s apres le plouf" % [nom, PixelFxEclaboussure.lancees - n0, _h_max, _t_fin])
+	print("PLOUF_MESURE %s eclaboussures=%d h_max=%.2f m fin_gouttes=%.2f s apres le plouf" % [nom, _nb_plouf, _h_max, _t_fin])
 
 func _plan_caisse(nom: String) -> void:
 	_cote()
@@ -85,7 +88,8 @@ func _plan_caisse(nom: String) -> void:
 	var b := _corps(60.0, 0.7, "telekinesable")
 	_h_max = 0.0
 	_t_fin = 0.0
-	var n0 := PixelFxEclaboussure.lancees
+	_nb_plouf = 0
+	_vus.clear()
 	for i in 66:   # 2,2 s
 		j.velocity = Vector3.ZERO
 		if i == 2:
@@ -93,11 +97,16 @@ func _plan_caisse(nom: String) -> void:
 		await process_frame
 		_mesurer(i)
 		root.get_viewport().get_texture().get_image().save_png(rep.path_join("%04d.png" % i))
-	print("PLOUF_MESURE %s eclaboussures=%d h_max=%.2f m fin_gouttes=%.2f s apres le plouf" % [nom, PixelFxEclaboussure.lancees - n0, _h_max, _t_fin])
+	print("PLOUF_MESURE %s eclaboussures=%d h_max=%.2f m fin_gouttes=%.2f s apres le plouf" % [nom, _nb_plouf, _h_max, _t_fin])
 
 ## Hauteur max des gouttes au-dessus de la surface, et dernier instant (âge de l'éclaboussure) où une goutte est encore en l'air.
 func _mesurer(_i: int) -> void:
 	for n: PixelFxEclaboussure in PixelFxEclaboussure._actifs:
+		if n._type != "plouf":   # les gouttes de « sortie » partent du corps (jusqu'à 1,5 m) : hors mesure
+			continue
+		if not _vus.has(n.get_instance_id()) and n._age < 0.2:
+			_vus[n.get_instance_id()] = true
+			_nb_plouf += 1
 		var en_l_air := false
 		for g in n._gp.size():
 			if n._gvie[g] >= 0.0 and n._age >= n._gdelai[g]:
