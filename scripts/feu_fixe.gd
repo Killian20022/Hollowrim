@@ -30,6 +30,7 @@ var dist_max := 45.0
 var dist_chaleur := 25.0
 var lumiere: OmniLight3D
 var energie := 3.0
+var haut_lum := 0.9      # hauteur de la lumière (feu de camp, fx/feux_v2 passe 2 : 1,3 m, les bûches ne sont plus brûlées de blanc)
 var portee_lum := 14.0
 var phase := 0.0
 var cachables: Array[Node3D] = []        # tout ce qui disparaît au-delà de dist_max
@@ -174,6 +175,7 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 	f.name = "FeuDeCampPixels"
 	f.position = sol
 	f.energie = 5.2
+	f.haut_lum = 1.3
 	f.portee_lum = 16.0
 	f.dist_max = 60.0
 	parent.add_child(f)
@@ -185,9 +187,10 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 	f.halo_sol_mat = hs.material_override as ShaderMaterial
 	f.halo_sol_base = 0.60
 	f.cachables.append(hs)
-	var hf := halo_face(f, Vector3(0, 0.6, 0), 2.6, 0.28)
+	# fx/feux_v2 passe 2 : lueur remontée au-dessus du tas et baissée (à 0,6 m, 0,28, elle blanchissait les bûches vues de près)
+	var hf := halo_face(f, Vector3(0, 1.05, 0), 2.2, 0.18)
 	f.halo_sprite_mat = hf.material_override as ShaderMaterial
-	f.halo_sprite_base = 0.28
+	f.halo_sprite_base = 0.18
 	f.cachables.append(hf)
 	# langues : une grande au centre, quatre autour (hauteurs et phases différentes), pieds dans les bûches
 	var langues := [
@@ -204,12 +207,25 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 		f.cachables.append(m)
 		anciennes.append(m)
 	# fx/feux_pixel : un seul sprite de grand feu (PixelFX, planche sans bûches) remplace les cinq langues ; elles restent en option
-	PixelFxFeux.poser(f, Vector3(0, 0.12, 0), 1.0, anciennes, {"type": "camp", "ratio": 1.0})
+	# fx/feux_v2 : les flammes ÉPOUSENT le tas (bûches Quaternius q_feu_bois ajustées 0,95 x 0,5 x 0,95 m, croisement des bûches à 0,35-0,44 m au centre) :
+	# la grande flamme naît DANS le croisement (pied 0,28 m, largeur ~1 m = le tas), trois langues sur le dessus des bûches de côté ; la profondeur du
+	# sprite n'est plus avancée de 0,3 m (CATALOGUE « avance » 0,05) : les bûches devant le pied le cachent, la flamme sort du bois au lieu de flotter devant.
+	# passe 2 : la grande flamme un peu plus petite (plus de colonne), quatre langues sur les bûches latérales (pied sous le dessus de la bûche),
+	# couchées vers le centre (`penche`) : elles lèchent le bois ; la base de l'ensemble est large (~0,9 m) et irrégulière.
+	# passe 3 : lit de flammes bas (planche feu_camp, braises comprises) + LANGUES dédiées (feu_langue_*) : une centrale ~1 m, trois sur les
+	# bûches latérales (0,55-0,8 m), penchées vers l'extérieur ; des creux entre elles laissent voir les bûches rougeoyantes.
+	PixelFxFeux.poser(f, Vector3(0.03, 0.24, 0.0), 1.0, anciennes, {"type": "camp", "ratio": 0.46})
+	PixelFxFeux.poser(f, Vector3(0.02, 0.34, 0.02), 1.0, [], {"type": "langue_b", "ratio": 0.80, "temoin": anciennes[0]})
+	# deux langues sur les bûches de droite et de gauche, une troisième plus petite derrière (de biais, elle se détache de la centrale)
+	PixelFxFeux.poser(f, Vector3(0.36, 0.30, 0.04), 1.0, [], {"type": "langue_a", "ratio": 0.62, "penche": 0.30, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(-0.34, 0.30, -0.14), 1.0, [], {"type": "langue_c", "ratio": 0.70, "penche": 0.30, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(0.12, 0.30, -0.34), 1.0, [], {"type": "langue_a", "ratio": 0.50, "penche": 0.30, "temoin": anciennes[0]})
 	# braises qui montent et dérivent (jaune → orange → rouge), carrés de 2 à 4 px
-	var br := particules(f, Vector3(0, 0.45, 0), 26, 2.8, 0.7, 1.7, 0.22, Vector2(0.014, 0.026), Vector2(2.0, 4.0),
+	# fx/feux_v2 passe 2 : plafonnées à ~1,5 m au-dessus du foyer (vie 1,2 s, 0,4-0,85 m/s, sans poussée) : plus de carrés qui flottent à 4 m
+	var br := particules(f, Vector3(0, 0.45, 0), 16, 1.2, 0.4, 0.85, 0.22, Vector2(0.014, 0.026), Vector2(2.0, 4.0),
 		PackedColorArray([Color("#fff0a0"), Color("#ffc83a"), Color("#f07319"), Color("#e04418")]),
 		PackedColorArray([Color(1, 1, 1, 1), Color(0.9, 0.55, 0.3, 1), Color(0.5, 0.2, 0.1, 0.5), Color(0.3, 0.1, 0.1, 0)]),
-		Vector3(0.0, 0.35, 0.0), 14.0)
+		Vector3(0.0, 0.0, 0.0), 14.0)
 	f.particules_vent.append(br)
 	f.cachables.append(br)
 	# colonne de fumée légère : gros carrés sombres, chauds au pied puis gris, opacité en paliers
@@ -231,7 +247,7 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 	l.omni_range = f.portee_lum
 	l.omni_attenuation = 1.3
 	l.shadow_enabled = false
-	l.position = Vector3(0, 0.9, 0)
+	l.position = Vector3(0, f.haut_lum, 0)
 	f.add_child(l)
 	f.lumiere = l
 	return f
@@ -337,7 +353,7 @@ func _process(dt: float) -> void:
 		lumiere.visible = on
 		if on:
 			lumiere.light_energy = energie * k
-			lumiere.position = Vector3((s1 - 0.5) * 0.12, 0.9 + (s2 - 0.5) * 0.12, (s2 - 0.5) * 0.12)
+			lumiere.position = Vector3((s1 - 0.5) * 0.12, haut_lum + (s2 - 0.5) * 0.12, (s2 - 0.5) * 0.12)
 			lumiere.light_color = COULEUR_LUMIERE.lerp(Color(1.0, 0.72, 0.38), clampf((k - 1.0) * 2.0, 0.0, 0.5))
 	var pas := floorf(k * 6.0 + 0.5) / 6.0      # paliers de 1/6 pour les halos et le lit de braises
 	if halo_sol_mat != null:

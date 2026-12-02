@@ -192,7 +192,7 @@ sprite du pack (planches « flamme seule »). Les foyers 3D du jeu (bûches, vas
 
 | Fichier | Rôle |
 |---|---|
-| `scripts/fx/pixel_fx_feux.gd` (`PixelFxFeux`) | registre de SOURCES + gestionnaire (nœud à la racine) : classement 4 fois par seconde, au plus 24 sprites (les plus proches, à portée), masquage des anciennes flammes |
+| `scripts/fx/pixel_fx_feux.gd` (`PixelFxFeux`) | registre de SOURCES + gestionnaire (nœud à la racine) : classement 4 fois par seconde, au plus 16 sprites (les plus proches, à portée ET dans le champ de la caméra +22°, dont 6 bougies au plus), masquage des anciennes flammes |
 | `outils/pixelfx/fx_feux/*.js` + `config_feux.json` | recettes « flamme seule » (bûches, manche, vasque, halo retirés ; `glow: 0` ; fumée grise retirée ; braises gardées), palette de la bible (`#3a0f10` .. `#fff0a8`) ; copiées dans la source PixelFX par `export_game.mjs` |
 | `assets/fx/pixelfx_feux/feu_{torche,bougie,brasero,camp}.png|json` | les 4 planches (24 i/s, boucles 2 à 4 s) |
 | `outils/test_pixel_fx_feux.gd`, `outils/film_feux_pixel.gd` | test sans fenêtre, film / planche / mesure FPS |
@@ -208,7 +208,7 @@ Régénérer : `bun outils/pixelfx/export_game.mjs <pixelfx_src> outils/pixelfx/
 
 ## Règles
 - Masquer l'ancienne flamme = `layers = 0` (pas `visible`) : la visibilité reste celle de la logique du jeu (brasero du mécanisme éteint / allumé, torche rangée, salle masquée, coupure par distance du camp) et sert de TÉMOIN : un sprite n'existe que si son témoin est visible dans l'arbre.
-- Portées (m) : bougie 16, torche 38, brasero 48, camp 80 ; hystérésis 15 % ; plafond `MAX_SPRITES` = 24, compté à part (les sorts gardent leurs 32 places). Départs décalés (`t0`) et vitesse 0,9-1,1 : les torches ne battent pas toutes ensemble.
+- Portées (m) : bougie 16, torche 38, brasero 48, camp 80 ; hystérésis 15 % ; plafond `MAX_SPRITES` = 16, compté à part (les sorts gardent leurs 32 places). Départs décalés (`t0`) et vitesse 0,9-1,1 : les torches ne battent pas toutes ensemble.
 - Sprites dans la caméra du monde (`monde`, shader `pixel_fx_monde`), JAMAIS dans la couche fine magie. Pas de gain de lieu (`sans_gain`) : une flamme ne s'éclaire pas. `priorite` 1 : dessinés après la distorsion de chaleur du camp (qui relit l'image sans les transparents et coupait la flamme à 1 m).
 - Coupure : `--sans-pixelfx-feux` (les anciennes flammes reviennent, rien d'autre ne change), `--sans-pixelfx`, ou Options > Affichage > « Effets PixelFX » (prise en compte en moins d'une demi-seconde). La lumière existante n'est pas modifiée.
 - `export_presets.cfg` : `assets/fx/pixelfx_feux/*.json` ajouté à `include_filter` (seule modification de ce fichier).
@@ -249,3 +249,33 @@ Les effets de coffre passent en `process_mode ALWAYS` (option `toujours` de `Pix
 Planches : `outils/pixelfx/config_pickups.json` ; effets dérivés du pack (MIT) `outils/pixelfx/fx_pickups/loot-glow.js` (dérivé de loot-beam sans l'épée ni le pilier) et `chest-sparks.js`,
 copiés dans le clone du pack par `export_game.mjs` (clé `module`). Aucun nouveau dossier de json (même `assets/fx/pixelfx/*.json` : `export_presets.cfg` inchangé).
 Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_pickups.gd` (et `-- --sans-pixelfx-pickups`). Film / FPS : `outils/film_pixelfx_pickups.gd` (en-tête).
+
+## Feux v2 (branche fx/feux_v2, 2026-12-02)
+- **Taille MONDE constante** : le shader `pixel_fx_monde` arrondissait la taille du pixel de sprite à un entier d'écran (et la plafonnait à 70 % de la hauteur de l'écran) : une flamme sautait de 1 à 2 px par pixel de sprite
+  (+100 %) en approchant, puis était écrasée de près. Les planches de feux ont `taille_fixe` (uniform de matériau, `PixelFxFeux.CATALOGUE`) : plus d'arrondi, plafond 2,5 hauteurs d'écran.
+  Mesure : `outils/mesure_feux_taille.gd` (différence d'images sprite visible / caché, hauteur en m = pixels x distance / focale).
+- **Camp** : `m_px` 0,07 -> 0,036. La flamme ÉPOUSE le tas (bûches `q_feu_bois` ajustées 0,95 x 0,5 x 0,95 m, croisement à 0,35-0,44 m) : grande flamme (ratio 0,72, ~1 m de large = le tas)
+  née DANS le croisement (pied 0,28 m) + trois langues (0,38 / 0,36 / 0,32) posées sur le dessus des bûches de côté. Mesure : hauteur ~1,6 m braises comprises, identique à 2 et 5 m.
+- **Profondeur** : le shader monde avançait TOUT sprite de 0,3 m vers la caméra (combat : pas mangé par le corps touché) ; la flamme était donc dessinée DEVANT les bûches
+  (sprite qui flotte). Uniform `avance` (défaut 0,3) ; les feux ont `avance` 0,05 (CATALOGUE) : bûches, vasque, tête de torche devant le pied de la flamme le cachent.
+- **Torches** : `m_px` 0,026 -> 0,019 et grandes appliques ramenées comme les braseros (r > 1 : 1 + (r - 1) x 0,6) : l'applique de la halle (échelle 1,5) faisait ~1 m de flamme
+  (2x l'ancienne) ; elle revient à la taille de l'ancienne flamme. La torche tenue garde sa taille validée (ratio 0,38 -> 0,52).
+- **Perf** : classement par distance puis par CHAMP de la caméra (un sprite hors champ est rendu au pool) avant le test du témoin ; sprites sans suivi (`mobile` faux : tout sauf la torche tenue) = position posée 4 fois par seconde, pas à chaque image ; 16 sprites (6 bougies) au lieu de 24 ; portées réduites.
+- Mesure FPS : `film_feux_pixel.gd -- --mesure=8 --lieu=village|crypte|halle [--seg=8000] [--contre=rien]` (A/B entrelacé, 1re passe ignorée, temps GPU / CPU de rendu ;
+  `--contre=rien` : « avant » = aucune flamme du tout, `PixelFxFeux.sans_sprites`).
+- Contrôle vue joueur : `film_feux_pixel.gd -- --plans=vues --images=<dossier>` (camp à 2, 5, 12 m, de face et de biais, avec la flamme puis le bois seul).
+- **Passe 2 (camp)** : à 2 m le bois se lisait BLANC : la « neige qui tient » (`neige_tient.gdshaderinc`) couvrait le dessus des bûches et des pierres de la couronne,
+  et l'atlas clair était surexposé sous l'OmniLight. `MobilierVillage.CALCINES` (par pose, ici `feu_camp`) : maillage à part, matériau ps1 copié, `neige_tient` 0,
+  bûches brunes (teinte 0,38 / 0,25 / 0,17) à lueur rouge (émission 0,09 / 0,018 / 0), pierres enfumées (0,66 / 0,58 / 0,52). Les mêmes modèles ailleurs gardent le matériau partagé.
+  OmniLight 0,9 -> 1,3 m (`FeuFixe.haut_lum`, même énergie / portée / couleur ; sol à 5 m : luminance ±3 %). Halo de face 0,6 -> 1,05 m, 2,6 -> 2,2 m, 0,28 -> 0,18.
+- **Langues qui lèchent** : grande flamme plus basse (ratio 0,54, pied 0,26 m) + 4 langues sur les bûches latérales (0,50 / 0,46 / 0,40 / 0,36) PENCHÉES (0,62 / 0,52) vers
+  l'extérieur : `poser(..., {"penche": k})` -> instance uniform `penche` (xyz = centre du foyer, w = cisaillement) : le haut du sprite glisse à l'écran à l'opposé du centre
+  du foyer, proportionnellement à la hauteur (pied fixe sur la bûche).
+- **Braises plafonnées** : particules 26 -> 16, vie 2,8 -> 1,2 s, vitesse 0,4-0,85, sans gravité montante (<= ~1,5 m au-dessus du foyer) ; braises de la planche
+  coupées au-dessus de `haut_max` 1,3 m (fondu sur 0,2 m, CATALOGUE `feu_camp`).
+- **Passe 3 (langues dédiées)** : `outils/gen_langues_feu.gd` dessine 3 planches `feu_langue_a|b|c` (20 x 38 px, 8 images en boucle à 24 i/s,
+  palette = les 7 couleurs les plus fréquentes de `feu_camp.png`, même `m_px` 0,036 ; a courbée à droite, b fourchue, c courbée à gauche).
+  Camp = lit bas `feu_camp` (ratio 0,46, ses braises) + langue centrale b (~1 m) + langues a / c sur les bûches de droite / gauche (0,55-0,8 m)
+  + une petite derrière (biais) ; creux entre elles : les bûches se voient. Pierres de la couronne : bord chaud côté feu par le matériau
+  (ps1 : `lueur_foyer` xyz centre / w rayon, `lueur_couleur`, émission selon la normale tournée vers le foyer ; `CALCINES` [2]), pas de lumière en plus.
+  `test_pixel_fx_feux` : les langues ont 8 cases (>= 6) au lieu de 24.

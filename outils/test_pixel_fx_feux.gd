@@ -48,7 +48,8 @@ func _lancer() -> void:
 		if p == null:
 			continue
 		ok(p.monde and p.feu and p.sans_gain, "%s : caméra du monde, plafond feux, sans gain de lieu" % nom)
-		ok(p.cadres.size() >= 24 and p.boucle, "%s : %d cases, boucle" % [nom, p.cadres.size()])
+		# langues du feu de camp (passe 3, outils/gen_langues_feu.gd) : boucle courte de 8 images
+		ok(p.cadres.size() >= (6 if nom.begins_with("feu_langue_") else 24) and p.boucle, "%s : %d cases, boucle" % [nom, p.cadres.size()])
 		ok(p.pivot.x >= 0 and p.pivot.y >= 0 and p.pivot.x <= p.taille.x and p.pivot.y <= p.taille.y, "%s : pivot %s dans le cadre %s" % [nom, p.pivot, p.taille])
 		var dans := true
 		for c in p.cadres:
@@ -59,7 +60,8 @@ func _lancer() -> void:
 	ok(PixelFx.charger("feu_torche").mat.get_shader_parameter("eclat") == 1.1, "éclat de base 1,1")
 	if not voulu:
 		print("(mode --sans-pixelfx-feux : le reste vérifie que rien ne change)")
-	# ---- sources : 40 torches en ligne, la caméra à l'origine
+	# ---- sources : 40 torches en ligne, la caméra à l'origine, qui regarde le long de la ligne (les sources hors champ n'ont pas de sprite : fx/feux_v2)
+	cam.look_at(Vector3(40, 0, -4), Vector3.UP)
 	var anciens: Array[MeshInstance3D] = []
 	for i in 40:
 		var mi := _flamme_ancienne(racine, Vector3(float(i) * 2.0, 0.0, -4.0))
@@ -131,7 +133,7 @@ func _lancer() -> void:
 		var pil := Node3D.new()
 		porteur.add_child(pil)
 		var fl := _flamme_ancienne(pil, Vector3.ZERO)
-		PixelFxFeux.poser(pil, Vector3.ZERO, 0.38, [fl], {"type": "torche", "ratio": 0.38, "temoin": pil})
+		PixelFxFeux.poser(pil, Vector3.ZERO, 0.38, [fl], {"type": "torche", "ratio": 0.38, "temoin": pil, "mobile": true})
 		await _frames(40)
 		var mien: PixelFx = null
 		for fx: PixelFx in racine.find_children("*", "PixelFx", true, false):
@@ -143,9 +145,10 @@ func _lancer() -> void:
 			await _frames(3)
 			ok(mien.global_position.distance_to(pil.global_position) < 0.05, "torche tenue : le sprite suit (écart %.3f m)" % mien.global_position.distance_to(pil.global_position))
 			ok(absf(mien.scale.x - 0.38) < 0.01, "torche tenue : taille 0.38")
+			var cle_pil := mien.cle
 			pil.visible = false   # torche rangée
 			await _frames(40)
-			ok(not mien.en_cours() or mien.cle == 0, "torche rangée : le sprite est rendu")
+			ok(not mien.en_cours() or mien.cle != cle_pil, "torche rangée : le sprite est rendu")
 		PixelFxFeux.vider()
 		await _frames(5)
 		ok(anciens[0].layers == 1, "vider() : anciennes flammes rendues")

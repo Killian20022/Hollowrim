@@ -1,0 +1,216 @@
+{
+ "frames": [
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 0",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 1",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 20,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 2",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 40,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 3",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 60,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 4",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 80,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 5",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 100,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 6",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 120,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "feu_langue_b 7",
+   "frame": {
+    "h": 38,
+    "w": 20,
+    "x": 140,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 38,
+    "w": 20
+   },
+   "spriteSourceSize": {
+    "h": 38,
+    "w": 20,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "outils/gen_langues_feu.gd (style patch-gg/pixelfx)",
+  "format": "RGBA8888",
+  "frameTags": [
+   {
+    "direction": "forward",
+    "from": 0,
+    "name": "feu_langue_b",
+    "to": 7
+   }
+  ],
+  "image": "feu_langue_b.png",
+  "pixelfx": {
+   "columns": 8,
+   "fps": 24,
+   "frameSize": [
+    20,
+    38
+   ],
+   "frames": 8,
+   "id": "fire/feu_langue_b",
+   "licence": "maison, palette de patch-gg/pixelfx (MIT)",
+   "loop": true,
+   "name": "Langue de feu de camp",
+   "pivot": [
+    9,
+    37
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 38,
+   "w": 160
+  },
+  "version": "1"
+ }
+}
