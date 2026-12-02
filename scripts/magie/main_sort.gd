@@ -144,6 +144,11 @@ func _actions() -> void:
 				var ek := InputEventKey.new()
 				ek.physical_keycode = RACCOURCIS_ESPRIT[a]
 				InputMap.action_add_event(a, ek)
+	if not InputMap.has_action(ArretTemps.ID):   # raccourci du sort spécial « Arrêt du temps » (Touches : remappable)
+		InputMap.add_action(ArretTemps.ID)
+		var ea := InputEventKey.new()
+		ea.physical_keycode = KEY_Z
+		InputMap.action_add_event(ArretTemps.ID, ea)
 	if RayonNoir.actif and not InputMap.has_action(RayonNoir.ID):   # raccourci de test du rayon noir (Touches : remappable)
 		InputMap.add_action(RayonNoir.ID)
 		var er := InputEventKey.new()
@@ -173,6 +178,9 @@ func intercepter(e: InputEvent) -> bool:
 				return true
 			if RayonNoir.actif and InputMap.has_action(RayonNoir.ID) and e.is_action_pressed(RayonNoir.ID):
 				raccourci_sort_gauche(RayonNoir.ID)
+				return true
+			if InputMap.has_action(ArretTemps.ID) and e.is_action_pressed(ArretTemps.ID):
+				raccourci_sort_gauche(ArretTemps.ID)
 				return true
 			if esprit != null:
 				for a in RACCOURCIS_ESPRIT:
@@ -273,7 +281,7 @@ func raccourci_sort_gauche(id: String) -> void:
 	if actuel == id:
 		equiper("gauche", _avant_tk if _avant_tk != "" and _avant_tk != id else "vide")
 		return
-	if not (actuel in SortsEsprit.IDS or actuel == "telekinesie" or actuel == RayonNoir.ID):
+	if not (actuel in SortsEsprit.IDS or actuel == "telekinesie" or actuel == RayonNoir.ID or actuel == ArretTemps.ID):
 		_avant_tk = actuel
 	equiper("gauche", id)
 	_noter("raccourci %s" % id)
@@ -353,6 +361,10 @@ func _raison_indisponible(main: String, s: DonneesSort) -> String:
 		return "Impossible maintenant."
 	if recharges.get(s.id, 0.0) > 0.0:
 		return "Recharge : %.1f s" % recharges[s.id]
+	if s.portee_mode == DonneesSort.Portee.ARRET_TEMPS:   # sort spécial : TOUTE la mana, barre pleine exigée
+		var ra := ArretTemps.refus(joueur)
+		if ra != "":
+			return ra
 	var besoin := (s.cout_par_seconde * 0.25 if s.canalise() else LanceurSorts.cout(s, 0.0)) * Progression.facteur_cout_sort(s.ecole)
 	if joueur.mana + 0.001 < besoin:
 		return "Pas assez de mana."
@@ -869,7 +881,14 @@ func _vue() -> Array:
 func _lancer(m: String, s: DonneesSort, charge: float) -> void:
 	var i: Incantation = inc[m]
 	var fc := Progression.facteur_cout_sort(s.ecole, i.double)   # perks de coût (lot B) ; 1,0 sans perk
+	var arret := s.portee_mode == DonneesSort.Portee.ARRET_TEMPS
 	var cout := LanceurSorts.cout(s, charge) * fc
+	if arret:
+		cout = joueur.mana_max   # toute la barre ; refusé si elle n'est plus pleine au moment du départ
+		if ArretTemps.refus(joueur) != "":
+			_couper(m, false)
+			_refuser(m, ArretTemps.refus(joueur))
+			return
 	if not joueur.depenser_mana(cout):
 		# pas assez pour la charge atteinte : on lance ce que le mana permet (au minimum la charge nulle)
 		var c0 := LanceurSorts.cout(s, 0.0) * fc
@@ -882,6 +901,10 @@ func _lancer(m: String, s: DonneesSort, charge: float) -> void:
 			return
 	if s.type == DonneesSort.Type.ENCHANT:
 		_enchanter(s)
+	elif arret:
+		var vue_a := _vue()
+		ArretTemps.lancer(vue_a[0], vue_a[1], joueur)
+		t_sans_sort = 0.0
 	else:
 		var vue := _vue()
 		if esprit != null and SortsEsprit.est_sort(s):

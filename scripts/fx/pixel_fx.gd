@@ -30,6 +30,7 @@ const POOL_GARDE := 16
 ## sprite (m), éclat (HDR, glow du dehors). Le pivot, la cadence et la boucle viennent du JSON de la planche.
 const CATALOGUE := {
 	"boule_feu": {"mode": "mix", "m_px": 0.026, "eclat": 1.2},
+	"arret_temps": {"mode": "mix", "m_px": 0.02, "eclat": 1.15},   # sort « Arrêt du temps » (arcane/time-stop, scripts/magie/arret_temps.gd)
 	"explosion_feu": {"mode": "mix", "m_px": 0.024, "eclat": 1.2},
 	"lance_glace": {"mode": "mix", "m_px": 0.024, "eclat": 1.1},
 	"eclat_glace": {"mode": "mix", "m_px": 0.016, "eclat": 1.1},

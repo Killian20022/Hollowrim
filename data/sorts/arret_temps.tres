@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DonneesSort" format=3]
+
+[ext_resource type="Script" path="res://scripts/magie/donnees_sort.gd" id="1_artmp"]
+
+[resource]
+script = ExtResource("1_artmp")
+id = "arret_temps"
+nom = "Arrêt du temps"
+ecole = "esprit"
+type = 0
+portee_mode = 11
+icone = "arret_temps"
+description = "Coûte TOUTE la mana (barre pleine exigée). Fige ennemis, projectiles ennemis et objets en mouvement pendant 5 s ; toi et tes alliés restez libres. Recharge 60 s."
+cout = 100.0
+incantation = 0.45
+recuperation = 1.2
+recharge = 65.0
+degats = 0.0
+type_degats = "contondant"
+stagger = 0.0
+double = {}
+profil = "paume"
+seuil_interruption = 9999.0

@@ -13,6 +13,13 @@ uniform float fondu = 0.0;  // fondu au noir (mort, entrées de la crypte et de 
 // lumières tiennent jusqu'au bout) ; false = l'ancien fondu multiplicatif. D'après AnalogFeelings/godot-psx
 // (Shaders/psx_fade.gdshader), MIT, Copyright (c) 2022 Analog Feelings — voir THIRD_PARTY.md.
 uniform bool fondu_psx = true;
+// Sort « Arrêt du temps » (scripts/magie/arret_temps.gd) : arret_gel = monde gris-bleu figé (0..1), arret_onde = rayon de l'onde partie du
+// centre de l'écran (fraction de la hauteur ; < 0 = pas d'onde : tout l'écran est figé), arret_inv = inversion brève au déclenchement,
+// arret_flash = flash blanc de la reprise.
+uniform float arret_gel = 0.0;
+uniform float arret_onde = -1.0;
+uniform float arret_inv = 0.0;
+uniform float arret_flash = 0.0;
 uniform float eclat_rouge = 0.0;  // voile rouge bref plein écran : gros coups, morts brutales, finishers (scripts/combat/retour_impact.gd)
 // Lot 2 : étalonnage fixé par cycle.gd selon l'heure (sous terre, monde.gd baisse `etal_mix`)
 uniform vec3 etal_ombre = vec3(0.88, 0.96, 1.14);
@@ -53,6 +60,19 @@ void fragment() {
 	// éclat rouge : l'image vire au sang (les clairs gardent leur lecture), bords plus marqués
 	float lum = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(c, vec3(lum * 1.25 + 0.08, lum * 0.18, lum * 0.14), eclat_rouge * (0.55 + 0.45 * smoothstep(0.0, 0.5, dot(v, v) * 2.0)));
+	if (arret_gel > 0.0 || arret_inv > 0.0 || arret_flash > 0.0) {
+		vec2 asp = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+		float d = length((SCREEN_UV - 0.5) * asp);
+		float dans = arret_onde < 0.0 ? 1.0 : 1.0 - smoothstep(arret_onde - 0.03, arret_onde + 0.01, d);   // derrière le front de l'onde : figé
+		float front = arret_onde < 0.0 ? 0.0 : (1.0 - smoothstep(0.0, 0.035, abs(d - arret_onde))) * step(arret_onde, 1.6);
+		c = mix(c, vec3(1.0) - c, arret_inv * (arret_onde < 0.0 ? 1.0 : max(dans, 0.35)));
+		float lg = dot(c, vec3(0.3, 0.55, 0.15));
+		vec3 gris = vec3(lg * 0.82 + 0.03, lg * 0.95 + 0.06, lg * 1.12 + 0.13);   // gris-bleu froid
+		gris = floor(gris * 14.0 + 0.5) / 14.0;                                      // paliers : reste « pixel », pas un voile lisse
+		c = mix(c, gris, arret_gel * dans * 0.93);
+		c += vec3(0.55, 0.78, 1.0) * front * arret_gel;                              // anneau lumineux du front
+		c = mix(c, vec3(1.0), arret_flash);
+	}
 	if (fondu_psx) {
 		c = max(c - vec3(floor(fondu * 32.0 + 0.001) / 32.0), vec3(0.0));
 	} else {

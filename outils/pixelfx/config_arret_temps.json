@@ -1,0 +1,17 @@
+[
+ {
+  "name": "arret_temps",
+  "id": "arcane/time-stop",
+  "palette": [
+   "#0d1626",
+   "#1b2c4a",
+   "#2f4f7e",
+   "#4e7fb0",
+   "#86b6d8",
+   "#c4e0ee",
+   "#efe2a8",
+   "#fffaf0"
+  ],
+  "alpha_min": 0.3
+ }
+]

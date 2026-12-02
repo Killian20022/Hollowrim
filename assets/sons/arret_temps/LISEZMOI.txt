@@ -1,0 +1,5 @@
+Sons du sort « Arrêt du temps » (scripts/magie/arret_temps.gd).
+- lancement.wav, bourdon.wav (5 s : bourdon + tic-tac), reprise.wav : générés par outils/gen_sons_arret_temps.py (remplaçables).
+- CRI : déposer ici cri_arret_temps.ogg (ou .wav / .mp3) : il est joué au lancement a la place du cri provisoire
+  (cri_arret_temps_provisoire.wav, voix de synthèse). Texte prévu : « TÍMI… STÖÐVAAA ! » (surtout pas « ZA WARUDO »).
+  Après dépôt : godot --headless --path . --import
