@@ -158,7 +158,9 @@ func _plan_approche() -> void:
 	var c := Vector3(0, m.hauteur(0, 0) + 0.1, 0)
 	j.global_position = c + Vector3(30, 0, 30)
 	_txt("Approche du feu de camp, 15 m -> 2 m")
-	var az := _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
+	var az := _azimut_oeil(c + Vector3(0, 0.6, 0), 15.0)   # dégagé dès 15 m (un sapin masquait le début)
+	if is_nan(az):
+		az = _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
 	if is_nan(az):
 		az = 0.9
 	for k in int(_duree * 30):
