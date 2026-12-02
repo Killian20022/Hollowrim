@@ -1291,6 +1291,10 @@ func _ecole_ok(ecole: String) -> String:
 func aura_main(main: Node3D, ecole: String, intensite: float) -> void:
 	if main == null or not is_instance_valid(main):
 		return
+	# retour exe 10 (2026-12-02) : feu / glace / électricité avec PixelFX = l'aura PixelFX SEULE (PixelFxLoin.aura) ; plus de
+	# flamme, de particules ni de lueur de l'ancienne aura en plus
+	if PixelFxLoin.aura_remplace(ecole):
+		intensite = 0.0
 	ecole = _ecole_ok(ecole)
 	var id := main.get_instance_id()
 	var a: Dictionary = _auras.get(id, {})
