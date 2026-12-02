@@ -106,6 +106,8 @@ class Planche:
 	var m_px := 0.012
 	var eclat0 := 1.0               # éclat de base (le gain de lieu : PixelFxLoin.gain_sur le multiplie)
 	var plafond := 0.0              # v4 : éclat maximal après le gain de lieu (0 = aucun) ; les sprites « monde » ne sont pas plafonnés par le shader
+	var feu := false                # feux : plafond à part (PixelFxFeux.MAX_SPRITES), voir jouer()
+	var sans_gain := false          # feux : une flamme ne s'éclaire pas, pas de gain de lieu (PixelFxLoin.gain_sur)
 	var monde := false              # combat : calque 1, la couche fine de la magie n'est pas réveillée
 	var mat: ShaderMaterial
 	func duree() -> float:
@@ -114,7 +116,7 @@ class Planche:
 # ---------------------------------------------------------------- chargement
 
 static func existe(nom: String) -> bool:
-	return CATALOGUE.has(nom) or PixelFxMagie.CATALOGUE.has(nom) or PixelFxCombat.CATALOGUE.has(nom)
+	return CATALOGUE.has(nom) or PixelFxMagie.CATALOGUE.has(nom) or PixelFxCombat.CATALOGUE.has(nom) or PixelFxFeux.CATALOGUE.has(nom)
 
 ## Charge (une fois) la planche et son matériau ; null si inconnue ou illisible.
 static func charger(nom: String) -> Planche:
@@ -130,6 +132,9 @@ static func charger(nom: String) -> Planche:
 		cfg = CATALOGUE[nom]
 	elif PixelFxMagie.CATALOGUE.has(nom):
 		cfg = PixelFxMagie.CATALOGUE[nom]
+	elif PixelFxFeux.CATALOGUE.has(nom):
+		cfg = PixelFxFeux.CATALOGUE[nom]       # feux (fx/feux_pixel) : flammes seules, dossier à part
+		dossier = PixelFxFeux.DOSSIER
 	else:
 		cfg = PixelFxCombat.CATALOGUE[nom]
 		dossier = PixelFxCombat.DOSSIER
@@ -164,7 +169,10 @@ static func charger(nom: String) -> Planche:
 	p.m_px = float(cfg.get("m_px", 0.012))
 	p.mat = ShaderMaterial.new()
 	p.monde = bool(cfg.get("monde", false))
+	p.feu = bool(cfg.get("feu", false))
+	p.sans_gain = bool(cfg.get("sans_gain", false))
 	p.mat.shader = SH_MONDE if p.monde else (SH_ADD if String(cfg.get("mode", "mix")) == "add" else SH_MIX)
+	p.mat.render_priority = int(cfg.get("priorite", 0))   # feux : 1 = dessiné APRÈS la distorsion de chaleur du camp (qui relit l'image sans les transparents)
 	p.mat.set_shader_parameter("planche", tex)
 	p.eclat0 = float(cfg.get("eclat", 1.0))
 	p.plafond = float(cfg.get("plafond", 0.0))
@@ -190,7 +198,12 @@ static func jouer(nom: String, position: Vector3, opts: Dictionary = {}) -> Pixe
 	var p := charger(nom)
 	if p == null:
 		return null
-	if _en_cours.size() >= MAX_ACTIFS:
+	# feux : plafond propre (le gestionnaire PixelFxFeux borne déjà) pour ne pas voler la place des sorts ; le reste : MAX_ACTIFS hors feux
+	var n_feux := 0
+	for e in _en_cours:
+		if e._p != null and e._p.feu:
+			n_feux += 1
+	if (n_feux >= PixelFxFeux.MAX_SPRITES) if p.feu else (_en_cours.size() - n_feux >= MAX_ACTIFS):
 		_refus += 1
 		return null
 	var parent: Node = opts.get("parent", null)
@@ -264,6 +277,7 @@ var _teinte_base := Color.WHITE
 var _alpha_pose := -1.0
 var _e0 := 1.0                   # échelle demandée
 var _reduit := Vector3.ZERO      # v3 passe 3 : (d0, d1, fmin) : de près l'effet est réduit (x fmin à d0, taille pleine à d1) pour ne pas masquer la visée
+var cle := 0                     # feux : identifiant de la source qui possède ce nœud (le pool réutilise les nœuds)
 var _fondu_fin := 0.0            # fondu de sortie (s) sur la fin d'une passe (v3 créatures : pilier de respawn)
 
 func _init() -> void:
@@ -284,7 +298,8 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	PixelFxLoin.gain_sur(p)   # v3 : lieux sombres (crypte, nuit) plus lumineux, même lisibilité qu'en plein jour
 	material_override = p.mat
 	layers = 1 if p.monde else CoucheMagie.CALQUE
-	_t = 0.0
+	_t = float(opts.get("t0", 0.0))   # feux : départ décalé (les torches ne battent pas toutes ensemble)
+	cle = int(opts.get("cle", 0))
 	_i = -1
 	_retard = float(opts.get("retard", 0.0))
 	_vitesse = maxf(float(opts.get("vitesse", 1.0)), 0.05)
@@ -328,6 +343,10 @@ func arreter() -> void:
 ## Vrai si ce nœud joue encore cette planche sur cette cible (le pool réutilise les nœuds : une référence ancienne peut mentir).
 func joue(nom: String, cible: Node3D) -> bool:
 	return _p != null and _p.nom == nom and _suit == cible and _en_cours.has(self)
+
+## Vrai tant que ce nœud joue (pas rendu au pool).
+func en_cours() -> bool:
+	return _p != null and _en_cours.has(self)
 
 ## Prolonge un effet à durée (statut renouvelé) : il s'arrêtera `d` s à partir de maintenant.
 func prolonger(d: float) -> void:

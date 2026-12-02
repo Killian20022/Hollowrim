@@ -87,3 +87,8 @@ Licence MIT, « Copyright (c) 2026 gennai (https://gennai.itch.io) » ; texte MI
 ## PixelFX v2 : atlas de flocons (assets/fx/pixelfx/flocons.png)
 Formes de flocons extraites de l'effet `weather/snow` de https://github.com/patch-gg/pixelfx (licence MIT, Patch / Hugo Duprez ; voir `assets/fx/pixelfx/LICENSE_PIXELFX.txt`)
 par `outils/pixelfx/glyphes_neige.mjs`. Même licence et mêmes mentions que les planches PixelFX existantes.
+
+## PixelFX feux (assets/fx/pixelfx_feux/, fx/feux_pixel)
+4 planches (feu_torche, feu_bougie, feu_brasero, feu_camp) exportées par `outils/pixelfx/export_game.mjs` + `config_feux.json` à partir de variantes « flamme seule » des effets
+fire/torch, fire/candle, fire/brazier, fire/campfire de patch-gg/pixelfx (MIT, recette de flamme adaptée de Sprite Fusion, Hugo Duprez, MIT), écrites dans `outils/pixelfx/fx_feux/`
+(bûches, manche, vasque et halo retirés). Mêmes mentions de licence que ci-dessus (`assets/fx/pixelfx/LICENSE_PIXELFX.txt`).

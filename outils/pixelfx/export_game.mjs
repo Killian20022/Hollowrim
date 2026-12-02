@@ -1,8 +1,13 @@
 // Export PixelFX -> Hollowrim : planche PNG transparente (recadrée) + JSON Aseprite.
 // usage : bun export_game.mjs <pixelfx_src> <config.json> <dossier_sortie>
 import { join } from "node:path";
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 const [src, cfgFile, out] = process.argv.slice(2);
+// effets « flamme seule » maison (fx_feux/) : copiés dans la source de PixelFX pour que leurs imports relatifs fonctionnent
+const ici = dirname(fileURLToPath(import.meta.url));
+for (const f of readdirSync(join(ici, "fx_feux"))) if (f.endsWith(".js")) copyFileSync(join(ici, "fx_feux", f), join(src, "src/fx/fire", f));
 const lib = await import(join(src, "tools/lib/fxlib.mjs"));
 const png = await import(join(src, "tools/lib/png.mjs"));
 const cfgs = JSON.parse(readFileSync(cfgFile, "utf8"));
@@ -32,6 +37,10 @@ for (const c of cfgs) {
     if (f.clear[i + 3] === 0) continue;
     const mx = Math.max(f.clear[i], f.clear[i + 1], f.clear[i + 2]), mn = Math.min(f.clear[i], f.clear[i + 1], f.clear[i + 2]);
     if (mx > 0 && (mx - mn) / mx > c.sat_max && (mx - mn) > 60) f.clear[i + 3] = 0;
+  }
+  // feux : retire les pixels gris (fumée des bouffées éteintes) : la fumée est celle du jeu
+  if (c.grey_drop) for (const f of frames) for (let i = 0; i < f.clear.length; i += 4) {
+    if (f.clear[i + 3] > 0 && Math.max(f.clear[i], f.clear[i + 1], f.clear[i + 2]) - Math.min(f.clear[i], f.clear[i + 1], f.clear[i + 2]) < c.grey_drop) f.clear[i + 3] = 0;
   }
   // v2 : retire les images où le corps du mannequin est plein (masse opaque nettement plus dense que la médiane)
   if (c.dense) {

@@ -1,0 +1,6 @@
+[
+ {"name": "feu_torche", "id": "fire/flamme_torche", "fps": 24, "alpha_min": 0.3, "grey_drop": 45, "marge": 8},
+ {"name": "feu_camp", "id": "fire/flamme_camp", "fps": 24, "alpha_min": 0.3, "grey_drop": 45, "marge": 8},
+ {"name": "feu_brasero", "id": "fire/flamme_brasero", "fps": 24, "alpha_min": 0.3, "grey_drop": 45, "marge": 8},
+ {"name": "feu_bougie", "id": "fire/flamme_bougie", "fps": 24, "alpha_min": 0.3, "grey_drop": 45, "marge": 8}
+]

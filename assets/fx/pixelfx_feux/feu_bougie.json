@@ -1,0 +1,2152 @@
+{
+ "frames": [
+  {
+   "filename": "feu_bougie 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 1",
+   "frame": {
+    "x": 10,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 2",
+   "frame": {
+    "x": 20,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 3",
+   "frame": {
+    "x": 30,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 4",
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 5",
+   "frame": {
+    "x": 50,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 6",
+   "frame": {
+    "x": 60,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 7",
+   "frame": {
+    "x": 70,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 8",
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 9",
+   "frame": {
+    "x": 90,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 10",
+   "frame": {
+    "x": 100,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 11",
+   "frame": {
+    "x": 110,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 12",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 13",
+   "frame": {
+    "x": 130,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 14",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 15",
+   "frame": {
+    "x": 150,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 16",
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 17",
+   "frame": {
+    "x": 170,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 18",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 19",
+   "frame": {
+    "x": 0,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 20",
+   "frame": {
+    "x": 10,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 21",
+   "frame": {
+    "x": 20,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 22",
+   "frame": {
+    "x": 30,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 23",
+   "frame": {
+    "x": 40,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 24",
+   "frame": {
+    "x": 50,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 25",
+   "frame": {
+    "x": 60,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 26",
+   "frame": {
+    "x": 70,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 27",
+   "frame": {
+    "x": 80,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 28",
+   "frame": {
+    "x": 90,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 29",
+   "frame": {
+    "x": 100,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 30",
+   "frame": {
+    "x": 110,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 31",
+   "frame": {
+    "x": 120,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 32",
+   "frame": {
+    "x": 130,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 33",
+   "frame": {
+    "x": 140,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 34",
+   "frame": {
+    "x": 150,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 35",
+   "frame": {
+    "x": 160,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 36",
+   "frame": {
+    "x": 170,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 37",
+   "frame": {
+    "x": 180,
+    "y": 37,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 38",
+   "frame": {
+    "x": 0,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 39",
+   "frame": {
+    "x": 10,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 40",
+   "frame": {
+    "x": 20,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 41",
+   "frame": {
+    "x": 30,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 42",
+   "frame": {
+    "x": 40,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 43",
+   "frame": {
+    "x": 50,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 44",
+   "frame": {
+    "x": 60,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 45",
+   "frame": {
+    "x": 70,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 46",
+   "frame": {
+    "x": 80,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 47",
+   "frame": {
+    "x": 90,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 48",
+   "frame": {
+    "x": 100,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 49",
+   "frame": {
+    "x": 110,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 50",
+   "frame": {
+    "x": 120,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 51",
+   "frame": {
+    "x": 130,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 52",
+   "frame": {
+    "x": 140,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 53",
+   "frame": {
+    "x": 150,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 54",
+   "frame": {
+    "x": 160,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 55",
+   "frame": {
+    "x": 170,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 56",
+   "frame": {
+    "x": 180,
+    "y": 74,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 57",
+   "frame": {
+    "x": 0,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 58",
+   "frame": {
+    "x": 10,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 59",
+   "frame": {
+    "x": 20,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 60",
+   "frame": {
+    "x": 30,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 61",
+   "frame": {
+    "x": 40,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 62",
+   "frame": {
+    "x": 50,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 63",
+   "frame": {
+    "x": 60,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 64",
+   "frame": {
+    "x": 70,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 65",
+   "frame": {
+    "x": 80,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 66",
+   "frame": {
+    "x": 90,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 67",
+   "frame": {
+    "x": 100,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 68",
+   "frame": {
+    "x": 110,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 69",
+   "frame": {
+    "x": 120,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 70",
+   "frame": {
+    "x": 130,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 71",
+   "frame": {
+    "x": 140,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 72",
+   "frame": {
+    "x": 150,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 73",
+   "frame": {
+    "x": 160,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 74",
+   "frame": {
+    "x": 170,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 75",
+   "frame": {
+    "x": 180,
+    "y": 111,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 76",
+   "frame": {
+    "x": 0,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 77",
+   "frame": {
+    "x": 10,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 78",
+   "frame": {
+    "x": 20,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 79",
+   "frame": {
+    "x": 30,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 80",
+   "frame": {
+    "x": 40,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 81",
+   "frame": {
+    "x": 50,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 82",
+   "frame": {
+    "x": 60,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 83",
+   "frame": {
+    "x": 70,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 84",
+   "frame": {
+    "x": 80,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 85",
+   "frame": {
+    "x": 90,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 86",
+   "frame": {
+    "x": 100,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 87",
+   "frame": {
+    "x": 110,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 88",
+   "frame": {
+    "x": 120,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 89",
+   "frame": {
+    "x": 130,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 90",
+   "frame": {
+    "x": 140,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 91",
+   "frame": {
+    "x": 150,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 92",
+   "frame": {
+    "x": 160,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 93",
+   "frame": {
+    "x": 170,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 94",
+   "frame": {
+    "x": 180,
+    "y": 148,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  },
+  {
+   "filename": "feu_bougie 95",
+   "frame": {
+    "x": 0,
+    "y": 185,
+    "w": 10,
+    "h": 37
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 37
+   },
+   "sourceSize": {
+    "w": 10,
+    "h": 37
+   },
+   "duration": 42
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "feu_bougie.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 190,
+   "h": 222
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "feu_bougie",
+    "from": 0,
+    "to": 95,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/flamme_bougie",
+   "name": "Flamme de bougie (seule)",
+   "fps": 24,
+   "loop": true,
+   "frames": 96,
+   "frameSize": [
+    10,
+    37
+   ],
+   "pivot": [
+    4,
+    33
+   ],
+   "columns": 19,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

@@ -3000,4 +3000,7 @@ func finir() -> void:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.name = "Flammes_%d_%d" % [cle.x, cle.y]
 		racine.add_child(mmi)
+		# fx/feux_pixel : chaque flamme du lot devient un sprite PixelFX (le MultiMesh, masqué, reste en option) ; le lot est le témoin
+		for k in liste.size():
+			PixelFxFeux.poser(mmi, liste[k][0], liste[k][1], [mmi] if k == 0 else [], {"temoin": mmi})
 	_flammes_def.clear()
