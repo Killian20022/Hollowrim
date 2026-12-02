@@ -25,9 +25,16 @@ const GROUPES_FIGES := ["ennemis", "bete_quat", "faune"]
 const DIST_HORLOGE := 3.4          # m devant l'œil : l'horloge PixelFX
 const DUREE_ONDE := 0.85           # s : l'onde traverse l'écran
 const DUREE_INVERSION := 0.32
-const DUREE_REPRISE := 0.3
+const DUREE_REPRISE := 0.35
 const PERIODE_VERIF := 0.25
 const DELAI_MIN_PAIR_MS := 4000
+## Calque de rendu 16 : mains et arme du joueur pendant l'arrêt, vus par la caméra du masque (gardés en couleur par ps1_post).
+const CALQUE_MASQUE := 1 << 15
+## Liseré de givre net des créatures figées (material_overlay, posé et retiré par le sort).
+const MAT_FIGE := preload("res://shaders/fige_temps.gdshader")
+## Particules (sang, éclats) nées pendant l'arrêt : elles jaillissent ce temps-là puis restent suspendues en l'air.
+const DELAI_GEL_PARTICULES := 0.12
+static var _mat_fige: ShaderMaterial
 
 static var _inst: ArretTemps
 ## Journal (tests) : [instant ms, texte].
@@ -53,6 +60,10 @@ var _calque: CanvasLayer
 var _sons: Array = []
 var _derniere_demande := {}        # hôte : pair -> ms
 var nb_figes := 0
+var _joueur: Node
+var _vp_masque: SubViewport
+var _cam_masque: Camera3D
+var _marques := {}                 # instance_id -> [GeometryInstance3D, calques d'avant] (mains et arme du lanceur)
 
 # ------------------------------------------------------------------ API statique
 
@@ -167,15 +178,18 @@ func _demarrer(qui: int, oeil: Vector3, avant: Vector3, duree: float, joueur: No
 	_verif = 0.0
 	nb_figes = 0
 	_mat = null
-	_figer_tout(joueur if _local else null)
+	_joueur = joueur if _local else null
+	_figer_tout(_joueur)
 	arbre.node_added.connect(_noeud_ajoute)
 	_effets_debut(oeil, avant)
+	if _local:
+		_masque_debut()
 	_noter("début qui=%d local=%s figés=%d os=%d corps=%d fx=%d particules=%d" % [qui, _local, nb_figes, _os.size(), _corps.size(), _fx.size(), _particules.size()])
 
 func _process(dt: float) -> void:
 	if _fin_t >= 0.0:
 		_fin_t += dt
-		_poser_post(0.0, -1.0, 0.0, clampf(1.0 - _fin_t / DUREE_REPRISE, 0.0, 1.0) * 0.55)
+		_poser_post(0.0, -1.0, 0.0, clampf(1.0 - _fin_t / DUREE_REPRISE, 0.0, 1.0) * 0.8)
 		if _fin_t >= DUREE_REPRISE:
 			_fin_t = -1.0
 			_poser_post(0.0, -1.0, 0.0, 0.0)
@@ -190,6 +204,7 @@ func _process(dt: float) -> void:
 	var onde := clampf(_t / DUREE_ONDE, 0.0, 1.0) * 1.7
 	var inv := clampf(1.0 - _t / DUREE_INVERSION, 0.0, 1.0)
 	_poser_post(gel, onde if onde < 1.65 else -1.0, inv * inv, 0.0)
+	_suivre_masque()
 	if _etiquette != null:
 		_etiquette.text = "TEMPS ARRÊTÉ  %.1f s" % maxf(_reste, 0.0)
 	_verif += dt
@@ -261,7 +276,7 @@ func _figer_noeud(n: Node) -> void:
 	var id := n.get_instance_id()
 	if _gele.has(id) or n.process_mode == Node.PROCESS_MODE_DISABLED:
 		return   # déjà figé ; ou gelé par SalleActive (hors de la salle active) : on n'y touche pas
-	var e := {"n": n, "mode": n.process_mode, "col": [], "part": [], "son": []}
+	var e := {"n": n, "mode": n.process_mode, "col": [], "part": [], "son": [], "givre": []}
 	var tous: Array = [n]
 	tous.append_array(n.find_children("*", "", true, false))
 	for c in tous:
@@ -274,6 +289,9 @@ func _figer_noeud(n: Node) -> void:
 		elif c is AudioStreamPlayer3D or c is AudioStreamPlayer:
 			e["son"].append([c, bool(c.stream_paused)])
 			c.stream_paused = true
+		if c is MeshInstance3D and (c as MeshInstance3D).material_overlay == null and (c as MeshInstance3D).visible:
+			(c as MeshInstance3D).material_overlay = mat_fige()
+			e["givre"].append(c)
 	n.process_mode = Node.PROCESS_MODE_DISABLED
 	_gele[id] = e
 	nb_figes += 1
@@ -335,7 +353,9 @@ func _protege(n: Node) -> bool:
 	return false
 
 func _noeud_ajoute(n: Node) -> void:
-	if n is Projectile:
+	if n is GPUParticles3D or n is CPUParticles3D:
+		get_tree().create_timer(DELAI_GEL_PARTICULES, false).timeout.connect(_figer_particules_nees.bind(n))
+	elif n is Projectile:
 		_figer_nouveau.call_deferred(n)
 	elif n is CharacterBody3D:
 		_figer_nouveau.call_deferred(n)
@@ -351,8 +371,87 @@ func _figer_nouveau(n: Node) -> void:
 			_figer_noeud(n)
 			return
 
+## Sang et éclats nés d'un coup pendant l'arrêt : après leur jaillissement, suspendus en l'air (repartent à la reprise).
+func _figer_particules_nees(n: Node) -> void:
+	if _reste > 0.0 and is_instance_valid(n) and n.is_inside_tree():
+		_figer_particules(n)
+
+static func mat_fige() -> ShaderMaterial:
+	if _mat_fige == null:
+		_mat_fige = ShaderMaterial.new()
+		_mat_fige.shader = MAT_FIGE
+	return _mat_fige
+
+# ------------------------------------------------------------------ masque des mains (gardées en couleur)
+
+func _masque_debut() -> void:
+	var vue := get_viewport()
+	var cam := vue.get_camera_3d() if vue != null else null
+	if cam == null or _joueur == null:
+		return
+	_vp_masque = SubViewport.new()
+	_vp_masque.name = "MasqueMains"
+	_vp_masque.size = Vector2i(vue.get_visible_rect().size)
+	_vp_masque.transparent_bg = true
+	_vp_masque.world_3d = vue.find_world_3d()
+	_vp_masque.debug_draw = Viewport.DEBUG_DRAW_UNSHADED
+	_vp_masque.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_vp_masque.positional_shadow_atlas_size = 0
+	_cam_masque = Camera3D.new()
+	_cam_masque.cull_mask = CALQUE_MASQUE
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	_cam_masque.environment = env
+	_vp_masque.add_child(_cam_masque)
+	add_child(_vp_masque)
+	_marquer_mains()
+	_suivre_masque()
+	if _mat == null or not is_instance_valid(_mat):
+		_mat = RetourImpact.post(self)
+	if _mat != null:
+		_mat.set_shader_parameter("arret_masque", _vp_masque.get_texture())
+
+## Mains, bras, arme et torche tenus (tout le viewmodel sous `mains`) : calque du masque ajouté ; refait à chaque vérification
+## (arme changée pendant l'arrêt).
+func _marquer_mains() -> void:
+	var m: Variant = _joueur.get("mains") if _joueur != null and is_instance_valid(_joueur) else null
+	if not (m is Node):
+		return
+	for g in (m as Node).find_children("*", "GeometryInstance3D", true, false):
+		var gi := g as GeometryInstance3D
+		if not _marques.has(gi.get_instance_id()):
+			_marques[gi.get_instance_id()] = [gi, gi.layers]
+			gi.layers |= CALQUE_MASQUE
+
+func _suivre_masque() -> void:
+	if _cam_masque == null or not is_instance_valid(_cam_masque):
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	_cam_masque.global_transform = cam.global_transform
+	_cam_masque.fov = cam.fov
+	_cam_masque.near = cam.near
+	_cam_masque.far = cam.far
+	_cam_masque.keep_aspect = cam.keep_aspect
+
+func _masque_fin() -> void:
+	for id in _marques:
+		var gi: Variant = _marques[id][0]
+		if is_instance_valid(gi):
+			(gi as GeometryInstance3D).layers = (gi as GeometryInstance3D).layers & ~CALQUE_MASQUE
+	_marques.clear()
+	if _mat != null and is_instance_valid(_mat):
+		_mat.set_shader_parameter("arret_masque", null)
+	if _vp_masque != null and is_instance_valid(_vp_masque):
+		_vp_masque.queue_free()
+	_vp_masque = null
+	_cam_masque = null
+
 ## Un ennemi dégelé par SalleActive / réveillé pendant l'arrêt est refigé ; les nœuds libérés sont oubliés.
 func _reverifier() -> void:
+	if _vp_masque != null:
+		_marquer_mains()
 	for id in _gele.keys():
 		var e: Dictionary = _gele[id]
 		var n: Node = e["n"]
@@ -382,11 +481,15 @@ func _liberer(avec_effets: bool) -> void:
 		for c in e["son"]:
 			if is_instance_valid(c[0]):
 				c[0].stream_paused = c[1]
+		for mi in e.get("givre", []):
+			if is_instance_valid(mi) and (mi as MeshInstance3D).material_overlay == _mat_fige:
+				(mi as MeshInstance3D).material_overlay = null
 		if n.get("_gele") == true and n.get("_mode_avant") != null:
 			n.set("_mode_avant", e["mode"])   # SalleActive l'a gelé pendant l'arrêt : c'est elle qui rendra le mode
 		else:
 			n.process_mode = e["mode"]
 	_gele.clear()
+	_masque_fin()
 	for o in _os:
 		if is_instance_valid(o["b"]):
 			PhysicsServer3D.body_set_mode(o["rid"], PhysicsServer3D.BODY_MODE_RIGID)
@@ -420,7 +523,7 @@ func _liberer(avec_effets: bool) -> void:
 	_horloge = null
 	if avec_effets:
 		_fin_t = 0.0
-		_poser_post(0.0, -1.0, 0.0, 0.55)
+		_poser_post(0.0, -1.0, 0.0, 0.8)
 		var son := Sons.jouer(self, ["arret_temps/reprise"], -2.0, 0.0)
 		if son != null:
 			_sons.append(son)
@@ -442,14 +545,16 @@ func _effets_debut(oeil: Vector3, avant: Vector3) -> void:
 		add_child(_calque)
 		_etiquette = Label.new()
 		_etiquette.add_theme_font_override("font", Palette.police())
-		_etiquette.add_theme_font_size_override("font_size", Palette.TAILLE_POLICE)
-		_etiquette.add_theme_color_override("font_color", Color(0.78, 0.92, 1.0))
-		_etiquette.add_theme_color_override("font_shadow_color", Color(0.02, 0.05, 0.12))
-		_etiquette.add_theme_constant_override("shadow_offset_x", 1)
-		_etiquette.add_theme_constant_override("shadow_offset_y", 1)
+		_etiquette.add_theme_font_size_override("font_size", Palette.TAILLE_POLICE * 2)   # lisible en 640x360 (relecture 2026-12-02)
+		_etiquette.add_theme_color_override("font_color", Color(0.82, 0.94, 1.0))
+		_etiquette.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.09))
+		_etiquette.add_theme_constant_override("outline_size", 2)                       # contour 1 px
 		_etiquette.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		_etiquette.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_etiquette.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		_etiquette.position = Vector2(-60, 28)
+		_etiquette.offset_left = -300.0
+		_etiquette.offset_right = 300.0
+		_etiquette.offset_top = 10.0
 		_etiquette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_calque.add_child(_etiquette)
 	_poser_post(0.0, 0.0, 1.0, 0.0)

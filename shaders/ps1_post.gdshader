@@ -20,6 +20,9 @@ uniform float arret_gel = 0.0;
 uniform float arret_onde = -1.0;
 uniform float arret_inv = 0.0;
 uniform float arret_flash = 0.0;
+// masque des mains et de l'arme du joueur (SubViewport d'ArretTemps, calque ArretTemps.CALQUE_MASQUE, fond transparent) :
+// alpha > 0 = pixel du joueur, gardé en couleur pendant l'arrêt. Sans masque : transparent, tout l'écran passe au gris.
+uniform sampler2D arret_masque : hint_default_transparent, filter_nearest;
 uniform float eclat_rouge = 0.0;  // voile rouge bref plein écran : gros coups, morts brutales, finishers (scripts/combat/retour_impact.gd)
 // Lot 2 : étalonnage fixé par cycle.gd selon l'heure (sous terre, monde.gd baisse `etal_mix`)
 uniform vec3 etal_ombre = vec3(0.88, 0.96, 1.14);
@@ -70,7 +73,9 @@ void fragment() {
 		vec3 gris = vec3(lg) * vec3(0.74, 0.84, 0.98) + vec3(0.0, 0.01, 0.035);   // gris-bleu froid, plus sombre : le ciel clair ne vire pas au bleu pastel
 		gris = mix(gris, gris * gris * (3.0 - 2.0 * gris), 0.4);                    // contraste : les silhouettes sombres ressortent
 		gris = min(gris, vec3(0.62) + (gris - vec3(0.62)) * 0.4);                 // hautes lumières tassées : neige et ciel de jour virent nettement (relecture du 2026-12-02), la crypte ne change pas
-		c = mix(c, gris, arret_gel * dans * 0.93);
+		float joueur = step(0.5, texture(arret_masque, SCREEN_UV).a);                // mains et arme : restent en couleur (hors du temps)
+		float sang = step(0.10, c.r) * step(2.4 * max(c.g, c.b), c.r);               // rouges francs (sang) gardés : seul accent chaud du monde figé
+		c = mix(c, gris, arret_gel * dans * 0.93 * (1.0 - joueur) * (1.0 - 0.75 * sang));
 		c += vec3(0.55, 0.78, 1.0) * front * arret_gel;                              // anneau lumineux du front
 		c = mix(c, vec3(1.0), arret_flash);
 	}

@@ -14,6 +14,31 @@ func _attendre(sec: float) -> void:
 		t += 1.0 / 30.0
 		_fps.append([ArretTemps.actif(), Engine.get_frames_per_second()])
 
+## Plaine de jour habillée avec les arbres et rochers du jeu (Arbres, Rochers) : un fond de forêt derrière les draugr.
+func _decor_jour() -> void:
+	var d := Node3D.new()
+	d.name = "DecorFilm"
+	s.add_child(d)
+	var mats := Arbres.materiaux_epicea()
+	var arbres: Array[Mesh] = [Arbres.epicea(0, 11, mats), Arbres.epicea(1, 12, mats), Arbres.epicea(2, 13, mats), Arbres.arbre_mort(14)]
+	var pos := [Vector3(-9, 0, -19), Vector3(-4.5, 0, -24), Vector3(1.5, 0, -27), Vector3(6.5, 0, -22), Vector3(11, 0, -18),
+		Vector3(-13, 0, -13), Vector3(14, 0, -27), Vector3(-1, 0, -34), Vector3(8.5, 0, -33), Vector3(-7.5, 0, -31)]
+	for i in pos.size():
+		var mi := MeshInstance3D.new()
+		mi.mesh = arbres[3 if i == 5 else i % 3]
+		mi.transform = Transform3D(Basis(Vector3.UP, i * 1.7).scaled(Vector3.ONE * (0.9 + 0.08 * (i % 4))), pos[i])
+		d.add_child(mi)
+	var roche := TexturesBati.m_roche()
+	var rpos := [Vector3(-4.0, 0, -13), Vector3(4.5, 0, -15.5), Vector3(-7.0, 0, -7.0), Vector3(7.5, 0, -9.0), Vector3(2.5, 0, -20)]
+	for i in rpos.size():
+		var mr := MeshInstance3D.new()
+		var m := Rochers.rocher_mesh(40 + i % 4)
+		m.surface_set_material(0, roche)
+		mr.mesh = m
+		var k := 0.7 + 0.35 * (i % 3)
+		mr.transform = Transform3D(Basis(Vector3.UP, i * 2.3).scaled(Vector3(k, k * 0.7, k)), rpos[i])
+		d.add_child(mr)
+
 func _go() -> void:
 	var decor := _arg("decor", "jour")
 	sortie = _arg("sortie", "")
@@ -37,6 +62,8 @@ func _go() -> void:
 	var j: CharacterBody3D = s.joueur
 	var magie: MainSort = j.mains.magie
 	var z0 := 3.5 if decor == "crypte" else 3.0
+	if decor == "jour":
+		_decor_jour()
 	if decor == "crypte":
 		_salle()
 		_tournage()

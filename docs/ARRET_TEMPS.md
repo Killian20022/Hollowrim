@@ -35,10 +35,16 @@ L'hôte décide. Invité : `arret_demande` -> l'hôte valide (pair connu, pas d�
 - Film : `outils/video_arret_temps.gd` (`--decor=jour|crypte`, **`--sans-hud`** sinon le compteur IPS revient si l'option est cochée ; voir l'en-tête). Le jeu rend en 640x360 : agrandir ×2 au plus proche (`scale=1280:720:flags=neighbor`).
 - Références : `Jeux/references/arret_temps/` (Dishonored, Quantum Break, Superhot ; `references.png`, `NOTES.txt`).
 
+## Rendu pendant l'arrêt (passe 2)
+- Créatures figées : `shaders/fige_temps.gdshader` posé en `material_overlay` (si vide) — liseré de givre net bleu-gris + rares paillettes, accroche ps1 ; retiré à la reprise.
+- Mains/arme en couleur : SubViewport « masque » (calque 1<<15 posé sur les GeometryInstance3D de `joueur.mains`, caméra recopiée chaque image) lu par `ps1_post` (`arret_masque`) pour exclure ces pixels du gris.
+- Sang gardé rouge dans le gris (accent) ; particules nées pendant l'arrêt figées après 0,12 s (gerbes suspendues au lieu de bouillie).
+- Texte « TEMPS ARRÊTÉ x s » : police pixel ×2, contour, centré en haut. Flash de reprise 0,8 sur 0,35 s.
+- Film : décor de jour garni d'épicéas/arbre mort/rochers existants (`_decor_jour`).
+
 ## Limites connues
 - Les `await get_tree().create_timer()` d'un ennemi (coroutines) ne sont pas suspendus par `process_mode` ; les shaders animés par `TIME` (fourrure, eau) continuent.
 - Un ragdoll créé par une mort PENDANT l'arrêt reste libre (voulu : le coup final se voit).
 - Pas de capteur « barre pleine » dans le HUD : le refus s'affiche comme les autres refus de mana.
-- Le gris-bleu est un post-traitement plein écran : les mains du joueur grisent aussi (Dishonored les garde en couleur).
 - **Cri** : la voix Gemini n'a pas pu être générée le 2026-12-02 (crédits Gemini épuisés, HTTP 402) ; le cri joué est encore `cri_arret_temps_provisoire.wav`. Pour le remplacer : `cd <dossier vide> && bun --env-file=<.env avec GEMINI_API_KEY> ~/hollowrim-voix/cri.ts`, choisir une prise, la déposer en `assets/sons/arret_temps/cri_arret_temps.wav`, puis `--import`. Aucune voix existante (ni extraite, ni imitée) : création originale seulement.
 - `test_sons_magie` échoue sur « aucun nœud créé par sort » : échec DÉJÀ présent sur la base d0742f2a (vérifié), sans lien avec ce sort.
