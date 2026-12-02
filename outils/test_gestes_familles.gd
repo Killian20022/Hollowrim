@@ -179,7 +179,7 @@ func _tester() -> void:
 				mains._pose_figee = pose
 				await _images(14)   # le poignet gauche tourne à 6°/image : on laisse finir le saut entre deux poses figées
 				var poing_g: Vector3 = mains._accroche_g.global_transform * mains.PRISE_G.origin
-				var ecart_g := poing_g.distance_to(mains.to_global(mains.pivot_torche.position))
+				var ecart_g := poing_g.distance_to(mains.to_global(mains.pivot_torche.position + mains.bras.get_meta("recul_vm", Vector3.ZERO)))
 				print("   main gauche %s : %.1f cm de la prise" % [pose, ecart_g * 100.0])
 				pire = maxf(pire, ecart_g)
 			mains._pose_figee = ""
