@@ -186,7 +186,7 @@ func _tester() -> void:
 	await _frames(2)
 	var p1 := _compter("GPUParticles3D")
 	var r1 := _compter("RigidBody3D")
-	_verif(GerbePixels.emissions - e0 >= 30, "30 coups sur le squelette : %d gerbes émises" % (GerbePixels.emissions - e0))
+	_verif(PixelFxCombat.MINIMAL or GerbePixels.emissions - e0 >= 30, "30 coups sur le squelette : %d gerbes émises (mode minimal : os sans gerbe)" % (GerbePixels.emissions - e0))
 	_verif(p1 == p0, "aucun GPUParticles3D créé par coup (%d → %d)" % [p0, p1])
 	_verif(r1 == r0, "aucun corps rigide créé par coup (%d → %d)" % [r0, r1])
 	_verif(EclatsOs.lances > l0 and eo.vivants() > 0, "coups lourds : os qui volent (%d lancés, %d en vol)" % [EclatsOs.lances - l0, eo.vivants()])

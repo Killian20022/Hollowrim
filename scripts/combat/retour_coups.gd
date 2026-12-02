@@ -24,9 +24,11 @@ static func mur(joueur: Node, point: Vector3, normale: Vector3, materiau: String
 	# gerbe de gros pixels (GerbePixels) : échardes sur le bois ; gravillons + étincelles sur la pierre et le métal
 	var d := (normale + Vector3.UP * 0.3).normalized()
 	if bois:
-		GerbePixels.emettre(joueur, point + normale * 0.03, d, "bois", 0.9 * part)
+		if not PixelFxCombat.MINIMAL:
+			GerbePixels.emettre(joueur, point + normale * 0.03, d, "bois", 0.9 * part)
 	else:
-		GerbePixels.emettre(joueur, point + normale * 0.03, d, "pierre", 0.8 * part)
+		if not PixelFxCombat.MINIMAL:
+			GerbePixels.emettre(joueur, point + normale * 0.03, d, "pierre", 0.8 * part)
 		GerbePixels.emettre(joueur, point + normale * 0.03, d, "etincelles", 1.0)
 	Sons.jouer_a(joueur, ["impactWood_heavy_000"] if bois else ["impactPlate_medium_000", "impactPlate_medium_001"], point, -4.0, 0.15)
 	joueur.secousse = maxf(joueur.secousse, SECOUSSE_MUR)

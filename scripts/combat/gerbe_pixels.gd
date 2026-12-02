@@ -103,6 +103,12 @@ const MATIERES := {
 	"liquide": {"couleurs": ["#c8862e", "#a06a22", "#7a4c18", "#5a3410", "#e0b060"], "n": 20, "taille": [0.025, 0.06],
 		"vitesse": [1.2, 3.4], "ecart": 55.0, "gravite": 11.0, "amorti": 1.6, "duree": 0.8, "eclair": [1.3, 1.1]},
 }
+## MODE MINIMAL (PixelFxCombat.MINIMAL) : impacts de combat réduits à l'essentiel. matière -> [nombre d'éclats, durée max (s)] ;
+## les matières propres au combat absentes de cette table (os, draugr, jet de draugr, écailles) ne font RIEN ; les échardes / gravats
+## des coups de lame sur le décor et les boucliers sont coupés à leur site d'appel (RetourCoups.mur, mains.gd, CombatEnnemi).
+## Étincelles : quelques traits ≤ 0,25 s ; sang / chair : 3 à 6 gouttes ≤ 0,3 s (la force du coup n'augmente plus le nombre).
+const MINIMAL_MATIERES := {"etincelles": [5, 0.25], "sang": [4, 0.3], "chair": [5, 0.3], "sang_jet": [6, 0.3]}
+const MINIMAL_IGNOREES := ["os", "draugr", "draugr_jet", "ecailles"]
 const FORCES := {"leger": 1.0, "moyen": 1.3, "lourd": 1.8, "critique": 2.3, "finisher": 2.8}
 
 static var _pms := {}
@@ -167,12 +173,17 @@ func _ready() -> void:
 	_fin.fill(0)
 
 func _emettre(point: Vector3, direction: Vector3, matiere: String, force: float, part := 1.0) -> void:
+	var minimal := PixelFxCombat.MINIMAL and (MINIMAL_MATIERES.has(matiere) or MINIMAL_IGNOREES.has(matiere))
+	if minimal and not MINIMAL_MATIERES.has(matiere):
+		return
 	var t_us := Time.get_ticks_usec()
 	var m: Dictionary = MATIERES.get(matiere, MATIERES["poussiere"])
-	var fort := force >= SEUIL_FORT
+	var fort := force >= SEUIL_FORT and not minimal
 	var i := _prendre()
 	var p := _emetteurs[i]
 	var vie := float(m["duree"]) * (1.2 if fort else 1.0)
+	if minimal:
+		vie = float(MINIMAL_MATIERES[matiere][1])
 	# ressources changées SEULEMENT si différentes (chaque affectation repasse par le serveur de rendu)
 	var pm := _pm(matiere if MATIERES.has(matiere) else "poussiere", fort)
 	if p.process_material != pm:
@@ -181,6 +192,8 @@ func _emettre(point: Vector3, direction: Vector3, matiere: String, force: float,
 	if p.draw_pass_1 != q:
 		p.draw_pass_1 = q
 	var ratio := clampf(roundf(float(m["n"]) * force * part) / PARTICULES, 3.0 / PARTICULES, 1.0)
+	if minimal:
+		ratio = float(MINIMAL_MATIERES[matiere][0]) / PARTICULES
 	if not is_equal_approx(p.amount_ratio, ratio):
 		p.amount_ratio = ratio
 	if not is_equal_approx(p.lifetime, vie):
