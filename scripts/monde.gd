@@ -73,6 +73,7 @@ var tex_ecorce: ImageTexture
 
 var joueur: CharacterBody3D
 var neige: GPUParticles3D
+var meteo: Meteo   # null : météo coupée (option, mode outil sans --meteo) ; l'ancienne neige de `cycle.tempete` reste alors seule
 var feu_lumiere: OmniLight3D
 var feu_pixels: FeuFixe
 var post: ShaderMaterial
@@ -1462,6 +1463,7 @@ func _neige() -> void:
 	neige.global_position = joueur.global_position + Vector3(0, 10, 0)
 	EnvEssais.installer(self)   # essais d'environnement (options --env-*, rien sans elles) : scripts/env/env_essais.gd
 	EnvMaison.installer(self)   # environnement v2 (--env-maison : vent visible, nuée de chauves-souris), rien sans l'option : scripts/env/env_maison.gd
+	meteo = Meteo.installer(self)   # météo dynamique (option Affichage, --meteo=<état>, --sans-meteo) : scripts/meteo/meteo.gd
 
 var inventaire_ui: InventaireMains
 var fenetre_butin: FenetreButin
@@ -1907,10 +1909,13 @@ func _process(dt: float) -> void:
 		cycle.orienter_brume(-joueur.camera.global_transform.basis.z)  # lot 2 : brouillard chaud côté soleil couchant
 	neige.global_position = joueur.global_position + Vector3(0, 10, 0)
 	if cycle != null:
-		PixelFxNeige.meteo(neige, float(cycle.get("tempete")))   # --pixelfx : blizzard = plus de flocons, plus vite, vent couché
+		if meteo == null:
+			PixelFxNeige.meteo(neige, float(cycle.get("tempete")))   # --pixelfx : blizzard = plus de flocons, plus vite, vent couché
 		PixelFxMonde.regler_ambiance(float(cycle.get("heure")), _sous_terre_actif)   # sprites sans éclairage : plus sombres la nuit et sous terre
 	# le vent des feux (mêmes rafales lentes que le son du vent) ; nul sous terre
 	var rafale := 0.45 + 0.55 * absf(sin(_t_audio * 0.23) * sin(_t_audio * 0.071 + 1.3))
+	if meteo != null:
+		rafale = lerpf(rafale * 0.6, 0.7 + 0.3 * rafale, meteo.vent)   # le vent de la météo : rafales toujours fortes en blizzard, plus calmes par temps clair
 	FeuFixe.jour = smoothstep(7.5, 10.0, cycle.heure) * (1.0 - smoothstep(16.5, 18.5, cycle.heure)) if cycle != null else 0.0
 	FeuFixe.regler_vent(Vector3.ZERO if _sous_terre_actif else Vector3(0.82, 0.0, 0.36) * rafale)
 	_remplir_audio()

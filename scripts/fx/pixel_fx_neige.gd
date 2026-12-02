@@ -61,3 +61,25 @@ static func meteo(neige: GPUParticles3D, tempete: float) -> void:
 	pm.initial_velocity_min = lerpf(0.9, 1.8, t)
 	pm.initial_velocity_max = lerpf(1.5, 2.8, t)
 	pm.turbulence_influence_max = lerpf(0.06, 0.16, t)
+
+## Météo (scripts/meteo/meteo.gd) : densité 0..1 (part des flocons visibles ; 0 = rien dans l'air) et vent/tempête 0..1 (vitesse, inclinaison).
+## Même écriture que `meteo`, sans le palier « calme » : la neige légère est une vraie neige rare, le clair n'a aucun flocon.
+static func regler(neige: GPUParticles3D, densite: float, t_vent: float) -> void:
+	if neige == null or not neige.has_meta("pixelfx_neige"):
+		return
+	var actif := densite > 0.01
+	if neige.emitting != actif:
+		neige.emitting = actif
+	if not actif:
+		return
+	var cle := Vector2(snappedf(densite, 0.01), snappedf(t_vent, 0.01))
+	if neige.has_meta("regle") and neige.get_meta("regle") == cle:
+		return
+	neige.set_meta("regle", cle)
+	neige.amount_ratio = clampf(densite, 0.02, 1.0)
+	var t := clampf(t_vent, 0.0, 1.0)
+	var pm := neige.process_material as ParticleProcessMaterial
+	pm.gravity = Vector3(lerpf(0.1, 3.2, t), lerpf(-0.25, -0.9, t), lerpf(0.0, 0.8, t))
+	pm.initial_velocity_min = lerpf(0.9, 1.8, t)
+	pm.initial_velocity_max = lerpf(1.5, 2.8, t)
+	pm.turbulence_influence_max = lerpf(0.06, 0.16, t)

@@ -26,7 +26,15 @@ var sorties := 0                 # compteur (tests) : sorties de l'eau
 var pas_eau := 0                 # compteur (tests) : pas d'un autre que le joueur local dans l'eau
 var _en_eau := {}                # id -> temps passé dans l'eau (s) : sortie de l'eau (joueur, bêtes, ennemis)
 var _pas_t := {}                 # id -> délai avant les prochaines gouttes de pas
+var _pluie := 0.0                # météo (fx/meteo) : 0..1, anneaux de pluie épars sur la surface
+var _pluie_reste := 0.0
+var anneaux_pluie := 0           # compteur (tests)
 static var instance: PixelFxEau
+
+## Météo : pluie sur l'eau libre (0 = rien, 1 = averse). Micro-anneaux plats, ÉPARS (quelques-uns à la fois), autour de la caméra ; neige forte : 0,1-0,2 (rares).
+static func pluie(intensite: float) -> void:
+	if instance != null and is_instance_valid(instance):
+		instance._pluie = clampf(intensite, 0.0, 1.0)
 
 ## Point `p` ramené sur la surface de l'eau libre (y de la surface) ; `p` tel quel hors eau libre.
 static func sur_surface(p: Vector3) -> Vector3:
@@ -95,6 +103,11 @@ func _process(dt: float) -> void:
 	if _t_scan <= 0.0:
 		_t_scan = 0.1
 		_surveiller()
+	if _pluie > 0.01:
+		_pluie_reste += dt * 14.0 * _pluie   # ~14 essais/s à l'averse (tous ne tombent pas sur l'eau libre) ; chacun dure ~0,9 s : jamais le plafond de PixelFxPlat (14)
+		while _pluie_reste >= 1.0:
+			_pluie_reste -= 1.0
+			_anneau_pluie(cam)
 
 func _replacer(c: Vector3) -> void:
 	_clapotis = _clapotis.filter(func(n: Variant) -> bool: return is_instance_valid(n))
@@ -182,3 +195,17 @@ func gerber(point: Vector3, force: float) -> void:
 	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.4, "ecrasement": 0.26, "echelle": 1.7 * force})
 	PixelFxPlat.jouer("eau_ondes", point + Vector3(0, 0.03, 0), {"parent": self, "boucle": false, "duree": 2.0, "ecrasement": 0.26, "echelle": 1.0 * force, "retard": -0.12})
 	PixelFxMonde.eau_plouf(point, force)
+
+## Un micro-anneau de pluie : point tiré (2,5 à 26 m de la caméra, 70 % devant elle) ; rien si ce n'est pas de l'eau libre.
+func _anneau_pluie(cam: Camera3D) -> void:
+	var avant := -cam.global_transform.basis.z
+	var a := atan2(avant.x, -avant.z) + (randf_range(-0.9, 0.9) if randf() < 0.7 else randf_range(-PI, PI))
+	var r := lerpf(2.5, 26.0, randf())
+	var p := cam.global_position + Vector3(sin(a) * r, 0.0, -cos(a) * r)
+	var y: float = surface.call(p.x, p.z)
+	if is_nan(y):
+		return
+	var n := PixelFxPlat.jouer("eau_ondes", Vector3(p.x, y + 0.03, p.z), {"parent": self, "boucle": false, "duree": 0.9, "ecrasement": 0.26,
+		"echelle": randf_range(0.24, 0.42) * clampf(0.7 + r * 0.03, 0.7, 1.4), "retard": 0.0})
+	if n != null:
+		anneaux_pluie += 1
