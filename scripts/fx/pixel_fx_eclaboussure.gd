@@ -5,7 +5,9 @@ extends Node3D
 ##   Elles montent, retombent en arc, et chaque goutte qui touche la surface replonge en un petit anneau.
 ## - Anneaux : un plan horizontal (shaders/eau_anneaux.gdshader) où 12 sources au plus tracent deux anneaux concentriques et une plaque d'écume qui
 ##   s'effrite par texels de 1/16 m (jamais d'alpha).
-## Taille selon la cause : pas (quelques gouttes) < course < saut / petit objet < chute du joueur, d'un corps ou d'un objet lourd (colonne centrale + couronne).
+## Taille selon la cause : pas (quelques gouttes) < course < saut / petit objet < chute du joueur, d'un corps ou d'un objet lourd.
+## Plouf (fx/eau_plouf_1202, retour exe 10 « la colonne d'eau, c'est trop ») : PLUS de colonne, une gerbe BASSE et LARGE en éventail
+## (0,5 à 0,85 m de haut selon la force, retombée en moins de 0,8 s sous une gravité plus sèche G_PLOUF) ; l'anneau d'onde à plat reste.
 ## Sortie de l'eau : des gouttes se détachent du personnage et tombent. Jamais d'effet permanent sur l'eau. Réglage : PixelFxLoin.eau_pixel().
 ## Appel : PixelFxEclaboussure.jouer("pas" | "course" | "plouf" | "sortie", point_sur_la_surface, force)
 
@@ -14,6 +16,9 @@ const SH_ANNEAUX := preload("res://shaders/eau_anneaux.gdshader")
 const MAX_ACTIFS := 8
 const POOL_GARDE := 6
 const G := 7.5                 # gravité stylisée (m/s²) : retombées lisibles à 60 IPS
+const G_PLOUF := 12.0          # plouf : gravité plus sèche, la gerbe retombe vite (< 0,8 s)
+const H_PLOUF_MIN := 0.5       # m : hauteur max des gouttes d'un petit plouf (caillou)
+const H_PLOUF_MAX := 0.82      # m : hauteur max des gouttes de la plus grosse chute
 const MAX_GOUTTES := 48
 const MAX_SOURCES := 12
 const PORTEE := 45.0           # m : au-delà, rien
@@ -31,6 +36,7 @@ var _mat_anneaux: ShaderMaterial
 var _y := 0.0
 var _age := 0.0
 var _duree := 1.0
+var _g := G                    # gravité de cette éclaboussure
 var _fin_sources := 0.0
 # gouttes : tableaux parallèles
 var _gp := PackedVector3Array()
@@ -130,6 +136,7 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 	_mmi.global_transform = Transform3D.IDENTITY
 	_gp.clear(); _gv.clear(); _gs.clear(); _gton.clear(); _gdelai.clear(); _gvie.clear(); _gmicro.clear()
 	_src.clear()
+	_g = G_PLOUF if type == "plouf" else G
 	var rmax := 0.5
 	match type:
 		"pas":
@@ -152,19 +159,20 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 			var s := clampf((force - 0.5) / 1.7, 0.0, 1.0)   # 0 = caillou / petit saut, 1 = grosse chute
 			rmax = lerpf(0.8, 2.3, s)
 			_src.append([0.0, 0.0, 0.0, lerpf(0.95, 1.7, s), rmax])
-			# colonne centrale : quelques grosses gouttes qui montent presque droit
-			var nc := int(lerpf(3.0, 9.0, s))
-			for i in nc:
-				var v0 := _rng.randf_range(lerpf(2.8, 4.8, s), lerpf(3.8, 6.4, s))
-				_goutte_jet(Vector3.ZERO, v0, _rng.randf_range(lerpf(0.3, 0.1, s), lerpf(0.6, 0.5, s)), _rng.randf_range(0.04, lerpf(0.055, 0.09, s)), _rng.randf() * 0.04, 0.12)
-			# couronne : gouttes qui partent en cercle et retombent plus loin
-			var nk := int(lerpf(9.0, 26.0, s))
+			# gerbe basse et large (plus de colonne) : vitesse verticale bornée par la hauteur visée, couronne en éventail régulier
+			var vy_max := sqrt(2.0 * G_PLOUF * lerpf(H_PLOUF_MIN, H_PLOUF_MAX, s))
+			var nk := int(lerpf(12.0, 26.0, s))
+			var a0 := _rng.randf() * TAU
 			for i in nk:
-				_goutte_jet(Vector3.ZERO, _rng.randf_range(lerpf(1.6, 2.4, s), lerpf(2.8, 4.2, s)), _rng.randf_range(lerpf(0.7, 1.3, s), lerpf(1.4, 2.6, s)),
-					_rng.randf_range(0.03, lerpf(0.045, 0.065, s)), _rng.randf() * 0.1, 0.1)
-			# écume : petites gouttes blanches près du centre
-			for i in int(lerpf(2.0, 7.0, s)):
-				_goutte_jet(Vector3.ZERO, _rng.randf_range(0.8, 1.7), _rng.randf_range(0.2, 0.7), 0.03, 0.0, 0.0, 1.0)
+				_goutte_jet(Vector3.ZERO, vy_max * _rng.randf_range(0.72, 1.0), _rng.randf_range(lerpf(1.1, 1.7, s), lerpf(1.7, 2.7, s)),
+					_rng.randf_range(0.04, lerpf(0.055, 0.075, s)), _rng.randf() * 0.03, 0.1, 0.0, a0 + TAU * (float(i) + _rng.randf_range(-0.3, 0.3)) / float(nk))
+			# cœur : gouttes plus basses près de l'impact (du corps sans faire de colonne)
+			for i in int(lerpf(5.0, 12.0, s)):
+				_goutte_jet(Vector3.ZERO, vy_max * _rng.randf_range(0.45, 0.75), _rng.randf_range(0.35, 0.9), _rng.randf_range(0.045, lerpf(0.06, 0.085, s)),
+					_rng.randf() * 0.03, 0.12)
+			# écume : petites gouttes blanches basses
+			for i in int(lerpf(3.0, 8.0, s)):
+				_goutte_jet(Vector3.ZERO, vy_max * _rng.randf_range(0.3, 0.55), _rng.randf_range(0.3, 1.0), 0.035, 0.0, 0.0, 1.0)
 		"sortie":
 			rmax = 0.34
 			var n2 := 16
@@ -182,7 +190,7 @@ func _lancer(type: String, point: Vector3, force: float) -> void:
 	# durée des gouttes : vol le plus long (estimé) + anneaux de retombée
 	for i in _gp.size():
 		var vy := _gv[i].y
-		var t_vol := (vy + sqrt(vy * vy + 2.0 * G * maxf(_gp[i].y, 0.0))) / G
+		var t_vol := (vy + sqrt(vy * vy + 2.0 * _g * maxf(_gp[i].y, 0.0))) / _g
 		_duree = maxf(_duree, _gdelai[i] + t_vol + 0.55)
 	_duree = minf(_duree, 2.6)
 	_plan.visible = true
@@ -243,7 +251,7 @@ func _maj(dt: float) -> void:
 			continue
 		_gvie[i] += dt
 		if dt > 0.0:
-			_gv[i].y -= G * dt
+			_gv[i].y -= _g * dt
 			_gp[i] += _gv[i] * dt
 		var p := _gp[i]
 		if p.y <= 0.0 and _gv[i].y < 0.0 and _gvie[i] > 0.02:

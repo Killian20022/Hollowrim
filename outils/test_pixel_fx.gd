@@ -146,16 +146,28 @@ func _lancer() -> void:
 		"taille selon la cause : pas %d < caillou %d < saut %d < chute %d gouttes" % [sc_pas._gp.size(), sc_p0._gp.size(), sc_p1._gp.size(), sc_p2._gp.size()])
 	ok(sc_p2._gp.size() <= PixelFxEclaboussure.MAX_GOUTTES, "gouttes plafonnées (%d <= %d)" % [sc_p2._gp.size(), PixelFxEclaboussure.MAX_GOUTTES])
 	var haut := 0.0
+	var haut_saut := 0.0
+	var en_l_air := 0.0   # dernier instant où une goutte de la grosse chute est encore en l'air
 	var retombees := 0
 	for k in 150:   # 2,5 s à 60 IPS : les gouttes montent, puis retombent (gravité) et chacune qui replonge ajoute un anneau
-		sc_p2._age += 1.0 / 60.0
-		sc_p2._maj(1.0 / 60.0)
+		for sc: PixelFxEclaboussure in [sc_p1, sc_p2]:
+			sc._age += 1.0 / 60.0
+			sc._maj(1.0 / 60.0)
+		for g in sc_p1._gp.size():
+			if sc_p1._gvie[g] >= 0.0:
+				haut_saut = maxf(haut_saut, sc_p1._gp[g].y)
 		for g in sc_p2._gp.size():
-			haut = maxf(haut, sc_p2._gp[g].y)
+			if sc_p2._gvie[g] >= 0.0 and sc_p2._age >= sc_p2._gdelai[g]:
+				haut = maxf(haut, sc_p2._gp[g].y)
+				en_l_air = sc_p2._age
 	for g in sc_p2._gvie.size():
 		if sc_p2._gvie[g] < -0.5:
 			retombees += 1
-	ok(haut > 0.5 and haut < 3.0, "la gerbe monte (%.2f m au plus haut)" % haut)
+	# fx/eau_plouf_1202 : plus de colonne d'eau — gerbe basse et large, 0,6-0,9 m au plus haut, retombée en moins de 0,8 s
+	ok(haut > 0.6 and haut <= 0.9, "grosse chute : gerbe basse (%.2f m au plus haut, 0,6-0,9 attendu)" % haut)
+	ok(haut_saut > 0.45 and haut_saut <= 0.9, "saut : gerbe basse (%.2f m au plus haut)" % haut_saut)
+	ok(en_l_air < 0.8, "la gerbe retombe en moins de 0,8 s (dernière goutte en l'air à %.2f s)" % en_l_air)
+	ok(not FileAccess.get_file_as_string("res://scripts/fx/pixel_fx_eau.gd").contains("\"eau_geyser\""), "plouf : plus de colonne « eau_geyser » (gerber)")
 	ok(retombees >= sc_p2._gp.size() - 2, "presque toutes les gouttes sont retombées en arc (%d / %d)" % [retombees, sc_p2._gp.size()])
 	ok(sc_p2._src.size() > 1, "les gouttes qui replongent tracent des anneaux (%d sources)" % sc_p2._src.size())
 	ok(sc_p2._mmi.multimesh.visible_instance_count <= sc_p2._gp.size(), "gouttes visibles bornées")
