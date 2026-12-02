@@ -105,7 +105,7 @@ func _lancer() -> void:
 	cam.current = true
 	await _frames(2)
 	PixelFxPickups.ramassage([{"id": "epee_or", "n": 1, "rarete": "rare"}])
-	ok(_actifs() == 1, "ramassage : un orbe file (%d)" % _actifs())
+	ok(_actifs() == (1 if PixelFxPickups.RAMASSAGE else 0), "ramassage : orbe seulement si RAMASSAGE (%d)" % _actifs())
 	await _frames(60)
 	ok(_actifs() == 0, "l'orbe s'éteint seul")
 	print("RESULTAT : ", "ECHEC (%d)" % echecs if echecs > 0 else "OK")

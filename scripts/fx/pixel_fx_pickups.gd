@@ -111,8 +111,11 @@ static func eteindre(f: PixelFx, noeud: Node3D) -> void:
 
 ## Un objet vient d'entrer dans le sac (res : retour de ButinTables.prendre) : un orbe teinté de la rareté la plus haute file vers le joueur.
 ## Local : appelé par la machine qui ramasse. 1re personne : de devant-bas vers le bas de l'écran ; 3e personne : vers le torse.
+## Orbe de ramassage RETIRÉ le 2026-12-02 (jugé « immonde » par l'utilisateur) : la fonction ne fait plus rien sauf si RAMASSAGE = true.
+const RAMASSAGE := false
+
 static func ramassage(res: Array) -> void:
-	if res.is_empty() or not actif():
+	if not RAMASSAGE or res.is_empty() or not actif():
 		return
 	var arbre := Engine.get_main_loop() as SceneTree
 	var t := Time.get_ticks_msec() / 1000.0
