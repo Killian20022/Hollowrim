@@ -31,9 +31,14 @@ L'hôte décide. Invité : `arret_demande` -> l'hôte valide (pair connu, pas d�
 
 ## Tests
 - `outils/test_arret_temps.gd` (dans `tous_les_tests.sh`) : refus mana non pleine, coût total, recharge, ennemi / flèche ennemie / objet physique / particules figés 5 s, lanceur et flèche du joueur libres, coup sur un figé, reprise (modes rendus), recast refusé, coop simulée (début accepté seulement de l'hôte, demande d'un pair inconnu refusée), ennemi apparu pendant l'arrêt.
-- Film : `outils/video_arret_temps.gd` (`--decor=jour|crypte`, voir l'en-tête).
+- Coop réelle : `bash outils/test_arret_temps_coop.sh` (hôte + invité). Sorts identiques hôte / invité : `bash outils/test_sorts_hote.sh`.
+- Film : `outils/video_arret_temps.gd` (`--decor=jour|crypte`, **`--sans-hud`** sinon le compteur IPS revient si l'option est cochée ; voir l'en-tête). Le jeu rend en 640x360 : agrandir ×2 au plus proche (`scale=1280:720:flags=neighbor`).
+- Références : `Jeux/references/arret_temps/` (Dishonored, Quantum Break, Superhot ; `references.png`, `NOTES.txt`).
 
 ## Limites connues
 - Les `await get_tree().create_timer()` d'un ennemi (coroutines) ne sont pas suspendus par `process_mode` ; les shaders animés par `TIME` (fourrure, eau) continuent.
 - Un ragdoll créé par une mort PENDANT l'arrêt reste libre (voulu : le coup final se voit).
 - Pas de capteur « barre pleine » dans le HUD : le refus s'affiche comme les autres refus de mana.
+- Le gris-bleu est un post-traitement plein écran : les mains du joueur grisent aussi (Dishonored les garde en couleur).
+- **Cri** : la voix Gemini n'a pas pu être générée le 2026-12-02 (crédits Gemini épuisés, HTTP 402) ; le cri joué est encore `cri_arret_temps_provisoire.wav`. Pour le remplacer : `cd <dossier vide> && bun --env-file=<.env avec GEMINI_API_KEY> ~/hollowrim-voix/cri.ts`, choisir une prise, la déposer en `assets/sons/arret_temps/cri_arret_temps.wav`, puis `--import`. Aucune voix existante (ni extraite, ni imitée) : création originale seulement.
+- `test_sons_magie` échoue sur « aucun nœud créé par sort » : échec DÉJÀ présent sur la base d0742f2a (vérifié), sans lien avec ce sort.

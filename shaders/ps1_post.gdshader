@@ -69,6 +69,7 @@ void fragment() {
 		float lg = dot(c, vec3(0.3, 0.55, 0.15));
 		vec3 gris = vec3(lg) * vec3(0.74, 0.84, 0.98) + vec3(0.0, 0.01, 0.035);   // gris-bleu froid, plus sombre : le ciel clair ne vire pas au bleu pastel
 		gris = mix(gris, gris * gris * (3.0 - 2.0 * gris), 0.4);                    // contraste : les silhouettes sombres ressortent
+		gris = min(gris, vec3(0.62) + (gris - vec3(0.62)) * 0.4);                 // hautes lumières tassées : neige et ciel de jour virent nettement (relecture du 2026-12-02), la crypte ne change pas
 		c = mix(c, gris, arret_gel * dans * 0.93);
 		c += vec3(0.55, 0.78, 1.0) * front * arret_gel;                              // anneau lumineux du front
 		c = mix(c, vec3(1.0), arret_flash);

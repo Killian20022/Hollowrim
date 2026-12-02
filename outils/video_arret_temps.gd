@@ -1,6 +1,6 @@
 extends "res://outils/video_impacts_lances.gd"
 ## FILM 1re PERSONNE du sort « Arrêt du temps » (docs/ARRET_TEMPS.md). Fenêtre hors écran (godot_slot.sh) :
-##   godot --path . --write-movie <x.avi> --fixed-fps 30 --resolution 1280x720 --script res://outils/video_arret_temps.gd -- --nouvelle
+##   godot --path . --write-movie <x.avi> --fixed-fps 30 --resolution 1280x720 --script res://outils/video_arret_temps.gd -- --nouvelle --sans-hud
 ##        --decor=jour|crypte [--sortie=<dossier de PNG>]
 ## Plan : trois draugr chargent, deux flèches en l'air ; le joueur lance le sort (mana pleine), l'onde gèle l'image, il avance parmi
 ## les figés, frappe l'un d'eux (les coups s'appliquent), puis reprise (flash) : le monde repart.
@@ -32,7 +32,7 @@ func _go() -> void:
 	s.hud.visible = false
 	for n in root.get_children():
 		if n is CanvasLayer and n.get_script() != null and String(n.get_script().resource_path).ends_with("compteur_ips.gd"):
-			n.visible = false   # pas de compteur IPS dans le film (les IPS sont relevés par le script : ligne FPS)
+			n.visible = false   # pas de compteur IPS dans le film ; il se rallume avec l'option « Afficher les IPS » : passer --sans-hud (en-tête)
 	Sang.niveau_force = 2
 	var j: CharacterBody3D = s.joueur
 	var magie: MainSort = j.mains.magie
