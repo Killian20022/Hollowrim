@@ -42,20 +42,21 @@ func _lancer() -> void:
 	ok(PixelFxPickups.rarete_max({"pieces": 5, "epee_or": 1}) == "rare", "epee_or = rare")
 	ok(PixelFxPickups.rarete_max({"epee_or": 1, "epee_skarnholt": 1}) == "unique", "le plus haut gagne : unique")
 	ok(PixelFxPickups.rang("legendaire") == PixelFxPickups.rang("unique") and PixelFxPickups.rang("epique") > PixelFxPickups.rang("rare"), "alias épique / légendaire")
-	# coffre
+	# coffre (sobriété fx/sobriete_1202 : COFFRE_ACTIF = false -> plus aucun sprite ; le comportement d'avant reste testé si on le rallume)
+	var on := 1 if PixelFxPickups.COFFRE_ACTIF else 0
 	PixelFxPickups.coffre(Vector3(0, 0, 0), "commun")
 	var n1 := _actifs()
-	ok(n1 == 2, "coffre commun : éclat + étincelles (%d)" % n1)
+	ok(n1 == 2 * on, "coffre commun : %s (%d)" % ["éclat + étincelles" if on else "rien (sobriété)", n1])
 	PixelFxPickups.coffre(Vector3(0.3, 0, 0), "rare")
 	ok(_actifs() == n1, "second appel au même coffre ignoré")
 	PixelFx.tout_arreter()
 	await _frames(1)
 	PixelFxPickups.coffre(Vector3(20, 0, 0), "rare")
-	ok(_actifs() == 3, "coffre rare : 2e volée d'étincelles (%d)" % _actifs())
+	ok(_actifs() == 3 * on, "coffre rare : %s (%d)" % ["2e volée d'étincelles" if on else "rien (sobriété)", _actifs()])
 	PixelFx.tout_arreter()
 	await _frames(70)   # laisse passer le délai de dédoublonnage
 	PixelFxPickups.coffre(Vector3(40, 0, 0), "commun", true)
-	ok(_actifs() == 3, "coffre royal = 2e volée (plus large) (%d)" % _actifs())
+	ok(_actifs() == 3 * on, "coffre royal : %s (%d)" % ["2e volée (plus large)" if on else "rien (sobriété)", _actifs()])
 	PixelFx.tout_arreter()
 	# lueur
 	var corps := Node3D.new()

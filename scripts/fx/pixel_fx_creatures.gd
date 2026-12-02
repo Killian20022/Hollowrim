@@ -10,6 +10,16 @@ class_name PixelFxCreatures
 
 const NEIGE := Color(0.9, 0.93, 1.0, 0.95)      # poussière / neige soulevée (la nuit la neige est sombre : une teinte claire reste lisible)
 const FROID := Color(0.85, 0.95, 1.1, 0.95)
+## SOBRIÉTÉ (fx/sobriete_1202, retour de l'exe 10 : « trop d'effets gâchent le gameplay ») : interrupteurs par effet, code gardé.
+## Gardé = information de gameplay (sort qui achève, réapparition, impact du dragon) ; coupé = bruit visuel.
+const MORT_POUSSIERE_ACTIF := false   # nuage de neige / d'os à la chute d'un corps : le ragdoll, le sang et les os du jeu suffisent
+const MORT_SORT_ACTIF := true         # mort par le feu (embrasement + cendres) ou la glace (éclat de givre) : dit quel sort a achevé
+const AME_ACTIF := false              # âme du draugr (colonne cyan de 1,4 s) : le ragdoll dit déjà qu'il est mort ; l'œil quittait le combat
+const REVEIL_ACTIF := false           # éclats de neige + buée au réveil d'un draugr : il se lève déjà en grognant, l'effet masquait le corps
+const COURSE_ACTIF := false           # poussière de neige derrière les bêtes qui courent : bouffées blanches à chaque foulée
+const RESPAWN_ACTIF := true           # colonne de lueur de réapparition (rare, repère pour les autres joueurs)
+const BUTIN_ACTIF := false            # éclat doré quand le butin jaillit d'un corps : la lueur de rareté (PixelFxPickups) suffit
+const DRAGON_ACTIF := true            # nuage de neige de l'impact du dragon (REMPLACE ses particules, sinon elles reviennent)
 const MAX_FX := 22          # au-delà, les petits effets d'ambiance (souffle, course) s'abstiennent : la place reste aux morts et aux sorts
 
 ## ACTIF PAR DÉFAUT (indépendant de l'option « lointains » de PixelFxLoin). Coupures : `--sans-pixelfx`, `--sans-pixelfx-creatures`,
@@ -55,11 +65,16 @@ static func mort(corps: Node3D, profil: Object, mat: String, r: Dictionary, sort
 	if troll:
 		echelle = 0.6
 	if ecole == "feu":
-		_plus_tard(ref, 0.5, "feu_gros", echelle * 0.7, 0.1, Color.WHITE)   # le corps s'embrase un instant
-		_plus_tard(ref, 0.9, "cendres", echelle * 1.5, 0.0, Color.WHITE)
+		if MORT_SORT_ACTIF:
+			_plus_tard(ref, 0.5, "feu_gros", echelle * 0.7, 0.1, Color.WHITE)   # le corps s'embrase un instant
+			_plus_tard(ref, 0.9, "cendres", echelle * 1.5, 0.0, Color.WHITE)
 	elif ecole == "glace" or ecole == "givre":
-		_plus_tard(ref, retard, "eclat_glace", 0.55 * k, 0.5, Color.WHITE)
-		_plus_tard(ref, retard, "poussiere_os", echelle * 0.8, 0.0, NEIGE)
+		if MORT_SORT_ACTIF:
+			_plus_tard(ref, retard, "eclat_glace", 0.55 * k, 0.5, Color.WHITE)
+		if MORT_POUSSIERE_ACTIF:
+			_plus_tard(ref, retard, "poussiere_os", echelle * 0.8, 0.0, NEIGE)
+	elif not MORT_POUSSIERE_ACTIF:
+		pass
 	elif mat == "os":
 		_plus_tard(ref, retard, "poussiere_os", echelle * 1.1, 0.0, Color(1.0, 0.95, 0.85, 0.95))
 	elif troll:
@@ -67,7 +82,7 @@ static func mort(corps: Node3D, profil: Object, mat: String, r: Dictionary, sort
 	else:
 		_plus_tard(ref, retard, "poussiere_os", echelle * (0.8 if mat == "draugr" else 0.6), 0.0, NEIGE)
 	# l'âme du draugr : une lueur d'esprit monte du corps (pas si le feu le consume)
-	if mat == "draugr" and ecole != "feu":
+	if AME_ACTIF and mat == "draugr" and ecole != "feu":
 		_plus_tard(ref, retard + 0.1, "colonne_esprit", 3.4 * clampf(k, 0.8, 1.3), 0.7, Color(1, 1, 1, 0.9), 1.8)
 
 ## Pose (après `retard` s) un sprite sur le corps tombé : x/z du bassin, y du sol sous le modèle. `haut` > 0 : l'effet est à cette hauteur ;
@@ -98,7 +113,7 @@ static func _plus_tard(ref: WeakRef, retard: float, planche: String, echelle: fl
 
 ## Un draugr se relève : neige et poussière soulevées autour du corps, buée froide au premier souffle.
 static func reveil(corps: Node3D) -> void:
-	if not actif() or corps == null or not corps.is_inside_tree():
+	if not REVEIL_ACTIF or not actif() or corps == null or not corps.is_inside_tree():
 		return
 	var k := clampf(float(corps.get("taille") if corps.get("taille") != null else 1.0), 0.6, 2.0)
 	var fwd := -corps.global_transform.basis.z
@@ -116,7 +131,8 @@ static func reveil(corps: Node3D) -> void:
 ## Souffle froid à l'arrêt (toutes les 4 à 7 s) et poussière de neige à la course. Appelé chaque image par BeteQuat (marionnettes aussi :
 ## la vitesse est mesurée sur la position, pas sur `velocity`). Bête à plus de 26 m : rien.
 static func bete(b: Node3D, dt: float) -> void:
-	if not actif() or not b.is_inside_tree() or bool(b.get("est_mort")):
+	# sobriété : COURSE_ACTIF faux -> aucun calcul par image (le souffle est déjà retiré, il ne reste rien à suivre)
+	if not COURSE_ACTIF or not actif() or not b.is_inside_tree() or bool(b.get("est_mort")):
 		return
 	var etat: Dictionary = b.get_meta("_pfxc", {"p": b.global_position, "souffle": randf_range(1.0, 5.0), "course": 0.0, "v": 0.0})
 	var vit: float = (b.global_position - (etat["p"] as Vector3)).length() / maxf(dt, 0.001)
@@ -148,7 +164,7 @@ static func bete(b: Node3D, dt: float) -> void:
 ## Le joueur reparaît : colonne de lueur d'esprit (anneau au sol + esprits qui montent), haute de ~4,5 m. Local : posée 3 m DEVANT lui, devant
 ## l'œil (pas d'aplat sur la caméra) ; avatar distant (`lacet` = NAN) : sur lui, vue de 5 à 8 m par les autres.
 static func respawn(lieu: Vector3, lacet := NAN) -> void:
-	if not actif():
+	if not RESPAWN_ACTIF or not actif():
 		return
 	var p := lieu
 	var o := {"echelle": 1.0, "teinte": Color.WHITE, "fondu_oeil": false}
@@ -159,14 +175,14 @@ static func respawn(lieu: Vector3, lacet := NAN) -> void:
 
 ## Le butin jaillit du corps : éclat doré franc (étoile, anneau, étincelles) au point d'ouverture.
 static func butin(point: Vector3) -> void:
-	if not actif():
+	if not BUTIN_ACTIF or not actif():
 		return
 	_fx("butin_or", point, {"echelle": 1.2, "teinte": Color.WHITE})
 	_fx("butin_or", point + Vector3(0, 0.25, 0), {"echelle": 0.8, "teinte": Color(1, 0.9, 0.6, 1), "retard": 0.12})
 
 ## Remplace le nuage de particules du dragon (impact au sol) : un gros nuage de neige poussiéreuse. `nombre` (14 à 60) donne la taille.
 static func poudre(pos: Vector3, nombre: int) -> bool:
-	if not actif():
+	if not DRAGON_ACTIF or not actif():
 		return false
 	var e := remap(float(nombre), 14.0, 60.0, 0.6, 1.5)
 	_fx("poussiere_os", pos - Vector3(0, 0.2, 0), {"echelle": e, "teinte": NEIGE})
