@@ -279,3 +279,35 @@ Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixe
   + une petite derrière (biais) ; creux entre elles : les bûches se voient. Pierres de la couronne : bord chaud côté feu par le matériau
   (ps1 : `lueur_foyer` xyz centre / w rayon, `lueur_couleur`, émission selon la normale tournée vers le foyer ; `CALCINES` [2]), pas de lumière en plus.
   `test_pixel_fx_feux` : les langues ont 8 cases (>= 6) au lieu de 24.
+
+# Sobriété (branche fx/sobriete_1202, 2026-12-02)
+
+Retour sur l'exe 10 : trop d'effets PixelFX gâchaient le jeu. Règle : on ne garde que ce qui DONNE UNE INFORMATION au joueur (danger, sort qui
+achève, butin de valeur, mécanisme qui s'ouvre) ou une ambiance discrète. Coupure par constantes `*_ACTIF` (code gardé, l'appel ne pose plus rien) ;
+tout était local (aucun état répliqué), le réseau n'est pas touché. Captures vue joueur : `outils/capture_sobriete.gd` (en-tête). Test : `outils/test_sobriete.gd` (headless).
+
+| Effet | Où | Décision |
+|---|---|---|
+| bouffée de neige des pas de course / saut / réception | `PixelFxMonde.NEIGE_ACTIF` | coupé |
+| gerbe de neige (GerbePixels) à chaque pas du joueur / d'un avatar | `EffetsSol.GERBE_PAS` | coupé (empreintes, relief, réseau restent ; saut / réception gardent leur gerbe) |
+| gerbe de neige à chaque foulée d'une bête / d'un ennemi qui court | `EffetsSol.GERBE_MARCHEURS` | coupé (empreintes restent) |
+| poussière de casse d'objet | `PixelFxMonde.CASSE_ACTIF` | coupé |
+| éclats de casse (GerbePixels) | `CasseObjets.ECLATS_CASSE` = 3, `POUSSIERE_CASSE_ACTIF` | 3 éclats au lieu de ~20, gerbe de poussière coupée (morceaux physiques, son, liquide restent) |
+| gravats du mur fragile | `PixelFxMonde.GRAVATS_ACTIF` | coupé (gravats 3D, gerbe, secousse restent) |
+| poussière des pas / réceptions en crypte, levier | `PixelFxMonde.CRYPTE_ACTIF` | coupé |
+| poussière de la herse qui se lève | `PixelFxMonde.TOMBE_ACTIF` | gardé (une fois, signale le mécanisme) |
+| poussière / neige à la chute d'un corps (toute mort, sort compris) | `PixelFxCreatures.MORT_POUSSIERE_ACTIF` | GARDÉ (retour utilisateur : « laisse juste la poussière ») |
+| mort par feu (embrasement, cendres) / glace (éclat de givre) | `MORT_SORT_ACTIF` | coupé (effet pixel de mort) |
+| sprite `combat_draugr` joué par effets_mort sur le coup qui tue un draugr | `MORT_ECLAT_ACTIF` | coupé (esquilles de la gerbe gardées ; l'impact ordinaire du coup reste, fx/frappe) |
+| âme du draugr | `AME_ACTIF` | coupé |
+| éclats de neige + buée au réveil du draugr | `REVEIL_ACTIF` | coupé |
+| poussière de course des bêtes | `COURSE_ACTIF` | coupé (plus aucun calcul par image dans `BeteQuat`) |
+| colonne de réapparition | `RESPAWN_ACTIF` | gardé |
+| éclat doré du butin qui jaillit d'un corps | `BUTIN_ACTIF` | coupé |
+| nuage de l'impact du dragon (remplace ses particules) | `DRAGON_ACTIF` | gardé |
+| étincelles d'ouverture de coffre | `PixelFxPickups.COFFRE_ACTIF` | coupé (la fenêtre de butin dit la rareté) |
+| lueur au sol d'un corps à butin peu commun ou mieux | `PixelFxPickups.LUEUR_ACTIF` | gardé |
+| orbe de ramassage | `PixelFxPickups.RAMASSAGE` | déjà coupé |
+| corbeaux, phalènes (petites bêtes) | `PixelCritters` | gardés (minuscules, jamais en combat) |
+
+Non touchés (validés, ou suivis par d'autres branches) : sorts / magie / auras de mains, rayon noir, Arrêt du temps, météo, eau, feux, impacts de combat.

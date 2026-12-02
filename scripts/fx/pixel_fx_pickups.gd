@@ -70,8 +70,14 @@ static func _teinte(rarete: String, alpha := 1.0) -> Color:
 ## Éclat d'ouverture au point de la fente (repère monde). Commun : un petit éclat chaud et 20 étincelles ; peu commun / rare : teinté, plus large ;
 ## unique : large, doré, deuxième volée d'étincelles ; coffre royal : plus large + deuxième volée, teinte du contenu. Un second appel au même endroit dans la seconde est ignoré
 ## (CoffreCouvercle ET Butin l'appellent : le premier, qui connaît la rareté, gagne).
+## SOBRIÉTÉ (fx/sobriete_1202) : étincelles d'ouverture de coffre COUPÉES. Le couvercle s'ouvre, la fenêtre de butin s'affiche aussitôt
+## (jeu en pause) et dit déjà la rareté de chaque objet : l'éclat, joué derrière la fenêtre, n'apprenait rien au joueur. Code gardé.
+const COFFRE_ACTIF := false
+## Lueur au sol d'un corps qui porte un objet peu commun ou mieux (commun : rien) : GARDÉE, elle dit « fouille-moi, il y a du bon ».
+const LUEUR_ACTIF := true
+
 static func coffre(point: Vector3, rarete := "commun", royal := false) -> void:
-	if not actif():
+	if not COFFRE_ACTIF or not actif():
 		return
 	var t := Time.get_ticks_msec() / 1000.0
 	if t - float(_dernier_coffre["t"]) < 1.0 and (_dernier_coffre["p"] as Vector3).distance_to(point) < 1.5:
@@ -90,7 +96,7 @@ static func coffre(point: Vector3, rarete := "commun", royal := false) -> void:
 ## Lueur au sol qui suit `noeud` (pose à ses pieds). Renvoie le nœud PixelFx (à passer à eteindre) ; null si commun, coupé ou plafond atteint.
 static func lueur(noeud: Node3D, rarete: String) -> PixelFx:
 	var r := rang(rarete)
-	if r <= 0 or not actif() or noeud == null or not noeud.is_inside_tree():
+	if r <= 0 or not LUEUR_ACTIF or not actif() or noeud == null or not noeud.is_inside_tree():
 		return null
 	_lueurs = _lueurs.filter(func(f: PixelFx) -> bool: return is_instance_valid(f) and f.joue("pk_lueur", f._suit))
 	if _lueurs.size() >= MAX_LUEURS:

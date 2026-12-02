@@ -19,6 +19,17 @@ static var actif := not ("--sans-cassables-partout" in OS.get_cmdline_user_args(
 const COUP_LEGER := 60.0
 const COUP_PUISSANT := 160.0
 const MAX_ECLATS := 64
+## SOBRIÉTÉ (fx/sobriete_1202) : la casse d'un objet ne lâche plus qu'une poignée d'éclats de gros pixels (les vrais morceaux physiques,
+## le son et le liquide disent déjà ce qui s'est cassé) ; la gerbe de poussière au pied est coupée. 0 = gerbe d'avant (code gardé).
+const ECLATS_CASSE := 3
+const POUSSIERE_CASSE_ACTIF := false
+
+## Force à passer à GerbePixels.emettre pour `matiere_gerbe` : ECLATS_CASSE éclats (ou `force` telle quelle si ECLATS_CASSE = 0).
+static func force_casse(matiere_gerbe: String, force: float) -> float:
+	if ECLATS_CASSE <= 0:
+		return force
+	var n := float((GerbePixels.MATIERES.get(matiere_gerbe, GerbePixels.MATIERES["poussiere"]) as Dictionary)["n"])
+	return minf(force, float(ECLATS_CASSE) / maxf(n, 1.0))
 const VIE := 40.0
 const GEL_APRES := 2.5        ## s : un éclat immobile depuis ce délai est gelé (corps statique)
 const PORTEE_ECLATS := 30.0   ## au-delà de la caméra : gelé sur place
@@ -850,8 +861,9 @@ static func effets(n: Node3D, centre: Vector3, pied: Vector3, origine: Vector3, 
 	dir.y = 0.0
 	dir = (dir.normalized() if dir.length() > 0.01 else Vector3.UP) * 0.6 + Vector3.UP
 	var force := clampf(0.7 + taille * 1.1, 0.6, 1.8) * float(prof.get("gerbe_k", 1.0))
-	GerbePixels.emettre(n, centre, dir.normalized(), String(prof.get("gerbe", "bois")), force)
-	if bool(prof.get("poussiere", false)):
+	var gerbe := String(prof.get("gerbe", "bois"))
+	GerbePixels.emettre(n, centre, dir.normalized(), gerbe, force_casse(gerbe, force))
+	if POUSSIERE_CASSE_ACTIF and bool(prof.get("poussiere", false)):
 		GerbePixels.emettre(n, pied + Vector3(0, 0.08, 0), Vector3.UP, "poussiere", clampf(taille * 1.2, 0.5, 1.1))
 		PixelFxMonde.poussiere(pied + Vector3(0, 0.05, 0), clampf(taille * 1.2, 0.5, 1.1))
 	if liquide:

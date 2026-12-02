@@ -202,7 +202,7 @@ func _plan_reveil(etat: String) -> void:
 	var n0 := int(PixelFx.stats()["actifs"])
 	j.global_position = _sol(2.5, 5) + Vector3(0, 0.2, 0)   # à 7 m : sous REVEIL_DISTANCE (10 m), il se réveille
 	await _att(0.2)
-	if _test and PixelFxCreatures.actif():
+	if _test and PixelFxCreatures.actif() and PixelFxCreatures.REVEIL_ACTIF:   # sobriété : réveil coupé par défaut
 		_v(int(PixelFx.stats()["actifs"]) > n0, "réveil : un sprite PixelFX est posé (%d -> %d)" % [n0, int(PixelFx.stats()["actifs"])])
 	await _snap("reveil_a")
 	await _att(0.25)
@@ -236,7 +236,8 @@ func _plan_betes(etat: String) -> void:
 		await _att(0.25)
 		await _snap("bete_course_%02d" % t)
 	if _test:
-		_v(cerf.has_meta("_pfxc") == PixelFxCreatures.actif(), "bête suivie par PixelFxCreatures.bete (actif=%s)" % PixelFxCreatures.actif())
+		var suivie := PixelFxCreatures.actif() and PixelFxCreatures.COURSE_ACTIF   # sobriété : poussière de course coupée par défaut
+		_v(cerf.has_meta("_pfxc") == suivie, "bête suivie par PixelFxCreatures.bete seulement si la course est active (%s)" % suivie)
 	j.global_position = _loin()
 	cerf.queue_free()
 	loup.queue_free()

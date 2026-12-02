@@ -417,7 +417,7 @@ func effets_mort(r: Dictionary, sorte: String, joueur: Node) -> void:
 	if not i.has("ecole") and mat_g in ["os", "draugr"]:
 		var d_os := (dir + Vector3.UP * 0.8).normalized()
 		if mat_g == "draugr":
-			GerbePixels.emettre(corps, point, d_os, "draugr", GerbePixels.force_de(p.nom) * k_cam)
+			GerbePixels.emettre(corps, point, d_os, "draugr", GerbePixels.force_de(p.nom) * k_cam, PixelFxCreatures.MORT_ECLAT_ACTIF)   # sobriété : sans sprite de mort
 		if mat_g == "draugr" and gros:
 			EclatsOs.lancer(corps, point, d_os, 3, 1.0)
 	# squelette : 8 à 12 vrais os (modules os_long / crâne) jaillissent du corps, quel que soit le coup (sort compris) ; le
