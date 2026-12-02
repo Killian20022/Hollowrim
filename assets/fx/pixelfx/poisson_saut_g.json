@@ -1,0 +1,150 @@
+{
+ "frames": [
+  {
+   "filename": "poisson_saut_g 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 18,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "poisson_saut_g 1",
+   "frame": {
+    "x": 18,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 18,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "poisson_saut_g 2",
+   "frame": {
+    "x": 36,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 18,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "poisson_saut_g 3",
+   "frame": {
+    "x": 54,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 18,
+    "h": 18
+   },
+   "duration": 100
+  },
+  {
+   "filename": "poisson_saut_g 4",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 18,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 18,
+    "h": 18
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "gen_critters.py (Hollowrim)",
+  "version": "1",
+  "image": "poisson_saut_g.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 90,
+   "h": 18
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "poisson_saut_g",
+    "from": 0,
+    "to": 4,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/poisson_saut_g",
+   "name": "poisson_saut_g",
+   "fps": 10,
+   "loop": false,
+   "frames": 5,
+   "frameSize": [
+    18,
+    18
+   ],
+   "pivot": [
+    9,
+    9
+   ],
+   "columns": 5,
+   "licence": "original Hollowrim"
+  }
+ }
+}

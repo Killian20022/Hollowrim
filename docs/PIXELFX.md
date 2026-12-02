@@ -212,3 +212,13 @@ Régénérer : `bun outils/pixelfx/export_game.mjs <pixelfx_src> outils/pixelfx/
 - Sprites dans la caméra du monde (`monde`, shader `pixel_fx_monde`), JAMAIS dans la couche fine magie. Pas de gain de lieu (`sans_gain`) : une flamme ne s'éclaire pas. `priorite` 1 : dessinés après la distorsion de chaleur du camp (qui relit l'image sans les transparents et coupait la flamme à 1 m).
 - Coupure : `--sans-pixelfx-feux` (les anciennes flammes reviennent, rien d'autre ne change), `--sans-pixelfx`, ou Options > Affichage > « Effets PixelFX » (prise en compte en moins d'une demi-seconde). La lumière existante n'est pas modifiée.
 - `export_presets.cfg` : `assets/fx/pixelfx_feux/*.json` ajouté à `include_filter` (seule modification de ce fichier).
+
+## Petites bêtes d'ambiance (branche fx/critters)
+
+Gestionnaire `scripts/fx/pixel_critters.gd` (`PixelCritters`), installé par `monde.gd` après `EnvMaison`. Purement visuel, local à chaque joueur (aucune réplication, aucune collision), sprites PixelFX en mode monde.
+- Espèces actives : corbeau (jour, dehors : arrive du ciel, se pose, s'envole à moins de 7 m), rat (sous terre : trotte, file à l'approche), phalène (nuit, autour du feu du camp / des feux fixes ; part si vent fort).
+- Espèces retirées (note < 7, opt-in via `--critters=lievre,poisson`) : lièvre blanc (blanc sur blanc, dessin trop « dessin animé »), poisson sauteur (lac gelé, pas d'eau libre).
+- Plafonds : 10 bêtes au total, par espèce (corbeau 3, rat 3, phalène 3), `MAX_FX_JEU=22` effets PixelFX ; aucune naissance pendant un combat (ennemi en alerte / coup récent).
+- Option « Petites bêtes » (Options > Affichage, activée par défaut, liée à PixelFX) ; drapeaux `--sans-critters` (coupe), `--critters[=liste]`, `--critters-graine=N`, `--critters-densite=F` (tests / films).
+- Planches générées par `outils/pixelfx/gen_critters.py` (+ `config_critters.json` pour le corbeau en vol issu du pack) dans `assets/fx/pixelfx/` (déjà couvert par l'include_filter : export_presets.cfg inchangé).
+- Tests : `outils/test_critters.gd` (headless `--fixed-fps 60`) ; film `outils/film_critters.sh` ; FPS `outils/perf_critters.sh`.

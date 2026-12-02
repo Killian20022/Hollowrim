@@ -1,0 +1,304 @@
+{
+ "frames": [
+  {
+   "filename": "lievre_pose 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 1",
+   "frame": {
+    "x": 22,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 2",
+   "frame": {
+    "x": 44,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 3",
+   "frame": {
+    "x": 66,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 4",
+   "frame": {
+    "x": 88,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 5",
+   "frame": {
+    "x": 110,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 6",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 7",
+   "frame": {
+    "x": 154,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 8",
+   "frame": {
+    "x": 0,
+    "y": 20,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 9",
+   "frame": {
+    "x": 22,
+    "y": 20,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 10",
+   "frame": {
+    "x": 44,
+    "y": 20,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  },
+  {
+   "filename": "lievre_pose 11",
+   "frame": {
+    "x": 66,
+    "y": 20,
+    "w": 22,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 20
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "gen_critters.py (Hollowrim)",
+  "version": "1",
+  "image": "lievre_pose.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 176,
+   "h": 40
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "lievre_pose",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/lievre_pose",
+   "name": "lievre_pose",
+   "fps": 10,
+   "loop": true,
+   "frames": 12,
+   "frameSize": [
+    22,
+    20
+   ],
+   "pivot": [
+    11,
+    20
+   ],
+   "columns": 8,
+   "licence": "original Hollowrim"
+  }
+ }
+}

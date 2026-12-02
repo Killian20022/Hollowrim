@@ -115,6 +115,8 @@ func _ready() -> void:
 		PixelFxLoin.regler(v))
 	_case(g, "Effets PixelFX : créatures", PixelFxCreatures.actif(), func(v: bool) -> void:   # fx/pixelfx_creatures : activé par défaut
 		PixelFxCreatures.regler(v))
+	_case(g, "Petites bêtes (corbeaux, rats, phalènes)", PixelCritters.actif_option(), func(v: bool) -> void:   # fx/critters : activé par défaut, sous « Effets PixelFX »
+		PixelCritters.regler(v))
 	_case(g, "Effets PixelFX : combat", Jeu.option("affichage", "pixelfx_combat"), func(v: bool) -> void:   # fx/pixelfx_combat : activé par défaut
 		PixelFxCombat.regler(v))
 	if PiloteGraphique.est_opengl():   # la couche fine des sorts demande le moteur Mobile/Forward+ (compute + Compositor) : Rétro en OpenGL

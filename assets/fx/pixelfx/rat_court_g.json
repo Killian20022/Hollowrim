@@ -1,0 +1,128 @@
+{
+ "frames": [
+  {
+   "filename": "rat_court_g 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 71
+  },
+  {
+   "filename": "rat_court_g 1",
+   "frame": {
+    "x": 22,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 71
+  },
+  {
+   "filename": "rat_court_g 2",
+   "frame": {
+    "x": 44,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 71
+  },
+  {
+   "filename": "rat_court_g 3",
+   "frame": {
+    "x": 66,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "gen_critters.py (Hollowrim)",
+  "version": "1",
+  "image": "rat_court_g.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 88,
+   "h": 10
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "rat_court_g",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/rat_court_g",
+   "name": "rat_court_g",
+   "fps": 14,
+   "loop": true,
+   "frames": 4,
+   "frameSize": [
+    22,
+    10
+   ],
+   "pivot": [
+    11,
+    10
+   ],
+   "columns": 4,
+   "licence": "original Hollowrim"
+  }
+ }
+}
