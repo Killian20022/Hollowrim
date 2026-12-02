@@ -1,6 +1,6 @@
 extends SceneTree
 ## Test sans fenêtre des PETITES BÊTES d'ambiance (scripts/fx/pixel_critters.gd, docs/PIXELFX.md « Petites bêtes ») :
-##   godot --headless --fixed-fps 60 --path . --script res://outils/test_critters.gd -- --critters --critters-graine=7 --critters-densite=30
+##   godot --headless --fixed-fps 60 --path . --script res://outils/test_critters.gd -- --critters=corbeau,lievre,rat,phalene --critters-graine=7 --critters-densite=30
 ##   godot --headless --fixed-fps 60 --path . --script res://outils/test_critters.gd -- --sans-critters      (drapeau de coupure : rien n'est créé)
 ## Monde factice (sol plat, jour, un joueur) : apparition (corbeau, lièvre, rat sous terre), fuite à l'approche, plafonds (total, par espèce, effets
 ## PixelFX), rien pendant un combat, option / drapeau, aucune collision créée, pas de fuite de nœuds.
