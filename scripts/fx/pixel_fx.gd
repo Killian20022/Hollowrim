@@ -78,10 +78,10 @@ const CATALOGUE := {
 	"butin_or": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.7},
 	"respawn_lueur": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.5},
 	# pickups (fx/pickups, catégorie « pick ups » du pack, sobre) : lueur de butin au sol, étincelles de coffre, pop et orbe de ramassage ; planches neutres teintées par rareté
-	"pk_lueur": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.35},
+	"pk_lueur": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.15},
 	"pk_coffre": {"mode": "mix", "monde": true, "m_px": 0.017, "eclat": 1.3},
 	"pk_eclat": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.3},
-	"pk_orbe": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.4},
+	"pk_orbe": {"mode": "mix", "monde": true, "m_px": 0.013, "eclat": 1.15},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.

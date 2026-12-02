@@ -272,6 +272,7 @@ func _coffre_ouvert(id: String, contenu: Dictionary, lieu: Vector3) -> Array:
 		b.deja_verse = true
 		if couvercles.has(id):          # L1 : le couvercle bascule, une lueur chaude s'échappe
 			var cv: CoffreCouvercle = couvercles[id]
+			cv.rarete = PixelFxPickups.rarete_max(objets)      # PixelFX pickups : rareté du contenu RÉEL (tiré), calculée à l'ouverture
 			cv.ouvrir()
 			b.depart_global = (cv.get_parent() as Node3D).to_global(cv.lueur_pos)
 		else:

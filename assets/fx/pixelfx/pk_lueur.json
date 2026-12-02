@@ -5,7 +5,7 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -13,11 +13,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -25,9 +25,9 @@
   {
    "filename": "pk_lueur 1",
    "frame": {
-    "x": 29,
+    "x": 35,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -35,11 +35,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -47,9 +47,9 @@
   {
    "filename": "pk_lueur 2",
    "frame": {
-    "x": 58,
+    "x": 70,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -57,11 +57,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -69,9 +69,9 @@
   {
    "filename": "pk_lueur 3",
    "frame": {
-    "x": 87,
+    "x": 105,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -79,11 +79,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -91,9 +91,9 @@
   {
    "filename": "pk_lueur 4",
    "frame": {
-    "x": 116,
+    "x": 140,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -101,11 +101,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -113,9 +113,9 @@
   {
    "filename": "pk_lueur 5",
    "frame": {
-    "x": 145,
+    "x": 175,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -123,11 +123,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -135,9 +135,9 @@
   {
    "filename": "pk_lueur 6",
    "frame": {
-    "x": 174,
+    "x": 210,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -145,11 +145,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -157,9 +157,9 @@
   {
    "filename": "pk_lueur 7",
    "frame": {
-    "x": 203,
+    "x": 245,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -167,11 +167,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -179,9 +179,9 @@
   {
    "filename": "pk_lueur 8",
    "frame": {
-    "x": 232,
+    "x": 280,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -189,11 +189,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -201,9 +201,9 @@
   {
    "filename": "pk_lueur 9",
    "frame": {
-    "x": 261,
-    "y": 0,
-    "w": 29,
+    "x": 0,
+    "y": 33,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -211,11 +211,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -223,9 +223,9 @@
   {
    "filename": "pk_lueur 10",
    "frame": {
-    "x": 0,
+    "x": 35,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -233,11 +233,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -245,9 +245,9 @@
   {
    "filename": "pk_lueur 11",
    "frame": {
-    "x": 29,
+    "x": 70,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -255,11 +255,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -267,9 +267,9 @@
   {
    "filename": "pk_lueur 12",
    "frame": {
-    "x": 58,
+    "x": 105,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -277,11 +277,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -289,9 +289,9 @@
   {
    "filename": "pk_lueur 13",
    "frame": {
-    "x": 87,
+    "x": 140,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -299,11 +299,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -311,9 +311,9 @@
   {
    "filename": "pk_lueur 14",
    "frame": {
-    "x": 116,
+    "x": 175,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -321,11 +321,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -333,9 +333,9 @@
   {
    "filename": "pk_lueur 15",
    "frame": {
-    "x": 145,
+    "x": 210,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -343,11 +343,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -355,9 +355,9 @@
   {
    "filename": "pk_lueur 16",
    "frame": {
-    "x": 174,
+    "x": 245,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -365,11 +365,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -377,9 +377,9 @@
   {
    "filename": "pk_lueur 17",
    "frame": {
-    "x": 203,
+    "x": 280,
     "y": 33,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -387,11 +387,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -399,9 +399,9 @@
   {
    "filename": "pk_lueur 18",
    "frame": {
-    "x": 232,
-    "y": 33,
-    "w": 29,
+    "x": 0,
+    "y": 66,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -409,11 +409,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -421,9 +421,9 @@
   {
    "filename": "pk_lueur 19",
    "frame": {
-    "x": 261,
-    "y": 33,
-    "w": 29,
+    "x": 35,
+    "y": 66,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -431,11 +431,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -443,9 +443,9 @@
   {
    "filename": "pk_lueur 20",
    "frame": {
-    "x": 0,
+    "x": 70,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -453,11 +453,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -465,9 +465,9 @@
   {
    "filename": "pk_lueur 21",
    "frame": {
-    "x": 29,
+    "x": 105,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -475,11 +475,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -487,9 +487,9 @@
   {
    "filename": "pk_lueur 22",
    "frame": {
-    "x": 58,
+    "x": 140,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -497,11 +497,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -509,9 +509,9 @@
   {
    "filename": "pk_lueur 23",
    "frame": {
-    "x": 87,
+    "x": 175,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -519,11 +519,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -531,9 +531,9 @@
   {
    "filename": "pk_lueur 24",
    "frame": {
-    "x": 116,
+    "x": 210,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -541,11 +541,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -553,9 +553,9 @@
   {
    "filename": "pk_lueur 25",
    "frame": {
-    "x": 145,
+    "x": 245,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -563,11 +563,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -575,9 +575,9 @@
   {
    "filename": "pk_lueur 26",
    "frame": {
-    "x": 174,
+    "x": 280,
     "y": 66,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -585,11 +585,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -597,9 +597,9 @@
   {
    "filename": "pk_lueur 27",
    "frame": {
-    "x": 203,
-    "y": 66,
-    "w": 29,
+    "x": 0,
+    "y": 99,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -607,11 +607,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -619,9 +619,9 @@
   {
    "filename": "pk_lueur 28",
    "frame": {
-    "x": 232,
-    "y": 66,
-    "w": 29,
+    "x": 35,
+    "y": 99,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -629,11 +629,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -641,9 +641,9 @@
   {
    "filename": "pk_lueur 29",
    "frame": {
-    "x": 261,
-    "y": 66,
-    "w": 29,
+    "x": 70,
+    "y": 99,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -651,11 +651,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -663,9 +663,9 @@
   {
    "filename": "pk_lueur 30",
    "frame": {
-    "x": 0,
+    "x": 105,
     "y": 99,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -673,11 +673,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -685,9 +685,9 @@
   {
    "filename": "pk_lueur 31",
    "frame": {
-    "x": 29,
+    "x": 140,
     "y": 99,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -695,11 +695,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -707,9 +707,9 @@
   {
    "filename": "pk_lueur 32",
    "frame": {
-    "x": 58,
+    "x": 175,
     "y": 99,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -717,11 +717,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -729,9 +729,9 @@
   {
    "filename": "pk_lueur 33",
    "frame": {
-    "x": 87,
+    "x": 210,
     "y": 99,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -739,11 +739,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -751,9 +751,9 @@
   {
    "filename": "pk_lueur 34",
    "frame": {
-    "x": 116,
+    "x": 245,
     "y": 99,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -761,11 +761,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -773,9 +773,9 @@
   {
    "filename": "pk_lueur 35",
    "frame": {
-    "x": 145,
+    "x": 280,
     "y": 99,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -783,11 +783,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -795,9 +795,9 @@
   {
    "filename": "pk_lueur 36",
    "frame": {
-    "x": 174,
-    "y": 99,
-    "w": 29,
+    "x": 0,
+    "y": 132,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -805,11 +805,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -817,9 +817,9 @@
   {
    "filename": "pk_lueur 37",
    "frame": {
-    "x": 203,
-    "y": 99,
-    "w": 29,
+    "x": 35,
+    "y": 132,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -827,11 +827,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -839,9 +839,9 @@
   {
    "filename": "pk_lueur 38",
    "frame": {
-    "x": 232,
-    "y": 99,
-    "w": 29,
+    "x": 70,
+    "y": 132,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -849,11 +849,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -861,9 +861,9 @@
   {
    "filename": "pk_lueur 39",
    "frame": {
-    "x": 261,
-    "y": 99,
-    "w": 29,
+    "x": 105,
+    "y": 132,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -871,11 +871,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -883,9 +883,9 @@
   {
    "filename": "pk_lueur 40",
    "frame": {
-    "x": 0,
+    "x": 140,
     "y": 132,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -893,11 +893,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -905,9 +905,9 @@
   {
    "filename": "pk_lueur 41",
    "frame": {
-    "x": 29,
+    "x": 175,
     "y": 132,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -915,11 +915,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -927,9 +927,9 @@
   {
    "filename": "pk_lueur 42",
    "frame": {
-    "x": 58,
+    "x": 210,
     "y": 132,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -937,11 +937,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -949,9 +949,9 @@
   {
    "filename": "pk_lueur 43",
    "frame": {
-    "x": 87,
+    "x": 245,
     "y": 132,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -959,11 +959,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -971,9 +971,9 @@
   {
    "filename": "pk_lueur 44",
    "frame": {
-    "x": 116,
+    "x": 280,
     "y": 132,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -981,11 +981,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -993,9 +993,9 @@
   {
    "filename": "pk_lueur 45",
    "frame": {
-    "x": 145,
-    "y": 132,
-    "w": 29,
+    "x": 0,
+    "y": 165,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1003,11 +1003,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1015,9 +1015,9 @@
   {
    "filename": "pk_lueur 46",
    "frame": {
-    "x": 174,
-    "y": 132,
-    "w": 29,
+    "x": 35,
+    "y": 165,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1025,11 +1025,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1037,9 +1037,9 @@
   {
    "filename": "pk_lueur 47",
    "frame": {
-    "x": 203,
-    "y": 132,
-    "w": 29,
+    "x": 70,
+    "y": 165,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1047,11 +1047,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1059,9 +1059,9 @@
   {
    "filename": "pk_lueur 48",
    "frame": {
-    "x": 232,
-    "y": 132,
-    "w": 29,
+    "x": 105,
+    "y": 165,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1069,11 +1069,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1081,9 +1081,9 @@
   {
    "filename": "pk_lueur 49",
    "frame": {
-    "x": 261,
-    "y": 132,
-    "w": 29,
+    "x": 140,
+    "y": 165,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1091,11 +1091,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1103,9 +1103,9 @@
   {
    "filename": "pk_lueur 50",
    "frame": {
-    "x": 0,
+    "x": 175,
     "y": 165,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1113,11 +1113,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1125,9 +1125,9 @@
   {
    "filename": "pk_lueur 51",
    "frame": {
-    "x": 29,
+    "x": 210,
     "y": 165,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1135,11 +1135,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1147,9 +1147,9 @@
   {
    "filename": "pk_lueur 52",
    "frame": {
-    "x": 58,
+    "x": 245,
     "y": 165,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1157,11 +1157,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1169,9 +1169,9 @@
   {
    "filename": "pk_lueur 53",
    "frame": {
-    "x": 87,
+    "x": 280,
     "y": 165,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1179,11 +1179,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1191,9 +1191,9 @@
   {
    "filename": "pk_lueur 54",
    "frame": {
-    "x": 116,
-    "y": 165,
-    "w": 29,
+    "x": 0,
+    "y": 198,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1201,11 +1201,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1213,9 +1213,9 @@
   {
    "filename": "pk_lueur 55",
    "frame": {
-    "x": 145,
-    "y": 165,
-    "w": 29,
+    "x": 35,
+    "y": 198,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1223,11 +1223,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1235,9 +1235,9 @@
   {
    "filename": "pk_lueur 56",
    "frame": {
-    "x": 174,
-    "y": 165,
-    "w": 29,
+    "x": 70,
+    "y": 198,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1245,11 +1245,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1257,9 +1257,9 @@
   {
    "filename": "pk_lueur 57",
    "frame": {
-    "x": 203,
-    "y": 165,
-    "w": 29,
+    "x": 105,
+    "y": 198,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1267,11 +1267,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1279,9 +1279,9 @@
   {
    "filename": "pk_lueur 58",
    "frame": {
-    "x": 232,
-    "y": 165,
-    "w": 29,
+    "x": 140,
+    "y": 198,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1289,11 +1289,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1301,9 +1301,9 @@
   {
    "filename": "pk_lueur 59",
    "frame": {
-    "x": 261,
-    "y": 165,
-    "w": 29,
+    "x": 175,
+    "y": 198,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1311,11 +1311,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1323,9 +1323,9 @@
   {
    "filename": "pk_lueur 60",
    "frame": {
-    "x": 0,
+    "x": 210,
     "y": 198,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1333,11 +1333,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1345,9 +1345,9 @@
   {
    "filename": "pk_lueur 61",
    "frame": {
-    "x": 29,
+    "x": 245,
     "y": 198,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1355,11 +1355,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1367,9 +1367,9 @@
   {
    "filename": "pk_lueur 62",
    "frame": {
-    "x": 58,
+    "x": 280,
     "y": 198,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1377,11 +1377,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1389,9 +1389,9 @@
   {
    "filename": "pk_lueur 63",
    "frame": {
-    "x": 87,
-    "y": 198,
-    "w": 29,
+    "x": 0,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1399,11 +1399,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1411,9 +1411,9 @@
   {
    "filename": "pk_lueur 64",
    "frame": {
-    "x": 116,
-    "y": 198,
-    "w": 29,
+    "x": 35,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1421,11 +1421,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1433,9 +1433,9 @@
   {
    "filename": "pk_lueur 65",
    "frame": {
-    "x": 145,
-    "y": 198,
-    "w": 29,
+    "x": 70,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1443,11 +1443,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1455,9 +1455,9 @@
   {
    "filename": "pk_lueur 66",
    "frame": {
-    "x": 174,
-    "y": 198,
-    "w": 29,
+    "x": 105,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1465,11 +1465,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1477,9 +1477,9 @@
   {
    "filename": "pk_lueur 67",
    "frame": {
-    "x": 203,
-    "y": 198,
-    "w": 29,
+    "x": 140,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1487,11 +1487,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1499,9 +1499,9 @@
   {
    "filename": "pk_lueur 68",
    "frame": {
-    "x": 232,
-    "y": 198,
-    "w": 29,
+    "x": 175,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1509,11 +1509,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1521,9 +1521,9 @@
   {
    "filename": "pk_lueur 69",
    "frame": {
-    "x": 261,
-    "y": 198,
-    "w": 29,
+    "x": 210,
+    "y": 231,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1531,11 +1531,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1543,9 +1543,9 @@
   {
    "filename": "pk_lueur 70",
    "frame": {
-    "x": 0,
+    "x": 245,
     "y": 231,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1553,11 +1553,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1565,9 +1565,9 @@
   {
    "filename": "pk_lueur 71",
    "frame": {
-    "x": 29,
+    "x": 280,
     "y": 231,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "rotated": false,
@@ -1575,11 +1575,11 @@
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "sourceSize": {
-    "w": 29,
+    "w": 35,
     "h": 33
    },
    "duration": 42
@@ -1591,7 +1591,7 @@
   "image": "pk_lueur.png",
   "format": "RGBA8888",
   "size": {
-   "w": 290,
+   "w": 315,
    "h": 264
   },
   "scale": "1",
@@ -1610,14 +1610,14 @@
    "loop": true,
    "frames": 72,
    "frameSize": [
-    29,
+    35,
     33
    ],
    "pivot": [
-    13,
-    29
+    17,
+    28
    ],
-   "columns": 10,
+   "columns": 9,
    "licence": "MIT, patch-gg/pixelfx"
   }
  }

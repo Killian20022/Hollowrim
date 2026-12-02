@@ -32,6 +32,9 @@ func _arg(nom: String, defaut := "") -> String:
 func _img() -> void:
 	if j != null:
 		j.vie = j.vie_max
+	if m != null and m.hud != null:        # passe 2 : plus d'encart « Commandes » parasite (il revient à l'arrivée en crypte)
+		m.hud.aide_t = 0.0
+		m.hud.aide_forcee = false
 	await process_frame
 	if _dossier != "" and _k % 6 == 0:
 		_n += 1
@@ -98,6 +101,10 @@ func _go() -> void:
 			await process_frame
 		m.tertre.attendre_donjon()
 		await process_frame
+	for c in root.get_children():       # compteur d'IPS (autoload, option du joueur) : masqué dans le film
+		if c is CanvasLayer and c.get_script() != null and String((c.get_script() as Script).resource_path).ends_with("compteur_ips.gd"):
+			c.process_mode = Node.PROCESS_MODE_DISABLED
+			c.visible = false
 	for n in ["hud", "calque"]:
 		var h: Variant = m.get(n)
 		if h is CanvasItem:
@@ -125,7 +132,9 @@ func _go() -> void:
 		await _mesure()
 		quit()
 		return
-	print("DEBUT_SEQUENCE")
+	print("DEBUT_SEQUENCE image=", Engine.get_frames_drawn())   # le film est rogné de ce point (ffmpeg -ss image/30) : pas de fondu d'arrivée en crypte
+	if _arg("v2") != "":
+		await _att(0.2)
 	if plans.has("coffres") and _crypte:
 		await _plan_coffres()
 	if plans.has("butin"):
@@ -159,14 +168,16 @@ func _plan_coffres() -> void:
 		await _att(0.5)
 		_txt(String(p[1]) + " : " + c.rarete)
 		await _snap(id + "_a")
+		Engine.time_scale = 0.5      # ralenti x0,5 sur l'ouverture
 		(t._inter[id] as Node3D).parler()
-		await _att(0.1)
+		await _att(0.2)
 		if m.fenetre_butin != null and m.fenetre_butin.ouvert:
 			m.fenetre_butin.fermer()
 		for k in 6:
-			await _att(0.25)
+			await _att(0.5)
 			await _snap("%s_%d" % [id, k])
-		await _att(1.8)
+		await _att(1.5)
+		Engine.time_scale = 1.0
 
 func _plan_butin() -> void:
 	var o: Vector3
@@ -214,11 +225,13 @@ func _plan_ramassage() -> void:
 	_txt("Ramassage en 1re personne : peu commun, rare, unique")
 	await _att(0.6)
 	for p in [["casque_os", "peu_commun"], ["epee_or", "rare"], ["epee_skarnholt", "unique"]]:
+		Engine.time_scale = 0.5      # ralenti x0,5 sur le ramassage
 		ButinTables.prendre(j.inventaire, [{"id": p[0], "n": 1, "rarete": p[1]}])
 		for k in 4:
-			await _att(0.1)
+			await _att(0.2)
 			await _snap("ramassage_%s_%d" % [p[1], k])
-		await _att(0.8)
+		await _att(1.0)
+		Engine.time_scale = 1.0
 
 # ------------------------------------------------------------------ mesure
 

@@ -55,7 +55,7 @@ func _lancer() -> void:
 	PixelFx.tout_arreter()
 	await _frames(70)   # laisse passer le délai de dédoublonnage
 	PixelFxPickups.coffre(Vector3(40, 0, 0), "commun", true)
-	ok(_actifs() == 3, "coffre royal = au moins rare (%d)" % _actifs())
+	ok(_actifs() == 3, "coffre royal = 2e volée (plus large) (%d)" % _actifs())
 	PixelFx.tout_arreter()
 	# lueur
 	var corps := Node3D.new()

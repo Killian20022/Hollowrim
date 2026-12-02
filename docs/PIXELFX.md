@@ -160,6 +160,11 @@ plafond `MAX_ACTIFS` de PixelFx, planches NEUTRES (`pk_*`, rampe grège) teinté
 | butin d'un corps / objet lâché | `Butin._ready` / `_apres_fouille` (`_maj_lueur`) | chaque machine (le butin existe chez tous) | `pk_lueur` en boucle au sol tant qu'il reste des objets ; peu commun = vert très faible, rare = bleu, épique = violet, unique / légendaire = or ; commun = rien ; éteinte quand le corps est vidé ; 6 lueurs au plus |
 | ramassage | `ButinTables.prendre` (fenêtre de butin, fouille, objets uniques, objets vivants) | seulement celui qui ramasse | `pk_orbe` (queue de comète, rareté la plus haute) file de devant-bas vers le bas de l'écran (3e personne : vers le torse), 0,34 s ; 1 par 0,25 s |
 
+**Passe 2 (2026-12-02)** : lueur = petit halo bas tramé (base nette, trait sombre dessous pour lire sur la neige) + 6 paillettes en croix de 3 px cerclées de sombre (1 px) qui montent lentement jusqu'à ~0,7 m, teinte de rareté saturée (`outils/pixelfx/fx_pickups/loot-glow.js`, échelle 0,95 à 1,25) ;
+ramassage = orbe plus gros (`collect-orb.js`, tête cerclée + queue, `DUREE_ORBE` 0,35 s, `m_px` 0,013) qui file vers le bas de l'écran ; coffre commun : 20 étincelles au lieu de 14 ;
+**rareté du coffre calculée à l'ouverture** : `tertre._coffre_ouvert` / `grotte_jeu._coffre_ouvert` posent `CoffreCouvercle.rarete = rarete_max(objets réels)` juste avant `ouvrir()` (la valeur posée à la création n'est qu'un repli, ex. ouverture par un autre joueur) ;
+le coffre royal est plus large + 2e volée, mais sa teinte suit le contenu réel. Film : `outils/film_pixelfx_pickups.gd -- --v2` (ralenti x0,5 sur ouverture et ramassage, encart « Commandes » et compteur d'IPS masqués).
+
 Raretés du jeu : `commun, peu_commun, rare, unique` (`ButinTables.RARETES`) ; `epique` et `legendaire` sont déjà prévus dans `PixelFxPickups.TEINTES` si le jeu les ajoute.
 `CoffreCouvercle.rarete` est posée à la création du couvercle (`tertre.gd`, `grotte_jeu.gd`) d'après le contenu du coffre.
 Option : Options > Affichage > « Effets PixelFX : butin et coffres » (clé `pixelfx_pickups`, active par défaut, dépend de l'option PixelFX principale) ; `--sans-pixelfx-pickups` coupe, `--sans-pixelfx` coupe tout.

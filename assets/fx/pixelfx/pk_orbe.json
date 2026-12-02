@@ -5,130 +5,130 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 1",
    "frame": {
-    "x": 45,
+    "x": 47,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 2",
    "frame": {
-    "x": 90,
-    "y": 0,
-    "w": 45,
-    "h": 36
+    "x": 0,
+    "y": 18,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 3",
    "frame": {
-    "x": 135,
-    "y": 0,
-    "w": 45,
-    "h": 36
+    "x": 47,
+    "y": 18,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 4",
    "frame": {
-    "x": 180,
-    "y": 0,
-    "w": 45,
-    "h": 36
+    "x": 0,
+    "y": 36,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 5",
    "frame": {
-    "x": 225,
-    "y": 0,
-    "w": 45,
-    "h": 36
+    "x": 47,
+    "y": 36,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
@@ -136,813 +136,87 @@
    "filename": "pk_orbe 6",
    "frame": {
     "x": 0,
-    "y": 36,
-    "w": 45,
-    "h": 36
+    "y": 54,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 7",
    "frame": {
-    "x": 45,
-    "y": 36,
-    "w": 45,
-    "h": 36
+    "x": 47,
+    "y": 54,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 8",
    "frame": {
-    "x": 90,
-    "y": 36,
-    "w": 45,
-    "h": 36
+    "x": 0,
+    "y": 72,
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   },
   {
    "filename": "pk_orbe 9",
    "frame": {
-    "x": 135,
-    "y": 36,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 10",
-   "frame": {
-    "x": 180,
-    "y": 36,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 11",
-   "frame": {
-    "x": 225,
-    "y": 36,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 12",
-   "frame": {
-    "x": 0,
+    "x": 47,
     "y": 72,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "rotated": false,
    "trimmed": false,
    "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 13",
-   "frame": {
-    "x": 45,
-    "y": 72,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 14",
-   "frame": {
-    "x": 90,
-    "y": 72,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 15",
-   "frame": {
-    "x": 135,
-    "y": 72,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 16",
-   "frame": {
-    "x": 180,
-    "y": 72,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 17",
-   "frame": {
-    "x": 225,
-    "y": 72,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 18",
-   "frame": {
-    "x": 0,
-    "y": 108,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 19",
-   "frame": {
-    "x": 45,
-    "y": 108,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 20",
-   "frame": {
-    "x": 90,
-    "y": 108,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 21",
-   "frame": {
-    "x": 135,
-    "y": 108,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 22",
-   "frame": {
-    "x": 180,
-    "y": 108,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 23",
-   "frame": {
-    "x": 225,
-    "y": 108,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 24",
-   "frame": {
-    "x": 0,
-    "y": 144,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 25",
-   "frame": {
-    "x": 45,
-    "y": 144,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 26",
-   "frame": {
-    "x": 90,
-    "y": 144,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 27",
-   "frame": {
-    "x": 135,
-    "y": 144,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 28",
-   "frame": {
-    "x": 180,
-    "y": 144,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 29",
-   "frame": {
-    "x": 225,
-    "y": 144,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 30",
-   "frame": {
-    "x": 0,
-    "y": 180,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 31",
-   "frame": {
-    "x": 45,
-    "y": 180,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 32",
-   "frame": {
-    "x": 90,
-    "y": 180,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 33",
-   "frame": {
-    "x": 135,
-    "y": 180,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 34",
-   "frame": {
-    "x": 180,
-    "y": 180,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 35",
-   "frame": {
-    "x": 225,
-    "y": 180,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 36",
-   "frame": {
-    "x": 0,
-    "y": 216,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 37",
-   "frame": {
-    "x": 45,
-    "y": 216,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 38",
-   "frame": {
-    "x": 90,
-    "y": 216,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 39",
-   "frame": {
-    "x": 135,
-    "y": 216,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 40",
-   "frame": {
-    "x": 180,
-    "y": 216,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 41",
-   "frame": {
-    "x": 225,
-    "y": 216,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
-   },
-   "duration": 42
-  },
-  {
-   "filename": "pk_orbe 42",
-   "frame": {
-    "x": 0,
-    "y": 252,
-    "w": 45,
-    "h": 36
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 45,
-    "h": 36
-   },
-   "sourceSize": {
-    "w": 45,
-    "h": 36
+    "w": 47,
+    "h": 18
    },
    "duration": 42
   }
@@ -953,33 +227,33 @@
   "image": "pk_orbe.png",
   "format": "RGBA8888",
   "size": {
-   "w": 270,
-   "h": 288
+   "w": 94,
+   "h": 90
   },
   "scale": "1",
   "frameTags": [
    {
     "name": "pk_orbe",
     "from": 0,
-    "to": 42,
+    "to": 9,
     "direction": "forward"
    }
   ],
   "pixelfx": {
-   "id": "pickups/xp-orb",
-   "name": "XP orb",
+   "id": "pickups/collect-orb",
+   "name": "Collect orb",
    "fps": 24,
    "loop": true,
-   "frames": 43,
+   "frames": 10,
    "frameSize": [
-    45,
-    36
+    47,
+    18
    ],
    "pivot": [
-    23,
-    32
+    38,
+    9
    ],
-   "columns": 6,
+   "columns": 2,
    "licence": "MIT, patch-gg/pixelfx"
   }
  }
