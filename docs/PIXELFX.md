@@ -222,3 +222,30 @@ Gestionnaire `scripts/fx/pixel_critters.gd` (`PixelCritters`), installé par `mo
 - Option « Petites bêtes » (Options > Affichage, activée par défaut, liée à PixelFX) ; drapeaux `--sans-critters` (coupe), `--critters[=liste]`, `--critters-graine=N`, `--critters-densite=F` (tests / films).
 - Planches générées par `outils/pixelfx/gen_critters.py` (+ `config_critters.json` pour le corbeau en vol issu du pack) dans `assets/fx/pixelfx/` (déjà couvert par l'include_filter : export_presets.cfg inchangé).
 - Tests : `outils/test_critters.gd` (headless `--fixed-fps 60`) ; film `outils/film_critters.sh` ; FPS `outils/perf_critters.sh`.
+
+# PixelFX v3 : pickups, butin et coffres (branche fx/pickups, 2026-12-02)
+
+Catégorie « pick ups » du pack (`src/fx/pickups` du clone du pack : chest-open, loot-beam, collect-burst, xp-orb, key-glint…), version SOBRE (nordique sombre) : ni pièces qui jaillissent,
+ni pilier de lumière, ni gros éclat. Tout est dans `scripts/fx/pixel_fx_pickups.gd` (`PixelFxPickups`), sprites en mode monde (champ `monde`, shader `pixel_fx_monde`, caméra du monde),
+plafond `MAX_ACTIFS` de PixelFx, planches NEUTRES (`pk_*`, rampe grège) teintées à l'exécution par rareté (couleurs de `ButinTables.COULEURS_RARETE`).
+
+| Événement | Crochet | Qui le voit | Effet |
+|---|---|---|---|
+| ouverture d'un coffre | `CoffreCouvercle.ouvrir` (+ `Butin._jaillir` si le coffre n'a pas de couvercle, dédoublonné 1 s / 1,5 m) | TOUS (l'ouverture est déjà répliquée : `_pris_ailleurs` rouvre le couvercle) | `pk_eclat` + `pk_coffre` (étincelles qui montent) ; rare : 2e volée ; royal ou unique : doré, plus large |
+| butin d'un corps / objet lâché | `Butin._ready` / `_apres_fouille` (`_maj_lueur`) | chaque machine (le butin existe chez tous) | `pk_lueur` en boucle au sol tant qu'il reste des objets ; peu commun = vert très faible, rare = bleu, épique = violet, unique / légendaire = or ; commun = rien ; éteinte quand le corps est vidé ; 6 lueurs au plus |
+| ramassage | `ButinTables.prendre` (fenêtre de butin, fouille, objets uniques, objets vivants) | seulement celui qui ramasse | `pk_orbe` (queue de comète, rareté la plus haute) file de devant-bas vers le bas de l'écran (3e personne : vers le torse), 0,34 s ; 1 par 0,25 s |
+
+**Passe 2 (2026-12-02)** : lueur = petit halo bas tramé (passe 3 : petit, en damier, plus de barre ; base nette, trait sombre dessous pour lire sur la neige) + 6 paillettes en croix de 3 px cerclées de sombre (1 px) qui montent lentement jusqu'à ~0,7 m, teinte de rareté saturée (`outils/pixelfx/fx_pickups/loot-glow.js`, échelle 0,95 à 1,25) ;
+ramassage = orbe plus gros (`collect-orb.js`, tête cerclée + queue, `DUREE_ORBE` 0,35 s, `m_px` 0,013) qui file vers le bas de l'écran ; coffre commun : 20 étincelles au lieu de 14 ;
+**rareté du coffre calculée à l'ouverture** : `tertre._coffre_ouvert` / `grotte_jeu._coffre_ouvert` posent `CoffreCouvercle.rarete = rarete_max(objets réels)` juste avant `ouvrir()` (la valeur posée à la création n'est qu'un repli, ex. ouverture par un autre joueur) ;
+le coffre royal est plus large + 2e volée, mais sa teinte suit le contenu réel. Film : `outils/film_pixelfx_pickups.gd -- --v2` (ralenti x0,5 sur ouverture et ramassage, encart « Commandes » et compteur d'IPS masqués).
+
+Raretés du jeu : `commun, peu_commun, rare, unique` (`ButinTables.RARETES`) ; `epique` et `legendaire` sont déjà prévus dans `PixelFxPickups.TEINTES` si le jeu les ajoute.
+`CoffreCouvercle.rarete` est posée à la création du couvercle (`tertre.gd`, `grotte_jeu.gd`) d'après le contenu du coffre.
+Option : Options > Affichage > « Effets PixelFX : butin et coffres » (clé `pixelfx_pickups`, active par défaut, dépend de l'option PixelFX principale) ; `--sans-pixelfx-pickups` coupe, `--sans-pixelfx` coupe tout.
+L'éclat doré de `PixelFxCreatures.butin` reste pour les corps d'ennemis ; pour les coffres il est remplacé par l'éclat sobre.
+Les effets de coffre passent en `process_mode ALWAYS` (option `toujours` de `PixelFx.jouer`) : la fenêtre de butin met le jeu en pause à l'ouverture.
+
+Planches : `outils/pixelfx/config_pickups.json` ; effets dérivés du pack (MIT) `outils/pixelfx/fx_pickups/loot-glow.js` (dérivé de loot-beam sans l'épée ni le pilier) et `chest-sparks.js`,
+copiés dans le clone du pack par `export_game.mjs` (clé `module`). Aucun nouveau dossier de json (même `assets/fx/pixelfx/*.json` : `export_presets.cfg` inchangé).
+Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_pickups.gd` (et `-- --sans-pixelfx-pickups`). Film / FPS : `outils/film_pixelfx_pickups.gd` (en-tête).

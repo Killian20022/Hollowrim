@@ -520,6 +520,7 @@ func _creer_interaction(it: Dictionary) -> void:
 	if not cv.is_empty():           # L1 : couvercle du coffre, sous le nœud du donjon (classé par salle avec le reste du décor)
 		var c := CoffreCouvercle.creer(d2, cv)
 		if c != null:
+			c.rarete = PixelFxPickups.rarete_max(it.get("butin", {}))      # PixelFX pickups : éclat d'ouverture selon le contenu
 			_cont.add_child(c)
 			_couvercles[id] = c
 
@@ -621,10 +622,12 @@ func _coffre_ouvert(id: String, contenu: Dictionary, lieu: Vector3) -> Array:
 		b.deja_verse = true
 		if _couvercles.has(id):         # L1 : le couvercle bascule, une lueur chaude s'échappe
 			var cv: CoffreCouvercle = _couvercles[id]
+			cv.rarete = PixelFxPickups.rarete_max(objets)      # PixelFX pickups : rareté du contenu RÉEL (tiré), calculée à l'ouverture
 			cv.ouvrir()
 			b.depart_global = (cv.get_parent() as Node3D).to_global(cv.lueur_pos)
 		else:
 			b.depart_global = crypte.to_global(lieu + Vector3(0, 0.45, 0))
+		b.rarete_coffre = PixelFxPickups.rarete_max(objets)
 		crypte.add_child(b)
 		b.position = lieu
 		Sons.jouer_a(self, ["doorOpen_1", "handleCoins"], crypte.to_global(lieu), -2.0)

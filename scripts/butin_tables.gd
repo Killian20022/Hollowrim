@@ -288,6 +288,7 @@ static func prendre(inv: Inventaire, liste: Array) -> Array[Dictionary]:
 			uniques_pris[id] = true
 		inv.ajouter(id, n)
 		res.append({"id": id, "n": n, "rarete": o.get("rarete", rarete_de(id))})
+	PixelFxPickups.ramassage(res)   # PixelFX pickups : orbe qui file vers le joueur (local à celui qui ramasse)
 	return res
 
 # ------------------------------------------------------------------ état (sauvegarde)

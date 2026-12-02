@@ -14,6 +14,8 @@ const cfgs = JSON.parse(readFileSync(cfgFile, "utf8"));
 mkdirSync(out, { recursive: true });
 const report = [];
 for (const c of cfgs) {
+  // pickups : effet dérivé maison (outils/pixelfx/fx_pickups/*.js) copié dans le clone du pack avant chargement (imports relatifs du pack)
+  if (c.module) copyFileSync(c.module, join(src, "src/fx", c.id + ".js"));
   const fx = await lib.loadEffect(c.id);
   const fps = c.fps ?? fx.meta.fps;
   const options = { ...(c.palette ? { palette: c.palette } : {}), ...(c.options ?? {}) };

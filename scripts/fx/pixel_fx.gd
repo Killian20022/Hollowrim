@@ -94,6 +94,11 @@ const CATALOGUE := {
 	"phalene": {"mode": "mix", "monde": true, "m_px": 0.01, "eclat": 1.0},
 	"poisson_saut": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
 	"poisson_saut_g": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
+	# pickups (fx/pickups, catégorie « pick ups » du pack, sobre) : lueur de butin au sol, étincelles de coffre, pop et orbe de ramassage ; planches neutres teintées par rareté
+	"pk_lueur": {"mode": "mix", "monde": true, "m_px": 0.034, "eclat": 1.35},
+	"pk_coffre": {"mode": "mix", "monde": true, "m_px": 0.017, "eclat": 1.45},
+	"pk_eclat": {"mode": "mix", "monde": true, "m_px": 0.011, "eclat": 1.45},
+	"pk_orbe": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.35},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -329,6 +334,7 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	_oriente_vitesse = bool(opts.get("orienter_vitesse", false))
 	_loin = opts.get("loin", Vector2.ZERO)
 	_fondu_fin = float(opts.get("fondu_fin", 0.0))
+	process_mode = Node.PROCESS_MODE_ALWAYS if bool(opts.get("toujours", false)) else Node.PROCESS_MODE_INHERIT   # pickups : l'éclat d'un coffre continue sous la fenêtre de butin (jeu en pause)
 	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_alpha = 1.0
 	_alpha_pose = -1.0
