@@ -284,12 +284,15 @@ Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixe
 
 Retour sur l'exe 10 : trop d'effets PixelFX gâchaient le jeu. Règle : on ne garde que ce qui DONNE UNE INFORMATION au joueur (danger, sort qui
 achève, butin de valeur, mécanisme qui s'ouvre) ou une ambiance discrète. Coupure par constantes `*_ACTIF` (code gardé, l'appel ne pose plus rien) ;
-tout était local (aucun état répliqué), le réseau n'est pas touché. Captures vue joueur : `outils/capture_sobriete.gd` (en-tête).
+tout était local (aucun état répliqué), le réseau n'est pas touché. Captures vue joueur : `outils/capture_sobriete.gd` (en-tête). Test : `outils/test_sobriete.gd` (headless).
 
 | Effet | Où | Décision |
 |---|---|---|
-| bouffée de neige des pas de course / saut / réception | `PixelFxMonde.NEIGE_ACTIF` | coupé (gerbe + empreintes du jeu restent) |
-| poussière de casse d'objet | `PixelFxMonde.CASSE_ACTIF` | coupé (éclats GerbePixels + morceaux physiques restent) |
+| bouffée de neige des pas de course / saut / réception | `PixelFxMonde.NEIGE_ACTIF` | coupé |
+| gerbe de neige (GerbePixels) à chaque pas du joueur / d'un avatar | `EffetsSol.GERBE_PAS` | coupé (empreintes, relief, réseau restent ; saut / réception gardent leur gerbe) |
+| gerbe de neige à chaque foulée d'une bête / d'un ennemi qui court | `EffetsSol.GERBE_MARCHEURS` | coupé (empreintes restent) |
+| poussière de casse d'objet | `PixelFxMonde.CASSE_ACTIF` | coupé |
+| éclats de casse (GerbePixels) | `CasseObjets.ECLATS_CASSE` = 3, `POUSSIERE_CASSE_ACTIF` | 3 éclats au lieu de ~20, gerbe de poussière coupée (morceaux physiques, son, liquide restent) |
 | gravats du mur fragile | `PixelFxMonde.GRAVATS_ACTIF` | coupé (gravats 3D, gerbe, secousse restent) |
 | poussière des pas / réceptions en crypte, levier | `PixelFxMonde.CRYPTE_ACTIF` | coupé |
 | poussière de la herse qui se lève | `PixelFxMonde.TOMBE_ACTIF` | gardé (une fois, signale le mécanisme) |

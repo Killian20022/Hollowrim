@@ -311,8 +311,9 @@ func casser(avec_effets: bool, origine: Vector3) -> void:
 	dir.y = 0.0
 	dir = (dir.normalized() if dir.length() > 0.01 else Vector3.UP) * 0.6 + Vector3.UP
 	var matiere := "bois" if genre in ["tonneau", "caisse", "tabouret"] else "pierre"
-	GerbePixels.emettre(self, centre, dir.normalized(), matiere, 1.5)
-	GerbePixels.emettre(self, global_position + Vector3(0, 0.1, 0), Vector3.UP, "poussiere", 0.9)
+	GerbePixels.emettre(self, centre, dir.normalized(), matiere, CasseObjets.force_casse(matiere, 1.5))   # sobriété : 3 éclats
+	if CasseObjets.POUSSIERE_CASSE_ACTIF:
+		GerbePixels.emettre(self, global_position + Vector3(0, 0.1, 0), Vector3.UP, "poussiere", 0.9)
 	PixelFxMonde.poussiere(global_position + Vector3(0, 0.05, 0), 0.9)
 	Sons.jouer_a(self, ["impactWood_heavy_000"] if genre in ["tonneau", "caisse", "tabouret"] else ["impactPlate_medium_000", "impactPlate_medium_001"], centre, 2.0)
 	# coop : le contenu va au premier arrivé (l'hôte arbitre) ; hors ligne : pillé et versé tout de suite, comme avant

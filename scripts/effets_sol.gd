@@ -24,6 +24,10 @@ const MAX_BLOCS := 10                # amas de glace vivants (le plus ancien est
 const PORTEE_MARCHEURS := 14.0       # m : ennemis et villageois qui laissent des traces
 const FOULEE := 0.9                  # m entre deux empreintes d'un marcheur
 const MAX_MARCHEURS := 8
+## SOBRIÉTÉ (fx/sobriete_1202) : gerbes de neige soulevées par les PAS coupées (les empreintes, le relief et le réseau restent).
+## Saut / réception gardés : rares, ils disent « j'ai touché le sol fort ». Code gardé, remettre à true pour comparer.
+const GERBE_PAS := false             # gerbe à chaque pas du joueur / d'un avatar distant (40 éclats à la course, en bas de l'écran)
+const GERBE_MARCHEURS := false       # gerbe à chaque foulée d'un ennemi / d'une bête qui court (poussière de déplacement)
 # relief de la neige (couche déformable, CoucheNeige) : profondeurs en m, durées en s (mêmes constantes que le shader : fondu sur 10 s)
 const DUREE_RELIEF := 26.0
 const CREUX_MARCHE := 0.12          # empreinte de botte à la marche
@@ -345,7 +349,8 @@ static func pas(j: Node3D, vitesse: Vector2, gauche: bool, court: bool) -> void:
 		return
 	e._suivre_joueur(j)
 	var dir3 := Vector3(-vitesse.x, 0.0, -vitesse.y).normalized() * 0.35 if vitesse.length() > 0.05 else Vector3.ZERO
-	GerbePixels.emettre(e, p + Vector3(0, 0.04, 0), Vector3.UP + dir3, "neige", 2.2 if court else 1.1)
+	if GERBE_PAS:
+		GerbePixels.emettre(e, p + Vector3(0, 0.04, 0), Vector3.UP + dir3, "neige", 2.2 if court else 1.1)
 	if court:
 		PixelFxMonde.neige(p, 0.7)   # --pixelfx : bouffée de neige à la course seulement (pas à la marche)
 
@@ -412,7 +417,8 @@ func pas_distant(p: Vector3, dir: Vector2, gauche: bool, court: bool) -> void:
 	if not actif or not est_neige(p.x, p.z):
 		return
 	_empreinte(p, dir, gauche, court)
-	GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 1.4 if court else 0.8)
+	if GERBE_PAS:
+		GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 1.4 if court else 0.8)
 	if court:
 		PixelFxMonde.neige(p, 0.7)
 
@@ -622,7 +628,7 @@ func _sonder_marcheurs() -> void:
 					d["reste"] = 0.0
 					d["pied"] = not bool(d["pied"])
 					_empreinte(p, dep.normalized(), bool(d["pied"]), false)
-					if dep.length() > 0.5:
+					if GERBE_MARCHEURS and dep.length() > 0.5:
 						GerbePixels.emettre(self, p + Vector3(0, 0.04, 0), Vector3.UP, "neige", 0.5)
 			d["pos"] = p
 			_marcheurs[id] = d
