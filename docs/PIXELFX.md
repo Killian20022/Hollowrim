@@ -266,9 +266,9 @@ Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixe
 - Contrôle vue joueur : `film_feux_pixel.gd -- --plans=vues --images=<dossier>` (camp à 2, 5, 12 m, de face et de biais, avec la flamme puis le bois seul).
 - **Passe 2 (camp)** : à 2 m le bois se lisait BLANC : la « neige qui tient » (`neige_tient.gdshaderinc`) couvrait le dessus des bûches et des pierres de la couronne,
   et l'atlas clair était surexposé sous l'OmniLight. `MobilierVillage.CALCINES` (par pose, ici `feu_camp`) : maillage à part, matériau ps1 copié, `neige_tient` 0,
-  bûches brunes (teinte 0,24 / 0,15 / 0,10) à lueur rouge (émission 0,15 / 0,03 / 0), pierres enfumées (0,50 / 0,44 / 0,40). Les mêmes modèles ailleurs gardent le matériau partagé.
+  bûches brunes (teinte 0,38 / 0,25 / 0,17) à lueur rouge (émission 0,09 / 0,018 / 0), pierres enfumées (0,66 / 0,58 / 0,52). Les mêmes modèles ailleurs gardent le matériau partagé.
   OmniLight 0,9 -> 1,3 m (`FeuFixe.haut_lum`, même énergie / portée / couleur ; sol à 5 m : luminance ±3 %). Halo de face 0,6 -> 1,05 m, 2,6 -> 2,2 m, 0,28 -> 0,18.
-- **Langues qui lèchent** : grande flamme élargie à la base (ratio 0,64, pied 0,26 m) + 4 langues sur les bûches latérales (0,50 / 0,46 / 0,40 / 0,36) PENCHÉES vers
+- **Langues qui lèchent** : grande flamme plus basse (ratio 0,54, pied 0,26 m) + 4 langues sur les bûches latérales (0,50 / 0,46 / 0,40 / 0,36) PENCHÉES (0,62 / 0,52) vers
   l'extérieur : `poser(..., {"penche": k})` -> instance uniform `penche` (xyz = centre du foyer, w = cisaillement) : le haut du sprite glisse à l'écran à l'opposé du centre
   du foyer, proportionnellement à la hauteur (pied fixe sur la bûche).
 - **Braises plafonnées** : particules 26 -> 16, vie 2,8 -> 1,2 s, vitesse 0,4-0,85, sans gravité montante (<= ~1,5 m au-dessus du foyer) ; braises de la planche

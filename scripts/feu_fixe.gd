@@ -212,11 +212,11 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 	# sprite n'est plus avancée de 0,3 m (CATALOGUE « avance » 0,05) : les bûches devant le pied le cachent, la flamme sort du bois au lieu de flotter devant.
 	# passe 2 : la grande flamme un peu plus petite (plus de colonne), quatre langues sur les bûches latérales (pied sous le dessus de la bûche),
 	# couchées vers le centre (`penche`) : elles lèchent le bois ; la base de l'ensemble est large (~0,9 m) et irrégulière.
-	PixelFxFeux.poser(f, Vector3(0.03, 0.26, 0.0), 1.0, anciennes, {"type": "camp", "ratio": 0.64})
-	PixelFxFeux.poser(f, Vector3(0.36, 0.30, 0.02), 1.0, [], {"type": "camp", "ratio": 0.50, "penche": 0.42, "temoin": anciennes[0]})
-	PixelFxFeux.poser(f, Vector3(-0.34, 0.30, -0.16), 1.0, [], {"type": "camp", "ratio": 0.46, "penche": 0.42, "temoin": anciennes[0]})
-	PixelFxFeux.poser(f, Vector3(-0.04, 0.29, 0.32), 1.0, [], {"type": "camp", "ratio": 0.40, "penche": 0.36, "temoin": anciennes[0]})
-	PixelFxFeux.poser(f, Vector3(0.10, 0.28, -0.32), 1.0, [], {"type": "camp", "ratio": 0.36, "penche": 0.36, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(0.03, 0.26, 0.0), 1.0, anciennes, {"type": "camp", "ratio": 0.54})
+	PixelFxFeux.poser(f, Vector3(0.36, 0.30, 0.02), 1.0, [], {"type": "camp", "ratio": 0.50, "penche": 0.62, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(-0.34, 0.30, -0.16), 1.0, [], {"type": "camp", "ratio": 0.46, "penche": 0.62, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(-0.04, 0.29, 0.32), 1.0, [], {"type": "camp", "ratio": 0.40, "penche": 0.52, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(0.10, 0.28, -0.32), 1.0, [], {"type": "camp", "ratio": 0.36, "penche": 0.52, "temoin": anciennes[0]})
 	# braises qui montent et dérivent (jaune → orange → rouge), carrés de 2 à 4 px
 	# fx/feux_v2 passe 2 : plafonnées à ~1,5 m au-dessus du foyer (vie 1,2 s, 0,4-0,85 m/s, sans poussée) : plus de carrés qui flottent à 4 m
 	var br := particules(f, Vector3(0, 0.45, 0), 16, 1.2, 0.4, 0.85, 0.22, Vector2(0.014, 0.026), Vector2(2.0, 4.0),

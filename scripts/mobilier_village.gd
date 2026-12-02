@@ -490,9 +490,9 @@ static func _sol_local(v, vers_l: Transform3D, x: float) -> float:
 ## à 2 m, les bûches et la couronne de pierres se lisaient blanches (neige qui tient sur leur dessus + atlas clair surexposé). Bûches brunes à lueur rouge, pierres de couronne
 ## enfumées. Par pose : les mêmes modèles ailleurs gardent leur matériau partagé.
 const CALCINES := {"feu_camp": {
-	"pq_feu_bois": [Color(0.24, 0.15, 0.10), Color(0.15, 0.03, 0.0)],
-	"pq_brique_1": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)], "pq_brique_2": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)],
-	"pq_brique_3": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)], "pq_brique_4": [Color(0.50, 0.44, 0.40), Color(0.0, 0.0, 0.0)]}}
+	"pq_feu_bois": [Color(0.38, 0.25, 0.17), Color(0.09, 0.018, 0.0)],
+	"pq_brique_1": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)], "pq_brique_2": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)],
+	"pq_brique_3": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)], "pq_brique_4": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)]}}
 
 static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> Node3D:
 	var racine := Node3D.new()
