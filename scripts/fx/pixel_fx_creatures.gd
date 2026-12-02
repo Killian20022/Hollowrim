@@ -12,8 +12,9 @@ const NEIGE := Color(0.9, 0.93, 1.0, 0.95)      # poussière / neige soulevée (
 const FROID := Color(0.85, 0.95, 1.1, 0.95)
 ## SOBRIÉTÉ (fx/sobriete_1202, retour de l'exe 10 : « trop d'effets gâchent le gameplay ») : interrupteurs par effet, code gardé.
 ## Gardé = information de gameplay (sort qui achève, réapparition, impact du dragon) ; coupé = bruit visuel.
-const MORT_POUSSIERE_ACTIF := false   # nuage de neige / d'os à la chute d'un corps : le ragdoll, le sang et les os du jeu suffisent
-const MORT_SORT_ACTIF := true         # mort par le feu (embrasement + cendres) ou la glace (éclat de givre) : dit quel sort a achevé
+const MORT_POUSSIERE_ACTIF := true    # nuage de neige / d'os à la chute d'un corps : GARDÉ (retour utilisateur : « laisse juste la poussière »)
+const MORT_SORT_ACTIF := false        # mort par le feu (embrasement + cendres) ou la glace (éclat de givre) : effet pixel de mort, COUPÉ (retour utilisateur)
+const MORT_ECLAT_ACTIF := false       # sprite PixelFX « combat_draugr » joué par effets_mort sur le coup qui tue un draugr (les esquilles de la gerbe restent)
 const AME_ACTIF := false              # âme du draugr (colonne cyan de 1,4 s) : le ragdoll dit déjà qu'il est mort ; l'œil quittait le combat
 const REVEIL_ACTIF := false           # éclats de neige + buée au réveil d'un draugr : il se lève déjà en grognant, l'effet masquait le corps
 const COURSE_ACTIF := false           # poussière de neige derrière les bêtes qui courent : bouffées blanches à chaque foulée
@@ -64,23 +65,24 @@ static func mort(corps: Node3D, profil: Object, mat: String, r: Dictionary, sort
 	var echelle := (0.42 if not gros else 0.55) * k
 	if troll:
 		echelle = 0.6
-	if ecole == "feu":
-		if MORT_SORT_ACTIF:
-			_plus_tard(ref, 0.5, "feu_gros", echelle * 0.7, 0.1, Color.WHITE)   # le corps s'embrase un instant
-			_plus_tard(ref, 0.9, "cendres", echelle * 1.5, 0.0, Color.WHITE)
-	elif ecole == "glace" or ecole == "givre":
-		if MORT_SORT_ACTIF:
-			_plus_tard(ref, retard, "eclat_glace", 0.55 * k, 0.5, Color.WHITE)
-		if MORT_POUSSIERE_ACTIF:
+	# effets de sort (retour utilisateur 2026-12-02 : « à la mort, enlève les effets pixel, laisse juste la poussière ») : coupés par défaut
+	var feu := ecole == "feu"
+	var glace := ecole == "glace" or ecole == "givre"
+	if MORT_SORT_ACTIF and feu:
+		_plus_tard(ref, 0.5, "feu_gros", echelle * 0.7, 0.1, Color.WHITE)   # le corps s'embrase un instant
+		_plus_tard(ref, 0.9, "cendres", echelle * 1.5, 0.0, Color.WHITE)
+	elif MORT_SORT_ACTIF and glace:
+		_plus_tard(ref, retard, "eclat_glace", 0.55 * k, 0.5, Color.WHITE)
+	# poussière / neige soulevée quand le corps touche le sol : GARDÉE, quelle que soit l'arme ou le sort (pas si le feu le consume et l'embrasement joue)
+	if MORT_POUSSIERE_ACTIF and not (feu and MORT_SORT_ACTIF):
+		if glace:
 			_plus_tard(ref, retard, "poussiere_os", echelle * 0.8, 0.0, NEIGE)
-	elif not MORT_POUSSIERE_ACTIF:
-		pass
-	elif mat == "os":
-		_plus_tard(ref, retard, "poussiere_os", echelle * 1.1, 0.0, Color(1.0, 0.95, 0.85, 0.95))
-	elif troll:
-		_plus_tard(ref, retard, "poussiere_os", echelle, 0.0, FROID)
-	else:
-		_plus_tard(ref, retard, "poussiere_os", echelle * (0.8 if mat == "draugr" else 0.6), 0.0, NEIGE)
+		elif mat == "os":
+			_plus_tard(ref, retard, "poussiere_os", echelle * 1.1, 0.0, Color(1.0, 0.95, 0.85, 0.95))
+		elif troll:
+			_plus_tard(ref, retard, "poussiere_os", echelle, 0.0, FROID)
+		else:
+			_plus_tard(ref, retard, "poussiere_os", echelle * (0.8 if mat == "draugr" else 0.6), 0.0, NEIGE)
 	# l'âme du draugr : une lueur d'esprit monte du corps (pas si le feu le consume)
 	if AME_ACTIF and mat == "draugr" and ecole != "feu":
 		_plus_tard(ref, retard + 0.1, "colonne_esprit", 3.4 * clampf(k, 0.8, 1.3), 0.7, Color(1, 1, 1, 0.9), 1.8)

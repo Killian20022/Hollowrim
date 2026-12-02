@@ -296,8 +296,9 @@ tout était local (aucun état répliqué), le réseau n'est pas touché. Captur
 | gravats du mur fragile | `PixelFxMonde.GRAVATS_ACTIF` | coupé (gravats 3D, gerbe, secousse restent) |
 | poussière des pas / réceptions en crypte, levier | `PixelFxMonde.CRYPTE_ACTIF` | coupé |
 | poussière de la herse qui se lève | `PixelFxMonde.TOMBE_ACTIF` | gardé (une fois, signale le mécanisme) |
-| poussière à la chute d'un corps | `PixelFxCreatures.MORT_POUSSIERE_ACTIF` | coupé |
-| mort par feu (embrasement, cendres) / glace (éclat de givre) | `MORT_SORT_ACTIF` | gardé |
+| poussière / neige à la chute d'un corps (toute mort, sort compris) | `PixelFxCreatures.MORT_POUSSIERE_ACTIF` | GARDÉ (retour utilisateur : « laisse juste la poussière ») |
+| mort par feu (embrasement, cendres) / glace (éclat de givre) | `MORT_SORT_ACTIF` | coupé (effet pixel de mort) |
+| sprite `combat_draugr` joué par effets_mort sur le coup qui tue un draugr | `MORT_ECLAT_ACTIF` | coupé (esquilles de la gerbe gardées ; l'impact ordinaire du coup reste, fx/frappe) |
 | âme du draugr | `AME_ACTIF` | coupé |
 | éclats de neige + buée au réveil du draugr | `REVEIL_ACTIF` | coupé |
 | poussière de course des bêtes | `COURSE_ACTIF` | coupé (plus aucun calcul par image dans `BeteQuat`) |

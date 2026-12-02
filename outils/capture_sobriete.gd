@@ -4,6 +4,7 @@ extends SceneTree
 ## Lancer le même script dans la base (avant) et dans la branche (après) : mêmes plans, mêmes positions.
 ##   godot --path . --fixed-fps 30 --resolution 1280x720 --script res://outils/capture_sobriete.gd -- --lieu=dehors|crypte --images=<dossier>
 ##   plans dehors : betes (loups qui chargent + course du joueur sur la neige), casse (poterie, tonneau), butin (corps rare + pièces qui jaillissent)
+##   plan mort (dehors) : un loup puis un draugr tués d'un coup devant le joueur (poussière de chute gardée, effets pixel de mort coupés)
 ##   plans crypte : draugr (pas sur la pierre, réveil, mort), coffre (ouverture d'un coffre)
 ## Une image PNG par image de jeu (30 i/s) dans <images>/<plan>/NNNN.png.
 
@@ -106,6 +107,7 @@ func _go() -> void:
 			"butin": await _plan_butin()
 			"draugr": await _plan_draugr()
 			"coffre": await _plan_coffre()
+			"mort": await _plan_mort()
 	print("CAPTURE_SOBRIETE OK")
 	quit()
 
@@ -210,4 +212,24 @@ func _plan_coffre() -> void:
 			(t._inter[id] as Node3D).parler()
 		if i == 10 and m.fenetre_butin != null and m.fenetre_butin.ouvert:
 			m.fenetre_butin.fermer()   # la fenêtre de butin met le jeu en pause : fermée pour voir le coffre
+		await _img()
+
+## Deux morts devant le joueur : un loup puis un draugr, tués d'un coup (vrai recevoir_coup : impact, mort, chute, poussière).
+func _plan_mort() -> void:
+	_poser(2.5, 8.5, 16, -18)
+	await _att(0.6)
+	var bq := load("res://scripts/bete_quat.gd")
+	var loup: Node = m.creer_ennemi(bq, _avant(3.4, -0.3), j.rotation.y + PI, {"espece": "loup", "ident": "loup_mort"})
+	loup.set("vie", 5.0)
+	await _att(0.4)
+	_debut("mort")
+	for i in 70:
+		if i == 6 and is_instance_valid(loup):
+			loup.recevoir_coup(500.0, j.global_position + Vector3(0, 1.0, 0), true, {})
+		await _img()
+	var d: CharacterBody3D = m.creer_draugr("guerrier", _avant(3.4, 0.6), j.rotation.y + PI, false, {"vie_imposee": 10.0})
+	await _att(0.3)
+	for i in 80:
+		if i == 6 and is_instance_valid(d):
+			d.recevoir_coup(500.0, j.global_position + Vector3(0, 1.0, 0), true, {})
 		await _img()

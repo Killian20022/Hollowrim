@@ -62,6 +62,22 @@ func _lancer() -> void:
 		var n := roundf(float(GerbePixels.MATIERES[m]["n"]) * CasseObjets.force_casse(m, 1.5))
 		ok(n <= 3.0, "casse %s : %d éclats de gerbe (<= 3)" % [m, int(n)])
 	ok(not CasseObjets.POUSSIERE_CASSE_ACTIF, "coupé : gerbe de poussière au pied d'une casse")
+	# ---- mort d'une créature (retour utilisateur : « enlève les effets pixel, laisse juste la poussière »)
+	ok(not PixelFxCreatures.MORT_SORT_ACTIF and not PixelFxCreatures.AME_ACTIF and not PixelFxCreatures.MORT_ECLAT_ACTIF, "mort : embrasement / givre / âme / éclat du coup qui tue coupés")
+	for cas in [["draugr", "", "épée"], ["draugr", "feu", "feu"], ["loup", "glace", "glace"], ["os", "", "épée (squelette)"]]:
+		PixelFx.tout_arreter()
+		await _frames(1)
+		var mort := Node3D.new()
+		racine.add_child(mort)
+		PixelFxCreatures.mort(mort, null, String(cas[0]), {"info": {"ecole": cas[1]}}, "legere")
+		var noms := {}
+		for k in 90:   # 1,5 s : tout ce que la mort pose est parti
+			await process_frame
+			for f in PixelFx._en_cours:
+				if is_instance_valid(f) and f._p != null:
+					noms[f._p.nom] = true
+		ok(noms.keys() == ["poussiere_os"], "mort %s par %s : seulement la poussière au sol (%s)" % [cas[0], cas[2], ", ".join(noms.keys())])
+		mort.queue_free()
 	# ---- gardés
 	PixelFx.tout_arreter()
 	await _frames(1)
