@@ -77,6 +77,23 @@ const CATALOGUE := {
 	"buee_froide": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
 	"butin_or": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.7},
 	"respawn_lueur": {"mode": "add", "monde": true, "m_px": 0.03, "eclat": 1.5},
+	# petites bêtes d'ambiance (fx/critters, outils/pixelfx/gen_critters.py + config_critters.json) : chaque planche existe en deux sens (« nom » = vers la droite
+	# de l'écran, « nom_g » = vers la gauche), voir pixel_critters.gd
+	"corbeau_pose": {"mode": "mix", "monde": true, "m_px": 0.021, "eclat": 1.0},
+	"corbeau_pose_g": {"mode": "mix", "monde": true, "m_px": 0.021, "eclat": 1.0},
+	"corbeau_vol": {"mode": "mix", "monde": true, "m_px": 0.015, "eclat": 1.0},
+	"corbeau_vol_g": {"mode": "mix", "monde": true, "m_px": 0.015, "eclat": 1.0},
+	"lievre_pose": {"mode": "mix", "monde": true, "m_px": 0.022, "eclat": 1.0},
+	"lievre_pose_g": {"mode": "mix", "monde": true, "m_px": 0.022, "eclat": 1.0},
+	"lievre_court": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
+	"lievre_court_g": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
+	"rat_pose": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
+	"rat_pose_g": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
+	"rat_court": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
+	"rat_court_g": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.0},
+	"phalene": {"mode": "mix", "monde": true, "m_px": 0.01, "eclat": 1.0},
+	"poisson_saut": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
+	"poisson_saut_g": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.0},
 }
 
 ## Passerelle réseau / sorts : école (EffetsMagie.ECOLES + « esprit ») -> planche d'impact et de projectile.
@@ -263,6 +280,7 @@ var _alpha_pose := -1.0
 var _e0 := 1.0                   # échelle demandée
 var _reduit := Vector3.ZERO      # v3 passe 3 : (d0, d1, fmin) : de près l'effet est réduit (x fmin à d0, taille pleine à d1) pour ne pas masquer la visée
 var _fondu_fin := 0.0            # fondu de sortie (s) sur la fin d'une passe (v3 créatures : pilier de respawn)
+var _op_ext := 1.0               # opacité posée par l'appelant (fx/critters : fondus d'apparition / de sortie des petites bêtes)
 
 func _init() -> void:
 	if _quad == null:
@@ -297,6 +315,7 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	layers = 1 if p.monde else CoucheMagie.CALQUE
 	_alpha = 1.0
 	_alpha_pose = -1.0
+	_op_ext = 1.0
 	_prec = Vector3.INF
 	var e := float(opts.get("echelle", 1.0))
 	_e0 = e
@@ -318,6 +337,12 @@ func _demarrer(p: Planche, position: Vector3, opts: Dictionary) -> void:
 	if visible:
 		_poser_case(0)
 		_reveiller_couche()
+
+## Opacité 0..1 posée par l'appelant (multiplie l'alpha de la teinte) : fondus des petites bêtes d'ambiance (PixelCritters).
+func opacite(a: float) -> void:
+	_op_ext = clampf(a, 0.0, 1.0)
+	var c: Color = _teinte_base
+	set_instance_shader_parameter("teinte", Vector4(c.r, c.g, c.b, c.a * _op_ext))
 
 ## Fin anticipée (projectile arrivé, sort interrompu) : l'effet est rendu au pool.
 func arreter() -> void:

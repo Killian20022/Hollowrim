@@ -1,0 +1,128 @@
+{
+ "frames": [
+  {
+   "filename": "phalene_g 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "sourceSize": {
+    "w": 13,
+    "h": 7
+   },
+   "duration": 71
+  },
+  {
+   "filename": "phalene_g 1",
+   "frame": {
+    "x": 13,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "sourceSize": {
+    "w": 13,
+    "h": 7
+   },
+   "duration": 71
+  },
+  {
+   "filename": "phalene_g 2",
+   "frame": {
+    "x": 26,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "sourceSize": {
+    "w": 13,
+    "h": 7
+   },
+   "duration": 71
+  },
+  {
+   "filename": "phalene_g 3",
+   "frame": {
+    "x": 39,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 7
+   },
+   "sourceSize": {
+    "w": 13,
+    "h": 7
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "gen_critters.py (Hollowrim)",
+  "version": "1",
+  "image": "phalene_g.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 52,
+   "h": 7
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "phalene_g",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/phalene_g",
+   "name": "phalene_g",
+   "fps": 14,
+   "loop": true,
+   "frames": 4,
+   "frameSize": [
+    13,
+    7
+   ],
+   "pivot": [
+    7,
+    3
+   ],
+   "columns": 4,
+   "licence": "original Hollowrim"
+  }
+ }
+}

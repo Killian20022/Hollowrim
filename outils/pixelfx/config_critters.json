@@ -1,0 +1,10 @@
+[
+ {
+  "name": "corbeau_vol",
+  "id": "critters/bird",
+  "fps": 24,
+  "palette": ["#06070c", "#0e1018", "#171a26", "#242a3c", "#363f58", "#4e5a7a", "#8090b0"],
+  "options": {"breast": ["#06070c", "#12141e", "#1c202e", "#2a3044"]},
+  "alpha_min": 0.5
+ }
+]

@@ -145,3 +145,13 @@ Interrupteur unique : Options > Affichage > « Effets PixelFX » (`affichage/pix
 Sous-options (actives par défaut) : « Effets PixelFX : combat » (`pixelfx_combat`) et « Effets PixelFX : créatures » (`pixelfx_creatures`).
 `--sans-pixelfx` coupe tout, `--pixelfx` force tout (combat : `--pixelfx-combat` / `--sans-pixelfx-combat` ; créatures : `--sans-pixelfx-creatures`).
 Un seul chargeur (`PixelFx.charger`) : catalogue du lecteur + `PixelFxMagie.CATALOGUE` + `PixelFxCombat.CATALOGUE` (dossier `assets/fx/pixelfx_combat/`), clé `fichier` pour réutiliser une planche.
+
+## Petites bêtes d'ambiance (branche fx/critters)
+
+Gestionnaire `scripts/fx/pixel_critters.gd` (`PixelCritters`), installé par `monde.gd` après `EnvMaison`. Purement visuel, local à chaque joueur (aucune réplication, aucune collision), sprites PixelFX en mode monde.
+- Espèces actives : corbeau (jour, dehors : arrive du ciel, se pose, s'envole à moins de 7 m), rat (sous terre : trotte, file à l'approche), phalène (nuit, autour du feu du camp / des feux fixes ; part si vent fort).
+- Espèces retirées (note < 7, opt-in via `--critters=lievre,poisson`) : lièvre blanc (blanc sur blanc, dessin trop « dessin animé »), poisson sauteur (lac gelé, pas d'eau libre).
+- Plafonds : 10 bêtes au total, par espèce (corbeau 3, rat 3, phalène 3), `MAX_FX_JEU=22` effets PixelFX ; aucune naissance pendant un combat (ennemi en alerte / coup récent).
+- Option « Petites bêtes » (Options > Affichage, activée par défaut, liée à PixelFX) ; drapeaux `--sans-critters` (coupe), `--critters[=liste]`, `--critters-graine=N`, `--critters-densite=F` (tests / films).
+- Planches générées par `outils/pixelfx/gen_critters.py` (+ `config_critters.json` pour le corbeau en vol issu du pack) dans `assets/fx/pixelfx/` (déjà couvert par l'include_filter : export_presets.cfg inchangé).
+- Tests : `outils/test_critters.gd` (headless `--fixed-fps 60`) ; film `outils/film_critters.sh` ; FPS `outils/perf_critters.sh`.

@@ -1,0 +1,304 @@
+{
+ "frames": [
+  {
+   "filename": "rat_pose_g 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 1",
+   "frame": {
+    "x": 22,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 2",
+   "frame": {
+    "x": 44,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 3",
+   "frame": {
+    "x": 66,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 4",
+   "frame": {
+    "x": 88,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 5",
+   "frame": {
+    "x": 110,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 6",
+   "frame": {
+    "x": 132,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 7",
+   "frame": {
+    "x": 154,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 8",
+   "frame": {
+    "x": 0,
+    "y": 10,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 9",
+   "frame": {
+    "x": 22,
+    "y": 10,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 10",
+   "frame": {
+    "x": 44,
+    "y": 10,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  },
+  {
+   "filename": "rat_pose_g 11",
+   "frame": {
+    "x": 66,
+    "y": 10,
+    "w": 22,
+    "h": 10
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 10
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 10
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "gen_critters.py (Hollowrim)",
+  "version": "1",
+  "image": "rat_pose_g.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 176,
+   "h": 20
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "rat_pose_g",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "critters/rat_pose_g",
+   "name": "rat_pose_g",
+   "fps": 10,
+   "loop": true,
+   "frames": 12,
+   "frameSize": [
+    22,
+    10
+   ],
+   "pivot": [
+    11,
+    10
+   ],
+   "columns": 8,
+   "licence": "original Hollowrim"
+  }
+ }
+}

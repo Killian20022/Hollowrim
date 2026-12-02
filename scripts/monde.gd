@@ -1462,6 +1462,7 @@ func _neige() -> void:
 	neige.global_position = joueur.global_position + Vector3(0, 10, 0)
 	EnvEssais.installer(self)   # essais d'environnement (options --env-*, rien sans elles) : scripts/env/env_essais.gd
 	EnvMaison.installer(self)   # environnement v2 (--env-maison : vent visible, nuée de chauves-souris), rien sans l'option : scripts/env/env_maison.gd
+	PixelCritters.installer(self)   # petites bêtes d'ambiance en sprites PixelFX (corbeaux, lièvres, rats, phalènes, poissons) : option « Petites bêtes », --sans-critters
 
 var inventaire_ui: InventaireMains
 var fenetre_butin: FenetreButin
