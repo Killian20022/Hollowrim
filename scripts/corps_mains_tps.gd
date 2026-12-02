@@ -280,17 +280,24 @@ func _maj_deux_mains() -> void:
 	var w := 1.0 - _poids_coup()
 	_ik_g.influence = w
 	_orient_g.influence = w
-	var a: DonneesArme = mains.get("arme")
 	var milieu := float(mains.get("_milieu_d"))
-	var y := milieu - (a.ecart_mains if a != null else 0.1)
+	var y := milieu - _ecart_mains()
 	var pivot = corps.get("pivot_torche")
 	var prise_g: Transform3D = (pivot as Node3D).transform if pivot is Node3D else Transform3D()
 	_cible_g.global_transform = _arme_d.global_transform * Transform3D(Basis(), Vector3(0, y, 0)) * prise_g.affine_inverse()
 
+## Écart main droite -> main gauche le long de la poignée : celui du catalogue, moins la remontée de la main gauche pendant un
+## coup capturé hors de portée du bras (CorpsCoupsTps.ecart_mains_effectif) : les deux IK visent le même point.
+func _ecart_mains() -> float:
+	var ct = corps.get("coups_tps") if corps != null else null
+	if ct != null and is_instance_valid(ct) and ct.has_method("ecart_mains_effectif"):
+		return float(ct.ecart_mains_effectif())
+	var a: DonneesArme = mains.get("arme")
+	return a.ecart_mains if a != null else 0.1
+
 ## Repère voulu pour la main gauche (deux mains) dans le repère du squelette, d'après la pose de hand_r `main_d` (repère du squelette).
 func cible_gauche_locale(main_d: Transform3D) -> Transform3D:
-	var a: DonneesArme = mains.get("arme")
-	var y := float(mains.get("_milieu_d")) - (a.ecart_mains if a != null else 0.1)
+	var y := float(mains.get("_milieu_d")) - _ecart_mains()
 	var pivot = corps.get("pivot_torche")
 	var prise_g: Transform3D = (pivot as Node3D).transform if pivot is Node3D else Transform3D()
 	return main_d * _arme_d.transform * Transform3D(Basis(), Vector3(0, y, 0)) * prise_g.affine_inverse()

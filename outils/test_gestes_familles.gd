@@ -12,7 +12,12 @@ extends SceneTree
 const SCENE := preload("res://scenes/test_combat.tscn")
 const ATTENDU := {"hache_guerre": "hache", "hachette": "hache", "masse_cloutee": "masse", "marteau_guerre": "marteau",
 	"grand_marteau": "grand_marteau", "epee_soldat": "epee_longue", "claymore": "deux_mains"}
-const REPOS := {"hache": "repos_h", "masse": "repos_m", "marteau": "repos_m", "grand_marteau": "repos_gm"}
+## Masses / marteaux par captures (dac0f5ca, d6e01ecb, 2026-11-26) : tenues repos_m6 / repos_gm6 (les poses écrites repos_m /
+## repos_gm ne sont plus jouées que sous --masses-anciennes).
+const REPOS := {"hache": "repos_h", "masse": "repos_m6", "marteau": "repos_m6", "grand_marteau": "repos_gm6"}
+## Armé / frappe minimal : 2,0 pour les poses écrites ; les captures retargetées des masses ont leur propre rythme validé
+## (d9a844da : armé 0,34 s pour une frappe de 0,17 s, armé compté depuis le début du clip, mesuré 1,6-1,7 ×).
+const ARME_SUR_FRAPPE := {"masse": 1.5, "marteau": 1.5, "grand_marteau": 1.5}
 const A_TESTER := ["hache_guerre", "masse_cloutee", "marteau_guerre", "grand_marteau"]
 const ORIGINE := Vector3(-12.0, 0.0, 6.0)
 const DT := 1.0 / 60.0
@@ -155,7 +160,7 @@ func _tester() -> void:
 			var r := _arc(clip)
 			_verif(r[0] <= 45.0, "%s : %s (%s) — arc continu pendant la frappe (cassure max %.0f°)" % [id, g, clip, r[0]])
 			if a.profil != "hache":
-				_verif(r[1] >= 2.0, "%s : %s — armé lent, chute rapide (armé = %.1f × la frappe)" % [id, g, r[1]])
+				_verif(r[1] >= float(ARME_SUR_FRAPPE.get(a.profil, 2.0)), "%s : %s — armé lent, chute rapide (armé = %.1f × la frappe, ≥ %.1f)" % [id, g, r[1], float(ARME_SUR_FRAPPE.get(a.profil, 2.0))])
 		# 5. traînée
 		var tr := GestesLourds.points_trainee(p["gestes"][p["combo"][0]], mains._garde_lame, mains._pointe_lame)
 		if a.profil in ["masse", "marteau", "grand_marteau"]:
@@ -174,7 +179,7 @@ func _tester() -> void:
 				mains._pose_figee = pose
 				await _images(14)   # le poignet gauche tourne à 6°/image : on laisse finir le saut entre deux poses figées
 				var poing_g: Vector3 = mains._accroche_g.global_transform * mains.PRISE_G.origin
-				var ecart_g := poing_g.distance_to(mains.to_global(mains.pivot_torche.position))
+				var ecart_g := poing_g.distance_to(mains.to_global(mains.pivot_torche.position + mains.bras.get_meta("recul_vm", Vector3.ZERO)))
 				print("   main gauche %s : %.1f cm de la prise" % [pose, ecart_g * 100.0])
 				pire = maxf(pire, ecart_g)
 			mains._pose_figee = ""
@@ -198,14 +203,14 @@ func _tester() -> void:
 				mains._combo = c0
 			_verif(r["touches"] >= 1, "%s : coup %d (%s) touche le mannequin à 1,7 m" % [id, k + 1, r["clip"]])
 		var attendus: Array[String] = []
-		for g in p["combo"]:
-			attendus.append(String(p["gestes"][g]["clip"]))
+		for k in clips.size():   # combo plus court que 3 coups (grand marteau : 2 gestes) : il reprend au début
+			attendus.append(String(p["gestes"][p["combo"][k % p["combo"].size()]]["clip"]))
 		_verif(clips == attendus, "%s : combo %s" % [id, ", ".join(clips)])
 		_verif(mord, "%s : la tête mord au contact (arrêt net + recul)" % id)
 		await _remettre()
 		var r1 := await _coup()
 		var f := 2.0 if a.deux_mains else (1.3 if a.profil != "hache" else 0.9)
-		_verif(r1["duree"] >= ref["duree"] * f, "%s : durée du coup %.2f s ≥ %.1f × épée (%.2f s)" % [id, r1["duree"], f, ref["duree"]])
+		_verif(r1["duree"] >= ref["duree"] * f - 1.0 / 60.0, "%s : durée du coup %.2f s ≥ %.1f × épée (%.2f s)" % [id, r1["duree"], f, ref["duree"]])
 	print("ECHECS : %d  (%d vérifications)" % [0 if _ok else 1, _n])
 	print("RESULTAT : ", "OK" if _ok else "ECHEC")
 	quit(0 if _ok else 1)

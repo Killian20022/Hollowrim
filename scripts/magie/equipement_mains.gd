@@ -183,6 +183,9 @@ func refus(main: String, r: Resource) -> String:
 
 ## Équipe `r` (ressource) ou un identifiant dans `main`. Renvoie "" ou la raison du refus. Une arme à deux mains libère
 ## la main gauche ; équiper la main gauche quand la droite porte une arme à deux mains range celle-ci.
+## Bouclier retiré de la main gauche par une arme à deux mains : il revient quand la main droite reprend une arme à une main.
+var _bouclier_range: Resource = null
+
 func equiper(main: String, quoi: Variant) -> String:
 	var r: Resource = quoi if quoi is Resource else objet(String(quoi))
 	var raison := refus(main, r)
@@ -190,11 +193,22 @@ func equiper(main: String, quoi: Variant) -> String:
 		return raison
 	var cat := categorie_de(r)
 	var deux: Array = regles.get("occupe_deux_mains", ["arme_deux_mains"])
+	var droite_avant := categorie("droite")
+	if main == "gauche":
+		_bouclier_range = null   # choix explicite de la main gauche : plus de bouclier à rendre
 	if main == "gauche" and cat != "vide" and deux.has(categorie("droite")):
 		_poser("droite", Equipement.MAIN_VIDE)
 	_poser(main, r)
 	if deux.has(cat) and categorie("gauche") != "vide":
+		if categorie("gauche") == "bouclier":
+			_bouclier_range = mains["gauche"]["ressource"]   # rangé dans le dos le temps de l'arme à deux mains
 		_poser("gauche", Equipement.MAIN_VIDE)
+	elif main == "droite" and deux.has(droite_avant) and not deux.has(cat) and categorie("gauche") == "vide" and _bouclier_range != null:
+		# retour à une arme à une main (ou main nue / sort) : le bouclier rangé par l'arme à deux mains revient au bras gauche
+		var b: Resource = _bouclier_range
+		_bouclier_range = null
+		if refus("gauche", b) == "":
+			_poser("gauche", b)
 	# un enchantement dont l'arme a disparu de l'autre main n'a plus de sens : la main se vide
 	for m in ["gauche", "droite"]:
 		var s := sort(m)

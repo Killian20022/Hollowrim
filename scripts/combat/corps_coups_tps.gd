@@ -642,7 +642,7 @@ func _mesurer() -> void:
 		var mg := PiedsAuSol.pose_globale(sq, sq.find_bone("hand_l"))
 		var pr := _prise_arme()
 		var axe := (md.basis * pr.basis.y).normalized()
-		var but := md * pr.origin - axe * float(corps.mains.arme.ecart_mains)
+		var but := md * pr.origin - axe * ecart_mains_effectif()
 		var pl := _poing_gauche_local()
 		ecart_gauche = (mg * pl).distance_to(but)
 
@@ -684,10 +684,21 @@ func _prise_arme() -> Transform3D:
 	var milieu := float(corps.mains.get("_milieu_d"))
 	return Transform3D(m.transform.basis.orthonormalized(), m.transform * Vector3(0.0, milieu, 0.0))
 
+## Main gauche remontée le long de la poignée (m) quand le point visé est hors de portée ; écart minimal des centres des poings.
+const ECART_MAINS_MIN := 0.095
+var _glisse_g := 0.0
+
+## Écart effectif main droite -> main gauche le long de la poignée (catalogue moins la remontée de la main gauche) : CorpsMainsTps
+## (cible de son IK) et les mesures visent le même point.
+func ecart_mains_effectif() -> float:
+	var a = corps.mains.arme if corps != null and corps.mains != null else null
+	return (float(a.ecart_mains) if a != null else 0.1) - _glisse_g * clampf(_poids, 0.0, 1.0)
+
 ## Deux mains : la main gauche est ramenée sur la poignée, sous la droite (IK analytique à deux os, coude vers le bas et
 ## l'extérieur). `w` : poids (0 : la capture seule).
 func _main_gauche_sur_poignee(w: float) -> void:
 	if w <= 0.0 or modele_arme() == null:
+		_glisse_g = 0.0
 		return
 	var m: Node3D = corps.mains
 	var ecart: float = m.arme.ecart_mains
@@ -720,6 +731,22 @@ func _main_gauche_sur_poignee(w: float) -> void:
 	if wg > 0.0:
 		b_main = _main_sur_manche(g_main, g_bras.origin, la, lb, g_avant.origin, poing_local, but_pos, axe, wg)
 	var poing_monde := Transform3D(b_main, g_main.origin) * poing_local
+	# hors de portée du bras gauche (claymore : écart des poings 0,11 -> 0,20 m depuis les gardes passe 3, réglé pour la 1re
+	# personne) : la main gauche REMONTE la poignée vers la droite au lieu de la lâcher (14 cm de vide dans les coups capturés,
+	# régression de l'exe 10) ; elle redescend en douceur quand la capture le permet
+	var off := poing_monde - g_main.origin
+	var p0 := but_pos - off - g_bras.origin
+	var portee := (la + lb) * 0.985
+	var glisse := 0.0
+	if p0.length() > portee:
+		var bq := p0.dot(axe)
+		var disc := bq * bq - (p0.length_squared() - portee * portee)
+		glisse = (-bq - sqrt(disc)) if disc >= 0.0 else -bq
+	var glisse_max := maxf(0.0, ecart - ECART_MAINS_MIN)
+	glisse = clampf(glisse, 0.0, glisse_max)
+	_glisse_g = glisse if glisse > _glisse_g else lerpf(_glisse_g, glisse, 1.0 - exp(-8.0 * maxf(get_process_delta_time(), 1.0 / 120.0)))
+	_glisse_g = minf(_glisse_g, glisse_max)
+	but_pos += axe * _glisse_g
 	var cible := g_main.origin + (but_pos - poing_monde)
 	cible = g_main.origin.lerp(cible, w)
 	var epaule := g_bras.origin

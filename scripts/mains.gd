@@ -575,6 +575,7 @@ func _bras() -> void:
 	var cible_g := Node3D.new()
 	pivot_torche.add_child(cible_g)
 	cible_g.transform = PRISE_G.affine_inverse()
+	_cible_g = cible_g
 	var coude_d := Node3D.new()
 	add_child(coude_d)
 	coude_d.position = Vector3(0.8, -0.9, -0.1)
@@ -1255,6 +1256,7 @@ func avancer(dt: float) -> void:
 	if magie != null:
 		magie.avancer(dt)
 	_lisser_gauche(dt)
+	_suivre_recul_gauche()
 	_cam_prec = _transform_monde()
 	_cam_prec_ok = true
 
@@ -2027,6 +2029,16 @@ func _poser_deux_mains(dt: float) -> void:
 		dec.origin = v.normalized() * minf(manque, AVANCE_EPAULE_G_MAX)
 	_avance_epaule_g.set("decalage", _bras_base.affine_inverse() * dec * _bras_base)
 	_coude_g.position = _pole_coude_g_2m(main_g, _epaule_g + dec.origin, dt)
+	# torche et objet gauche (bouclier) RANGÉS tant que l'arme occupe les deux mains. Ce bloc était resté après le `return` de
+	# _pole_coude_g_2m depuis la claymore v6 (be37542, 2026-11-12) : code mort, le bouclier restait affiché à la claymore.
+	porte_torche.visible = false
+	for fl in flammes:
+		fl.emitting = false
+	for n: Node3D in _visuels_torche:
+		n.visible = false
+	torche_lumiere.visible = false
+	if is_instance_valid(_modele_gauche):
+		_modele_gauche.visible = false
 
 ## Claymore v6 (coup 2, retour utilisateur 2026-11-12 : « le coup de gauche à droite casse encore le poignet ») : POIGNET GAUCHE DANS
 ## L'AXE DE L'AVANT-BRAS. La main gauche est orientée par la fusée (orienteur de poignet) ; avec un pôle de coude FIXE
@@ -2056,14 +2068,6 @@ func _pole_coude_g_2m(main_g: Transform3D, epaule: Vector3, dt: float) -> Vector
 	_pole_g_2m = voulu if not _pole_g_2m_ok else _pole_g_2m.lerp(voulu, k)
 	_pole_g_2m_ok = true
 	return _pole_g_2m
-	porte_torche.visible = false
-	for fl in flammes:
-		fl.emitting = false
-	for n: Node3D in _visuels_torche:
-		n.visible = false
-	torche_lumiere.visible = false
-	if is_instance_valid(_modele_gauche):
-		_modele_gauche.visible = false
 
 ## Bouclier : gestes de GestesBouclier (repos, garde levée, impact, coup de bouclier, garde brisée, contrepoids des coups,
 ## sprint) + mouvements passifs ; rangé avec T (il descend sous l'écran), caché quand la main gauche incante.
@@ -2082,6 +2086,20 @@ func _poser_bouclier(dt: float) -> void:
 
 ## Transition d'objet de la main gauche : de la pose affichée au changement vers la nouvelle pose (courbe en S) pendant
 ## TRANSITION_G s, quel que soit celui qui pose la main (torche / bouclier ici, sorts dans MainSort).
+## Recul du viewmodel (AvantBras.reculer, bras_corps_1p) : le nœud des bras recule, et avec lui la main droite et l'arme
+## (accrochées aux os). La cible IK de la main gauche (pivot_torche, repère des mains) doit reculer d'autant, sinon la main
+## gauche reste en arrière : à deux mains elle glissait le long de la fusée vers la garde (garde de la claymore : poings à
+## 1 cm au lieu de 11 ; test_arme_deux_mains et test_coups_tps en régression depuis la fusion 6bb00ff0).
+## Le décalage est porté par la CIBLE de l'IK (enfant de pivot_torche, qu'aucune pose ne touche) et non par pivot_torche :
+## les poses qui lissent pivot_torche d'une image à l'autre l'auraient cumulé. Recul en place au moment de l'IK : celui de
+## l'image précédente (AvantBras.reculer le met à jour après l'IK ; la main et l'arme se décalent alors ensemble).
+var _cible_g: Node3D
+func _suivre_recul_gauche() -> void:
+	if _cible_g == null:
+		return
+	var r: Vector3 = bras.get_meta("recul_vm", Vector3.ZERO) if bras != null else Vector3.ZERO
+	_cible_g.transform = Transform3D(PRISE_G.affine_inverse().basis, PRISE_G.affine_inverse().origin + pivot_torche.transform.basis.inverse() * r)
+
 func _lisser_gauche(dt: float) -> void:
 	_t_transition_g += dt
 	var cible := pivot_torche.transform

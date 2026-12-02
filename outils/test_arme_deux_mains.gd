@@ -131,10 +131,10 @@ func _tester() -> void:
 		var ordre_ok := true
 		for p in POSES:
 			mains._pose_figee = p
-			await _images(4)
+			await _images(40)   # poignet gauche borné à 6°/image (VITESSE_POIGNET_G_2M, coups_masses_marteaux) : on laisse finir le saut entre deux poses figées
 			var poing_g: Vector3 = mains._accroche_g.global_transform * mains.PRISE_G.origin
 			var poing_d: Vector3 = mains._accroche_d.global_transform * (mains.PRISE_D * Vector3(0.0, mains._milieu_d, 0.0))
-			var cible: Vector3 = mains.to_global(mains.pivot_torche.position)
+			var cible: Vector3 = mains.to_global(mains.pivot_torche.position + mains.bras.get_meta("recul_vm", Vector3.ZERO))   # prise réelle : le viewmodel recule avec l'arme (AvantBras.reculer)
 			var e := poing_g.distance_to(cible)
 			# poing gauche plus près du pommeau : sa coordonnée le long de la lame est sous celle du poing droit
 			var axe: Vector3 = (mains.global_transform.basis * mains.pivot_epee.transform.basis.y).normalized()
