@@ -154,6 +154,9 @@ func _ready() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.extra_cull_margin = 1.0
 		mi.set_instance_shader_parameter("symbole", float(signes[k % signes.size()]))
+		# cachée jusqu'au premier _process (qui la place et la dimensionne) : née en cours d'image, la rune (quad de 1 m au
+		# centre) était dessinée une image à sa taille brute devant l'œil -> flash géant à chaque changement de sort
+		mi.visible = false
 		add_child(mi)
 		var h := _h(k * 7 + (0 if cote > 0.0 else 3))
 		# orbite propre : plan incliné au hasard (mais stable), rayon et hauteur variés, sens alterné (horaire / antihoraire)
