@@ -1,0 +1,8 @@
+[
+ {"name": "pk_lueur", "id": "pickups/loot-glow", "module": "outils/pixelfx/fx_pickups/loot-glow.js", "fps": 24, "alpha_min": 0.3, "marge": 4},
+ {"name": "pk_coffre", "id": "pickups/chest-sparks", "module": "outils/pixelfx/fx_pickups/chest-sparks.js", "fps": 24, "alpha_min": 0.25, "marge": 4},
+ {"name": "pk_eclat", "id": "pickups/collect-burst", "fps": 24, "alpha_min": 0.25, "marge": 4,
+  "options": {"palette": ["#5a5448", "#7a7262", "#948a76", "#b0a58e", "#c8bca4", "#ddd2ba", "#f0e8d4", "#fff8ec"]}},
+ {"name": "pk_orbe", "id": "pickups/xp-orb", "fps": 24, "alpha_min": 0.25, "marge": 4,
+  "options": {"palette": ["#5a5448", "#7a7262", "#948a76", "#b0a58e", "#c8bca4", "#ddd2ba", "#f0e8d4", "#fff8ec"]}}
+]

@@ -1,7 +1,7 @@
 // Export PixelFX -> Hollowrim : planche PNG transparente (recadrée) + JSON Aseprite.
 // usage : bun export_game.mjs <pixelfx_src> <config.json> <dossier_sortie>
 import { join } from "node:path";
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, copyFileSync } from "node:fs";
 const [src, cfgFile, out] = process.argv.slice(2);
 const lib = await import(join(src, "tools/lib/fxlib.mjs"));
 const png = await import(join(src, "tools/lib/png.mjs"));
@@ -9,6 +9,8 @@ const cfgs = JSON.parse(readFileSync(cfgFile, "utf8"));
 mkdirSync(out, { recursive: true });
 const report = [];
 for (const c of cfgs) {
+  // pickups : effet dérivé maison (outils/pixelfx/fx_pickups/*.js) copié dans le clone du pack avant chargement (imports relatifs du pack)
+  if (c.module) copyFileSync(c.module, join(src, "src/fx", c.id + ".js"));
   const fx = await lib.loadEffect(c.id);
   const fps = c.fps ?? fx.meta.fps;
   const options = { ...(c.palette ? { palette: c.palette } : {}), ...(c.options ?? {}) };

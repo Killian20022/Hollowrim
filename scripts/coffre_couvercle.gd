@@ -27,6 +27,8 @@ var decor: CrypteDecor       # pour lumiere_possible (lumières de la case et du
 var lueur_pos := Vector3.ZERO      # intérieur de la cuve, repère du parent (= racine du décor)
 var modele := ""                   # module Blender du couvercle (« coffre_couvercle_b », « coffre_royal_couvercle »)
 var ouvert := false
+## PixelFX pickups : rareté la plus haute du contenu (posée à la création par tertre.gd / grotte_jeu.gd) : éclat d'ouverture plus marqué si rare.
+var rarete := "commun"
 var _maillage: MeshInstance3D
 var _t := -1.0
 var _lueur: OmniLight3D
@@ -96,6 +98,8 @@ func ouvrir(instant := false) -> void:
 	_t = 0.0
 	_effets()
 	set_process(true)
+	if is_inside_tree() and get_parent() is Node3D:   # PixelFX pickups : chez tous les joueurs (l'ouverture est répliquée), éclat à la fente
+		PixelFxPickups.coffre((get_parent() as Node3D).to_global(lueur_pos), rarete, modele.begins_with("coffre_royal"))
 
 func fermer() -> void:
 	ouvert = false

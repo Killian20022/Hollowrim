@@ -224,6 +224,7 @@ func _coffre(a: Dictionary) -> void:
 	interactifs[id] = it
 	var c := CoffreCouvercle.creer(g.decor, a.get("couvercle", {}))
 	if c != null:
+		c.rarete = PixelFxPickups.rarete_max(butin)      # PixelFX pickups : éclat d'ouverture selon le contenu
 		g.add_child(c)
 		couvercles[id] = c
 
@@ -275,6 +276,7 @@ func _coffre_ouvert(id: String, contenu: Dictionary, lieu: Vector3) -> Array:
 			b.depart_global = (cv.get_parent() as Node3D).to_global(cv.lueur_pos)
 		else:
 			b.depart_global = g.to_global(lieu + Vector3(0, 0.45, 0))
+		b.rarete_coffre = PixelFxPickups.rarete_max(objets)
 		g.add_child(b)
 		b.position = lieu
 		Sons.jouer_a(g, ["doorOpen_1", "handleCoins"], g.to_global(lieu), -2.0)

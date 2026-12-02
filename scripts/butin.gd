@@ -45,6 +45,10 @@ var or_demande := false
 static var _mesh: ArrayMesh
 static var _mats := {}
 
+## PixelFX pickups : rareté du contenu d'un coffre (posée par l'appelant avant add_child ; sert à l'éclat d'ouverture quand le coffre n'a pas de couvercle).
+var rarete_coffre := "commun"
+var _lueur: PixelFx        # PixelFX pickups : lueur au sol tant qu'il reste des objets à prendre
+
 var _pieces: Array[Dictionary] = []   # {noeud, etat, t, p0, v0, p1, duree, axe, vitesse, lacet, attente}
 var _verse := false
 var _inter: Node3D
@@ -70,6 +74,7 @@ func _ready() -> void:
 			add_to_group("corps_butin")
 			ButinTables.restes[cle_sauvegarde] = objets
 			_noter_corps.call_deferred()
+	_maj_lueur.call_deferred()
 	var nb := 0 if n_or <= 0 else clampi(4 + n_or / 3, 5, MAX_PIECES)
 	if nb > 0:
 		_jaillir.call_deferred(nb)      # après add_child : l'appelant pose global_position juste après
@@ -78,6 +83,7 @@ func _ready() -> void:
 		queue_free()
 
 func _exit_tree() -> void:
+	PixelFxPickups.eteindre(_lueur, self)
 	if cle_reseau != "":
 		ReseauCorps.retirer_butin(cle_reseau, self)
 
@@ -285,7 +291,17 @@ func _apres_fouille() -> void:
 	if objets.is_empty() and _inter != null and is_instance_valid(_inter):
 		_inter.actif = false
 		dialogue.retirer_invite(_inter)
+	_maj_lueur()
 	_peut_partir()
+
+## PixelFX pickups : lueur au sol selon la rareté de ce qui reste dans le corps ; éteinte quand il est vidé.
+func _maj_lueur() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	PixelFxPickups.eteindre(_lueur, self)
+	_lueur = null
+	if not deja_verse and not objets.is_empty():
+		_lueur = PixelFxPickups.lueur(self, PixelFxPickups.rarete_max(objets))
 
 ## Tests : invite de fouille posée (corps avec objets).
 func a_fouille() -> bool:
@@ -370,7 +386,10 @@ func _jaillir(nb: int) -> void:
 	_pret = true
 	if not is_inside_tree():
 		return
-	PixelFxCreatures.butin(global_position + Vector3(0, 0.5, 0))   # PixelFX v3 : éclat doré
+	if deja_verse:
+		PixelFxPickups.coffre(depart_global if depart_global != Vector3.INF else global_position + Vector3(0, 0.45, 0), rarete_coffre)   # coffre : éclat sobre (remplace l'éclat doré)
+	else:
+		PixelFxCreatures.butin(global_position + Vector3(0, 0.5, 0))   # PixelFX v3 : éclat doré
 	var rng := _rng()
 	var p0 := depart_global if depart_global != Vector3.INF else global_position + Vector3(0, 0.5, 0)
 	var sol0 := global_position.y
