@@ -193,17 +193,23 @@ static func enchant(arme: Node3D, ecole: String, actif: bool) -> void:
 const AURA := {"feu": "boule_feu", "glace": "eclat_glace", "electricite": "foudre_boule"}   # soin, ombre, force, protection : rien
 const ECHELLE_AURA := {"feu": 0.28, "glace": 0.45, "electricite": 0.55}
 static var _auras := {}
+## Retour exe 10 v2 (2026-12-02) : l'utilisateur GARDE l'effet de main original fait à la main (GestionMagie : aura, runes, fils,
+## noyau 3D, reformation glace/élec), cohérent avec ombre, force et protection. false = aucune aura PixelFX dans les mains ;
+## true = l'aura PixelFX remplace l'effet original (essai v1, code gardé).
+static var AURA_MAINS := false
 
 ## Petit sprite pixel dans la main pendant la préparation du sort (EffetsMagie.aura_main ; intensité 0 = éteint). Suit la paume, taille
 ## liée à la charge, assez petit pour ne pas cacher la visée.
+## Retour exe 10 (2026-12-02) : une école SANS aura PixelFX (ténèbres, soin, protection, esprit, "" = mains nues / arme / rengainé)
+## ÉTEINT l'aura de cette main au lieu d'être ignorée : la flamme restait dans la main après un changement de sort ou d'arme.
 static func aura(main: Node3D, ecole: String, intensite: float) -> void:
-	if main == null or not is_instance_valid(main) or not AURA.has(ecole):
+	if main == null or not is_instance_valid(main):
 		return
 	var cle := main.get_instance_id()
 	var ex: PixelFx = _auras.get(cle, null)
-	var vivant := ex != null and is_instance_valid(ex) and ex.joue(AURA[ecole], main)
-	if intensite <= 0.01 or not actif():
-		if vivant:
+	var vivant := AURA_MAINS and AURA.has(ecole) and _a_main(ex, main) and ex.joue(AURA[ecole], main)
+	if not AURA_MAINS or not AURA.has(ecole) or intensite <= 0.01 or not actif():
+		if _a_main(ex, main):
 			ex.arreter()
 		_auras.erase(cle)
 		return
@@ -211,8 +217,28 @@ static func aura(main: Node3D, ecole: String, intensite: float) -> void:
 	if vivant:
 		ex.scale = Vector3.ONE * e
 		return
-	if ex != null and is_instance_valid(ex):
+	if _a_main(ex, main):
 		ex.arreter()
 	var p := PixelFx.jouer(AURA[ecole], main.global_position, {"suit": main, "boucle": true, "echelle": e, "fondu_oeil": false})
 	if p != null:
 		_auras[cle] = p
+	else:
+		_auras.erase(cle)
+
+## Vrai si `ex` est encore l'aura de cette main (le pool recycle les nœuds : ne jamais arrêter l'effet d'un autre).
+static func _a_main(ex: PixelFx, main: Node3D) -> bool:
+	return ex != null and is_instance_valid(ex) and ex.en_cours() and ex._suit == main
+
+## Vrai quand l'aura PixelFX de cette école REMPLACE l'ancien effet de main (flamme / noyau / runes de RunesOrbite, aura de
+## GestionMagie) : feu, glace, électricité avec PixelFX actif. Retour exe 10 : les deux ensemble rendaient mal.
+static func aura_remplace(ecole: String) -> bool:
+	return AURA_MAINS and AURA.has(ecole) and actif()
+
+## Nombre d'auras de main PixelFX en cours (tests).
+static func auras_actives() -> int:
+	var n := 0
+	for k in _auras.keys():
+		var ex: PixelFx = _auras[k]
+		if ex != null and is_instance_valid(ex) and ex.en_cours():
+			n += 1
+	return n
