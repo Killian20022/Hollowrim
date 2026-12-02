@@ -575,6 +575,7 @@ func _bras() -> void:
 	var cible_g := Node3D.new()
 	pivot_torche.add_child(cible_g)
 	cible_g.transform = PRISE_G.affine_inverse()
+	_cible_g = cible_g
 	var coude_d := Node3D.new()
 	add_child(coude_d)
 	coude_d.position = Vector3(0.8, -0.9, -0.1)
@@ -1255,6 +1256,7 @@ func avancer(dt: float) -> void:
 	if magie != null:
 		magie.avancer(dt)
 	_lisser_gauche(dt)
+	_suivre_recul_gauche()
 	_cam_prec = _transform_monde()
 	_cam_prec_ok = true
 
@@ -2084,6 +2086,20 @@ func _poser_bouclier(dt: float) -> void:
 
 ## Transition d'objet de la main gauche : de la pose affichée au changement vers la nouvelle pose (courbe en S) pendant
 ## TRANSITION_G s, quel que soit celui qui pose la main (torche / bouclier ici, sorts dans MainSort).
+## Recul du viewmodel (AvantBras.reculer, bras_corps_1p) : le nœud des bras recule, et avec lui la main droite et l'arme
+## (accrochées aux os). La cible IK de la main gauche (pivot_torche, repère des mains) doit reculer d'autant, sinon la main
+## gauche reste en arrière : à deux mains elle glissait le long de la fusée vers la garde (garde de la claymore : poings à
+## 1 cm au lieu de 11 ; test_arme_deux_mains et test_coups_tps en régression depuis la fusion 6bb00ff0).
+## Le décalage est porté par la CIBLE de l'IK (enfant de pivot_torche, qu'aucune pose ne touche) et non par pivot_torche :
+## les poses qui lissent pivot_torche d'une image à l'autre l'auraient cumulé. Recul en place au moment de l'IK : celui de
+## l'image précédente (AvantBras.reculer le met à jour après l'IK ; la main et l'arme se décalent alors ensemble).
+var _cible_g: Node3D
+func _suivre_recul_gauche() -> void:
+	if _cible_g == null:
+		return
+	var r: Vector3 = bras.get_meta("recul_vm", Vector3.ZERO) if bras != null else Vector3.ZERO
+	_cible_g.transform = Transform3D(PRISE_G.affine_inverse().basis, PRISE_G.affine_inverse().origin + pivot_torche.transform.basis.inverse() * r)
+
 func _lisser_gauche(dt: float) -> void:
 	_t_transition_g += dt
 	var cible := pivot_torche.transform
