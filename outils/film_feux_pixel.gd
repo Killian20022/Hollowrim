@@ -6,6 +6,7 @@ extends SceneTree
 ##         [--plans=camp_jour,...] [--images=<dossier>] [--sans-pixelfx-feux] [--duree=6]
 ## MESURE FPS : --mesure[=passes] (sans --write-movie, avec --disable-vsync) : village de nuit, 25 s par état, « MESURE etat=... fps=... », A/B alternés.
 ##   -- --mesure=3 (AVANT / APRES alternés dans la même séance : la charge du PC ne fausse pas l'écart)
+##   -- --mesure=5 --lieu=halle|crypte|village [--contre=rien] : avec --contre=rien, « avant » = AUCUNE flamme (anciennes masquées, aucun sprite : coût total des feux PixelFX)
 
 const SCENE := preload("res://scenes/foret_test.tscn")
 var m: Node3D
@@ -170,6 +171,46 @@ func _plan_approche() -> void:
 		if k == int(_duree * 15):
 			await _snap("approche")
 
+## fx/feux_v2 : planche de contrôle « vue joueur » du feu de camp : œil à 1,65 m, à 2, 5 et 12 m, de face (azimut libre) et de biais (+55°),
+## de nuit ; chaque vue avec la flamme puis SANS sprite (le bois seul, pour juger si la flamme épouse le tas). Images : <images>/vue_<d>m_<face|biais>_<avec|bois>.png
+func _plan_vues() -> void:
+	_heure(23.0)
+	var c := Vector3(0, m.hauteur(0, 0) + 0.1, 0)
+	j.global_position = c + Vector3(30, 0, 30)
+	var az := _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
+	if is_nan(az):
+		az = 0.9
+	for i in 30:
+		await process_frame
+	for d: float in [2.0, 5.0, 12.0]:
+		var azd := _azimut_oeil(c + Vector3(0, 0.6, 0), d)
+		if is_nan(azd):
+			azd = az
+		for cote: String in ["face", "biais"]:
+			var a := azd
+			if cote == "biais":
+				for dec: float in [0.96, -0.96, 0.7, -0.7, 1.25, -1.25]:
+					if _oeil_libre(c + Vector3(0, 0.6, 0), azd + dec, d):
+						a = azd + dec
+						break
+			cam.global_position = _oeil(c, a, d)
+			cam.look_at(c + Vector3(0, 0.55 if d < 3.0 else 0.8, 0), Vector3.UP)
+			cam.make_current()
+			_txt("Feu de camp %d m, %s" % [int(d), cote])
+			for i in 12:
+				await process_frame
+			await _snap("vue_%02dm_%s_avec" % [int(d), cote])
+			var caches: Array = []
+			for fx: PixelFx in root.find_children("*", "PixelFx", true, false):
+				if fx.visible and fx.en_cours():
+					fx.visible = false
+					caches.append(fx)
+			await process_frame
+			await _snap("vue_%02dm_%s_bois" % [int(d), cote])
+			for fx in caches:
+				if is_instance_valid(fx):
+					fx.visible = true
+
 ## Salle de la halle (jour) : bougies et braseros de l'intérieur.
 func _plan_halle() -> void:
 	_heure(12.0)
@@ -214,6 +255,15 @@ func _oeil(c: Vector3, a: float, d: float) -> Vector3:
 	var x := c.x + sin(a) * d
 	var z := c.z + cos(a) * d
 	return Vector3(x, m.hauteur(x, z) + 1.65, z)
+
+func _oeil_libre(c: Vector3, a: float, d: float) -> bool:
+	var espace := m.get_world_3d().direct_space_state
+	var oeil := _oeil(c, a, d)
+	for dec: float in [-0.8, 0.0, 0.8]:
+		var cote := Vector3(cos(a), 0, -sin(a)) * dec
+		if not espace.intersect_ray(PhysicsRayQueryParameters3D.create(oeil + cote, c + cote * 0.2)).is_empty():
+			return false
+	return true
 
 ## Premier azimut où l'œil voit la flamme sans rien devant (collisions) et ne touche rien (3 rayons de côté).
 func _azimut_oeil(c: Vector3, d: float) -> float:
@@ -337,6 +387,10 @@ func _plan_bougies() -> void:
 		await process_frame
 		if k == int(_duree * 15):
 			await _snap("bougies")
+			if _arg("diag") != "":
+				for s in PixelFxFeux._sources:
+					if s.fx != null and is_instance_valid(s.fx) and s.fx.cle == s.id and s.fx.en_cours():
+						print("  DIAG ", s.type, " ratio=%.2f d=%.2f" % [s.ratio, sqrt(s.d2)], " parent=", s.parent.name, " local=", s.local)
 
 var _dans_crypte := false
 
@@ -446,7 +500,8 @@ func _mesure(passes: int) -> void:
 	var etat := ["apres", "avant"]
 	for passe in passes:
 		for e: String in etat:
-			PixelFxFeux._coupe = 0 if e == "apres" else 1   # interrupteur des feux seuls (rien n'est écrit dans les réglages du joueur)
+			PixelFxFeux._coupe = 0 if e == "apres" or _arg("contre") == "rien" else 1   # interrupteur des feux seuls (rien n'est écrit dans les réglages du joueur)
+			PixelFxFeux.sans_sprites = e == "avant" and _arg("contre") == "rien"     # --contre=rien : « avant » = AUCUNE flamme (ni sprite ni ancienne)
 			for i in 90:
 				await process_frame
 			var dts: Array = []

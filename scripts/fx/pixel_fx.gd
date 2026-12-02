@@ -198,6 +198,8 @@ static func charger(nom: String) -> Planche:
 	p.mat.set_shader_parameter("planche", tex)
 	if p.monde and bool(cfg.get("taille_fixe", false)):
 		p.mat.set_shader_parameter("taille_fixe", 1.0)   # feux : même hauteur en mètres à toute distance (voir pixel_fx_monde.gdshaderinc)
+	if p.monde and cfg.has("avance"):
+		p.mat.set_shader_parameter("avance", float(cfg["avance"]))   # feux (fx/feux_v2) : 0,05 m au lieu de 0,3 : le bois devant le pied de la flamme le cache
 	p.eclat0 = float(cfg.get("eclat", 1.0))
 	p.plafond = float(cfg.get("plafond", 0.0))
 	p.mat.set_shader_parameter("eclat", p.eclat0)

@@ -254,6 +254,13 @@ Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixe
 - **Taille MONDE constante** : le shader `pixel_fx_monde` arrondissait la taille du pixel de sprite à un entier d'écran (et la plafonnait à 70 % de la hauteur de l'écran) : une flamme sautait de 1 à 2 px par pixel de sprite
   (+100 %) en approchant, puis était écrasée de près. Les planches de feux ont `taille_fixe` (uniform de matériau, `PixelFxFeux.CATALOGUE`) : plus d'arrondi, plafond 2,5 hauteurs d'écran.
   Mesure : `outils/mesure_feux_taille.gd` (différence d'images sprite visible / caché, hauteur en m = pixels x distance / focale).
-- **Camp** : `m_px` 0,07 -> 0,036 (flamme de ~2 m au lieu de ~4 m, largeur ~1,2 m = le foyer) ; trois sprites : grande flamme au centre du tas + deux petites (0,55 / 0,5) sur les bûches de côté, pieds dans le bois.
+- **Camp** : `m_px` 0,07 -> 0,036. La flamme ÉPOUSE le tas (bûches `q_feu_bois` ajustées 0,95 x 0,5 x 0,95 m, croisement à 0,35-0,44 m) : grande flamme (ratio 0,72, ~1 m de large = le tas)
+  née DANS le croisement (pied 0,28 m) + trois langues (0,38 / 0,36 / 0,32) posées sur le dessus des bûches de côté. Mesure : hauteur ~1,6 m braises comprises, identique à 2 et 5 m.
+- **Profondeur** : le shader monde avançait TOUT sprite de 0,3 m vers la caméra (combat : pas mangé par le corps touché) ; la flamme était donc dessinée DEVANT les bûches
+  (sprite qui flotte). Uniform `avance` (défaut 0,3) ; les feux ont `avance` 0,05 (CATALOGUE) : bûches, vasque, tête de torche devant le pied de la flamme le cachent.
+- **Torches** : `m_px` 0,026 -> 0,019 et grandes appliques ramenées comme les braseros (r > 1 : 1 + (r - 1) x 0,6) : l'applique de la halle (échelle 1,5) faisait ~1 m de flamme
+  (2x l'ancienne) ; elle revient à la taille de l'ancienne flamme. La torche tenue garde sa taille validée (ratio 0,38 -> 0,52).
 - **Perf** : classement par distance puis par CHAMP de la caméra (un sprite hors champ est rendu au pool) avant le test du témoin ; sprites sans suivi (`mobile` faux : tout sauf la torche tenue) = position posée 4 fois par seconde, pas à chaque image ; 16 sprites (6 bougies) au lieu de 24 ; portées réduites.
-- Mesure FPS : `film_feux_pixel.gd -- --mesure=8 --lieu=village|crypte|halle [--seg=8000]` (A/B entrelacé, 1re passe ignorée, temps GPU / CPU de rendu).
+- Mesure FPS : `film_feux_pixel.gd -- --mesure=8 --lieu=village|crypte|halle [--seg=8000] [--contre=rien]` (A/B entrelacé, 1re passe ignorée, temps GPU / CPU de rendu ;
+  `--contre=rien` : « avant » = aucune flamme du tout, `PixelFxFeux.sans_sprites`).
+- Contrôle vue joueur : `film_feux_pixel.gd -- --plans=vues --images=<dossier>` (camp à 2, 5, 12 m, de face et de biais, avec la flamme puis le bois seul).

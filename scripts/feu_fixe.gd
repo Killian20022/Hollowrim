@@ -204,10 +204,13 @@ static func camp(parent: Node3D, sol: Vector3) -> FeuFixe:
 		f.cachables.append(m)
 		anciennes.append(m)
 	# fx/feux_pixel : un seul sprite de grand feu (PixelFX, planche sans bûches) remplace les cinq langues ; elles restent en option
-	# fx/feux_v2 : la grande flamme au centre du tas, deux plus petites sur les bûches de côté (pieds dans le bois, largeur = celle du foyer)
-	PixelFxFeux.poser(f, Vector3(0, 0.12, 0), 1.0, anciennes, {"type": "camp", "ratio": 1.0})
-	PixelFxFeux.poser(f, Vector3(0.30, 0.10, 0.05), 1.0, [], {"type": "camp", "ratio": 0.55, "temoin": anciennes[0]})
-	PixelFxFeux.poser(f, Vector3(-0.28, 0.10, 0.12), 1.0, [], {"type": "camp", "ratio": 0.5, "temoin": anciennes[0]})
+	# fx/feux_v2 : les flammes ÉPOUSENT le tas (bûches Quaternius q_feu_bois ajustées 0,95 x 0,5 x 0,95 m, croisement des bûches à 0,35-0,44 m au centre) :
+	# la grande flamme naît DANS le croisement (pied 0,28 m, largeur ~1 m = le tas), trois langues sur le dessus des bûches de côté ; la profondeur du
+	# sprite n'est plus avancée de 0,3 m (CATALOGUE « avance » 0,05) : les bûches devant le pied le cachent, la flamme sort du bois au lieu de flotter devant.
+	PixelFxFeux.poser(f, Vector3(0.03, 0.28, 0.0), 1.0, anciennes, {"type": "camp", "ratio": 0.72})
+	PixelFxFeux.poser(f, Vector3(0.30, 0.36, 0.02), 1.0, [], {"type": "camp", "ratio": 0.38, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(-0.26, 0.34, -0.18), 1.0, [], {"type": "camp", "ratio": 0.36, "temoin": anciennes[0]})
+	PixelFxFeux.poser(f, Vector3(-0.08, 0.32, 0.30), 1.0, [], {"type": "camp", "ratio": 0.32, "temoin": anciennes[0]})
 	# braises qui montent et dérivent (jaune → orange → rouge), carrés de 2 à 4 px
 	var br := particules(f, Vector3(0, 0.45, 0), 26, 2.8, 0.7, 1.7, 0.22, Vector2(0.014, 0.026), Vector2(2.0, 4.0),
 		PackedColorArray([Color("#fff0a0"), Color("#ffc83a"), Color("#f07319"), Color("#e04418")]),

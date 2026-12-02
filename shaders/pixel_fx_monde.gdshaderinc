@@ -13,6 +13,7 @@ global uniform float magie_echelle;   // pixels de la couche fine par pixel du m
 uniform sampler2D planche : source_color, filter_nearest, repeat_disable;
 uniform float eclat = 1.0;            // multiplicateur de couleur (HDR : dehors, le glow de la scène prend les cœurs)
 uniform float taille_max_ecran = 0.7; // plafond : fraction de la hauteur de l'écran (pas de pavé géant près de l'œil)
+uniform float avance = 0.3;          // m : profondeur du sprite avancée vers la caméra (combat : pas mangé par le corps touché) ; feux 0,05 : les bûches, la vasque, la tête de torche devant le pied de la flamme le cachent (la flamme sort DU bois au lieu d'être collée devant)
 uniform float taille_fixe = 0.0;      // 1 = taille MONDE constante (flammes, fx/feux_v2) : pixel de sprite NON arrondi et plafond d'écran large ; 0 = pixels entiers (net)
 
 instance uniform vec4 cadre = vec4(0.0, 0.0, 1.0, 1.0);      // case courante : x, y, largeur, hauteur (UV de la planche)
@@ -63,7 +64,7 @@ void vertex() {
 	}
 	p += mat2(ax, vec2(-ax.y, ax.x)) * off * s;
 	vec3 vers_cam = normalize(INV_VIEW_MATRIX[3].xyz - centre);
-	vec4 cz = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(centre + vers_cam * 0.3, 1.0));
+	vec4 cz = PROJECTION_MATRIX * (VIEW_MATRIX * vec4(centre + vers_cam * avance, 1.0));
 	POSITION = vec4((p / vp * 2.0 - 1.0) * cc.w, cz.z / max(cz.w, 0.0001) * cc.w, cc.w);
 	float dist = length(centre - INV_VIEW_MATRIX[3].xyz);
 	v_fondu = (oeil.y > oeil.x ? smoothstep(oeil.x, oeil.y, dist) : 1.0);

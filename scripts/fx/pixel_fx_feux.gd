@@ -25,10 +25,10 @@ const PAS := 0.25            # s entre deux classements
 
 ## Planches (mêmes clés que PixelFx.CATALOGUE) : monde = caméra du monde, feu = plafond à part (MAX_SPRITES), sans_gain = pas de gain de lieu (une flamme ne s'éclaire pas).
 const CATALOGUE := {
-	"feu_torche": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.026, "eclat": 1.1},
-	"feu_bougie": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.011, "eclat": 1.1},
-	"feu_brasero": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.030, "eclat": 1.1},
-	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
+	"feu_torche": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.019, "eclat": 1.1},
+	"feu_bougie": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.011, "eclat": 1.1},
+	"feu_brasero": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.030, "eclat": 1.1},
+	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
 }
 ## Type -> planche, échelle de référence (l'échelle des anciennes flammes : 1 = torche, 1,7 = brasero, 0,4 = bougie), portée (m).
 const TYPES := {
@@ -61,6 +61,7 @@ static var _suivant := 1
 static var _coupe := -1
 static var _masque := false              # état appliqué aux anciennes flammes
 static var _graine := 0
+static var sans_sprites := false         # mesure FPS (outils/film_feux_pixel.gd --mesure --contre=rien) : anciennes flammes masquées ET aucun sprite = coût d'un monde sans flamme
 
 static func actif() -> bool:
 	if _coupe < 0:
@@ -84,8 +85,8 @@ static func poser(parent: Node3D, local: Vector3, echelle: float, anciens: Array
 	s.type = String(opts.get("type", type_de(echelle)))
 	var t: Dictionary = TYPES[s.type]
 	var r := echelle / float(t["e_ref"])
-	if s.type == "brasero" and r > 1.0:
-		r = 1.0 + (r - 1.0) * 0.6      # les grands foyers (échelle 2,3-2,4) : la flamme PixelFX est plus haute que l'ancienne, on la ramène
+	if (s.type == "brasero" or s.type == "torche") and r > 1.0:
+		r = 1.0 + (r - 1.0) * 0.6      # les grands foyers (échelle 2,3-2,4) et les grandes appliques (1,5) : la flamme PixelFX est plus haute que l'ancienne, on la ramène
 	s.ratio = float(opts.get("ratio", r))
 	s.temoin = opts.get("temoin", anciens[0] if not anciens.is_empty() else null)
 	s.fondu_oeil = bool(opts.get("fondu_oeil", false))
@@ -197,7 +198,7 @@ func _classer(on: bool) -> void:
 			_lacher(s)
 			_sources.remove_at(i)
 			continue
-		if not on or cam == null or not s.parent.is_inside_tree():
+		if not on or sans_sprites or cam == null or not s.parent.is_inside_tree():
 			_lacher(s)
 			continue
 		# 1) distance et champ d'abord (peu coûteux : la crypte compte ~900 sources), 2) témoin visible seulement pour les retenues
