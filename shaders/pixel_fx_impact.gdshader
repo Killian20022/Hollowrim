@@ -9,6 +9,7 @@ uniform vec3 ombre : source_color = vec3(0.45, 0.58, 0.80);
 uniform float maintenant = 0.0;
 uniform float duree = 0.32;
 uniform float distance_max = 22.0;
+uniform float gros = 0.0;              // fx/meteo_v2 passe 2 (pluie sur les rochers) : pixel de sprite de 2 px dès 3,5 px d'impact (couronne lisible de près)
 
 varying float v_age;
 varying vec2 v_centre;
@@ -25,7 +26,7 @@ void vertex() {
 	v_ton = fract(INSTANCE_CUSTOM.x * 37.7);
 	v_dist = length(c3 - INV_VIEW_MATRIX[3].xyz);
 	float reel = 0.34 * abs(PROJECTION_MATRIX[1][1]) / w * vp.y * 0.5;   // pixels d'écran d'un impact de 0,34 m de large
-	v_sc = reel > 7.0 ? 2.0 : 1.0;
+	v_sc = reel > (gros > 0.5 ? 3.5 : 7.0) ? 2.0 : 1.0;
 	if (v_age < 0.0 || v_age > 1.0 || centre.w < 0.2 || v_dist > distance_max) {
 		POSITION = vec4(2.0, 2.0, 2.0, 1.0);
 	} else {
@@ -45,7 +46,7 @@ void fragment() {
 	bool pt = false;
 	// couronne : deux gouttelettes qui s'écartent et montent, un point central bref, une ride au sol
 	if (abs(d.x) == r && d.y == h) { pt = true; }
-	if (abs(d.x) == max(r - 1.0, 0.0) && d.y == max(h - 1.0, 0.0) && k > 0.25 && v_sc < 1.5) { pt = true; }
+	if (abs(d.x) == max(r - 1.0, 0.0) && d.y == max(h - 1.0, 0.0) && k > 0.25 && (v_sc < 1.5 || gros > 0.5)) { pt = true; }
 	if (d.x == 0.0 && d.y == 0.0 && k < 0.4) { pt = true; }
 	if (!pt) {
 		discard;

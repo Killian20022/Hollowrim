@@ -222,6 +222,7 @@ static func maison(v, g: Node3D, x: float, z: float, lacet: float, o: Dictionary
 			var nr := Vector3(0, demi, cz * (faite_y - egout_y)).normalized()
 			var xi: float = cx * (Lx * 0.5 - 0.6)
 			VillageBati.piece(v, p, Vector3(xi, faite_y - 0.16, 0), Vector3(xi, egout_y - 0.14, cz * (demi + 0.1)), Vector2(1.15, 0.06), nr, v.m_poutres)
+	VillageBati.declarer_egouts(p, Lx * 0.5 - 0.3, egout_y - 0.14, demi + 0.2)
 	var roul := BatiGeo.rondin(Lx - 0.2, 0.3, graine + 11, 0.05, 0, 0.0, 1.0)
 	v._ajouter(p, (roul[0] as BatiGeo.Maillage).arrays(), Transform3D(Basis(), Rp + Vector3(0, 0.38, 0)), v.m_neige)
 	# fenêtres : celles des maisons d'avant (4 carreaux, cadre et volets de bois sombre, lueur chaude la nuit) dans les baies du kit
