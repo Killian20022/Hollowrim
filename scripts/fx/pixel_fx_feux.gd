@@ -16,22 +16,25 @@ extends Node
 ## Les sprites sont dans la caméra du monde (champ « monde » du catalogue, shader pixel_fx_monde) : ils ne réveillent jamais la couche fine magie.
 
 const DOSSIER := "res://assets/fx/pixelfx_feux/"
-const MAX_SPRITES := 24
+const MAX_SPRITES := 16
+const MAX_BOUGIES := 6         # les bougies sont minuscules : jamais plus de 6 sprites pour elles
+const DEMI_CHAMP_MARGE := 22.0 # degrés ajoutés au demi-champ de la caméra (un sprite hors champ est rendu au pool ; la marge couvre un demi-tour rapide en 0,25 s)
+const PROCHE_TOUJOURS := 4.0   # m : sous cette distance, la flamme garde son sprite même derrière le joueur (lumière, reflet, pas de pop au demi-tour)
 const HYSTERESIS := 1.15
 const PAS := 0.25            # s entre deux classements
 
 ## Planches (mêmes clés que PixelFx.CATALOGUE) : monde = caméra du monde, feu = plafond à part (MAX_SPRITES), sans_gain = pas de gain de lieu (une flamme ne s'éclaire pas).
 const CATALOGUE := {
-	"feu_torche": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "priorite": 1, "m_px": 0.026, "eclat": 1.1},
-	"feu_bougie": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "priorite": 1, "m_px": 0.011, "eclat": 1.1},
-	"feu_brasero": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "priorite": 1, "m_px": 0.030, "eclat": 1.1},
-	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "priorite": 1, "m_px": 0.07, "eclat": 1.1},
+	"feu_torche": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.026, "eclat": 1.1},
+	"feu_bougie": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.011, "eclat": 1.1},
+	"feu_brasero": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.030, "eclat": 1.1},
+	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
 }
 ## Type -> planche, échelle de référence (l'échelle des anciennes flammes : 1 = torche, 1,7 = brasero, 0,4 = bougie), portée (m).
 const TYPES := {
-	"bougie": {"planche": "feu_bougie", "e_ref": 0.4, "portee": 16.0},
-	"torche": {"planche": "feu_torche", "e_ref": 1.0, "portee": 38.0},
-	"brasero": {"planche": "feu_brasero", "e_ref": 1.7, "portee": 48.0},
+	"bougie": {"planche": "feu_bougie", "e_ref": 0.4, "portee": 11.0},
+	"torche": {"planche": "feu_torche", "e_ref": 1.0, "portee": 32.0},
+	"brasero": {"planche": "feu_brasero", "e_ref": 1.7, "portee": 40.0},
 	"camp": {"planche": "feu_camp", "e_ref": 1.0, "portee": 80.0},
 }
 
@@ -47,6 +50,7 @@ class Source:
 	var fx: PixelFx
 	var d2 := 0.0
 	var fondu_oeil := false
+	var mobile := false       # le parent bouge (torche tenue) : le sprite le suit à chaque image ; sinon position posée au classement (4 fois par seconde)
 
 static var _sources: Array[Source] = []
 static var _anciens: Array = []          # [nœud, calques d'origine]
@@ -85,6 +89,7 @@ static func poser(parent: Node3D, local: Vector3, echelle: float, anciens: Array
 	s.ratio = float(opts.get("ratio", r))
 	s.temoin = opts.get("temoin", anciens[0] if not anciens.is_empty() else null)
 	s.fondu_oeil = bool(opts.get("fondu_oeil", false))
+	s.mobile = bool(opts.get("mobile", false))
 	_verrou.lock()
 	s.id = _suivant
 	_suivant += 1
@@ -175,36 +180,63 @@ func _process(dt: float) -> void:
 func _classer(on: bool) -> void:
 	var cam := get_viewport().get_camera_3d()
 	var candidats: Array[Source] = []
+	var fwd := Vector3.ZERO
+	var cos_champ := -2.0
+	var cpos := Vector3.ZERO
+	if cam != null:
+		fwd = -cam.global_transform.basis.z
+		cpos = cam.global_position
+		# demi-diagonale du champ (fov vertical, 16/9 par défaut) + marge
+		var vp := get_viewport().get_visible_rect().size
+		var demi_v := deg_to_rad(cam.fov) * 0.5
+		var demi_h := atan(tan(demi_v) * vp.x / maxf(vp.y, 1.0))
+		cos_champ = cos(minf(PI, atan(sqrt(tan(demi_v) * tan(demi_v) + tan(demi_h) * tan(demi_h))) + deg_to_rad(DEMI_CHAMP_MARGE)))
 	for i in range(_sources.size() - 1, -1, -1):
 		var s := _sources[i]
 		if not is_instance_valid(s.parent):
 			_lacher(s)
 			_sources.remove_at(i)
 			continue
-		var ok := on and cam != null and s.parent.is_inside_tree() and (s.temoin == null or (is_instance_valid(s.temoin) and (s.temoin as Node3D).is_visible_in_tree()))
-		if not ok:
+		if not on or cam == null or not s.parent.is_inside_tree():
 			_lacher(s)
 			continue
+		# 1) distance et champ d'abord (peu coûteux : la crypte compte ~900 sources), 2) témoin visible seulement pour les retenues
 		var pos := s.parent.global_transform * s.local
-		s.d2 = cam.global_position.distance_squared_to(pos)
+		var vec := pos - cpos
+		s.d2 = vec.length_squared()
 		var p: float = float(TYPES[s.type]["portee"])
 		var vit := s.fx != null and is_instance_valid(s.fx) and s.fx.cle == s.id and s.fx.en_cours()
-		if s.d2 <= p * p * (HYSTERESIS * HYSTERESIS if vit else 1.0):
-			candidats.append(s)
-		else:
+		if s.d2 > p * p * (HYSTERESIS * HYSTERESIS if vit else 1.0):
 			_lacher(s)
+			continue
+		if s.d2 > PROCHE_TOUJOURS * PROCHE_TOUJOURS and vec.dot(fwd) < sqrt(s.d2) * cos_champ:
+			_lacher(s)
+			continue
+		if not (s.temoin == null or (is_instance_valid(s.temoin) and (s.temoin as Node3D).is_visible_in_tree())):
+			_lacher(s)
+			continue
+		candidats.append(s)
+		if vit and not s.mobile and is_instance_valid(s.fx):
+			s.fx.global_position = pos   # sprite sans suivi : position remise à jour ici (un foyer qui bouge, un lot déplacé)
 	candidats.sort_custom(func(a: Source, b: Source) -> bool: return a.d2 < b.d2)
-	for i in candidats.size():
-		var s := candidats[i]
-		if i >= MAX_SPRITES:
-			_lacher(s)
-		elif not (s.fx != null and is_instance_valid(s.fx) and s.fx.cle == s.id and s.fx.en_cours()):
-			_prendre(s)
+	var n := 0
+	var bougies := 0
+	for c in candidats:
+		var garde := n < MAX_SPRITES
+		if garde and c.type == "bougie":
+			bougies += 1
+			garde = bougies <= MAX_BOUGIES
+		if garde:
+			n += 1
+			if not (c.fx != null and is_instance_valid(c.fx) and c.fx.cle == c.id and c.fx.en_cours()):
+				_prendre(c)
+		else:
+			_lacher(c)
 
 func _prendre(s: Source) -> void:
 	var pos := s.parent.global_transform * s.local
 	var t: Dictionary = TYPES[s.type]
-	s.fx = PixelFx.jouer(String(t["planche"]), pos, {"boucle": true, "echelle": s.ratio, "suit": s.parent, "decalage": pos - s.parent.global_position,
+	s.fx = PixelFx.jouer(String(t["planche"]), pos, {"boucle": true, "echelle": s.ratio, "suit": (s.parent if s.mobile else null), "decalage": (pos - s.parent.global_position if s.mobile else Vector3.ZERO),
 		"t0": s.phase, "vitesse": s.vitesse, "fondu_oeil": s.fondu_oeil, "cle": s.id})
 
 static func _lacher(s: Source) -> void:

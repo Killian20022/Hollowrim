@@ -192,7 +192,7 @@ sprite du pack (planches « flamme seule »). Les foyers 3D du jeu (bûches, vas
 
 | Fichier | Rôle |
 |---|---|
-| `scripts/fx/pixel_fx_feux.gd` (`PixelFxFeux`) | registre de SOURCES + gestionnaire (nœud à la racine) : classement 4 fois par seconde, au plus 24 sprites (les plus proches, à portée), masquage des anciennes flammes |
+| `scripts/fx/pixel_fx_feux.gd` (`PixelFxFeux`) | registre de SOURCES + gestionnaire (nœud à la racine) : classement 4 fois par seconde, au plus 16 sprites (les plus proches, à portée ET dans le champ de la caméra +22°, dont 6 bougies au plus), masquage des anciennes flammes |
 | `outils/pixelfx/fx_feux/*.js` + `config_feux.json` | recettes « flamme seule » (bûches, manche, vasque, halo retirés ; `glow: 0` ; fumée grise retirée ; braises gardées), palette de la bible (`#3a0f10` .. `#fff0a8`) ; copiées dans la source PixelFX par `export_game.mjs` |
 | `assets/fx/pixelfx_feux/feu_{torche,bougie,brasero,camp}.png|json` | les 4 planches (24 i/s, boucles 2 à 4 s) |
 | `outils/test_pixel_fx_feux.gd`, `outils/film_feux_pixel.gd` | test sans fenêtre, film / planche / mesure FPS |
@@ -208,7 +208,7 @@ Régénérer : `bun outils/pixelfx/export_game.mjs <pixelfx_src> outils/pixelfx/
 
 ## Règles
 - Masquer l'ancienne flamme = `layers = 0` (pas `visible`) : la visibilité reste celle de la logique du jeu (brasero du mécanisme éteint / allumé, torche rangée, salle masquée, coupure par distance du camp) et sert de TÉMOIN : un sprite n'existe que si son témoin est visible dans l'arbre.
-- Portées (m) : bougie 16, torche 38, brasero 48, camp 80 ; hystérésis 15 % ; plafond `MAX_SPRITES` = 24, compté à part (les sorts gardent leurs 32 places). Départs décalés (`t0`) et vitesse 0,9-1,1 : les torches ne battent pas toutes ensemble.
+- Portées (m) : bougie 16, torche 38, brasero 48, camp 80 ; hystérésis 15 % ; plafond `MAX_SPRITES` = 16, compté à part (les sorts gardent leurs 32 places). Départs décalés (`t0`) et vitesse 0,9-1,1 : les torches ne battent pas toutes ensemble.
 - Sprites dans la caméra du monde (`monde`, shader `pixel_fx_monde`), JAMAIS dans la couche fine magie. Pas de gain de lieu (`sans_gain`) : une flamme ne s'éclaire pas. `priorite` 1 : dessinés après la distorsion de chaleur du camp (qui relit l'image sans les transparents et coupait la flamme à 1 m).
 - Coupure : `--sans-pixelfx-feux` (les anciennes flammes reviennent, rien d'autre ne change), `--sans-pixelfx`, ou Options > Affichage > « Effets PixelFX » (prise en compte en moins d'une demi-seconde). La lumière existante n'est pas modifiée.
 - `export_presets.cfg` : `assets/fx/pixelfx_feux/*.json` ajouté à `include_filter` (seule modification de ce fichier).
@@ -249,3 +249,11 @@ Les effets de coffre passent en `process_mode ALWAYS` (option `toujours` de `Pix
 Planches : `outils/pixelfx/config_pickups.json` ; effets dérivés du pack (MIT) `outils/pixelfx/fx_pickups/loot-glow.js` (dérivé de loot-beam sans l'épée ni le pilier) et `chest-sparks.js`,
 copiés dans le clone du pack par `export_game.mjs` (clé `module`). Aucun nouveau dossier de json (même `assets/fx/pixelfx/*.json` : `export_presets.cfg` inchangé).
 Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixel_fx_pickups.gd` (et `-- --sans-pixelfx-pickups`). Film / FPS : `outils/film_pixelfx_pickups.gd` (en-tête).
+
+## Feux v2 (branche fx/feux_v2, 2026-12-02)
+- **Taille MONDE constante** : le shader `pixel_fx_monde` arrondissait la taille du pixel de sprite à un entier d'écran (et la plafonnait à 70 % de la hauteur de l'écran) : une flamme sautait de 1 à 2 px par pixel de sprite
+  (+100 %) en approchant, puis était écrasée de près. Les planches de feux ont `taille_fixe` (uniform de matériau, `PixelFxFeux.CATALOGUE`) : plus d'arrondi, plafond 2,5 hauteurs d'écran.
+  Mesure : `outils/mesure_feux_taille.gd` (différence d'images sprite visible / caché, hauteur en m = pixels x distance / focale).
+- **Camp** : `m_px` 0,07 -> 0,036 (flamme de ~2 m au lieu de ~4 m, largeur ~1,2 m = le foyer) ; trois sprites : grande flamme au centre du tas + deux petites (0,55 / 0,5) sur les bûches de côté, pieds dans le bois.
+- **Perf** : classement par distance puis par CHAMP de la caméra (un sprite hors champ est rendu au pool) avant le test du témoin ; sprites sans suivi (`mobile` faux : tout sauf la torche tenue) = position posée 4 fois par seconde, pas à chaque image ; 16 sprites (6 bougies) au lieu de 24 ; portées réduites.
+- Mesure FPS : `film_feux_pixel.gd -- --mesure=8 --lieu=village|crypte|halle [--seg=8000]` (A/B entrelacé, 1re passe ignorée, temps GPU / CPU de rendu).

@@ -13,6 +13,7 @@ global uniform float magie_echelle;   // pixels de la couche fine par pixel du m
 uniform sampler2D planche : source_color, filter_nearest, repeat_disable;
 uniform float eclat = 1.0;            // multiplicateur de couleur (HDR : dehors, le glow de la scène prend les cœurs)
 uniform float taille_max_ecran = 0.7; // plafond : fraction de la hauteur de l'écran (pas de pavé géant près de l'œil)
+uniform float taille_fixe = 0.0;      // 1 = taille MONDE constante (flammes, fx/feux_v2) : pixel de sprite NON arrondi et plafond d'écran large ; 0 = pixels entiers (net)
 
 instance uniform vec4 cadre = vec4(0.0, 0.0, 1.0, 1.0);      // case courante : x, y, largeur, hauteur (UV de la planche)
 instance uniform vec4 geom = vec4(100.0, 100.0, 50.0, 50.0); // largeur, hauteur du cadre (px de sprite), pivot x, y (px, depuis le haut gauche)
@@ -32,10 +33,13 @@ void vertex() {
 	float foc = abs(PROJECTION_MATRIX[1][1]) * vp.y * 0.5;   // abs : axe Y retourné sous Vulkan
 	float k = max(length(MODEL_MATRIX[0].xyz), 0.0001);       // échelle du nœud (1 = taille normale)
 	float s = m_par_px * k * foc / w;                         // pixels de l'écran par pixel de sprite
-	float sm = taille_max_ecran * vp.y / max(max(geom.x, geom.y), 1.0);
+	float sm = (taille_fixe > 0.5 ? 2.5 : taille_max_ecran) * vp.y / max(max(geom.x, geom.y), 1.0);
 	s = min(s, sm);
 	// pixel de sprite = nombre entier de pixels de l'écran (net) ; plus petit : par quarts de pixel
-	s = s >= 1.0 ? floor(s + 0.5) : max(floor(s * 4.0 + 0.5) / 4.0, 0.25);
+	// (taille_fixe : aucun arrondi, la flamme garde la MÊME hauteur en mètres à 2, 5 ou 15 m ; l'arrondi à l'entier la faisait varier de ±33 % par paliers)
+	if (taille_fixe < 0.5) {
+		s = s >= 1.0 ? floor(s + 0.5) : max(floor(s * 4.0 + 0.5) / 4.0, 0.25);
+	}
 	// orientation : l'axe +x du sprite suit la direction projetée à l'écran
 	vec2 ax = vec2(1.0, 0.0);
 	bool oriente = dot(axe, axe) > 0.0001;

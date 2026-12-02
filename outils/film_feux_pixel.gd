@@ -151,6 +151,53 @@ func _plan_camp_jour() -> void:
 func _plan_camp_nuit() -> void:
 	await _plan_camp(false)
 
+## fx/feux_v2 : approche du feu de camp de 15 m à 2 m (un œil de joueur), de nuit : la flamme garde la même taille en mètres.
+func _plan_approche() -> void:
+	_heure(23.0)
+	var c := Vector3(0, m.hauteur(0, 0) + 0.1, 0)
+	j.global_position = c + Vector3(30, 0, 30)
+	_txt("Approche du feu de camp, 15 m -> 2 m")
+	var az := _azimut_oeil(c + Vector3(0, 0.6, 0), 8.0)
+	if is_nan(az):
+		az = 0.9
+	for k in int(_duree * 30):
+		var f := float(k) / (_duree * 30.0)
+		var d := lerpf(15.0, 2.0, f)
+		cam.global_position = _oeil(c, az, d)
+		cam.look_at(c + Vector3(0, 0.9, 0), Vector3.UP)
+		cam.make_current()
+		await process_frame
+		if k == int(_duree * 15):
+			await _snap("approche")
+
+## Salle de la halle (jour) : bougies et braseros de l'intérieur.
+func _plan_halle() -> void:
+	_heure(12.0)
+	var ip0: Interieur = m.village.interieur("halle")
+	if not ip0.construit:
+		m.village.construire_interieur_maintenant(ip0)
+	for i in 30:
+		await process_frame
+	var l := _sources("bougie", func(s, _p) -> bool: return ip0.is_ancestor_of(s.parent))
+	l.append_array(_sources("brasero", func(s, _p) -> bool: return ip0.is_ancestor_of(s.parent)))
+	l.append_array(_sources("torche", func(s, _p) -> bool: return ip0.is_ancestor_of(s.parent)))
+	if l.is_empty():
+		print("PAS de flamme dans la halle")
+		return
+	var p: Vector3 = l[0][1]
+	j.global_position = p + Vector3(0, 0.1, 1.0)
+	j.mains.visible = false
+	ip0.basculer(true, false)
+	for i in 60:
+		await process_frame
+	_txt("Halle, jour")
+	for k in int(_duree * 30):
+		var f := float(k) / (_duree * 30.0)
+		_cam(p - Vector3(0, 0.5, 0), lerpf(5.0, 2.6, f), 1.0, 0.4 + f * 0.8)
+		await process_frame
+		if k == int(_duree * 15):
+			await _snap("halle")
+
 ## Vrai si, à `d` m de `c` et `h` m plus haut, un azimut dégagé existe (la caméra ne voit pas l'intérieur d'un toit).
 func _azimut_libre(c: Vector3, d: float, h: float) -> float:
 	var espace := m.get_world_3d().direct_space_state
@@ -351,13 +398,45 @@ func _plan_crypte() -> void:
 
 # ------------------------------------------------------------------ mesure FPS (village de nuit)
 
+var _seg := 8000
+
 func _mesure(passes: int) -> void:
-	_heure(23.0)
+	_seg = int(_arg("seg", "8000"))
+	RenderingServer.viewport_set_measure_render_time(root.get_viewport().get_viewport_rid(), true)
+	var lieu := _arg("lieu", "village")   # village (nuit) | crypte | halle (jour, intérieur)
+	_heure(12.0 if lieu == "halle" else 23.0)
 	var v: Vector3 = m.VILLAGE
 	var p := Vector3(v.x - 6.0, m.hauteur(v.x - 6.0, v.z + 8.0) + 0.1, v.z + 8.0)
 	j.global_position = p
 	j.rotation.y = 0.0
 	j.tete.rotation.x = -0.05
+	if lieu == "crypte":
+		await _entrer_crypte()
+		var cr: Node3D = m.tertre.crypte
+		var l := _sources("brasero", func(s, _p) -> bool: return cr.is_ancestor_of(s.parent))
+		l.append_array(_sources("torche", func(s, _p) -> bool: return cr.is_ancestor_of(s.parent)))
+		var c := Vector3.ZERO
+		for e in l:
+			c += e[1]
+		c /= maxf(1.0, float(l.size()))
+		j.global_position = c + Vector3(0, -1.2, 0.0)
+		print("MESURE_LIEU crypte sources=", l.size())
+	elif lieu == "halle":
+		var ip0: Interieur = m.village.interieur("halle")
+		if not ip0.construit:
+			m.village.construire_interieur_maintenant(ip0)
+		for i in 30:
+			await process_frame
+		var l := _sources("bougie", func(s, _p) -> bool: return ip0.is_ancestor_of(s.parent))
+		l.append_array(_sources("torche", func(s, _p) -> bool: return ip0.is_ancestor_of(s.parent)))
+		l.append_array(_sources("brasero", func(s, _p) -> bool: return ip0.is_ancestor_of(s.parent)))
+		var c := Vector3.ZERO
+		for e in l:
+			c += e[1]
+		c /= maxf(1.0, float(l.size()))
+		j.global_position = c + Vector3(0, -1.0, 0)
+		ip0.basculer(true, false)
+		print("MESURE_LIEU halle sources=", l.size())
 	j.camera.make_current()
 	Engine.max_fps = 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
@@ -371,13 +450,20 @@ func _mesure(passes: int) -> void:
 			for i in 90:
 				await process_frame
 			var dts: Array = []
+			var gpu := 0.0
+			var cpu := 0.0
+			var ng := 0
 			var tdebut := Time.get_ticks_msec()
 			var sprites := 0
-			while Time.get_ticks_msec() - tdebut < 20000:
+			while Time.get_ticks_msec() - tdebut < _seg:
 				var t1 := Time.get_ticks_usec()
 				j.rotate_y(0.004)            # le regard balaie le village (torches, camp, fenêtres)
 				await process_frame
 				dts.append(float(Time.get_ticks_usec() - t1) / 1.0e6)
+				var vpid := root.get_viewport().get_viewport_rid()
+				gpu += RenderingServer.viewport_get_measured_render_time_gpu(vpid)
+				cpu += RenderingServer.viewport_get_measured_render_time_cpu(vpid)
+				ng += 1
 				sprites = int(PixelFxFeux.stats()["sprites"])
 			var s := 0.0
 			for d in dts:
@@ -389,20 +475,19 @@ func _mesure(passes: int) -> void:
 			for d in bas:
 				sb += float(d)
 			(res[e] as Array).append(fps)
-			print("MESURE passe=%d etat=%s fps=%.1f p1_bas=%.1f images=%d sprites=%d sources=%d" % [passe + 1, e, fps, float(bas.size()) / maxf(sb, 0.0001), dts.size(), sprites, int(PixelFxFeux.stats()["sources"])])
+			print("MESURE passe=%d etat=%s fps=%.1f p1_bas=%.1f images=%d sprites=%d sources=%d gpu_ms=%.2f rendu_cpu_ms=%.2f" % [passe + 1, e, fps, float(bas.size()) / maxf(sb, 0.0001), dts.size(), sprites, int(PixelFxFeux.stats()["sources"]), gpu / maxf(ng, 1), cpu / maxf(ng, 1)])
 		etat.reverse()
 	for e: String in ["avant", "apres"]:
 		var a: Array = res[e]
 		var moy := 0.0
-		for x in a:
-			moy += float(x)
-		print("MESURE_MOYENNE etat=%s fps=%.1f" % [e, moy / float(a.size())])
+		for q in range(1, a.size()):
+			moy += float(a[q])
+		print("MESURE_MOYENNE etat=%s fps=%.1f (sans la 1re passe)" % [e, moy / float(maxi(a.size() - 1, 1))])
 	var ma := 0.0
 	var mb := 0.0
-	for x in res["avant"]:
-		ma += float(x)
-	for x in res["apres"]:
-		mb += float(x)
-	ma /= float((res["avant"] as Array).size())
-	mb /= float((res["apres"] as Array).size())
+	for q in range(1, (res["avant"] as Array).size()):
+		ma += float(res["avant"][q])
+		mb += float(res["apres"][q])
+	ma /= float(maxi((res["avant"] as Array).size() - 1, 1))
+	mb /= float(maxi((res["apres"] as Array).size() - 1, 1))
 	print("MESURE_ECART apres_vs_avant=%.1f %%" % ((mb / ma - 1.0) * 100.0))
