@@ -205,6 +205,12 @@ static func decharge(forme: String, pos: Vector3, k := 1.0) -> void:
 		return
 	_coup(DECHARGES[forme], pos, VOL_LANCER + 2.0 + 3.0 * clampf(k - 1.0, -0.5, 1.0), randf_range(0.97, 1.03), "decharge_" + forme, 0.2)
 
+## v4 : un éclair de zone touche le sol (PixelFxV4) : claquement sec + grondement de l'orage, espacés pour que 4-6 éclairs ne se marchent pas dessus.
+static func coup_foudre(pos: Vector3) -> void:
+	_compter("coup_foudre")
+	claquement(pos, 1.6)
+	_coup("magie/electricite_decharge", pos, VOL_LANCER - 3.0, randf_range(0.85, 1.05), "coup_foudre", 0.12)
+
 static func reaction(nom: String, pos: Vector3) -> void:
 	_compter("reaction")
 	if nom in REACTIONS:

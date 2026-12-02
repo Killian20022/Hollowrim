@@ -461,7 +461,7 @@ func emettre(nom: String, parent: Node, xf: Transform3D, persistant := false, k_
 		_sans_suite = true
 		for nc: String in f.avec:
 			var dc: Dictionary = PresetsMagie.R.get(nc, {})
-			if dc.is_empty():
+			if dc.is_empty() or (nc == "ten_fin_impact_debris" and PixelFxV4.actif()):   # v4 passe 2 : les carrés sombres de l'impact salissent l'écran, les flammes d'ombre PixelFX les remplacent
 				continue
 			var ratio := float(dc.vie) / maxf(float(d.vie), 0.01)
 			var vc := (vie * ratio) if vie > 0.0 else -1.0
@@ -3151,7 +3151,8 @@ func zone(ecole: String, position: Vector3, rayon: float, duree: float) -> void:
 				z.emit.append(p)
 			z.eclair = eclair(null, "electricite", 1.0, d, 0.07, _gen_anneau_arcs.bind(position, r))
 		"tenebres":
-			emettre("ten_eruption", null, base, false, kz, -1.0, _pm("ten_eruption", PresetsMagie.R["ten_eruption"], {"r": snappedf(r * 0.6, 0.25)}))
+			if not PixelFxV4.actif():   # v4 passe 2 : l'éruption de carrés sombres salit le sol, les tentacules PixelFX la remplacent
+				emettre("ten_eruption", null, base, false, kz, -1.0, _pm("ten_eruption", PresetsMagie.R["ten_eruption"], {"r": snappedf(r * 0.6, 0.25)}))
 			emettre("ten_impact_sombre", null, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * kz), position), false, kz)
 			disque(position, Vector3.UP, 0.3, r * 1.1, 0.5, {"couleur": "#9a3ae0", "coeur": "#d08aff", "anneau": 0.88, "epaisseur": 0.08, "texels": 64.0})
 			disque(position, Vector3.UP, r, r, d, {"couleur": "#5a1a8a", "coeur": "#0c0614", "anneau": 0.95, "epaisseur": 0.05, "spirale": 0.9, "texels": 64.0, "eclat": 1.0}, true, false, 0.3)
@@ -3160,13 +3161,14 @@ func zone(ecole: String, position: Vector3, rayon: float, duree: float) -> void:
 				var p := emettre(nom, null, base, true, kz, -1.0, _pm(nom, pd, {"r": rq}))
 				if p != null:
 					z.emit.append(p)
-			var nb := clampi(int(r * 6.0), 8, 28)
+			var v4 := PixelFxV4.actif()   # v4 passe 2 : les tentacules / mains / fissures PixelFX sont le cœur de l'effet, moins de grands pics violets
+			var nb := clampi(int(r * 0.8), 1, 3) if v4 else clampi(int(r * 6.0), 8, 28)
 			for k in nb:
 				var a := rng.randf() * TAU
 				var dist := r * sqrt(rng.randf_range(0.04, 1.0))
 				var off := Vector3(cos(a), 0, sin(a)) * dist
 				var axe := (Vector3.UP + off.normalized() * rng.randf_range(0.1, 1.0) + Vector3(rng.randf_range(-0.3, 0.3), 0, rng.randf_range(-0.3, 0.3))).normalized()
-				var h := rng.randf_range(0.8, 2.2) * kz
+				var h := rng.randf_range(0.8, 2.2) * kz * (0.4 if v4 else 1.0)
 				pic("tenebres", position + off, axe, h * rng.randf_range(0.1, 0.16), h, rng.randf() * 0.25, 0.12, horloge + d - 0.3)
 		"soin":
 			disque(position, Vector3.UP, r, r, d, {"couleur": "#b8d060", "coeur": "#d8e890", "anneau": 0.92, "epaisseur": 0.05, "remplissage": 0.0, "runes": 0.9, "texels": 64.0, "tourne": 0.05, "opacite": 0.8, "eclat": 0.9}, false, false, 0.3)
@@ -3210,7 +3212,7 @@ func _maj_zones() -> void:
 			continue
 		var scint := 0.85 + 0.3 * sin(horloge * 17.0) * sin(horloge * 5.3)
 		lumiere("zone_p%d" % i, pos + Vector3.UP * 0.9, c, 2.2 * scint * (0.5 if z.ecole == "soin" else 1.0), r * 2.0 + 2.0, 3.0)
-		if z.ecole == "electricite" and horloge >= float(z.prochain):
+		if z.ecole == "electricite" and horloge >= float(z.prochain) and not PixelFxV4.actif():   # v4 : les éclairs du ciel sont ceux de PixelFX (pixel_fx_v4.gd)
 			# tempête statique : éclairs du ciel sur un point du disque
 			z.prochain = horloge + rng.randf_range(0.08, 0.22)
 			var a := rng.randf() * TAU
@@ -3429,6 +3431,8 @@ func statut_cible(cible: Node3D, statut: String, duree: float) -> void:
 	var ext := (bb.size * 0.42).max(Vector3(0.08, 0.15, 0.08))
 	var s := {"cible": cible, "statut": statut, "fin": horloge + duree, "emit": [], "voiles": [], "eclair": {}, "bb": bb}
 	var noms: Array = {"brulure": ["brulure", "brulure_braise"], "gel": ["gel", "gel_brume"], "choc": ["choc"], "corruption": ["corruption", "corruption_lueur", "corruption_eclats"]}.get(statut, [])
+	if statut == "corruption" and PixelFxV4.actif():
+		noms = ["corruption_lueur"]   # v4 passe 2 : la fumée et les éclats sombres cèdent la place au voile / volutes PixelFX
 	if statut == "choc" and fin_actif:
 		noms = []   # couche fine : le choc = arcs ramifiés (_gen_choc) + voile ; plus de bâtons blancs étirés autour du corps
 	for nom in noms:
@@ -3668,12 +3672,13 @@ func reaction(nom: String, position: Vector3, rayon: float) -> void:
 			emettre("corrompu_scintille", null, Transform3D(Basis.IDENTITY, position), false, kz, -1.0, _pm("corrompu_scintille", pd, {"r": rq}))
 			emettre("ten_impact_sombre", null, base, false, kz)
 			disque(position, Vector3.UP, 0.2, r, 0.5, {"couleur": "#7a5ad0", "coeur": "#e0b0ff", "anneau": 0.9, "epaisseur": 0.07, "texels": 64.0})
-			var nb := clampi(int(r * 5.0), 6, 20)
+			var v4 := PixelFxV4.actif()   # v4 passe 2 : moins de grands cristaux (les tentacules PixelFX portent la réaction)
+			var nb := clampi(int(r * 1.5), 2, 5) if v4 else clampi(int(r * 5.0), 6, 20)
 			for k in nb:
 				var a := rng.randf() * TAU
 				var off := Vector3(cos(a), 0, sin(a)) * r * sqrt(rng.randf_range(0.05, 1.0))
 				var axe := (Vector3.UP + off.normalized() * rng.randf_range(0.2, 0.8)).normalized()
-				var h := rng.randf_range(0.7, 1.7) * kz
+				var h := rng.randf_range(0.7, 1.7) * kz * (0.5 if v4 else 1.0)
 				pic("corrompu", position + off, axe, h * rng.randf_range(0.15, 0.25), h, rng.randf() * 0.2, 0.15, horloge + 2.2)
 			lumiere("corrompu%d" % rng.randi(), position + Vector3.UP * 0.6, Color(0.7, 0.45, 1.0), 5.0, r * 2.0 + 2.0, 7.0, 0.8)
 		"flammes_obscures":
@@ -3683,7 +3688,8 @@ func reaction(nom: String, position: Vector3, rayon: float) -> void:
 				var p := emettre(n2, null, Transform3D(Basis.IDENTITY, position), true, kz, -1.0, _pm(n2, pd, {"r": rq}))
 				if p != null:
 					z.emit.append(p)
-			emettre("ten_eruption", null, Transform3D(Basis.IDENTITY, position), false, kz * 0.6, -1.0, _pm("ten_eruption", PresetsMagie.R["ten_eruption"], {"r": snappedf(r * 0.5, 0.25)}))
+			if not PixelFxV4.actif():
+				emettre("ten_eruption", null, Transform3D(Basis.IDENTITY, position), false, kz * 0.6, -1.0, _pm("ten_eruption", PresetsMagie.R["ten_eruption"], {"r": snappedf(r * 0.5, 0.25)}))
 			disque(position, Vector3.UP, r, r, 2.0, {"couleur": "#6a1aa0", "coeur": "#0c0614", "anneau": 0.95, "epaisseur": 0.05, "remplissage": 0.4, "texels": 56.0, "eclat": 1.0}, true, false, 0.3)
 			_zones.append(z)
 			lumiere("obscur%d" % rng.randi(), position + Vector3.UP * 0.6, Color(0.7, 0.3, 1.0), 5.0, r * 2.0 + 2.0, 7.0, 0.6)

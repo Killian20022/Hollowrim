@@ -1,0 +1,1756 @@
+{
+ "frames": [
+  {
+   "filename": "comete_ombre 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 1",
+   "frame": {
+    "x": 245,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 2",
+   "frame": {
+    "x": 490,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 3",
+   "frame": {
+    "x": 735,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 4",
+   "frame": {
+    "x": 980,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 5",
+   "frame": {
+    "x": 1225,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 6",
+   "frame": {
+    "x": 1470,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 7",
+   "frame": {
+    "x": 1715,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 8",
+   "frame": {
+    "x": 1960,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 9",
+   "frame": {
+    "x": 0,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 10",
+   "frame": {
+    "x": 245,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 11",
+   "frame": {
+    "x": 490,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 12",
+   "frame": {
+    "x": 735,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 13",
+   "frame": {
+    "x": 980,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 14",
+   "frame": {
+    "x": 1225,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 15",
+   "frame": {
+    "x": 1470,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 16",
+   "frame": {
+    "x": 1715,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 17",
+   "frame": {
+    "x": 1960,
+    "y": 221,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 18",
+   "frame": {
+    "x": 0,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 19",
+   "frame": {
+    "x": 245,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 20",
+   "frame": {
+    "x": 490,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 21",
+   "frame": {
+    "x": 735,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 22",
+   "frame": {
+    "x": 980,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 23",
+   "frame": {
+    "x": 1225,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 24",
+   "frame": {
+    "x": 1470,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 25",
+   "frame": {
+    "x": 1715,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 26",
+   "frame": {
+    "x": 1960,
+    "y": 442,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 27",
+   "frame": {
+    "x": 0,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 28",
+   "frame": {
+    "x": 245,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 29",
+   "frame": {
+    "x": 490,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 30",
+   "frame": {
+    "x": 735,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 31",
+   "frame": {
+    "x": 980,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 32",
+   "frame": {
+    "x": 1225,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 33",
+   "frame": {
+    "x": 1470,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 34",
+   "frame": {
+    "x": 1715,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 35",
+   "frame": {
+    "x": 1960,
+    "y": 663,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 36",
+   "frame": {
+    "x": 0,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 37",
+   "frame": {
+    "x": 245,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 38",
+   "frame": {
+    "x": 490,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 39",
+   "frame": {
+    "x": 735,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 40",
+   "frame": {
+    "x": 980,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 41",
+   "frame": {
+    "x": 1225,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 42",
+   "frame": {
+    "x": 1470,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 43",
+   "frame": {
+    "x": 1715,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 44",
+   "frame": {
+    "x": 1960,
+    "y": 884,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 45",
+   "frame": {
+    "x": 0,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 46",
+   "frame": {
+    "x": 245,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 47",
+   "frame": {
+    "x": 490,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 48",
+   "frame": {
+    "x": 735,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 49",
+   "frame": {
+    "x": 980,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 50",
+   "frame": {
+    "x": 1225,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 51",
+   "frame": {
+    "x": 1470,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 52",
+   "frame": {
+    "x": 1715,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 53",
+   "frame": {
+    "x": 1960,
+    "y": 1105,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 54",
+   "frame": {
+    "x": 0,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 55",
+   "frame": {
+    "x": 245,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 56",
+   "frame": {
+    "x": 490,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 57",
+   "frame": {
+    "x": 735,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 58",
+   "frame": {
+    "x": 980,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 59",
+   "frame": {
+    "x": 1225,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 60",
+   "frame": {
+    "x": 1470,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 61",
+   "frame": {
+    "x": 1715,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 62",
+   "frame": {
+    "x": 1960,
+    "y": 1326,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 63",
+   "frame": {
+    "x": 0,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 64",
+   "frame": {
+    "x": 245,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 65",
+   "frame": {
+    "x": 490,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 66",
+   "frame": {
+    "x": 735,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 67",
+   "frame": {
+    "x": 980,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 68",
+   "frame": {
+    "x": 1225,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 69",
+   "frame": {
+    "x": 1470,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 70",
+   "frame": {
+    "x": 1715,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 71",
+   "frame": {
+    "x": 1960,
+    "y": 1547,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 72",
+   "frame": {
+    "x": 0,
+    "y": 1768,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 73",
+   "frame": {
+    "x": 245,
+    "y": 1768,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 74",
+   "frame": {
+    "x": 490,
+    "y": 1768,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 75",
+   "frame": {
+    "x": 735,
+    "y": 1768,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 76",
+   "frame": {
+    "x": 980,
+    "y": 1768,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  },
+  {
+   "filename": "comete_ombre 77",
+   "frame": {
+    "x": 1225,
+    "y": 1768,
+    "w": 245,
+    "h": 221
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 245,
+    "h": 221
+   },
+   "sourceSize": {
+    "w": 245,
+    "h": 221
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "comete_ombre.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2205,
+   "h": 1989
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "comete_ombre",
+    "from": 0,
+    "to": 77,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "fire/meteor",
+   "name": "Meteor",
+   "fps": 30,
+   "loop": false,
+   "frames": 78,
+   "frameSize": [
+    245,
+    221
+   ],
+   "pivot": [
+    133,
+    195
+   ],
+   "columns": 9,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

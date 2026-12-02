@@ -1,0 +1,912 @@
+{
+ "frames": [
+  {
+   "duration": 42,
+   "filename": "ombre_voile 0",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 1",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 60,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 2",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 120,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 3",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 180,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 4",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 240,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 5",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 300,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 6",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 360,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 7",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 420,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 8",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 480,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 9",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 540,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 10",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 600,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 11",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 660,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 12",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 720,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 13",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 780,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 14",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 840,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 15",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 900,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 16",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 960,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 17",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1020,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 18",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1080,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 19",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1140,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 20",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1200,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 21",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1260,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 22",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1320,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 23",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1380,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 24",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1440,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 25",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1500,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 26",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1560,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 27",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1620,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 28",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1680,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 29",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1740,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 30",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1800,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 31",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1860,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 32",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1920,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 33",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 1980,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 34",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 2040,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 35",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 2100,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 36",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 2160,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 37",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 2220,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 38",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 2280,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 42,
+   "filename": "ombre_voile 39",
+   "frame": {
+    "h": 104,
+    "w": 60,
+    "x": 2340,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 104,
+    "w": 60
+   },
+   "spriteSourceSize": {
+    "h": 104,
+    "w": 60,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "Hollowrim gen_ombre_v4b",
+  "format": "RGBA8888",
+  "image": "ombre_voile.png",
+  "pixelfx": {
+   "columns": 40,
+   "fps": 24,
+   "frameSize": [
+    60,
+    104
+   ],
+   "frames": 40,
+   "id": "maison/ombre_voile",
+   "licence": "original Hollowrim",
+   "loop": true,
+   "name": "ombre_voile",
+   "pivot": [
+    30.0,
+    100.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 104,
+   "w": 2400
+  },
+  "version": "1"
+ }
+}

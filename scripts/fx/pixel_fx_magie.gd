@@ -16,6 +16,21 @@ const CATALOGUE := {
 	"glace_eclats": {"mode": "mix", "m_px": 0.016, "eclat": 1.2},
 	"vapeur_nuage": {"mode": "mix", "m_px": 0.04, "eclat": 1.2},   # passe 3 : nuage de vapeur (smoke-bomb sans la bombe)
 	"feu_tornade": {"mode": "mix", "m_px": 0.03, "eclat": 1.25},   # passe 3 : colonne de flammes tournante (décharge incendiaire)
+	# v4 (fx/magie_v4, scripts/fx/pixel_fx_v4.gd, outils/pixelfx/config_v4.json + gen_foudre_v4.gd) : foudre de zone / de corps, ténèbres (catégorie shadow)
+	"foudre_coup": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.3, "plafond": 1.2},
+	"foudre_arc": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.35, "plafond": 1.25},
+	"foudre_etincelles": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.35, "plafond": 1.25},
+	"ombre_vortex": {"mode": "mix", "monde": true, "m_px": 0.014, "eclat": 1.2, "plafond": 1.0},
+	"ombre_flammes": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.15, "plafond": 1.1},
+	"ombre_voile": {"mode": "mix", "monde": true, "m_px": 0.026, "eclat": 1.15, "plafond": 1.1},
+	"ombre_fissures": {"mode": "mix", "monde": true, "m_px": 0.035, "eclat": 1.1, "plafond": 1.1},
+	"ombre_tentacules": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.15, "plafond": 1.1},
+	"ombre_mains": {"mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.15, "plafond": 1.1},
+	"ombre_sceau": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"ombre_malediction": {"mode": "mix", "monde": true, "m_px": 0.03, "eclat": 1.25, "plafond": 1.0},
+	"ombre_aspiration": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"comete_ombre": {"mode": "mix", "monde": true, "m_px": 0.016, "eclat": 1.25, "plafond": 1.0},
+	"explosion_obscure_m": {"fichier": "explosion_obscure", "mode": "mix", "monde": true, "m_px": 0.02, "eclat": 1.2, "plafond": 1.0},
 }
 
 ## Luminosité de base (multiplie « eclat ») : les lieux sombres (crypte, nuit) montent pour garder la même lisibilité qu'en plein jour.
@@ -37,10 +52,16 @@ static func zone(ecole: String, centre: Vector3, rayon: float, duree: float) -> 
 			PixelFx.jouer("glace_nova", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 259, 0.018) * b, "vitesse": 2.6 / d})
 			PixelFx.jouer("glace_pics", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 261, 0.018) * 0.9 * b, "retard": 0.1})
 		"electricite":
+			if PixelFxV4.actif():
+				PixelFxV4.zone_foudre(centre, rayon, d)
+				return k
 			for i in clampi(int(rayon * 0.8), 1, 4):
 				var a := randf() * TAU
 				var r := sqrt(randf()) * rayon * 0.8
 				PixelFx.jouer("foudre_frappe", centre + Vector3(cos(a) * r, 0.05, sin(a) * r), {"echelle": 0.9 * b, "retard": 0.12 + i * 0.35})
+		"tenebres":
+			if PixelFxV4.actif():
+				PixelFxV4.zone_tenebres(centre, rayon, d)
 		"soin":
 			PixelFx.jouer("soin_zone", centre + Vector3(0, 0.05, 0), {"echelle": _echelle(rayon, 218, 0.014) * b, })
 	return k
@@ -68,6 +89,8 @@ static func reaction(nom: String, point: Vector3, rayon: float) -> float:
 			PixelFx.jouer("feu_tornade", point + Vector3(0, 0.05, 0), {"echelle": clampf(rayon * 0.9, 1.3, 2.4) * b, "reduit_proche": red, "retard": 0.2})
 			PixelFx.jouer("feu_pilier", point + Vector3(0, 0.05, 0), {"echelle": e * 1.2, "reduit_proche": red, "retard": 0.3})
 		_:
+			if PixelFxV4.actif() and PixelFxV4.reaction(nom, point, rayon):
+				return k
 			return 0.0   # cristaux_corrompus, flammes_obscures, arcs_violets : ténèbres, gardés tels quels
 	return k
 
@@ -75,6 +98,10 @@ static func reaction(nom: String, point: Vector3, rayon: float) -> float:
 static func decharge(ecole: String, fin: Vector3, k: float) -> void:
 	if ecole != "electricite" or not PixelFxLoin.magie():
 		return
+	if PixelFxV4.actif():
+		var c := PixelFxV4.corps_proche(fin, 0.8)
+		if c != null:
+			PixelFxV4.corps_foudre(c, fin, k)
 	PixelFx.jouer("foudre_frappe", fin + Vector3(0, 0.03, 0), {"echelle": clampf(0.7 + 0.4 * k, 0.7, 1.4) * PixelFxLoin.boost(fin), "reduit_proche": PixelFxLoin.REDUIT})
 
 ## Chaîne d'éclairs : une petite onde électrique sur chaque cible touchée (le tracé reste celui du jeu).
@@ -83,7 +110,7 @@ static func chaine(ecole: String, points: Array[Vector3]) -> void:
 		return
 	var i := 0
 	for p in points:
-		if i > 0:
+		if i > 0 and not (PixelFxV4.actif() and PixelFxV4.corps_proche(p, 0.8) != null):   # v4 : sur un corps, c'est l'impact (arcs le long du squelette) qui parle
 			PixelFx.jouer("foudre_tonnerre", p + Vector3(0, 0.05, 0), {"echelle": 0.6, "reduit_proche": PixelFxLoin.REDUIT, "retard": i * 0.06})
 		i += 1
 

@@ -1,0 +1,1954 @@
+{
+ "frames": [
+  {
+   "filename": "ombre_tentacules 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 1",
+   "frame": {
+    "x": 133,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 2",
+   "frame": {
+    "x": 266,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 3",
+   "frame": {
+    "x": 399,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 4",
+   "frame": {
+    "x": 532,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 5",
+   "frame": {
+    "x": 665,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 6",
+   "frame": {
+    "x": 798,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 7",
+   "frame": {
+    "x": 931,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 8",
+   "frame": {
+    "x": 0,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 9",
+   "frame": {
+    "x": 133,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 10",
+   "frame": {
+    "x": 266,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 11",
+   "frame": {
+    "x": 399,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 12",
+   "frame": {
+    "x": 532,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 13",
+   "frame": {
+    "x": 665,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 14",
+   "frame": {
+    "x": 798,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 15",
+   "frame": {
+    "x": 931,
+    "y": 83,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 16",
+   "frame": {
+    "x": 0,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 17",
+   "frame": {
+    "x": 133,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 18",
+   "frame": {
+    "x": 266,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 19",
+   "frame": {
+    "x": 399,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 20",
+   "frame": {
+    "x": 532,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 21",
+   "frame": {
+    "x": 665,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 22",
+   "frame": {
+    "x": 798,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 23",
+   "frame": {
+    "x": 931,
+    "y": 166,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 24",
+   "frame": {
+    "x": 0,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 25",
+   "frame": {
+    "x": 133,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 26",
+   "frame": {
+    "x": 266,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 27",
+   "frame": {
+    "x": 399,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 28",
+   "frame": {
+    "x": 532,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 29",
+   "frame": {
+    "x": 665,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 30",
+   "frame": {
+    "x": 798,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 31",
+   "frame": {
+    "x": 931,
+    "y": 249,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 32",
+   "frame": {
+    "x": 0,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 33",
+   "frame": {
+    "x": 133,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 34",
+   "frame": {
+    "x": 266,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 35",
+   "frame": {
+    "x": 399,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 36",
+   "frame": {
+    "x": 532,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 37",
+   "frame": {
+    "x": 665,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 38",
+   "frame": {
+    "x": 798,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 39",
+   "frame": {
+    "x": 931,
+    "y": 332,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 40",
+   "frame": {
+    "x": 0,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 41",
+   "frame": {
+    "x": 133,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 42",
+   "frame": {
+    "x": 266,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 43",
+   "frame": {
+    "x": 399,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 44",
+   "frame": {
+    "x": 532,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 45",
+   "frame": {
+    "x": 665,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 46",
+   "frame": {
+    "x": 798,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 47",
+   "frame": {
+    "x": 931,
+    "y": 415,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 48",
+   "frame": {
+    "x": 0,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 49",
+   "frame": {
+    "x": 133,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 50",
+   "frame": {
+    "x": 266,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 51",
+   "frame": {
+    "x": 399,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 52",
+   "frame": {
+    "x": 532,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 53",
+   "frame": {
+    "x": 665,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 54",
+   "frame": {
+    "x": 798,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 55",
+   "frame": {
+    "x": 931,
+    "y": 498,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 56",
+   "frame": {
+    "x": 0,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 57",
+   "frame": {
+    "x": 133,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 58",
+   "frame": {
+    "x": 266,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 59",
+   "frame": {
+    "x": 399,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 60",
+   "frame": {
+    "x": 532,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 61",
+   "frame": {
+    "x": 665,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 62",
+   "frame": {
+    "x": 798,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 63",
+   "frame": {
+    "x": 931,
+    "y": 581,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 64",
+   "frame": {
+    "x": 0,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 65",
+   "frame": {
+    "x": 133,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 66",
+   "frame": {
+    "x": 266,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 67",
+   "frame": {
+    "x": 399,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 68",
+   "frame": {
+    "x": 532,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 69",
+   "frame": {
+    "x": 665,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 70",
+   "frame": {
+    "x": 798,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 71",
+   "frame": {
+    "x": 931,
+    "y": 664,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 72",
+   "frame": {
+    "x": 0,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 73",
+   "frame": {
+    "x": 133,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 74",
+   "frame": {
+    "x": 266,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 75",
+   "frame": {
+    "x": 399,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 76",
+   "frame": {
+    "x": 532,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 77",
+   "frame": {
+    "x": 665,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 78",
+   "frame": {
+    "x": 798,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 79",
+   "frame": {
+    "x": 931,
+    "y": 747,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 80",
+   "frame": {
+    "x": 0,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 81",
+   "frame": {
+    "x": 133,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 82",
+   "frame": {
+    "x": 266,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 83",
+   "frame": {
+    "x": 399,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 84",
+   "frame": {
+    "x": 532,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 85",
+   "frame": {
+    "x": 665,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  },
+  {
+   "filename": "ombre_tentacules 86",
+   "frame": {
+    "x": 798,
+    "y": 830,
+    "w": 133,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 133,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 133,
+    "h": 83
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "ombre_tentacules.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1064,
+   "h": 913
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "ombre_tentacules",
+    "from": 0,
+    "to": 86,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "shadow/shadow-tendrils",
+   "name": "Shadow tendrils",
+   "fps": 30,
+   "loop": false,
+   "frames": 87,
+   "frameSize": [
+    133,
+    83
+   ],
+   "pivot": [
+    62,
+    71
+   ],
+   "columns": 8,
+   "licence": "MIT, patch-gg/pixelfx"
+  }
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "frames": [
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 0",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 1",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 56,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 2",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 112,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 3",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 168,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 4",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 224,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 5",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 280,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 6",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 336,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 7",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 392,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 8",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 448,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 9",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 504,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 10",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 560,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 11",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 616,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 12",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 672,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  },
+  {
+   "duration": 33,
+   "filename": "foudre_etincelles 13",
+   "frame": {
+    "h": 48,
+    "w": 56,
+    "x": 728,
+    "y": 0
+   },
+   "rotated": false,
+   "sourceSize": {
+    "h": 48,
+    "w": 56
+   },
+   "spriteSourceSize": {
+    "h": 48,
+    "w": 56,
+    "x": 0,
+    "y": 0
+   },
+   "trimmed": false
+  }
+ ],
+ "meta": {
+  "app": "Hollowrim gen_foudre_v4",
+  "format": "RGBA8888",
+  "image": "foudre_etincelles.png",
+  "pixelfx": {
+   "columns": 14,
+   "fps": 30,
+   "frameSize": [
+    56,
+    48
+   ],
+   "frames": 14,
+   "id": "maison/foudre_etincelles",
+   "licence": "original Hollowrim",
+   "loop": false,
+   "name": "foudre_etincelles",
+   "pivot": [
+    28.0,
+    46.0
+   ]
+  },
+  "scale": "1",
+  "size": {
+   "h": 48,
+   "w": 784
+  },
+  "version": "1"
+ }
+}
