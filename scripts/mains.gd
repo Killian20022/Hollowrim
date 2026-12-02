@@ -1709,7 +1709,7 @@ func _defendre_bouclier(r: Dictionary, g: DonneesArme, origine: Vector3) -> void
 			_encaisse = 0.0
 			RetourImpact.son(self, son, point, 4.0, 0.92)
 			RetourImpact.son(self, "parade_parfaite", point, -4.0, 0.8)
-			GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 0.8)          # échardes
+			if not PixelFxCombat.MINIMAL: GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 0.8)          # échardes
 			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 2.0, false)    # étincelles de l'umbo
 			PixelFxCombat.parade(fx_metal, false, 0.9)
 			if RetourImpact.temps_actif():
@@ -1720,7 +1720,7 @@ func _defendre_bouclier(r: Dictionary, g: DonneesArme, origine: Vector3) -> void
 			_encaisse = DUREE_ENCAISSE
 			RetourImpact.son(self, son, point, 1.0)
 			RetourImpact.son(self, "metal_blocage", point, -10.0, 0.85)
-			GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 0.6)
+			if not PixelFxCombat.MINIMAL: GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 0.6)
 			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 1.2)   # le fer du cerclage
 			joueur.secousse = maxf(joueur.secousse, 0.28)
 			joueur._recul = recul
@@ -1728,7 +1728,7 @@ func _defendre_bouclier(r: Dictionary, g: DonneesArme, origine: Vector3) -> void
 			bouclier.declencher("brisee")
 			RetourImpact.son(self, son, point, 5.0, 0.75)
 			RetourImpact.son(self, "metal_blocage", point, -2.0, 0.7)
-			GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 1.1)
+			if not PixelFxCombat.MINIMAL: GerbePixels.emettre(self, fx, _vers_attaquant(fx, origine), "bois", 1.1)
 			GerbePixels.emettre(self, fx_metal, _vers_attaquant(fx_metal, origine), "etincelles", 1.6, false)
 			PixelFxCombat.parade(fx_metal, true, 0.9)
 			joueur.secousse = maxf(joueur.secousse, 0.55)

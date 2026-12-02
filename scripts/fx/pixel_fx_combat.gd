@@ -33,6 +33,12 @@ const ORIENTEES := ["combat_chair", "combat_metal"]
 ## Part de la gerbe de gros pixels conservée quand un sprite joue (le sprite donne le flash, la gerbe garde les éclats qui retombent).
 const GERBE_ALLEGEE := 0.6
 
+## MODE MINIMAL (retour utilisateur exe 10 / 2026-12-02 : « trop d'effets, ça gâche le combat ») : AUCUN sprite PixelFX d'impact de
+## corps à corps (ronds, anneaux, flashs, bouffées, éclats d'os / de draugr, poussières, coup de masse au sol, parade) ; il ne
+## reste que quelques étincelles courtes sur métal et un petit jet de sang sur chair (voir GerbePixels.MINIMAL_*). Le code des
+## sprites est gardé : `--impact-complet` (ou MINIMAL = false) rend l'ancien impact (comparaisons avant / après).
+static var MINIMAL := not OS.get_cmdline_user_args().has("--impact-complet")
+
 static var _flag := -1
 
 static func actif() -> bool:
@@ -69,7 +75,7 @@ static func prechauffer() -> void:
 ## Appelé par GerbePixels.emettre : joue le sprite de la matière et renvoie la part de gerbe à conserver (1 = aucun sprite).
 static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: float) -> float:
 	var nom: String = AUTO.get(matiere, "")
-	if nom == "" or not actif():
+	if MINIMAL or nom == "" or not actif():
 		return 1.0
 	var o := {"echelle": clampf(0.9 + 0.35 * force, 1.1, 1.9) * _dk(point), "vitesse": 0.5}   # pixel de sprite = 2 pixels du monde (comme les gros pixels de la gerbe), flash tenu 2x plus longtemps
 	if nom in ORIENTEES:
@@ -93,13 +99,13 @@ static func gerbe(point: Vector3, direction: Vector3, matiere: String, force: fl
 
 ## Parade parfaite (brise = false) ou garde brisée (brise = true), à l'épée ou au bouclier.
 static func parade(point: Vector3, brise: bool, force := 1.0) -> void:
-	if actif():
+	if actif() and not MINIMAL:
 		PixelFx.jouer("combat_brise" if brise else "combat_parade", point, {"echelle": clampf(1.3 * force, 1.1, 1.7) * _dk(point), "vitesse": 0.6})
 
 ## La lame heurte le décor (RetourCoups.mur) : sol + arme lourde = coup de masse au sol, sinon bouffée de bois ou de pierre.
 ## Renvoie la part de gerbe à conserver.
 static func mur(point: Vector3, normale: Vector3, materiau: String, lourd: bool) -> float:
-	if not actif():
+	if MINIMAL or not actif():
 		return 1.0
 	var sol := normale.y > 0.7
 	var nom := "combat_sol" if (sol and lourd) else ("combat_bois" if materiau == "bois" else "combat_pierre")
@@ -110,7 +116,7 @@ static func mur(point: Vector3, normale: Vector3, materiau: String, lourd: bool)
 
 ## Flèche qui se plante dans le décor : bouffée de bois ou de pierre au point d'impact.
 static func fleche_mur(point: Vector3, normale: Vector3, collider: Object) -> void:
-	if not actif():
+	if MINIMAL or not actif():
 		return
 	var bois := false
 	var n := collider as Node
