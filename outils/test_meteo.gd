@@ -253,7 +253,7 @@ func _lancer() -> void:
 	mai.set_meta("egouts", [[Vector3(-4, 3, 3), Vector3(4, 3, 3), 1.0], [Vector3(-4, 3, -3), Vector3(4, 3, -3), -1.0]])
 	mai.add_to_group("egouts_toit")
 	racine.add_child(mai)
-	racine.set_meta("rochers_pluie", [Vector4(-2, -8, 1.2, 0.7), Vector4(3, -9, 1.4, 0.8)] as Array[Vector4])
+	racine.set_meta("rochers_pluie", [Vector4(-2, -4, 1.2, 0.7), Vector4(3, -9, 1.4, 0.8)] as Array[Vector4])
 	var rf := PixelFxRuisseau.creer(racine, func(_x: float, _z: float) -> float: return 0.0, func(x: float, _z: float) -> float: return 0.1 if x > 0.0 else NAN)
 	rf.monde = racine
 	rf.tremper(1.0)
@@ -262,7 +262,14 @@ func _lancer() -> void:
 		rf.regler(1.0, 0.5, cam_p, Vector3(1, 0, 0))
 		await process_frame
 	ok(rf.nb_eau > 60, "impacts d'eau : %d en 4 s (averse pleine)" % rf.nb_eau)
-	ok(rf.nb_gouttes > 20 and rf.nb_filets > 0, "gouttières et filets : %d gouttes, %d filets" % [rf.nb_gouttes, rf.nb_filets])
+	ok(rf.nb_gouttes > 20 and rf._fentes.size() > 10, "rideau de gouttes : %d gouttes depuis %d points d'égout" % [rf.nb_gouttes, rf._fentes.size()])
+	var regulier := true
+	for i in range(1, mini(rf._fentes.size(), 8)):
+		if absf(rf._fentes[i].distance_to(rf._fentes[i - 1]) - PixelFxRuisseau.PAS_FENTE) > 0.08 and rf._fentes[i].distance_to(rf._fentes[i - 1]) < 1.0:
+			regulier = false
+	ok(regulier, "rideau régulier : points d'égout espacés de %.2f m" % PixelFxRuisseau.PAS_FENTE)
+	ok(rf.nb_roches > 10 and rf.nb_reflets > 0, "rochers : %d couronnes de pluie, %d reflets humides" % [rf.nb_roches, rf.nb_reflets])
+	ok(rf._mm_r.instance_count == PixelFxRuisseau.MAX_ROCHE and rf._mm_g.instance_count == PixelFxRuisseau.MAX_REFLETS and rf._mm_rg.instance_count == PixelFxRuisseau.MAX_RIGOLES, "pools rochers / reflets / ruisselets à taille fixe")
 	ok(rf.nb_flaques > 0 and rf.nb_flaques <= PixelFxRuisseau.MAX_FLAQUES, "flaques posées : %d (max %d)" % [rf.nb_flaques, PixelFxRuisseau.MAX_FLAQUES])
 	ok(rf.nb_pack > 10, "impacts proches = planche eau_pas du pack : %d en 4 s" % rf.nb_pack)
 	ok(rf._mm_p.instance_count == PixelFxRuisseau.MAX_PACK, "pool du pack à taille fixe (%d)" % PixelFxRuisseau.MAX_PACK)

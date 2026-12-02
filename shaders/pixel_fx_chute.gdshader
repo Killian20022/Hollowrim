@@ -46,6 +46,9 @@ void vertex() {
 		vivant = vivant && phi < 1.95;
 		tete = roche(c3, rad, hy, phi);
 		queue = roche(c3, rad, hy, max(phi - 0.42 / max(0.5 * (ray + hy), 0.15), h));
+	} else if (genre > 3.5) {
+		// perle qui PEND sous le bord de l'avant-toit et grossit jusqu'à la goutte suivante (h = durée de vie)
+		vivant = vivant && age < h;
 	} else if (genre > 2.5) {
 		// rigole au sol : glisse le long de la pente
 		vec3 tr = MODEL_MATRIX[0].xyz;
@@ -73,6 +76,17 @@ void vertex() {
 		float sc = clamp(floor(ppm * 0.042 + 0.5), 1.0, 3.0);
 		vec2 a = (ct.xy / ct.w * 0.5 + 0.5) * vp;
 		vec2 b = (cq.xy / cq.w * 0.5 + 0.5) * vp;
+		if (genre < 0.5 || genre > 3.5) {
+			// passe 2 : goutte de toit = perle CHUNKY de 2-3 px de large, 2 blocs de haut (tête claire + traîne), lisible à 5-8 m
+			sc = clamp(floor(ppm * 0.06 + 0.5), 2.0, 3.0);
+			vec2 haut = (cq.xy / cq.w - ct.xy / ct.w);
+			haut = length(haut) > 0.00001 ? normalize(haut) : vec2(0.0, 1.0);
+			float blocs = age < 0.12 ? 0.0 : 1.0;   // perle carrée puis tête + un bloc de traîne : une GOUTTE, pas un tiret
+			b = a + haut * sc * blocs;
+			if (genre > 3.5) {
+				b = a - haut * sc * (age > 0.55 * h ? 1.0 : 0.0);   // perle : 1 bloc, puis 2 (elle s'allonge avant de tomber)
+			}
+		}
 		a = floor(a / sc) * sc + sc * 0.5;
 		b = floor(b / sc) * sc + sc * 0.5;
 		v_a = a;
@@ -103,15 +117,17 @@ void fragment() {
 	if (max(e.x, e.y) > v_sc * 0.5 + 0.01) {
 		discard;
 	}
-	bool filet = v_genre > 0.5 && v_genre < 1.5 || v_genre > 2.5;
+	bool filet = v_genre > 0.5 && v_genre < 1.5 || (v_genre > 2.5 && v_genre < 3.5);
 	if (filet && t > 0.3 && mod(floor(t * v_lg) + floor(v_graine * 5.0), 3.0) > 1.5) {
 		discard;   // filets et rigoles : queue pointillée, tête pleine
 	}
 	vec3 c = t < 0.35 ? clair : ombre;
-	if (v_genre < 0.5 || (v_genre > 1.5 && v_genre < 2.5)) {
+	if (v_genre < 0.5 || v_genre > 3.5) {
+		c = t < 0.5 ? mix(clair, vec3(1.0), 0.8) : mix(clair, ombre, 0.35);   // gouttes de toit : tête blanche, traîne bleu clair
+	} else if (v_genre > 1.5 && v_genre < 2.5) {
 		c = t < 0.7 ? clair : ombre;   // gouttes et jets : presque blancs (lisibles sur un mur sombre comme sur le ciel), queue bleutée
 	}
-	if (v_genre > 2.5) {
+	if (v_genre > 2.5 && v_genre < 3.5) {
 		c = t < 0.2 ? clair : mouille;   // rigole : trace sombre de sol mouillé, tête claire
 	}
 	c = mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, step(c, vec3(0.04045)));

@@ -175,7 +175,7 @@ func _cas(cas: String) -> void:
 	var pe: PixelFxEau = m.get_node_or_null("PixelFxEau")
 	var rf: PixelFxRuisseau = m.meteo.ruisseau_fx if m.meteo != null else null
 	print("CAS_OK ", cas, " anneaux_pluie=", pe.anneaux_pluie if pe != null else -1, " ruisseau: eau=", rf.nb_eau if rf != null else -1, " cache_eau=", rf._eaux.size() if rf != null else -1,
-		" gouttes=", rf.nb_gouttes if rf != null else -1, " filets=", rf.nb_filets if rf != null else -1, " flaques=", rf.nb_flaques if rf != null else -1, " mouille=", rf.mouille if rf != null else -1)
+		" gouttes=", rf.nb_gouttes if rf != null else -1, " roches=", rf.nb_roches if rf != null else -1, " reflets=", rf.nb_reflets if rf != null else -1, " fentes=", rf._fentes.size() if rf != null else -1, " rigoles=", rf.nb_rigoles if rf != null else -1, " flaques=", rf.nb_flaques if rf != null else -1, " mouille=", rf.mouille if rf != null else -1)
 
 ## Toit : parmi les maisons, la plus proche du village dont l'égout se voit SANS obstacle depuis 5,5 m (rayon œil -> égout) ; on la regarde, légèrement en contre-plongée.
 func _viser_toit() -> bool:
@@ -213,10 +213,11 @@ func _viser_rocher() -> bool:
 	var cand: Array = m.get_meta("rochers_pluie", [])
 	var meilleur := Vector4.ZERO
 	var h_max := -1e9
+	# passe 2 : un rocher qu'on voit PAR-DESSUS (0,5 à 1,1 m hors du sol), le plus large : la pluie rebondit sur son dessus, vu du joueur
 	for r: Vector4 in cand:
 		var hr: float = r.z - float(m.hauteur(r.x, r.y))
-		if hr > h_max:
-			h_max = hr
+		if hr > 0.5 and hr < 1.1 and r.w > h_max:
+			h_max = r.w
 			meilleur = r
 	if h_max < -1e8:
 		return false
@@ -224,13 +225,13 @@ func _viser_rocher() -> bool:
 	for k in 8:
 		var a := k * TAU / 8.0
 		var dd := Vector2(cos(a), sin(a))
-		var pp := Vector2(meilleur.x, meilleur.y) + dd * (meilleur.w + 3.2)
+		var pp := Vector2(meilleur.x, meilleur.y) + dd * (meilleur.w + 2.4)
 		if absf(m.hauteur(pp.x, pp.y) - m.hauteur(meilleur.x, meilleur.y)) < 0.8:
 			dir = dd
 			break
-	var p := Vector2(meilleur.x, meilleur.y) + dir * (meilleur.w + 3.2)
-	print("ROCHER ", meilleur, " hauteur=", h_max, " vu de ", p)
-	_poser(p.x, p.y, rad_to_deg(atan2(dir.x, dir.y)), -8.0)
+	var p := Vector2(meilleur.x, meilleur.y) + dir * (meilleur.w + 2.4)
+	print("ROCHER ", meilleur, " rayon=", h_max, " vu de ", p)
+	_poser(p.x, p.y, rad_to_deg(atan2(dir.x, dir.y)), -24.0)
 	return true
 
 func _transition(rep: String) -> void:

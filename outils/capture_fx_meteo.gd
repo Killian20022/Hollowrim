@@ -120,5 +120,5 @@ func _go() -> void:
 			var im := root.get_viewport().get_texture().get_image()
 			im.convert(Image.FORMAT_RGB8)
 			im.save_png("%s/%03d.png" % [rep, i / pas])
-	print("FXM_OK ", cas, " eau=", rf.nb_eau, " gouttes=", rf.nb_gouttes, " filets=", rf.nb_filets, " flaques=", rf.nb_flaques, " mouille=", rf.mouille, " flash_max=", flash_max)
+	print("FXM_OK ", cas, " eau=", rf.nb_eau, " gouttes=", rf.nb_gouttes, " roches=", rf.nb_roches, " flaques=", rf.nb_flaques, " mouille=", rf.mouille, " flash_max=", flash_max)
 	quit()
