@@ -148,7 +148,7 @@ func _lancer() -> void:
 	ok(me.pluie_amt > 0.5, "retour dehors : la pluie revient (%.2f)" % me.pluie_amt)
 	# ---- tirage pondéré
 	var compte := {}
-	me.climat = me.climat_en(20.0, 0.0)   # montagne
+	me.climat = me.climat_en(30.0, 0.0)   # montagne pure (h = 30 ; à 20 le mélange avec la plaine donnait ~4 % d’averses)
 	me.etat_cible = "clair"
 	for i in 3000:
 		var e := me.tirer_etat()
