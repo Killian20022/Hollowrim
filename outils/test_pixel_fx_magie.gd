@@ -106,6 +106,12 @@ func _lancer() -> void:
 		ok(PixelFx.stats().actifs == 0, "EXCLUSION impact %s à 2 m" % e)
 	var main := Node3D.new()
 	racine.add_child(main)
+	# retour exe 10 v2 : par défaut AUCUNE aura PixelFX dans les mains (l'effet original fait main est gardé)
+	ok(not PixelFxLoin.AURA_MAINS, "AURA_MAINS = false par défaut")
+	PixelFxLoin.aura(main, "feu", 0.8)
+	ok(PixelFx.stats().actifs == 0 and not PixelFxLoin.aura_remplace("feu"), "AURA_MAINS = false : feu tenu -> aucun sprite, l'effet original n'est pas remplacé")
+	# le code de l'aura PixelFX reste testé, drapeau levé le temps des vérifications
+	PixelFxLoin.AURA_MAINS = true
 	PixelFxLoin.aura(main, "feu", 0.8)
 	ok(PixelFx.stats().actifs == 1, "aura de main feu : 1 sprite")
 	PixelFxLoin.aura(main, "feu", 0.0)
@@ -122,6 +128,7 @@ func _lancer() -> void:
 	PixelFxLoin.aura(main, "", 0.0)
 	ok(PixelFx.stats().actifs == 0, "mains nues : aura rendue")
 	ok(PixelFxLoin.aura_remplace("feu") and PixelFxLoin.aura_remplace("glace") and PixelFxLoin.aura_remplace("electricite") and not PixelFxLoin.aura_remplace("tenebres"), "aura PixelFX seule pour feu, glace, électricité (pas ténèbres)")
+	PixelFxLoin.AURA_MAINS = false
 	await _flammes_ombre()
 	PixelFxMagie.decharge("tenebres", loin, 1.0)
 	ok(PixelFx.stats().actifs == 0, "décharge ténèbres : rien (pas d'éclair du ciel)")

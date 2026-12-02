@@ -20,16 +20,21 @@ func _film() -> void:
 	# 1. auras tenues
 	for e in [["boule_feu", "feu"], ["eclat_glace", "glace"], ["arc_electrique", "électricité"]]:
 		magie.equiper("gauche", e[0])
-		for k in 60:
+		for k in (75 if _arg("v2") != "" else 60):
 			_texte("%s en main  (auras PixelFX actives : %d)" % [e[1], _n_px(["boule_feu", "eclat_glace", "foudre_boule"])])
 			await _image()
 	# 2. changements d'équipement
-	for e in [["eclat_glace", "boule_feu", "deux sorts"], ["boule_feu", "epee", "sort + épée"], ["vide", "epee", "épée seule"], ["vide", "vide", "mains nues"]]:
+	var suite := [["eclat_glace", "boule_feu", "deux sorts"], ["boule_feu", "epee", "sort + épée"], ["vide", "epee", "épée seule"], ["vide", "vide", "mains nues"]]
+	if _arg("v2") != "":
+		suite = [["eclat_glace", "boule_feu", "deux sorts"], ["arc_electrique", "vide", "sort -> sort"], [RayonNoir.ID, "vide", "ténèbres"], ["boule_feu", "epee", "sort + épée"], ["vide", "epee", "épée seule"], ["vide", "vide", "mains nues"]]
+	for e in suite:
 		magie.equiper("droite", e[1])
 		magie.equiper("gauche", e[0])
 		for k in 21:
 			_texte("changement -> %s  (auras PixelFX : %d)" % [e[2], _n_px(["boule_feu", "eclat_glace", "foudre_boule"])])
 			await _image()
+	if _arg("v2") != "":   # v2 (effet de main original gardé) : mains + changements seulement, sans compteurs
+		return
 	# 3. rayon noir : balayage au sol, puis on regarde les flammes s'éteindre
 	magie.equiper("gauche", RayonNoir.ID)
 	o = j.camera.global_position
@@ -64,6 +69,8 @@ func _n_px(noms: Array) -> int:
 
 ## --avant : même film sur la base (exe 10), étiqueté.
 func _texte(t: String) -> void:
-	if l != null:
+	if l != null and _arg("v2") != "":
+		l.text = ""
+	elif l != null:
 		l.text = "" if t == "" else ("AVANT (exe 10) : " if _arg("avant") != "" else "APRES : ") + t
 
