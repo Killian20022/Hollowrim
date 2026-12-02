@@ -104,7 +104,7 @@ func _process(dt: float) -> void:
 		_t_scan = 0.1
 		_surveiller()
 	if _pluie > 0.01:
-		_pluie_reste += dt * 14.0 * _pluie   # ~14 essais/s à l'averse (tous ne tombent pas sur l'eau libre) ; chacun dure ~0,9 s : jamais le plafond de PixelFxPlat (14)
+		_pluie_reste += dt * 3.5 * _pluie   # (fx/meteo_v2 : les vrais impacts sont dans PixelFxRuisseau ; ici seulement quelques grandes ondes lentes) ~3,5 essais/s à l'averse (tous ne tombent pas sur l'eau libre) ; chacun dure ~0,9 s : jamais le plafond de PixelFxPlat (14)
 		while _pluie_reste >= 1.0:
 			_pluie_reste -= 1.0
 			_anneau_pluie(cam)

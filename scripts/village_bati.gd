@@ -216,6 +216,11 @@ static func tas_de_bois(v, p: Node3D, c: Vector3, lacet: float, longueur := 2.0)
 			k += 1
 	v._collision(p, BoxShape3D.new(), Transform3D(b, c + Vector3(0, 0.5, 0)), Vector3(longueur, 1.0, 0.7))
 
+## Météo (fx/meteo_v2) : l'égout du toit, où la pluie goutte et ruisselle (scripts/fx/pixel_fx_ruisseau.gd). Une arête par long pan : [début local, fin local, côté].
+static func declarer_egouts(p: Node3D, demi_long: float, y: float, z: float) -> void:
+	p.set_meta("egouts", [[Vector3(-demi_long, y, z), Vector3(demi_long, y, z), 1.0], [Vector3(-demi_long, y, -z), Vector3(demi_long, y, -z), -1.0]])
+	p.add_to_group("egouts_toit")
+
 # --- maisons closes ---------------------------------------------------------------------------------------------
 
 ## Maison close (façade seule, non visitable) posée au sol réel ; sur une pente, le pivot est au milieu de l'écart et un socle
@@ -318,6 +323,7 @@ static func maison(v, g: Node3D, x: float, z: float, lacet: float, o: Dictionary
 			v._boite(p, Vector3(0.12, 0.2, Wt + 0.3), Transform3D(Basis(), Vector3(xg, y0 + 0.08, 0)), v.m_colombage)
 			piece(v, p, Vector3(xg, yl + 0.28, 0), Vector3(xg, y0 + faite - 0.25, 0), Vector2(0.14, 0.11), Vector3(cote, 0, 0), v.m_colombage)
 	v._toit(p, L, Wt, y0, faite, graine, Vector2.ZERO, RELEVE)
+	declarer_egouts(p, L * 0.5 - 0.2, y0 - RELEVE - 0.12, Wt * 0.5 + 0.85)
 	# porte
 	var nporte := _normale(cote_porte)
 	var cporte := Vector3(nporte.x * (L * 0.5 + e_mur), y_sol, nporte.z * (W * 0.5 + e_mur))   # sur le nu du mur (rondins : dans l'ouverture)

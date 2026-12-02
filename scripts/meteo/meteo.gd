@@ -74,6 +74,7 @@ var flash := 0.0
 var eclairs := 0                         # compteur (tests)
 var tonnerres := 0                       # compteur (tests)
 var pluie_fx: PixelFxPluie
+var ruisseau_fx: PixelFxRuisseau   # impacts sur l'eau, gouttières, filets, flaques (fx/meteo_v2)
 var _t_abri := 0.0
 var _abri_cible := false
 var _eclair_t := 8.0
@@ -132,6 +133,10 @@ func _ready() -> void:
 		var inst := PixelFxEau.instance
 		return inst != null and is_instance_valid(inst) and inst.surface.is_valid() and not is_nan(float(inst.surface.call(x, z)))
 	pluie_fx = PixelFxPluie.creer(monde, hauteur, eau_libre)
+	var niveau_eau := func(x: float, z: float) -> float:
+		var inst := PixelFxEau.instance
+		return float(inst.surface.call(x, z)) if inst != null and is_instance_valid(inst) and inst.surface.is_valid() else NAN
+	ruisseau_fx = PixelFxRuisseau.creer(monde, hauteur, niveau_eau)
 	_audio()
 	var r := _reseau()
 	if r != null:
@@ -221,6 +226,8 @@ func forcer(nom: String, net := false) -> void:
 	if net:
 		_sauter_a_la_cible()
 		vider_particules()
+		if ruisseau_fx != null:
+			ruisseau_fx.tremper(clampf(float(_cible()["pluie"]) * 1.25, 0.0, 1.0))
 
 ## Repart d'un ciel vide (changement d'état SANS fondu : captures, tests) : les flocons et gouttes déjà en l'air disparaissent.
 func vider_particules() -> void:
@@ -359,6 +366,9 @@ func _effets(_dt: float, sous_terre: bool, bancs: float) -> void:
 		pluie_fx.regler(0.0 if sous_terre else pluie_amt, 0.0 if sous_terre else bancs, vent_v, teinte, jour)
 		pluie_fx.visible = not sous_terre
 		pluie_fx.centrer(joueur.global_position, avant)
+	if ruisseau_fx != null:
+		ruisseau_fx.regler(0.0 if sous_terre else pluie_amt, jour, cam.global_position if cam != null else joueur.global_position, avant)
+		ruisseau_fx.visible = not sous_terre
 	# pluie sur l'eau : averse = anneaux épars ; neige forte / blizzard : quelques-uns, rares
 	PixelFxEau.pluie(pluie_amt + 0.16 * smoothstep(0.55, 1.0, neige_amt))
 
@@ -426,7 +436,7 @@ func _eclairs(dt: float, force: float) -> void:
 		var av := -cam.global_transform.basis.z
 		base = atan2(av.x, -av.z)
 	var az := base + (rng.randf_range(-0.7, 0.7) if rng.randf() < 0.7 else rng.randf_range(-PI, PI))
-	var dist := rng.randf_range(58.0, 84.0)
+	var dist := rng.randf_range(24.0, 42.0) if rng.randf() < 0.22 else rng.randf_range(58.0, 84.0)   # fx/meteo_v2 : 1 éclair sur 5 tombe PROCHE (flash plus fort, tonnerre plus vite)
 	_graine_eclair = rng.randi()
 	var r := _reseau()
 	if r != null and r.est_en_ligne():

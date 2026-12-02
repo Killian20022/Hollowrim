@@ -63,7 +63,7 @@ func _go() -> void:
 	j = m.joueur
 	for k in 90:
 		await process_frame
-	for c in m.get_children():
+	for c in m.get_children() + root.get_children():
 		if c is CanvasLayer:
 			c.visible = false
 	var l: Array = m.find_children("*", "EauVillage", true, false)
@@ -105,7 +105,27 @@ func _cas(cas: String) -> void:
 	if cas == "transition":
 		await _transition(rep)
 		return
-	if cas.begins_with("eau_"):
+	if cas.begins_with("toit_") or cas.begins_with("rocher_") or cas.begins_with("lacloin_") or cas.begins_with("lacproche_"):
+		# fx/meteo_v2 : points de vue de la pluie qui ruisselle ; « _nuit » à la fin = 23 h
+		var lieu := cas.get_slice("_", 0)
+		var ok := false
+		match lieu:
+			"toit": ok = _viser_toit()
+			"rocher": ok = _viser_rocher()
+			"lacloin":
+				ok = _viser_eau()
+				_poser(_s_eau.x, _s_eau.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -7.0)
+			"lacproche":
+				ok = _viser_eau()
+				_poser(_s_eau.x, _s_eau.z, rad_to_deg(atan2(-_dir_eau.x, -_dir_eau.z)), -38.0)
+		if not ok:
+			print("PAS DE POINT DE VUE ", cas)
+			return
+		_heure(23.0 if cas.ends_with("_nuit") else 12.0)
+		m.meteo.forcer(cas.get_slice("_", 1), true)
+		m.meteo.ruisseau_fx.tremper(1.0)
+		n = int(_arg("n", "130"))
+	elif cas.begins_with("eau_"):
 		if not _viser_eau():
 			print("PAS D'EAU TROUVEE")
 			return
@@ -135,7 +155,46 @@ func _cas(cas: String) -> void:
 		if i % pas_c == 0:
 			await _enregistrer(rep, i, pas_c)
 	var pe: PixelFxEau = m.get_node_or_null("PixelFxEau")
-	print("CAS_OK ", cas, " anneaux_pluie=", pe.anneaux_pluie if pe != null else -1)
+	var rf: PixelFxRuisseau = m.meteo.ruisseau_fx if m.meteo != null else null
+	print("CAS_OK ", cas, " anneaux_pluie=", pe.anneaux_pluie if pe != null else -1, " ruisseau: eau=", rf.nb_eau if rf != null else -1, " cache_eau=", rf._eaux.size() if rf != null else -1,
+		" gouttes=", rf.nb_gouttes if rf != null else -1, " filets=", rf.nb_filets if rf != null else -1, " flaques=", rf.nb_flaques if rf != null else -1, " mouille=", rf.mouille if rf != null else -1)
+
+func _viser_toit() -> bool:
+	var meilleur: Node3D = null
+	var d_min := 1e9
+	for n in get_nodes_in_group("egouts_toit"):
+		var d := Vector2(n.global_position.x - 2.5, n.global_position.z - 8.5).length()
+		if d < d_min and n.has_meta("egouts"):
+			d_min = d
+			meilleur = n
+	if meilleur == null:
+		return false
+	var e: Array = meilleur.get_meta("egouts")[0]
+	var a: Vector3 = meilleur.global_transform * (e[0] as Vector3)
+	var b: Vector3 = meilleur.global_transform * (e[1] as Vector3)
+	var sortie: Vector3 = (meilleur.global_transform.basis * Vector3(0, 0, float(e[2]))).normalized()
+	var mid := (a + b) * 0.5
+	var p := mid + sortie * 5.0
+	print("TOIT ", meilleur.name, " egout=", mid, " sortie=", sortie)
+	_poser(p.x, p.z, rad_to_deg(atan2(sortie.x, sortie.z)), 12.0)
+	return true
+
+func _viser_rocher() -> bool:
+	var cand: Array = m.get_meta("rochers_pluie", [])
+	var meilleur := Vector4.ZERO
+	var d_min := 1e9
+	for r: Vector4 in cand:
+		var d := Vector2(r.x - 2.5, r.y - 8.5).length()
+		if d < d_min and r.w > 0.55:
+			d_min = d
+			meilleur = r
+	if d_min > 1e8:
+		return false
+	var dir := Vector2(2.5 - meilleur.x, 8.5 - meilleur.y).normalized()
+	var p := Vector2(meilleur.x, meilleur.y) + dir * 4.0
+	print("ROCHER ", meilleur, " vu de ", p)
+	_poser(p.x, p.y, rad_to_deg(atan2(dir.x, dir.y)), 6.0)
+	return true
 
 func _transition(rep: String) -> void:
 	_poser(2.5, 8.5, 16, 4)
@@ -192,7 +251,7 @@ func _viser_eau() -> bool:
 
 func _fps() -> void:
 	_poser(2.5, 8.5, 16, 4)
-	_heure(12.0)
+	_heure(float(_arg("heure", "12")))
 	var etat := _arg("etat", "base")
 	if etat != "base" and m.meteo != null:
 		m.meteo.forcer(etat, true)
@@ -228,7 +287,7 @@ func _fps() -> void:
 func _fps_ab() -> void:
 	_poser(2.5, 8.5, 16, 4)
 	m.cycle.process_mode = Node.PROCESS_MODE_INHERIT   # le vrai jeu : cycle actif
-	_heure(12.0)
+	_heure(float(_arg("heure", "12")))
 	var mt: Meteo = m.meteo
 	var passes := int(_arg("passes", "3"))
 	var duree := float(_arg("duree", "10"))

@@ -236,7 +236,7 @@ func _lancer() -> void:
 	for i in 180:
 		await process_frame
 		pass
-	ok(eau.anneaux_pluie > 10, "pluie sur l'eau : %d anneaux en 3 s" % eau.anneaux_pluie)
+	ok(eau.anneaux_pluie > 5, "pluie sur l'eau : %d grandes ondes en 3 s (les impacts sont dans PixelFxRuisseau)" % eau.anneaux_pluie)
 	ok(racine.find_children("*", "PixelFxPlat", true, false).size() <= PixelFxPlat.MAX, "anneaux bornés par PixelFxPlat.MAX (%d)" % PixelFxPlat.MAX)
 	var n_av := eau.anneaux_pluie
 	PixelFxEau.pluie(0.0)
@@ -246,5 +246,35 @@ func _lancer() -> void:
 	for i in 60:
 		await process_frame
 	ok(eau.anneaux_pluie == n_av, "pluie 0 : plus d'anneau")
+	# ---- fx/meteo_v2 : impacts sur l'eau, gouttières, filets, flaques (PixelFxRuisseau)
+	var mai := Node3D.new()
+	mai.position = Vector3(-8, 0, -6)
+	mai.set_meta("egouts", [[Vector3(-4, 3, 3), Vector3(4, 3, 3), 1.0], [Vector3(-4, 3, -3), Vector3(4, 3, -3), -1.0]])
+	mai.add_to_group("egouts_toit")
+	racine.add_child(mai)
+	racine.set_meta("rochers_pluie", [Vector4(-2, -8, 1.2, 0.7), Vector4(3, -9, 1.4, 0.8)] as Array[Vector4])
+	var rf := PixelFxRuisseau.creer(racine, func(_x: float, _z: float) -> float: return 0.0, func(x: float, _z: float) -> float: return 0.1 if x > 0.0 else NAN)
+	rf.monde = racine
+	rf.tremper(1.0)
+	var cam_p := Vector3(-2.0, 1.7, 2.0)
+	for i in 240:
+		rf.regler(1.0, 0.5, cam_p, Vector3(1, 0, 0))
+		await process_frame
+	ok(rf.nb_eau > 60, "impacts d'eau : %d en 4 s (averse pleine)" % rf.nb_eau)
+	ok(rf.nb_gouttes > 20 and rf.nb_filets > 0, "gouttières et filets : %d gouttes, %d filets" % [rf.nb_gouttes, rf.nb_filets])
+	ok(rf.nb_flaques > 0 and rf.nb_flaques <= PixelFxRuisseau.MAX_FLAQUES, "flaques posées : %d (max %d)" % [rf.nb_flaques, PixelFxRuisseau.MAX_FLAQUES])
+	ok(rf._eaux.size() <= PixelFxRuisseau.N_CACHE_EAU, "cache d'eau borné (%d)" % rf._eaux.size())
+	ok(rf._mm_c.instance_count == PixelFxRuisseau.MAX_CHUTES and rf._mm_e.instance_count == PixelFxRuisseau.MAX_EAU, "pools à taille fixe (aucune allocation en cours de pluie)")
+	ok(rf.eau.visible and rf.chutes.visible, "pluie 1 : effets visibles")
+	var n_eau := rf.nb_eau
+	for i in 30:
+		rf.regler(0.0, 0.5, cam_p, Vector3(1, 0, 0))
+		await process_frame
+	ok(not rf.eau.visible and not rf.chutes.visible and rf.nb_eau == n_eau, "pluie 0 : plus d'impact, effets cachés")
+	rf.mouille = 0.0
+	for i in 20:
+		rf.regler(0.0, 0.5, cam_p, Vector3(1, 0, 0))
+		await process_frame
+	ok(not rf.flaques.visible, "sol sec : plus de flaque")
 	print("TEST_METEO_FIN echecs=%d" % echecs)
 	quit(1 if echecs > 0 else 0)
