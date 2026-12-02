@@ -48,7 +48,8 @@ func _lancer() -> void:
 		if p == null:
 			continue
 		ok(p.monde and p.feu and p.sans_gain, "%s : caméra du monde, plafond feux, sans gain de lieu" % nom)
-		ok(p.cadres.size() >= 24 and p.boucle, "%s : %d cases, boucle" % [nom, p.cadres.size()])
+		# langues du feu de camp (passe 3, outils/gen_langues_feu.gd) : boucle courte de 8 images
+		ok(p.cadres.size() >= (6 if nom.begins_with("feu_langue_") else 24) and p.boucle, "%s : %d cases, boucle" % [nom, p.cadres.size()])
 		ok(p.pivot.x >= 0 and p.pivot.y >= 0 and p.pivot.x <= p.taille.x and p.pivot.y <= p.taille.y, "%s : pivot %s dans le cadre %s" % [nom, p.pivot, p.taille])
 		var dans := true
 		for c in p.cadres:

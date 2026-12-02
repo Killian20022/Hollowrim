@@ -29,6 +29,10 @@ const CATALOGUE := {
 	"feu_bougie": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.011, "eclat": 1.1},
 	"feu_brasero": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.030, "eclat": 1.1},
 	"feu_camp": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "haut_max": 1.3, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
+	# fx/feux_v2 passe 3 : langues du feu de camp (outils/gen_langues_feu.gd, palette de feu_camp), une par bûche latérale + la centrale
+	"feu_langue_a": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
+	"feu_langue_b": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
+	"feu_langue_c": {"mode": "mix", "monde": true, "feu": true, "sans_gain": true, "taille_fixe": true, "avance": 0.05, "priorite": 1, "m_px": 0.036, "eclat": 1.1},
 }
 ## Type -> planche, échelle de référence (l'échelle des anciennes flammes : 1 = torche, 1,7 = brasero, 0,4 = bougie), portée (m).
 const TYPES := {
@@ -36,6 +40,9 @@ const TYPES := {
 	"torche": {"planche": "feu_torche", "e_ref": 1.0, "portee": 32.0},
 	"brasero": {"planche": "feu_brasero", "e_ref": 1.7, "portee": 40.0},
 	"camp": {"planche": "feu_camp", "e_ref": 1.0, "portee": 80.0},
+	"langue_a": {"planche": "feu_langue_a", "e_ref": 1.0, "portee": 80.0},
+	"langue_b": {"planche": "feu_langue_b", "e_ref": 1.0, "portee": 80.0},
+	"langue_c": {"planche": "feu_langue_c", "e_ref": 1.0, "portee": 80.0},
 }
 
 class Source:

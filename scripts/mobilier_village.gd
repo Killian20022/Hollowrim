@@ -491,13 +491,14 @@ static func _sol_local(v, vers_l: Transform3D, x: float) -> float:
 ## enfumées. Par pose : les mêmes modèles ailleurs gardent leur matériau partagé.
 const CALCINES := {"feu_camp": {
 	"pq_feu_bois": [Color(0.38, 0.25, 0.17), Color(0.09, 0.018, 0.0)],
-	"pq_brique_1": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)], "pq_brique_2": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)],
-	"pq_brique_3": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)], "pq_brique_4": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0)]}}
+	"pq_brique_1": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0), Color(0.55, 0.20, 0.04)], "pq_brique_2": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0), Color(0.55, 0.20, 0.04)],
+	"pq_brique_3": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0), Color(0.55, 0.20, 0.04)], "pq_brique_4": [Color(0.66, 0.58, 0.52), Color(0.0, 0.0, 0.0), Color(0.55, 0.20, 0.04)]}}
 
 static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> Node3D:
 	var racine := Node3D.new()
 	racine.name = nom_noeud
 	var st_par := {}
+	var centres_cal := {}      # clé calcinée -> centre de la pose (repère de la racine, posée à l'origine du monde : feu de camp)
 	var donnees := charger()
 	for p: Array in poses:
 		var pre: String = String(p[0]) + "/"
@@ -520,6 +521,7 @@ static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> No
 				var mq: String = (e[2] as Dictionary).get(t[0], MATS_Q.get(t[0], "planches_h"))
 				if (CALCINES.get(String(p[0]), {}) as Dictionary).has(nq):
 					mq += "#" + String(p[0]) + "#" + nq
+					centres_cal[mq] = (p[1] as Transform3D).origin
 				if not st_par.has(mq):
 					var stq := SurfaceTool.new()
 					stq.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -559,6 +561,10 @@ static func noeud_modules(poses: Array, nom_noeud: String, vivants = null) -> No
 			mc.set_shader_parameter("teinte", cal[0])
 			mc.set_shader_parameter("emission", Vector3(cal[1].r, cal[1].g, cal[1].b))
 			mc.set_shader_parameter("neige_tient", 0.0)      # la neige ne tient pas sur un foyer allumé (elle blanchissait le dessus des bûches)
+			if cal.size() > 2 and centres_cal.has(mat):      # [2] : bord chaud côté feu (pierres de la couronne)
+				var c: Vector3 = centres_cal[mat] + Vector3(0, 0.3, 0)
+				mc.set_shader_parameter("lueur_foyer", Vector4(c.x, c.y, c.z, 1.6))
+				mc.set_shader_parameter("lueur_couleur", Vector3(cal[2].r, cal[2].g, cal[2].b))
 			Palette.suivre(mc)
 			mi.material_override = mc
 		racine.add_child(mi)

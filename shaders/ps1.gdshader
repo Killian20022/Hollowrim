@@ -16,6 +16,8 @@ uniform float gonfle = 0.0;         // décalage des sommets le long de la norma
 uniform float affine = 1.0;         // 1 = déformation affine façon PS1
 uniform vec3 emission : source_color = vec3(0.0);
 uniform float saturation = 1.0;
+uniform vec4 lueur_foyer = vec4(0.0);   // fx/feux_v2 : xyz = centre d'un foyer (monde), w = rayon (0 = rien) : les faces tournées vers lui prennent `lueur_couleur`
+uniform vec3 lueur_couleur : source_color = vec3(0.0);
 // grandes variations du sol (congères, zones plus grises) pour casser la répétition
 uniform sampler2D tex_macro : filter_linear, repeat_enable;
 uniform float macro_force = 0.0;    // < 1 : couleurs ternies (morts-vivants…)
@@ -782,6 +784,12 @@ void fragment() {
 		}
 	}
 	ALBEDO = mix(ALBEDO, vec3(1.0, 0.85, 0.8), eclair);
-	EMISSION = emission + vec3(0.6, 0.25, 0.2) * eclair;
+	vec3 em_foyer = vec3(0.0);
+	if (lueur_foyer.w > 0.0) {      // bord chaud des pierres du foyer, côté feu (couleur du matériau, pas une lumière en plus)
+		vec3 vf = lueur_foyer.xyz - pos_monde3;
+		float df = length(vf);
+		em_foyer = lueur_couleur * max(dot(normalize(normale_monde), vf / max(df, 0.001)), 0.0) * (1.0 - smoothstep(0.0, lueur_foyer.w, df));
+	}
+	EMISSION = emission + em_foyer + vec3(0.6, 0.25, 0.2) * eclair;
 	ROUGHNESS = 1.0;
 }

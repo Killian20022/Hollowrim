@@ -273,3 +273,9 @@ Test : `godot --headless --fixed-fps 60 --path . --script res://outils/test_pixe
   du foyer, proportionnellement à la hauteur (pied fixe sur la bûche).
 - **Braises plafonnées** : particules 26 -> 16, vie 2,8 -> 1,2 s, vitesse 0,4-0,85, sans gravité montante (<= ~1,5 m au-dessus du foyer) ; braises de la planche
   coupées au-dessus de `haut_max` 1,3 m (fondu sur 0,2 m, CATALOGUE `feu_camp`).
+- **Passe 3 (langues dédiées)** : `outils/gen_langues_feu.gd` dessine 3 planches `feu_langue_a|b|c` (20 x 38 px, 8 images en boucle à 24 i/s,
+  palette = les 7 couleurs les plus fréquentes de `feu_camp.png`, même `m_px` 0,036 ; a courbée à droite, b fourchue, c courbée à gauche).
+  Camp = lit bas `feu_camp` (ratio 0,46, ses braises) + langue centrale b (~1 m) + langues a / c sur les bûches de droite / gauche (0,55-0,8 m)
+  + une petite derrière (biais) ; creux entre elles : les bûches se voient. Pierres de la couronne : bord chaud côté feu par le matériau
+  (ps1 : `lueur_foyer` xyz centre / w rayon, `lueur_couleur`, émission selon la normale tournée vers le foyer ; `CALCINES` [2]), pas de lumière en plus.
+  `test_pixel_fx_feux` : les langues ont 8 cases (>= 6) au lieu de 24.
