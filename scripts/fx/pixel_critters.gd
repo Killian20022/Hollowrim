@@ -124,7 +124,7 @@ func _ready() -> void:
 			_densite = maxf(float(a.substr(19)), 0.1)
 	if not graine:
 		rng.randomize()
-	print("PIXELCRITTERS actif : ", ",".join(_limite.keys()) if not _limite.is_empty() else "corbeau,rat,phalene")   # preuve dans user://logs/godot.log
+	print("PIXELCRITTERS actif : ", ",".join(_limite.keys()) if not _limite.is_empty() else "corbeau,phalene")   # preuve dans user://logs/godot.log
 
 func _exit_tree() -> void:
 	for b in betes:
@@ -133,7 +133,7 @@ func _exit_tree() -> void:
 		instance = null
 
 ## Espèces écrites mais RETIRÉES par défaut (note < 7 à la relecture : le lièvre se lit comme un lapin de dessin animé, blanc sur blanc) : seulement avec --critters=...,lievre.
-const RETIREES := ["lievre", "poisson"]   # poisson : le lac du jeu est gelé, un saut y jure (opt-in --critters=...,poisson)
+const RETIREES := ["lievre", "poisson", "rat"]   # rat retiré le 2026-12-02 (trop peu lisible en crypte, note 5-6) ;   # poisson : le lac du jeu est gelé, un saut y jure (opt-in --critters=...,poisson)
 
 func _permis(esp: String) -> bool:
 	return _limite.has(esp) if not _limite.is_empty() else not RETIREES.has(esp)
