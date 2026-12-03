@@ -186,6 +186,9 @@ TESTS=(
 	"test_fil_verrou_headless|--test"   # correctifs/rid_lit : en --headless, FilVerrou.lancer exécute les constructions de maillages en ligne (stockage factice des maillages non sûr entre fils)
 	"test_disposition|--nouvelle --paisible"   # disposition : accueil et prix selon réputation / prime, arme brandie (remarque, avertissements, garde hostile), plaider, récidive
 	"test_shaders_tiers|--nouvelle"   # reprises de shaders PS1 libres : fondu au noir soustractif en 32 pas, licences MIT
+	"test_etats_joueur|--nouvelle"   # audit lot F (C1-C4) : mort / dialogue pendant canalisation, télékinésie, coup chargé, arc bandé -> rien ne part ; arrêt du temps + entité libérée -> les autres repartent
+	"test_dragon_sous_terre|--nouvelle"   # audit lot F (W5) : joueur réfugié sous terre -> le dragon quitte le combat (autosauvegarde débloquée)
+	"test_fils_construction|--nouvelle"   # audit lot F (W1-W3) : intérieur A en fil + B sur le fil principal + grottes en fil, x20 : collisions et nœuds identiques ; grotte d avance reprise
 )
 # tests dont le résultat dépend du pas de physique : lancés en temps réel (test_ragdoll : OK aussi en --fixed-fps depuis la correction du signe des limites de charnière, 10/10 sous charge ; gardé en temps réel par prudence)
 TEMPS_REEL="test_ragdoll test_mort_ragdoll test_cadavres_couches"
@@ -196,6 +199,7 @@ for t in "${TESTS[@]}"; do
 	d0=$SECONDS; sortie="$LOGS/$nom.log"; note=""
 	DELAI="${TEMPS_MAX:-240}"; [[ "$nom" == "test_degats_sanctuaire" && -z "${TEMPS_MAX:-}" ]] && DELAI=600   # ~245 s seul, davantage sur machine chargee
 	[[ ( "$nom" == "test_menace_bot" || "$nom" == "test_mage_bot" ) && -z "${TEMPS_MAX:-}" ]] && DELAI=900   # banc de 7 séries de combats (~2-4 min seul)
+	[[ "$nom" == "test_fils_construction" && -z "${TEMPS_MAX:-}" ]] && DELAI=900   # 20 tours de constructions (2 grottes + 2 intérieurs chacun)
 	[[ "$nom" == "test_interieurs" && -z "${TEMPS_MAX:-}" ]] && DELAI=900   # 18 bâtiments ouverts parcourus un à un (~315 s seul autrefois, ~685 s seul le 2026-11-09, base comprise)
 	RAPIDE="--fixed-fps 60"; REEL=0; [[ " $TEMPS_REEL " == *" $nom "* ]] && { RAPIDE=""; REEL=1; }
 	for essai in 1 2; do
