@@ -41,6 +41,15 @@ var cle_reseau := ""
 ## Coop : ce joueur a obtenu la fouille (il peut rouvrir la fenêtre) ; demande de pièces envoyée.
 var gagnant := false
 var or_demande := false
+## Audit lot D (HR-032) : corps d'ennemi (draugr, EnnemiBase, corps restauré ou reçu de l'hôte), soumis au retrait des dépouilles
+## non fouillées (entretenir_depouilles). Faux : coffres, sacs lâchés, bourses des objets cassés — jamais retirés par ce mécanisme.
+var depouille := false
+## Dépouille GARANTIE posée par l'appelant (en plus du boss du modèle et des objets de quête, voir garantie()).
+var garanti := false
+## Corps (ragdoll) encore en scène qui porte cette bourse : libéré avec elle au retrait.
+var corps_lie: Node3D
+var _age_depouille := 0.0       # s de jeu depuis la mort (session : une dépouille relue d'une sauvegarde repart de 0)
+var _hors_vue := 0.0            # s de jeu d'affilée hors du cadre du joueur local (et sans autre joueur à portée)
 
 static var _mesh: ArrayMesh
 static var _mats := {}
@@ -74,6 +83,8 @@ func _ready() -> void:
 			add_to_group("corps_butin")
 			ButinTables.restes[cle_sauvegarde] = objets
 			_noter_corps.call_deferred()
+		if depouille and _inter != null:
+			add_to_group("depouille_butin")
 	_maj_lueur.call_deferred()
 	var nb := 0 if n_or <= 0 else clampi(4 + n_or / 3, 5, MAX_PIECES)
 	if nb > 0:
@@ -183,6 +194,126 @@ static func enregistrer_cadavre(e: Node3D, b: Node3D) -> void:
 static func nb_cadavres_suivis() -> int:
 	return _cadavres.filter(func(c: Dictionary) -> bool: return is_instance_valid(c["e"]) and not c["e"].is_queued_for_deletion()).size()
 
+# ------------------------------------------------------------------ dépouilles non fouillées (audit lot D, HR-032)
+## DÉCISION UTILISATEUR (2026-12-03, technical_audit/BUGS_AND_RISKS.md « décisions » n° 3) : une dépouille NON fouillée disparaît après
+## un délai ou quand les joueurs sont loin, JAMAIS sous les yeux d'un joueur ; le butin de boss et les objets de quête sont garantis.
+## Valeurs (temps de JEU, pause exclue) :
+##   - LOIN : aucun joueur à moins de DEPOUILLE_LOIN m ET hors du cadre depuis DEPOUILLE_DELAI_LOIN s → retirée. 60 m : au-delà de la
+##     zone de combat et de fouille habituelle (le plafond de ragdolls vaut 10 par zone), et bien au-delà de l'invite « Fouiller » (2 m) ;
+##     3 min : le temps de finir un combat, de soigner et de revenir fouiller sans hâte.
+##   - ÂGE : DEPOUILLE_DELAI_MAX s après la mort (20 min), retirée dès qu'elle est hors du cadre depuis DEPOUILLE_HORS_CHAMP_MIN s,
+##     même près : un corps laissé dans une salle qu'on traverse sans cesse ne reste pas pour toujours.
+##   - PLAFOND : au-delà de MAX_DEPOUILLES (30, la valeur proposée par l'audit) dépouilles non garanties, la plus ancienne HORS DU
+##     CADRE part la première ; celles du cadre attendent (le plafond peut donc être dépassé tant que le joueur les regarde).
+##   - jamais à moins de DEPOUILLE_PROCHE m d'un joueur (fouille en cours, fenêtre de butin ouverte, corps juste à côté).
+## « Dans le cadre » = dans la pyramide de vue de la caméra du joueur local (sans test d'occlusion : un mur ne compte pas, la règle
+## est donc prudente). Coop : l'hôte ne connaît pas la caméra des invités ; un invité à moins de DEPOUILLE_LOIN m compte comme
+## « peut la voir ». L'HÔTE (ou le solo) décide seul et diffuse le retrait (ReseauCorps.diffuser_retrait) ; l'invité n'entretient rien.
+## Dépouille déjà OUVERTE (fouille partielle) : même traitement — ce qui reste a été laissé par le joueur ; si un objet de quête
+## y reste, elle est garantie (garantie() relit le contenu à chaque passage).
+const DEPOUILLE_LOIN := 60.0
+const DEPOUILLE_DELAI_LOIN := 180.0
+const DEPOUILLE_DELAI_MAX := 1200.0
+const DEPOUILLE_HORS_CHAMP_MIN := 10.0
+const DEPOUILLE_PROCHE := 6.0
+const MAX_DEPOUILLES := 30
+const PAS_ENTRETIEN := 1.0      # s : un passage par seconde (quelques dizaines de corps au plus)
+static var _t_entretien := 0.0
+
+## Dépouille gardée quoi qu'il arrive : boss (posé par l'appelant, ou décrit dans le modèle sauvegardé) ou objet de quête restant.
+func garantie() -> bool:
+	if garanti or String(modele_spec.get("boss", "")) != "":
+		return true
+	for id: String in objets:
+		if int(objets[id]) > 0 and Inventaire.est_quete(id):
+			return true
+	return false
+
+## Appelé à chaque image par monde._process (immediat = faux : un passage par PAS_ENTRETIEN) ; les tests l'appellent avec un `dt` arbitraire.
+## Solo et hôte seulement : chez un invité, le retrait arrive de l'hôte.
+static func entretenir_depouilles(noeud: Node, joueur_: Node3D, dt: float, immediat := true) -> void:
+	if not immediat:
+		_t_entretien += dt
+		if _t_entretien < PAS_ENTRETIEN:
+			return
+		dt = _t_entretien
+		_t_entretien = 0.0
+	if ReseauCorps.est_invite() or joueur_ == null or not is_instance_valid(joueur_) or not joueur_.is_inside_tree():
+		return
+	var cam := joueur_.get("camera") as Camera3D
+	if cam == null or not cam.is_inside_tree():
+		cam = noeud.get_viewport().get_camera_3d()
+	var pj := joueur_.global_position
+	var candidats: Array = []
+	for b in noeud.get_tree().get_nodes_in_group("depouille_butin"):
+		if not is_instance_valid(b) or b.is_queued_for_deletion() or not b.is_inside_tree():
+			continue
+		b._age_depouille += dt
+		var p: Vector3 = (b as Node3D).global_position
+		var d_autres := _distance_autres_joueurs(p, joueur_)
+		var d := minf(p.distance_to(pj), d_autres)
+		var vue := _dans_cadre(cam, p)
+		if d_autres < DEPOUILLE_LOIN:
+			vue = true      # un autre joueur est à portée : sa caméra est inconnue de l'hôte → il peut la voir
+		b._hors_vue = 0.0 if vue else b._hors_vue + dt
+		if vue or d < DEPOUILLE_PROCHE or b.garantie():
+			continue
+		if (d >= DEPOUILLE_LOIN and b._hors_vue >= DEPOUILLE_DELAI_LOIN) \
+				or (b._age_depouille >= DEPOUILLE_DELAI_MAX and b._hors_vue >= DEPOUILLE_HORS_CHAMP_MIN):
+			retirer_depouille(b)
+		else:
+			candidats.append(b)
+	# plafond de sécurité : les plus anciennes hors du cadre d'abord
+	var non_garanties := 0
+	for b in noeud.get_tree().get_nodes_in_group("depouille_butin"):
+		if is_instance_valid(b) and not b.is_queued_for_deletion() and not b.garantie():
+			non_garanties += 1
+	if non_garanties > MAX_DEPOUILLES:
+		candidats.sort_custom(func(a: Node, c: Node) -> bool: return a._age_depouille > c._age_depouille)
+		for b in candidats:
+			if non_garanties <= MAX_DEPOUILLES:
+				break
+			retirer_depouille(b)
+			non_garanties -= 1
+
+## Dans le cadre de `cam` : centre et quatre points à 1,2 m autour (le ragdoll et la dépouille statique débordent de la bourse).
+static func _dans_cadre(cam: Camera3D, p: Vector3) -> bool:
+	if cam == null:
+		return false
+	for o: Vector3 in [Vector3(0, 0.4, 0), Vector3(1.2, 0.3, 0), Vector3(-1.2, 0.3, 0), Vector3(0, 0.3, 1.2), Vector3(0, 0.3, -1.2)]:
+		if cam.is_position_in_frustum(p + o):
+			return true
+	return false
+
+## Coop : distance du joueur DISTANT le plus proche (avatars du registre de Reseau, joueur local exclu) ; INF en solo.
+static func _distance_autres_joueurs(p: Vector3, local: Node) -> float:
+	var d := INF
+	var r := ReseauCorps.R()
+	if r == null or not r.est_en_ligne():
+		return d
+	for id in r.registre.ids():
+		var n := r.registre.noeud(id) as Node3D
+		if n != null and n != local and n.is_inside_tree():
+			d = minf(d, p.distance_to(n.global_position))
+	return d
+
+## Retire une dépouille (bourse + ragdoll encore en scène) et l'efface de la sauvegarde. `diffuser` : hôte en ligne → les invités
+## retirent la leur (ReseauCorps) ; faux quand l'ordre vient de l'hôte.
+static func retirer_depouille(b: Node, diffuser := true) -> void:
+	if b == null or not is_instance_valid(b) or b.is_queued_for_deletion():
+		return
+	if diffuser and String(b.cle_reseau) != "":
+		ReseauCorps.diffuser_retrait(String(b.cle_reseau))
+	if String(b.cle_sauvegarde) != "":
+		ButinTables.restes.erase(b.cle_sauvegarde)
+		ButinTables.corps.erase(b.cle_sauvegarde)
+	var e: Variant = b.corps_lie      # non typé : le corps peut être déjà libéré (plafond de ragdolls), l'affecter à un Node3D planterait
+	if is_instance_valid(e) and not (e as Node).is_queued_for_deletion():
+		(e as Node).queue_free()      # le ragdoll part avec sa bourse (monde.draugrs le purge à sa libération)
+	b.remove_from_group("depouille_butin")
+	b.remove_from_group("corps_butin")
+	b.queue_free()
+
 ## Position du corps (posée par l'appelant après add_child) notée pour la sauvegarde.
 func _noter_corps() -> void:
 	if is_inside_tree() and cle_sauvegarde != "":
@@ -207,6 +338,7 @@ static func restaurer(parent: Node, joueur_: CharacterBody3D, hud_: Control) -> 
 		b.nom_corps = String(e.get("nom", "Dépouille"))
 		b.contenu = (ButinTables.restes[cle] as Dictionary).duplicate()
 		b.cle_sauvegarde = cle
+		b.depouille = true      # audit lot D : un corps relu suit la même règle de retrait
 		b.modele_spec = (e.get("modele", {}) as Dictionary).duplicate()
 		b.add_child(modele_depouille(b.modele_spec, b))      # le cadavre d'origine (ragdoll) n'est pas sauvegardé : même modèle, posé
 		parent.add_child(b)

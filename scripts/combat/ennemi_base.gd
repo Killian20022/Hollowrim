@@ -689,6 +689,8 @@ func _laisser_butin() -> void:
 	b.joueur = joueur
 	b.hud = hud
 	b.nom_corps = nom_affiche       # L3 : titre de la fenêtre de butin
+	b.depouille = true              # audit lot D (HR-032) : retirée hors de la vue si personne ne la fouille (Butin.entretenir_depouilles)
+	b.corps_lie = self
 	b.contenu = ReseauCorps.contenu_de(ident, _contenu_butin())     # coop : contenu décidé par l'hôte
 	if ident != "":
 		b.cle_reseau = "corps:" + ident

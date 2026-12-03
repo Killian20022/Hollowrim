@@ -14,6 +14,7 @@ extends Node
 const EV_MORT := "corps_mort"
 const EV_REPOS := "corps_repos"
 const EV_IMPACT := "corps_impact"
+const EV_RETIRE := "corps_retire"   # audit lot D (HR-032) : l'hôte a retiré une dépouille non fouillée
 static var max_ragdolls := 8   # tests : abaissé
 const DELAI_REPOS := 8.0          # s : un invité fige son corps de force après ce délai si l'hôte a déjà envoyé la position finale
 
@@ -63,6 +64,7 @@ static func assurer() -> void:
 	R().abonner(EV_MORT, ReseauCorps._sur_mort)
 	R().abonner(EV_REPOS, ReseauCorps._sur_repos)
 	R().abonner(EV_IMPACT, ReseauCorps._sur_impact)
+	R().abonner(EV_RETIRE, ReseauCorps._sur_retire)
 	ReseauLieux.sur_pris(Callable(ReseauCorps, "_sur_pris"))
 	ReseauLieux.sur_etat(Callable(ReseauCorps, "_balayer_butins"))
 	var rj := arbre.root.get_node_or_null("Rejoindre")
@@ -307,6 +309,30 @@ static func _balayer_butins() -> void:
 		if ReseauLieux.deja_pris(cle + ":or") and not bool(b.get("or_demande")):
 			b.call("perdre_or")
 
+## Audit lot D (HR-032) : l'HÔTE retire la dépouille `cle` (« corps:<ident> », Butin.retirer_depouille). Fouille et pièces sont
+## marquées prises par l'hôte (une demande d'invité arrivée après est refusée : rien ne sort d'un corps retiré), puis le retrait est
+## diffusé : chaque invité libère sa copie. Un invité qui arrive plus tard ne la reçoit pas (exporter ne lit que les corps présents).
+static func diffuser_retrait(cle: String) -> void:
+	if cle == "" or not en_ligne() or not est_hote():
+		return
+	assurer()
+	for k: String in [cle, cle + ":or"]:
+		if not ReseauLieux._attribue.has(k):
+			ReseauLieux._attribue[k] = int(R().mon_id())
+	if _rep() != null:
+		_rep().call("diffuser", EV_RETIRE, cle, {}, 0, false)
+
+static func _sur_retire(exp: int, cle: Variant, _d: Variant) -> void:
+	if exp != 1 or est_hote():
+		return
+	appliquer_retrait(String(cle))
+
+## Invité (et tests) : libère la dépouille locale `cle` sans rediffuser.
+static func appliquer_retrait(cle: String) -> void:
+	var b: Variant = _butins.get(cle)      # non typé : l'entrée peut viser une bourse déjà libérée
+	if b != null and is_instance_valid(b):
+		preload("res://scripts/butin.gd").retirer_depouille(b, false)
+
 ## Hôte : corps encore fouillables (modèle décrit, objets restants, non fouillés par un autre).
 static func exporter() -> Dictionary:
 	var r := {}
@@ -340,6 +366,7 @@ static func importer(d: Dictionary) -> void:
 		b.set("contenu", (e["objets"] as Dictionary).duplicate())
 		b.set("cle_reseau", cle)
 		b.set("modele_spec", (e.get("modele", {}) as Dictionary).duplicate())
+		b.set("depouille", true)      # audit lot D : retirée quand l'hôte la retire (_sur_retire) ; l'invité n'entretient rien lui-même
 		b.add_child(preload("res://scripts/butin.gd").modele_depouille(b.get("modele_spec"), b))
 		j.get_parent().add_child(b)
 		(b as Node3D).global_position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))

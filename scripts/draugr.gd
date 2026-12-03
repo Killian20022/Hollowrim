@@ -1641,6 +1641,9 @@ func _laisser_butin() -> void:
 	b.joueur = joueur
 	b.hud = hud
 	b.nom_corps = nom_affiche       # L3 : titre de la fenêtre de butin (« Fouiller » le corps)
+	b.depouille = true              # audit lot D (HR-032) : retirée hors de la vue si personne ne la fouille (Butin.entretenir_depouilles)
+	b.garanti = boss != ""          # butin de boss : jamais retiré
+	b.corps_lie = self
 	if ident != "":
 		b.cle_reseau = "corps:" + ident
 		b.cle_sauvegarde = "ennemi:" + ident      # objets laissés dans le corps : sauvegardés (ButinTables.restes / corps)

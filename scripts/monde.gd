@@ -2030,6 +2030,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_brume_locale(dt)
 	_naissances_differees(dt)
+	preload("res://scripts/butin.gd").entretenir_depouilles(self, joueur, dt, false)   # audit lot D (HR-032) : dépouilles non fouillées
 	if _sous_terre_actif:
 		_gel_ext_t += dt
 		if _gel_ext_t > 1.0:
