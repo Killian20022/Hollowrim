@@ -1,0 +1,8 @@
+# Liste blanche des « ERROR: » du moteur tolérées par tous_les_tests.sh en STRICT=1 (lot T, audit 2026-12-03).
+# Une expression régulière ÉTENDUE par ligne (grep -E), appliquée à la ligne « ERROR: … » du journal du test.
+# N'y mettre QUE des erreurs expliquées (cause connue, sans effet sur le joueur), avec en commentaire : cause, preuve, lot qui la corrigera.
+# Volontairement VIDE au départ : STRICT=1 échoue sur toute ERROR: tant qu'aucune n'a été justifiée.
+# Candidats relevés par l'audit E (brouillons/E §3.1, suite du 2026-11-23/24), NON justifiés à ce jour :
+#   Parameter "material" is null      (70 journaux)
+#   Parameter "mem" is null           (78 journaux)
+#   RID allocations of type .* leaked (94 journaux ; compté à part, STRICT=2)
