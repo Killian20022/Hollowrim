@@ -214,7 +214,7 @@ static func releve(arbre: SceneTree, m: Node, err: CompteurErreurs, extra := {})
 		r["armes_plantees"] = arbre.get_nodes_in_group("armes_plantees").size()
 		r["flaques"] = arbre.get_nodes_in_group("flaques").size()
 		r["objets_vivants"] = arbre.get_nodes_in_group("objets_vivants").size()
-		r["materiaux_palette"] = Palette.materiaux.size()
+		r["materiaux_palette"] = Palette.nb_materiaux()      # lot D : Palette.materiaux remplacé par un registre faible (lot J, journaux bornés)
 		r.merge(compter_arbre(arbre.root), true)
 		var j = m.get("joueur")
 		if j != null and is_instance_valid(j):
