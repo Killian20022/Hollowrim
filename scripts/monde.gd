@@ -82,6 +82,10 @@ var hud: Control
 var sbire: CharacterBody3D
 var depart_joueur := Vector3.ZERO
 var draugrs := {}  # identifiant → draugr
+## Audit lot D : identifiants des ennemis LIBÉRÉS retirés de `draugrs` (_sur_sortie_ennemi) ; toujours écrits dans « draugrs_morts »
+## comme quand l'entrée libérée restait dans le registre (même sauvegarde), mais le registre, lui, ne grossit plus.
+var morts_purges := {}
+var _n_idents := 0      # numéro des identifiants automatiques (« guerrier_12 ») : ne redescend jamais (voir _numero_ident)
 var _minuterie_sauvegarde := 0.0
 const SAUVEGARDE_REELLE := Sauvegardes.SAUVEGARDE_REELLE
 ## La vraie partie reste sur sauvegarde.json (emplacement 1) ; tout lancement avec arguments utilisateur (après « -- »),
@@ -1289,8 +1293,9 @@ func _geler_exterieur(geler: bool) -> void:
 		if sc != null and sc.resource_path.get_file() == "abords_village.gd":
 			cibles.append(c)
 	cibles.append_array(get_tree().get_nodes_in_group("villageois"))
-	for d: Node in draugrs.values():
-		if is_instance_valid(d) and d.has_meta("exterieur"):
+	_purger_registre()      # audit lot D : une instance libérée faisait planter la boucle typée (gel de dehors sauté)
+	for d in draugrs.values():
+		if is_instance_valid(d) and (d as Node).has_meta("exterieur"):
 			cibles.append(d)
 	var dedans: Array = [tertre, tertre.crypte, grotte_acces, grotte_acces.grotte, grotte, village]
 	for c in find_children("*", "Node3D", true, false):    # interactifs et intérieurs de surface hors du village (feu, cercle…)
@@ -1335,11 +1340,11 @@ func creer_draugr(type: String, position_: Vector3, lacet: float, dort: bool, op
 	d.dort = dort and not _arguments().has("reveiller")
 	d.joueur = joueur
 	d.hud = hud
-	d.ident = options["boss"] if (options.has("boss") and not options.has("ident")) else "%s_%d" % [type, draugrs.size()]
+	d.ident = options["boss"] if (options.has("boss") and not options.has("ident")) else "%s_%d" % [type, _numero_ident()]
 	d.quetes = quetes
 	for cle in options:
 		d.set(cle, options[cle])
-	draugrs[d.ident] = d
+	_enregistrer_ennemi(d)
 	d.position = position_
 	d.rotation.y = lacet
 	d.mort.connect(func(id: String) -> void: quetes.signaler("tue:" + id))
@@ -1355,15 +1360,44 @@ func creer_ennemi(script: Script, position_: Vector3, lacet: float, options := {
 	d.joueur = joueur
 	d.hud = hud
 	d.quetes = quetes
-	d.ident = String(options.get("ident", "%s_%d" % [script.resource_path.get_file().get_basename(), draugrs.size()]))
+	d.ident = String(options["ident"]) if options.has("ident") else "%s_%d" % [script.resource_path.get_file().get_basename(), _numero_ident()]
 	for cle in options:
 		d.set(cle, options[cle])
-	draugrs[d.ident] = d
+	_enregistrer_ennemi(d)
 	d.position = position_
 	d.rotation.y = lacet
 	d.mort.connect(func(id: String) -> void: quetes.signaler("tue:" + id))
 	add_child(d)
 	return d
+
+## Audit lot D : registre `draugrs` borné. Un ennemi LIBÉRÉ (cadavre retiré, plafond de ragdolls de Butin, dépouille retirée…)
+## en sort à sa libération ; sa mort reste écrite dans la sauvegarde (morts_purges). Une simple sortie de l'arbre (reparentage) ne
+## compte pas. Ceux qui retirent eux-mêmes leur entrée (faune, grotte, tertre) ne sont pas touchés (l'entrée n'est plus la leur).
+func _enregistrer_ennemi(d: Node) -> void:
+	draugrs[d.ident] = d
+	d.tree_exiting.connect(_sur_sortie_ennemi.bind(d))
+
+func _sur_sortie_ennemi(d: Node) -> void:
+	if not d.is_queued_for_deletion():
+		return
+	var id := String(d.get("ident"))
+	if draugrs.get(id) == d:
+		draugrs.erase(id)
+		morts_purges[id] = true
+
+## Filet : entrées dont l'instance a été libérée sans passer par _sur_sortie_ennemi (free() direct) : retirées, comptées mortes.
+func _purger_registre() -> void:
+	for id in draugrs.keys():
+		if not is_instance_valid(draugrs[id]):
+			draugrs.erase(id)
+			morts_purges[id] = true
+
+## Numéro d'un identifiant automatique : jusqu'ici `draugrs.size()`, qui redescendait quand une entrée sortait (faune, grotte, purge)
+## et redonnait un identifiant déjà pris (l'ancien ennemi perdait son entrée). Identique tant que rien n'est sorti du registre.
+func _numero_ident() -> int:
+	_n_idents = maxi(_n_idents, draugrs.size())
+	_n_idents += 1
+	return _n_idents - 1
 
 ## Scripts des ennemis à IA propre cités par nom dans les données des lieux (grotte_donnees « ia », crypte_donjon extra « ia »).
 const SCRIPTS_IA := {"troll_givre": "res://scripts/troll_givre_ia.gd", "mage_nordique": "res://scripts/mage_nordique_ia.gd",
@@ -1717,6 +1751,9 @@ func exporter_monde() -> Dictionary:
 	for id in draugrs:
 		if not is_instance_valid(draugrs[id]) or not draugrs[id].vivant():
 			morts.append(id)
+	for id in morts_purges:                # audit lot D : ennemis libérés et sortis du registre
+		if not draugrs.has(id):
+			morts.append(id)
 	for id in (tertre.morts_charges if tertre != null else []):        # gardiens du donjon tués dans une partie précédente et pas (encore) réapparus
 		if not morts.has(id):
 			morts.append(id)
@@ -1983,6 +2020,9 @@ func _brancher_rejoindre() -> void:
 		for id in draugrs:
 			if not is_instance_valid(draugrs[id]) or not draugrs[id].vivant():
 				morts.append(id)
+		for id in morts_purges:            # audit lot D : ennemis libérés et sortis du registre
+			if not draugrs.has(id):
+				morts.append(id)
 		return {"heure": cycle.heure, "jour": cycle.jour, "butin": ButinTables.exporter(), "morts": morts},
 	func(d: Dictionary) -> void:
 		cycle.heure = float(d.get("heure", cycle.heure))
@@ -1997,6 +2037,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_brume_locale(dt)
 	_naissances_differees(dt)
+	preload("res://scripts/butin.gd").entretenir_depouilles(self, joueur, dt, false)   # audit lot D (HR-032) : dépouilles non fouillées
 	if _sous_terre_actif:
 		_gel_ext_t += dt
 		if _gel_ext_t > 1.0:
