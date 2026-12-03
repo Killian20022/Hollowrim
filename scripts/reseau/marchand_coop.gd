@@ -14,6 +14,9 @@ const EV_ETAT := "march_etat"
 static var _pret := false
 static var _req := 0
 static var _attente := {}      # numéro de demande -> Callable(accorde: int)
+static var _annuler := {}      # numéro de demande -> Callable() : défait une réservation locale si la réponse n'arrive jamais (hôte perdu)
+
+const TEXTE_ORPHELIN := "Connexion à l'hôte perdue : commerce impossible."
 
 static func R() -> Node:
 	return PauseCoop.R()
@@ -23,6 +26,11 @@ static func invite() -> bool:
 	var r := R()
 	return r != null and r.est_en_ligne() and not r.est_hote()
 
+## Audit lot C (B-06) : invité qui a perdu l'hôte (reconnexion) : le stock local n'est qu'un miroir, aucun échange ne doit s'y faire.
+static func orphelin() -> bool:
+	var r := R()
+	return r != null and bool(r.get("monde_miroir_orphelin"))
+
 static func brancher() -> void:
 	var r := R()
 	if _pret or r == null:
@@ -31,20 +39,34 @@ static func brancher() -> void:
 	r.abonner(EV_DEMANDE, MarchandCoop._sur_demande)
 	r.abonner(EV_REPONSE, MarchandCoop._sur_reponse)
 	r.abonner(EV_ETAT, MarchandCoop._sur_etat)
+	if r.has_signal("hote_perdu") and not r.is_connected("hote_perdu", MarchandCoop._sur_hote_perdu):
+		r.connect("hote_perdu", MarchandCoop._sur_hote_perdu)
 	var rj := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Rejoindre")
 	if rj != null:
 		rj.contributeur("marchands", Callable(MarchandCoop, "exporter"), Callable(MarchandCoop, "importer"))
 
 static func reinitialiser() -> void:
 	_attente.clear()
+	_annuler.clear()
 	_req = 0
 
-## Invité : demande à l'hôte `k` exemplaires de `oid` (op « acheter », « vendre » ou « rendre_achat ») au prix unitaire `prix`.
-## `rappel.call(accorde)` à la réponse (0 = refusé).
-static func demander(op: String, id: String, oid: String, k: int, prix: int, rappel: Callable) -> void:
+## Audit lot C (B-05) : l'hôte est perdu, les réponses en cours n'arriveront pas : les réservations locales (objets mis en vente) sont rendues.
+static func _sur_hote_perdu(_raison: String) -> void:
+	for req in _annuler.keys():
+		var c: Callable = _annuler[req]
+		if c.is_valid():
+			c.call()
+	_annuler.clear()
+	_attente.clear()
+
+## Invité : demande à l'hôte `k` exemplaires de `oid` (op « acheter », « vendre », « rendre_achat » ou « etal ») au prix unitaire `prix`.
+## `rappel.call(accorde)` à la réponse (0 = refusé). `annuler` (facultatif) : appelé à la place si l'hôte est perdu avant la réponse.
+static func demander(op: String, id: String, oid: String, k: int, prix: int, rappel: Callable, annuler := Callable()) -> void:
 	brancher()
 	_req += 1
 	_attente[_req] = rappel
+	if annuler.is_valid():
+		_annuler[_req] = annuler
 	R().envoyer_evenement(EV_DEMANDE, _req, {"op": op, "id": id, "oid": oid, "k": k, "prix": prix})
 
 ## Hôte : envoie l'état du marchand `id` (stock, or, période) à tous les invités.
@@ -102,6 +124,13 @@ static func arbitrer(op: String, id: String, oid: String, k: int, prix: int) -> 
 			e["or"] = int(e["or"]) - accorde2 * prix
 			s[oid] = int(s.get(oid, 0)) + accorde2
 			return accorde2
+		"etal":                  # audit lot C (B-04) : pièce exposée sur l'étal, prise à la main (volée) : une pièce du stock, sans or
+			if int(s.get(oid, 0)) < 1:
+				return 0
+			s[oid] = int(s[oid]) - 1
+			if int(s[oid]) <= 0:
+				s.erase(oid)
+			return 1
 		"rendre_achat":          # l'invité n'a finalement pas pu payer : le stock revient
 			s[oid] = int(s.get(oid, 0)) + k
 			e["or"] = maxi(0, int(e["or"]) - k * prix)
@@ -126,6 +155,7 @@ static func _sur_reponse(exp: int, req: Variant, d: Variant) -> void:
 		return
 	var rappel: Variant = _attente.get(req)
 	_attente.erase(req)
+	_annuler.erase(req)
 	if rappel is Callable and (rappel as Callable).is_valid():
 		# l'état à jour d'abord (sinon la liste affichée garde l'ancien stock), puis le règlement chez l'invité
 		_adopter(String(d.get("id", "")), d)
@@ -155,3 +185,4 @@ static func importer(d: Dictionary) -> void:
 ## Monde quitté : lâche les rappels statiques (lambdas du monde), libérés sinon après leur script à la sortie (plantage).
 static func vider_rappels() -> void:
 	_attente.clear()
+	_annuler.clear()

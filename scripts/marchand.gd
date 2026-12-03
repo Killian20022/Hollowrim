@@ -250,6 +250,9 @@ static func acheter(id: String, inv: Inventaire, oid: String, n := 1) -> String:
 ## locaux (pièces, place), puis l'hôte (seul maître du stock : un objet unique n'a qu'un acheteur) accorde la quantité ; `rappel.call(raison)` à la
 ## fin ("" = fait).
 static func acheter_coop(id: String, inv: Inventaire, oid: String, n: int, rappel: Callable) -> void:
+	if MarchandCoop.orphelin():      # audit lot C (B-06) : hôte perdu, stock miroir : pas d'achat local (objet créé de rien)
+		rappel.call(MarchandCoop.TEXTE_ORPHELIN)
+		return
 	if not MarchandCoop.invite():
 		var r := acheter(id, inv, oid, n)
 		if r == "":
@@ -285,6 +288,9 @@ static func acheter_coop(id: String, inv: Inventaire, oid: String, n: int, rappe
 
 ## Coop (lot 5a) : vend pour le joueur LOCAL (voir acheter_coop). La bourse du marchand est celle de l'hôte.
 static func vendre_coop(id: String, inv: Inventaire, oid: String, n: int, quetes: Node, rappel: Callable) -> void:
+	if MarchandCoop.orphelin():      # audit lot C (B-06)
+		rappel.call(MarchandCoop.TEXTE_ORPHELIN)
+		return
 	if not MarchandCoop.invite():
 		var r := vendre(id, inv, oid, n, quetes)
 		if r == "":
@@ -304,19 +310,26 @@ static func vendre_coop(id: String, inv: Inventaire, oid: String, n: int, quetes
 	if k <= 0:
 		rappel.call("Sa bourse est vide (%d pièces)." % bourse)
 		return
+	# audit lot C (B-05) : les k objets sont RÉSERVÉS (retirés du sac) avant la demande. Avant, deux clics rapides sur un seul objet envoyaient
+	# deux ventes que l'hôte accordait toutes deux (le marchand perdait l'or de deux ventes et gagnait un objet fantôme). Ce que l'hôte
+	# n'accorde pas revient au sac ; hôte perdu avant la réponse : tout revient (MarchandCoop, annulation).
+	var marques := voles_de(inv, oid)
+	inv.retirer(oid, k)
+	var rendre := func(m: int) -> void:
+		if m > 0:
+			inv.ajouter(oid, m)
 	MarchandCoop.demander("vendre", id, oid, k, prix, func(accorde: int) -> void:
-		if accorde <= 0:
+		var a := clampi(accorde, 0, k)
+		rendre.call(k - a)
+		if a <= 0:
 			rappel.call("Sa bourse est vide.")
 			return
-		var marques := voles_de(inv, oid)
-		var a := mini(accorde, inv.nombre(oid))
-		inv.retirer(oid, a)
 		if est_receleur(id):
 			_oter_voles(oid, a, -1, inv)
 		else:
 			_oter_voles(oid, 0, mini(marques, inv.nombre(oid)), inv)
 		inv.ajouter("pieces", a * prix)
-		rappel.call(""))
+		rappel.call(""), rendre.bind(k))
 
 ## Vend `n` objets du sac (ou moins si la bourse du marchand manque). Ce qui est vendu rejoint son stock jusqu'au réassort.
 static func vendre(id: String, inv: Inventaire, oid: String, n := 1, quetes: Node = null) -> String:

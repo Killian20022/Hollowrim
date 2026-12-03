@@ -32,6 +32,7 @@ static var _rappels_etat: Array[Callable] = []
 static var _quetes: Object = null
 static var _prefixes: Array = ["crypte:", "meca:"]
 static var _contributeur_ok := false
+static var _juges := {}              # préfixe de clé -> Callable(cle) -> bool : « déjà pris » propre à un système (audit lot C : objets de décor)
 
 # ---------------------------------------------------------------------------------------------------- mise en route
 static func _init_reseau() -> void:
@@ -88,6 +89,7 @@ static func vider() -> void:
 	_portes_appliquer.clear()
 	_rappels_pris.clear()
 	_rappels_etat.clear()
+	_juges.clear()
 	_quetes = null
 
 static func poser_quetes(q: Object, prefixes: Array = []) -> void:
@@ -129,7 +131,21 @@ static func _vus() -> Dictionary:
 
 ## Clé déjà prise (hôte) : attribuée cette session, coffre déjà vidé (vus) ou contenant pillé.
 static func deja_pris(cle: String) -> bool:
-	return _attribue.has(cle) or _vus().has(cle) or ButinTables.est_pille(cle)
+	if _attribue.has(cle) or _vus().has(cle) or ButinTables.est_pille(cle):
+		return true
+	for p: String in _juges:
+		if cle.begins_with(p) and (_juges[p] as Callable).is_valid() and bool((_juges[p] as Callable).call(cle)):
+			return true
+	return false
+
+## Audit lot C : un système ajoute son propre test « déjà pris » pour les clés qui commencent par `prefixe` (état sauvegardé hors de `vus`).
+static func juger_pris(prefixe: String, juge: Callable) -> void:
+	_juges[prefixe] = juge
+	_init_reseau()
+
+## Audit lot C : la clé redevient libre (objet revenu, ex. denrée réassortie) : oubliée des attributions locales.
+static func oublier(cle: String) -> void:
+	_attribue.erase(cle)
 
 # ---------------------------------------------------------------------------------------------------- premier arrivé
 static func reclamer(cle: String, si_gagne: Callable, si_perdu := Callable(), type := "coffre") -> void:
