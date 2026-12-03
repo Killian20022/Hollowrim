@@ -29,5 +29,37 @@ aucun changement de direction artistique. Constats d'origine : `brouillons/B_sta
   coupée (l'écriture est atomique `.tmp` + renommage, donc pas de corruption, mais perte de la dernière autosauvegarde).
 - F9 / Retour au titre : relance du processus (« recréer le monde dans le même processus fait planter Godot ») : non touché.
 
-## Tests
-(voir section résultats)
+## Tests (sorties réelles, 2026-12-03, machine partagée avec d'autres agents)
+Nouveaux tests, ajoutés à `outils/tous_les_tests.sh` :
+- `test_etats_joueur` (C1-C4, C10), 43 vérifications : canalisation jet de flammes, télékinésie, coup lourd chargé, arc bandé, chacun coupé
+  par la mort puis par un dialogue (rien ne part, aucun dégât ni mana après, rien ne reprend seul) ; arrêt du temps avec un draugr
+  `queue_free` et un `free` pendant l'arrêt : le 3e repart et bouge.
+- `test_dragon_sous_terre` (W5), 8 vérifications.
+- `test_fils_construction` (W1-W3) : W3 puis N tours (intérieur A dans le fil paresseux, B sur le fil principal, grottes en fil) ;
+  suite : `--tours=8 --grottes=1`.
+
+Passe AVANT (scripts remis à cfa21d09, nouveaux tests gardés) puis APRÈS, `tous_les_tests.sh` test par test :
+
+| Test | Avant | Après |
+|---|---|---|
+| test_etats_joueur | ÉCHEC (erreur d'analyse du test lui-même, corrigée ensuite : `:=` sur une propriété non typée) | OK, 0/43 |
+| test_dragon_sous_terre | **ÉCHEC 4/8** : états vus pendant la fuite PIQUE → ATTERRIT → AU_SOL, encore PIQUE 15 s après, ne redécolle pas | OK 0/8 |
+| test_fils_construction | **ÉCHEC W3** (2/3 : `obtenir()` rebâtit, `_pre_tache` orpheline) ; tours identiques en headless (constructions sérialisées) ; délai dépassé au 6e tour (2 grottes) | OK 0/8, 8 tours identiques, 427 s |
+| test_dragon, test_arret_temps, test_arc_joueur, test_magie, test_deux_mains, test_crypte_mort, test_grotte | OK | OK |
+| test_sorts_esprit | ÉCHEC (« chaise projetée au relâchement 4.0 m/s », préexistant, hors lot) | OK (aléa de l'ancien code ou de la machine) |
+| test_telekinesie | OK (213 s) | délai 240 s dépassé (machine chargée) ; relancé `TEMPS_MAX=900` : OK 0/86 (123 s) |
+| test_dragon_monde, test_grotte_acces, test_grotte_jeu, test_interieurs | délai dépassé (240/900 s, charge machine) | dragon_monde OK ; les 3 autres relancés `TEMPS_MAX=900` : OK (143 s, 114 s, 879 s) |
+
+Avec fenêtre hors écran (`godot_slot.sh`, **vrais fils**, WorkerThreadPool), code APRÈS :
+`test_fils_construction --tours=12 --grottes=2` : « fils réels : true », W3 OK, 12 tours, collisions A 5/5 et B 5/5, grottes
+(2153 nœuds, 418 formes, 959 maillages) identiques à chaque tour, 0 écart, 415 s ; tampons principal/fil vides après. (Premier essai :
+« village prêt » en échec, l'attente de 10 s était trop courte avec une fenêtre ; allongée, le reste était déjà vert.) Pas de passe
+« avant » avec fenêtre : la course W1 dépend de l'entrelacement (5 collisions par intérieur, fenêtre de quelques ms), un test vert sur
+l'ancien code n'aurait rien prouvé ; la correction se justifie par la lecture du code.
+
+## Limites restantes
+- Pause solo (menus qui mettent l'arbre en pause) : les entrées tenues ne sont pas relâchées ; non traité (changement de comportement).
+- `en_dialogue` couvre dialogue, sommeil, à terre et fenêtre coop ; un autre état bloquant sans ce drapeau ne relâcherait rien.
+- W5 : seuil fixe 12 m sous le terrain ; sans `hauteur_sol` (scènes de test), pas de détection.
+- B-08 : non corrigé (voir plus haut), les attentes de fin de ce lot ne tournent pas dans l'exe.
+- Fuites RID / « Pages in use » à la sortie des tests : préexistantes, hors lot.
