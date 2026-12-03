@@ -80,6 +80,7 @@ func _sur_op(_exp: int, _id: Variant, d: Variant) -> void:
 	if r == null or not r.est_hote() or not (d is Dictionary):
 		return
 	quetes._objets_test = (d.get("inv", {}) as Dictionary) if d.get("inv") is Dictionary else {}
+	quetes._op_de = _exp      # audit lot C (N2) : la quête rendue pendant cette opération l'est par CE joueur
 	var a: Array = d.get("args", [])
 	match String(d.get("op", "")):
 		"signaler":
@@ -89,6 +90,7 @@ func _sur_op(_exp: int, _id: Variant, d: Variant) -> void:
 		"echouer":
 			quetes.echouer(String(a[0]))
 	quetes._objets_test = {}
+	quetes._op_de = 0
 
 ## Invité : état de l'hôte en direct.
 func _sur_etat(exp: int, _id: Variant, d: Variant) -> void:
