@@ -574,6 +574,15 @@ func _tenu() -> bool:
 	return tenu_force or (souris_reelle and ((Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) \
 		or Manette.tenue("main_droite")))   # manette : RT (ou le bouton de la main droite) maintenu
 
+## Audit C3 (2026-12-03) : le bouton n'a pas été relâché par le joueur, c'est l'état du jeu qui coupe l'entrée (mort, dialogue, souris
+## libérée par un menu ou la perte du focus) : on annule au lieu de tirer (avant : flèche dans le PNJ à l'ouverture d'un dialogue = crime,
+## tir posthume). tenu_force (bots, tests, réseau) est oublié à la mort et en dialogue.
+func _lacher_force() -> bool:
+	if joueur.mort or joueur.en_dialogue:
+		tenu_force = false
+		return true
+	return souris_reelle and not tenu_force and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not Manette.tenue("main_droite")
+
 ## Facteur de vitesse de marche du joueur (joueur.gd) : ralenti pendant le bandage.
 func facteur_vitesse() -> float:
 	if etat != BANDE:
@@ -647,7 +656,9 @@ func _physics_process(dt: float) -> void:
 				_t_plein += dt
 			tremblement = clampf((_t_plein - reglage("tremble_apres", 2.5)) / 2.5, 0.0, 1.0)
 			if not tenu:
-				if tension < reglage("tension_min", 0.12) or fleches() <= 0:
+				if _lacher_force():
+					_annuler()      # audit C3 : mort, dialogue, souris rendue (menu) -> la flèche reste encochée, pas de tir
+				elif tension < reglage("tension_min", 0.12) or fleches() <= 0:
 					_annuler()
 				else:
 					_tirer()

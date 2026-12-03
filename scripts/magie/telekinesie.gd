@@ -428,9 +428,10 @@ func lacher(m: String) -> void:
 	if e.is_empty():
 		return
 	_effets_fin(e)
-	var corps: RigidBody3D = e.get("corps")
-	if corps == null or not is_instance_valid(corps):
+	var cv: Variant = e.get("corps")      # audit C10 : objet libéré pendant la tenue -> pas d'affectation typée d'une instance libérée
+	if cv == null or not is_instance_valid(cv):
 		return
+	var corps: RigidBody3D = cv
 	_rendre_gravite(corps)
 	corps.linear_velocity = corps.linear_velocity.limit_length(2.0)
 	# un objet lâché reste suivi un instant (il peut tomber sur un ennemi) puis retrouve sa vie normale

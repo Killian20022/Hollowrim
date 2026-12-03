@@ -1158,7 +1158,13 @@ func avancer(dt: float) -> void:
 		EtatCombat.CHARGE_LOURDE:
 			# armé de l'attaque puissante (clip « charge_* »), tenu jusqu'au relâchement
 			anim.avancer(dt)
-			if entrees.attaque_tenue:
+			if not _peut_agir():
+				# audit C2 : mort ou dialogue pendant la charge -> le coup est ANNULÉ (avant : attaque_tenue forcée à faux = coup lourd
+				# déclenché : coup posthume, PNJ frappé en ouvrant le dialogue = crime)
+				_charge = 0.0
+				_charge_signalee = false
+				combat.changer(EtatCombat.REPOS)
+			elif entrees.attaque_tenue:
 				_charge = clampf((entrees.duree_appui() - SEUIL_CHARGE) / CHARGE_MAX, 0.0, 1.0)
 			if _charge >= 1.0 and not _charge_signalee:
 				_charge_signalee = true
@@ -1166,7 +1172,7 @@ func avancer(dt: float) -> void:
 			# tremblement discret à pleine charge
 			if _charge >= 1.0:
 				_offset_d.origin = Vector3(sin(_respiration * 47.0), cos(_respiration * 53.0), 0.0) * 0.0025 * passifs.amplitude
-			if not entrees.attaque_tenue:
+			if combat.etat == EtatCombat.CHARGE_LOURDE and not entrees.attaque_tenue:
 				combat.changer(EtatCombat.ATTAQUE_LOURDE)
 				_geste_nom = _lourd_nom
 				_preparer_geste(true)
@@ -1500,6 +1506,8 @@ func _points_jeu(xf: Transform3D, _points_arme: PackedVector3Array, oeil: Vector
 ## Applique un événement du tracé ; renvoie "" (la lame continue), "rebond" (mur, bouclier, cassable qui tient) ou
 ## "arret" (sol : la lame s'y arrête, le geste se termine sans rebond).
 func _resoudre_impact(e: Dictionary) -> String:
+	if joueur.mort:
+		return ""      # audit C2 : aucun dégât posthume (coup en cours au moment de la mort)
 	match e["type"]:
 		"cible":
 			var cible: Node = e["objet"]
