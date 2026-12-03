@@ -70,6 +70,10 @@ func exporter() -> Dictionary:
 	return {"niveaux": niveaux.duplicate(), "experience": experience.duplicate()}
 
 func importer(d: Dictionary) -> void:
+	var niv: Dictionary = d["niveaux"] if d.get("niveaux") is Dictionary else {}   # audit E-06 : types faux = valeurs de départ
+	var xp: Dictionary = d["experience"] if d.get("experience") is Dictionary else {}
 	for nom in niveaux:
-		niveaux[nom] = clampi(int(d.get("niveaux", {}).get(nom, DEPART)), DEPART, MAXIMUM)
-		experience[nom] = maxf(0.0, float(d.get("experience", {}).get(nom, 0.0)))
+		var n: Variant = niv.get(nom, DEPART)
+		var x: Variant = xp.get(nom, 0.0)
+		niveaux[nom] = clampi(int(n) if Sauvegardes.nombre_fini(n) else DEPART, DEPART, MAXIMUM)
+		experience[nom] = maxf(0.0, float(x) if Sauvegardes.nombre_fini(x) else 0.0)

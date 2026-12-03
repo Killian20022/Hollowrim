@@ -19,6 +19,8 @@ var monde: Node
 var etat := ""   ## invité : "" | "attente" | "ok" | "refuse" | "sans_reponse"
 var derniere_infos := {}
 var _fait := false
+## Invité : un fichier personnage existait au moment de l'envoi (audit E-02).
+var fichier_existait := false
 
 static func installer(m: Node) -> ApportPersonnage:
 	var a := ApportPersonnage.new()
@@ -57,6 +59,7 @@ func _envoyer() -> void:
 	var r := _R()
 	var nom := String(r.get("nom_joueur"))
 	var perso := SauvegardeMulti.lire_personnage(nom)
+	fichier_existait = not perso.is_empty() or FileAccess.file_exists(SauvegardeMulti.chemin_personnage(nom))
 	etat = "attente"
 	r.call("envoyer_evenement", "apport_perso", int(r.call("mon_id")), _emballer({"nom": nom, "existe": not perso.is_empty(), "perso": perso}))
 	get_tree().create_timer(DELAI_REPONSE).timeout.connect(func() -> void:
@@ -93,6 +96,16 @@ func _sur_resultat(expediteur: int, _id: Variant, d: Variant) -> void:
 	if not corr.is_empty():
 		_avis("L'hôte a corrigé : " + ", ".join(corr))
 	resultat.emit(r)
+
+## Audit E-02/B-02 : l'invité peut-il écrire user://personnages/<nom>.json ? Oui si l'hôte a accepté son personnage
+## (état « ok »), ou s'il n'existait aucun fichier (rien à perdre). Sans réponse / refusé / en attente avec un fichier existant :
+## non (Monde.sauvegarder_personnage écrit alors <nom>.nouveau.json). Hors ligne, rien d'envoyé : seulement sans fichier existant.
+func ecriture_permise(nom: String) -> bool:
+	if etat == "ok":
+		return true
+	if _fait:
+		return not fichier_existait
+	return not FileAccess.file_exists(SauvegardeMulti.chemin_personnage(nom))
 
 var hote_perdu_sauvegarde := false   # vrai si la sauvegarde a été faite à l'annonce « hôte perdu » (test)
 func _sur_hote_perdu(_raison: String) -> void:

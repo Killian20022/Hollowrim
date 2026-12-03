@@ -248,7 +248,9 @@ func _ready() -> void:
 	Stockage.reinitialiser()      # RPG : coffres sûrs vides
 	ObjetsVivants.reinitialiser()  # objets de décor vivants : rien de pris ni de déplacé
 	if not _arguments().has("capture") and not _arguments().has("nouvelle") and not _arguments().has("persos-tous") and not Jeu.nouvelle_partie:
-		charger()
+		charger()   # pose partie_relue à la toute fin (même en cas de refus : les écritures restent alors bloquées)
+	else:
+		partie_relue = true   # partie neuve : rien à relire
 	_test_butin()
 	if not _arguments().has("capture"):
 		_audio()
@@ -326,6 +328,15 @@ func _chrono(etape: String) -> void:
 ## Vrai à la fin de _ready (monde entièrement bâti) : l'écran de chargement de l'écran titre attend ce moment.
 var pret := false
 var _dernier_souffle := 0
+## Audit lot S (E-01/B-01) : vrai quand la partie est entièrement relue (charger() allé jusqu'au bout) ou qu'il s'agit d'une
+## partie neuve. Avant, la fermeture de la fenêtre pendant l'écran de chargement écrivait un monde NEUF sur l'emplacement actif.
+var partie_relue := false
+## Audit lot S (E-06/E-10/B-07) : raison pour laquelle plus rien ne doit être écrit dans cette session ("" = écriture permise) :
+## sauvegarde refusée au chargement, chargement interrompu à mi-chemin, ou fichier d'une version plus récente (lecture seule).
+var sauvegarde_bloquee := ""
+## Audit B-06 : ce monde est (ou a été) le MIROIR de la partie d'un hôte : jamais écrit dans un emplacement de partie solo.
+var _monde_miroir := false
+var _t_miroir := 0.0
 
 ## Chargement étalé (Jeu.chargement_etale, posé par l'écran de chargement de l'écran titre) : rend une image entre deux étapes de
 ## _ready (au plus toutes les 40 ms) pour que l'écran de chargement continue de s'animer. Sinon (tests, outils, captures) ne fait
@@ -1541,7 +1552,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if sauvegarder(Sauvegardes.emplacement_rapide()):
 			hud.avis("Partie sauvegardée (%s)" % Sauvegardes.nom(Sauvegardes.actif).to_lower())
 		else:
-			hud.avis("Sauvegarde impossible")
+			hud.avis("Sauvegarde impossible" + (" : " + sauvegarde_bloquee if sauvegarde_bloquee != "" else ""))
 	elif e.is_action_pressed("chargement_rapide", false):
 		# on relance le jeu plutôt que la scène : recréer le monde dans le même
 		# processus fait planter Godot (modèles importés rechargés en double)
@@ -1594,6 +1605,8 @@ func demander_autosauvegarde(raison: String, delai := 0.0) -> void:
 func _autosauvegarde_possible() -> bool:
 	if joueur == null or joueur.mort or bool(joueur.get("en_dialogue")) or PauseCoop.en_pause(get_tree()) or not pret:
 		return false
+	if not ecriture_permise():
+		return false
 	return not en_combat()
 
 ## Un ennemi poursuit ou attaque le joueur (même critère que le HUD des raccourcis).
@@ -1612,14 +1625,14 @@ func autosauvegarder(asynchrone := false) -> bool:
 		return false        # une écriture est encore en cours : la demande reste posée (nouvel essai dans 2 s)
 	var raison := _autosauvegarde_demandee if _autosauvegarde_demandee != "" else "manuelle"
 	_autosauvegarde_demandee = ""
-	if joueur == null or joueur.mort:
+	if joueur == null or joueur.mort or not ecriture_permise():
 		return false
-	if asynchrone and not _arguments().has("sans-opti-sauvegarde") and not _invite_coop():
+	if asynchrone and not _arguments().has("sans-opti-sauvegarde") and not _invite_coop() and not _monde_miroir:
 		var chemin := Sauvegardes.fichier(Sauvegardes.AUTO)
-		var texte := JSON.stringify(SauvegardeMulti.fusionner(exporter_monde(), exporter_personnage()), "\t")
+		var texte := _texte_partie()
 		_sauv_resultat = [ERR_BUSY, raison, chemin]
 		var res := _sauv_resultat
-		_sauv_fil = WorkerThreadPool.add_task(func() -> void: res[0] = Sauvegardes.ecrire(chemin, texte), false, "autosauvegarde")
+		_sauv_fil = WorkerThreadPool.add_task(func() -> void: res[0] = Sauvegardes.ecrire(chemin, texte, Migration.VERSION), false, "autosauvegarde")
 		return true
 	var ok := sauvegarder(Sauvegardes.AUTO)
 	if ok:
@@ -1651,15 +1664,19 @@ func _suivre_autosauvegarde(attendre := false) -> void:
 ## Un emplacement manuel devient l'emplacement en cours ; l'automatique, non, et ne fait pas de copie de secours.
 ## Renvoie vrai si le fichier est écrit (écriture atomique : Sauvegardes.ecrire).
 func sauvegarder(emplacement := -1) -> bool:
-	if joueur.mort:
+	if joueur == null or joueur.mort:
 		return false
+	if not ecriture_permise():
+		push_warning("Sauvegarde refusée : " + (sauvegarde_bloquee if sauvegarde_bloquee != "" else "la partie n'est pas encore entièrement chargée"))
+		return false
+	_suivre_autosauvegarde(true)   # audit E-08 : une autosauvegarde en fil (contenu plus ancien) ne doit pas finir APRÈS celle-ci
 	if emplacement < 0:
 		emplacement = Sauvegardes.actif
-	if _invite_coop():   # coop, invité : le monde n'est pas à lui ; seul SON personnage est sauvegardé (chez lui)
+	if _invite_coop() or _monde_miroir:   # coop, invité : le monde n'est pas à lui ; seul SON personnage est sauvegardé (chez lui)
+		_monde_miroir = true
 		return sauvegarder_personnage()
-	var donnees := SauvegardeMulti.fusionner(exporter_monde(), exporter_personnage())
 	var chemin := Sauvegardes.fichier(emplacement)
-	var err := Sauvegardes.ecrire(chemin, JSON.stringify(donnees, "\t"))
+	var err := Sauvegardes.ecrire(chemin, _texte_partie(), Migration.VERSION)   # E-10 : jamais par-dessus un fichier d'un exe plus récent
 	if err != OK:
 		push_warning("Sauvegarde impossible (%s) : %s" % [error_string(err), chemin])
 		return false
@@ -1667,6 +1684,27 @@ func sauvegarder(emplacement := -1) -> bool:
 		Sauvegardes.actif = emplacement
 		Jeu.copie_secours(chemin)   # copie de secours (dossier choisi dans les options ; échec = simple avertissement)
 	return true
+
+## Audit lot S : vrai si l'on peut écrire la partie : chargement allé jusqu'au bout (E-01), aucun refus de chargement (E-06),
+## pas de fichier d'une version plus récente (E-10), pas de reconnexion coop en cours (B-06 : le monde est alors celui de l'hôte).
+func ecriture_permise() -> bool:
+	if not partie_relue or sauvegarde_bloquee != "":
+		return false
+	var res := Resilience.instance()
+	return res == null or not res.reconnexion_en_cours
+
+## Texte JSON de la partie (monde + personnage local). Audit E-13 (mesuré, Godot 4.7.2) : JSON.stringify écrit NaN en `null`
+## et INF en `1e99999` ; le fichier se relit, mais un `null` à la place d'un nombre (position, vie, heure…) faisait échouer
+## l'import (float(null)) ou refuser la position. Les valeurs non finies sont donc remplacées par 0 avant l'écriture.
+func _texte_partie() -> String:
+	return JSON.stringify(Sauvegardes.assainir(SauvegardeMulti.fusionner(exporter_monde(), exporter_personnage())), "\t")
+
+## Bloque toute écriture de partie pour la session, avec la raison (affichée au joueur).
+func _bloquer_sauvegarde(raison: String) -> void:
+	sauvegarde_bloquee = raison
+	push_warning("Sauvegarde bloquée : " + raison)
+	if hud != null:
+		hud.avis(raison)
 
 ## Le MONDE : tout ce qui appartient à la partie et non à un joueur (voir SauvegardeMulti.CLES_PERSONNAGE pour le partage des clés).
 func exporter_monde() -> Dictionary:
@@ -1748,11 +1786,22 @@ func _installer_avatars_coop_differe() -> void:
 	_installer_avatars_coop.call_deferred()
 
 ## Coop, invité : écrit SON personnage (user://personnages/<nom>.json). Renvoie vrai si le fichier est écrit.
+## Audit E-02/B-02 : jamais par-dessus le VRAI personnage tant que l'hôte ne l'a pas accepté (sans réponse, refus) : le
+## personnage neuf joué en attendant va dans <nom>.nouveau.json et la fonction renvoie faux.
 func sauvegarder_personnage() -> bool:
-	if joueur == null or joueur.mort or not pret:
+	if joueur == null or joueur.mort or not pret or not partie_relue:
+		return false
+	var res := Resilience.instance()
+	if res != null and res.reconnexion_en_cours:
 		return false
 	var r := get_node_or_null("/root/Reseau")
 	var nom := String(r.get("nom_joueur")) if r != null else "Joueur"
+	var app := get_node_or_null("ApportPersonnage") as ApportPersonnage
+	var permis := app.ecriture_permise(nom) if app != null else not SauvegardeMulti.personnage_existe(nom)
+	if not permis:
+		var e2 := SauvegardeMulti.ecrire_personnage(nom, exporter_personnage(), true)
+		push_warning("Personnage de %s non confirmé par l'hôte : fichier existant gardé, partie écrite dans %s (%s)" % [nom, SauvegardeMulti.chemin_personnage(nom, true), error_string(e2)])
+		return false
 	var err := SauvegardeMulti.ecrire_personnage(nom, exporter_personnage())
 	if err != OK:
 		push_warning("Sauvegarde du personnage impossible (%s)" % error_string(err))
@@ -1794,47 +1843,71 @@ func _test_butin() -> void:
 	if hud != null:
 		hud.avis("Mode test : toutes les armes et armures sont dans le sac (I)")
 
-func charger() -> void:
+## Audit lot S (E-06/B-07) : chargement transactionnel minimal. Le fichier est lu et VALIDÉ (JSON, version, types des clés
+## principales ; .tmp / .bak en secours : Sauvegardes.lire_partie) AVANT tout import. Refusé : rien n'est importé et plus rien
+## n'est écrit dans cette session (le fichier reste tel quel). Un import interrompu à mi-chemin (erreur de script) bloque aussi
+## l'écriture : une partie à moitié relue n'est jamais réécrite par l'autosauvegarde ou la fermeture. Renvoie vrai si la partie
+## est relue (ou s'il n'y avait rien à relire).
+func charger() -> bool:
+	partie_relue = false
 	if _invite_coop():
-		return   # invité : pas de fichier de partie ; son personnage vient de son fichier personnage (ApportPersonnage)
-	if not FileAccess.file_exists(fichier_sauvegarde()):
-		return
-	var d = JSON.parse_string(FileAccess.get_file_as_string(fichier_sauvegarde()))
-	if not d is Dictionary:
-		push_warning("Sauvegarde illisible, nouvelle partie.")
-		return
-	d = Migration.migrer(d)   # v1 -> v2 (niveau recalculé, points à dépenser) avant tout importer()
-	_importer_personnage_corps(d)    # d'abord le personnage (position, sac…), dont dépendent la grotte et le butin
-	importer_monde(d)
-	_importer_personnage_social(d)   # puis ce qui parle aux PNJ restaurés (prime, rangs, dialogues vus)
+		_monde_miroir = true
+		partie_relue = true
+		return true   # invité : pas de fichier de partie ; son personnage vient de son fichier personnage (ApportPersonnage)
+	var chemin := fichier_sauvegarde()
+	var lu := Sauvegardes.lire_partie(chemin)
+	if bool(lu["absent"]):
+		partie_relue = true
+		return true
+	if not bool(lu["ok"]):
+		_bloquer_sauvegarde("Sauvegarde illisible (%s) : partie non chargée, rien ne sera écrit dans cette session." % String(lu["raison"]))
+		partie_relue = true
+		return false
+	if String(lu["source"]) != chemin and hud != null:
+		hud.avis("Sauvegarde abîmée : copie de secours chargée")
+	var d: Dictionary = lu["donnees"]   # déjà migré (v1 -> v2)
+	var etapes: Array = []
+	etapes.append(_importer_personnage_corps(d))    # d'abord le personnage (position, sac…), dont dépendent la grotte et le butin
+	etapes.append(importer_monde(d))
+	etapes.append(_importer_personnage_social(d))   # puis ce qui parle aux PNJ restaurés (prime, rangs, dialogues vus)
+	for e: Variant in etapes:
+		if not (e is bool and e == true):   # une fonction interrompue par une erreur de script ne renvoie pas vrai
+			_bloquer_sauvegarde("Chargement incomplet : la partie n'est pas réécrite (fichier d'origine gardé intact).")
+			break
+	if bool(lu["version_future"]):
+		_bloquer_sauvegarde("Sauvegarde d'une version plus récente du jeu : lecture seule, rien ne sera écrit.")
+	partie_relue = true
+	return sauvegarde_bloquee == ""
 
 ## Relit le MONDE d'un dictionnaire de sauvegarde (déjà migré). Idempotent ; ignore les clés du personnage.
-func importer_monde(d: Dictionary) -> void:
-	cycle.heure = float(d.get("heure", cycle.heure))
-	cycle.jour = maxi(1, int(d.get("jour", 1)))   # ancienne sauvegarde : jour 1
-	ButinTables.importer(d.get("butin", {}))
+func importer_monde(d: Dictionary) -> bool:
+	cycle.heure = _nombre(d.get("heure"), cycle.heure)
+	cycle.jour = maxi(1, int(_nombre(d.get("jour"), 1)))   # ancienne sauvegarde : jour 1
+	ButinTables.importer(_dico(d.get("butin")))
 	preload("res://scripts/butin.gd").restaurer(self, joueur, hud)      # corps fouillables d'ennemis tués (objets laissés)
-	Marchand.importer(d.get("marchands", {}))
-	ObjetsVivants.importer(d.get("objets_vivants", {}))   # après l'horloge des marchands (réassort des étals)
+	Marchand.importer(_dico(d.get("marchands")))
+	ObjetsVivants.importer(_dico(d.get("objets_vivants")))   # après l'horloge des marchands (réassort des étals)
 	if marchand != null:
 		marchand.recaler_horloge()
-	dragon_vaincu = bool(d.get("dragon_vaincu", false))
-	quetes.importer(d.get("quetes", {}))
+	dragon_vaincu = d.get("dragon_vaincu") == true or (Sauvegardes.nombre_fini(d.get("dragon_vaincu")) and d["dragon_vaincu"] != 0)
+	quetes.importer(_dico(d.get("quetes")))
 	_actualiser_uniques_village()      # L9 : épée de la forge selon la quête et le butin relus
-	tertre.restaurer(bool(d.get("herse", false)))
-	grotte_acces.morts_charges = d.get("draugrs_morts", [])
+	tertre.restaurer(d.get("herse") == true or (Sauvegardes.nombre_fini(d.get("herse")) and d["herse"] != 0))
+	var morts_lus: Array = d["draugrs_morts"] if d.get("draugrs_morts") is Array else []
+	grotte_acces.morts_charges = morts_lus.duplicate()
 	grotte_acces.restaurer()      # sauvegardé dans la grotte : on y revient (position du fichier)
-	tertre.morts_charges = d.get("draugrs_morts", [])      # le donjon de la crypte ne refait pas ceux-là
-	for id in d.get("draugrs_morts", []):
+	tertre.morts_charges = morts_lus.duplicate()      # le donjon de la crypte ne refait pas ceux-là
+	for id in morts_lus:
 		if draugrs.has(id):
 			draugrs[id].queue_free()
 			draugrs.erase(id)
 	if faune != null:
-		faune.importer(d.get("faune", {}))
+		faune.importer(_dico(d.get("faune")))
 	if vie != null and d.get("vie") is Dictionary:
 		vie.restaurer(d["vie"])
 	if sommeil != null:
 		sommeil.restaurer(d.get("sommeil", {}) if d.get("sommeil") is Dictionary else {})
+	return true
 
 ## Relit le PERSONNAGE du joueur local (dictionnaire de sauvegarde, ou dictionnaire de personnage seul). `position` : faux pour un
 ## invité, qui apparaît près de l'hôte au lieu de sa position de retour.
@@ -1842,43 +1915,56 @@ func importer_personnage(d: Dictionary, position := true) -> void:
 	_importer_personnage_corps(d, position)
 	_importer_personnage_social(d)
 
-func _importer_personnage_corps(d: Dictionary, position := true) -> void:
-	var j: Dictionary = d.get("joueur", {})
-	var p: Array = j.get("position", [])
-	if position and p.size() == 3:
+## Dictionnaire / tableau d'une clé, ou vide si la clé manque ou n'a pas le bon type (audit E-06 : relecture tolérante).
+static func _dico(v: Variant) -> Dictionary:
+	return v if v is Dictionary else {}
+
+static func _tableau(v: Variant) -> Array:
+	return v if v is Array else []
+
+## Nombre fini lu, sinon `defaut` (null d'un ancien NaN, texte, INF : audit E-13).
+static func _nombre(v: Variant, defaut: float) -> float:
+	return float(v) if Sauvegardes.nombre_fini(v) else defaut
+
+func _importer_personnage_corps(d: Dictionary, position := true) -> bool:
+	var j := _dico(d.get("joueur"))
+	var p := _tableau(j.get("position"))
+	if position and p.size() == 3 and Sauvegardes.nombre_fini(p[0]) and Sauvegardes.nombre_fini(p[1]) and Sauvegardes.nombre_fini(p[2]):
 		joueur.position = Vector3(p[0], p[1] + 0.2, p[2])
 		joueur.position = village.position_sure(joueur.position)   # C7b : sauvé dans l'ancien village (bâtiment, rivière, sous le sol) → point sûr
 	if position:
-		joueur.rotation.y = float(j.get("lacet", joueur.rotation.y))
-	joueur.vie = float(j.get("vie", joueur.vie_max))
-	joueur.vigueur = float(j.get("vigueur", joueur.vigueur_max))
+		joueur.rotation.y = _nombre(j.get("lacet"), joueur.rotation.y)
+	joueur.vie = _nombre(j.get("vie"), joueur.vie_max)
+	joueur.vigueur = _nombre(j.get("vigueur"), joueur.vigueur_max)
 	if Jeu.apparence_arg() == "":   # joueur_base : partie sans choix (anciennes sauvegardes) = homme
 		joueur.definir_apparence(String(j.get("apparence", JoueurBase.DEFAUT)))
-	joueur.progression.importer(d.get("progression", {}))
-	joueur.inventaire.importer(d.get("inventaire", {}))
-	_test_butin_fait = bool(d.get("test_butin_fait", false))
-	joueur.equipement_corps.importer(d.get("equipement_corps", {}))   # après le sac (objets portés = objets du sac)
-	Stockage.importer(d.get("stockage", {}))
+	joueur.progression.importer(_dico(d.get("progression")))
+	joueur.inventaire.importer(_dico(d.get("inventaire")))
+	_test_butin_fait = d.get("test_butin_fait") == true or (Sauvegardes.nombre_fini(d.get("test_butin_fait")) and d["test_butin_fait"] != 0)
+	joueur.equipement_corps.importer(_dico(d.get("equipement_corps")))   # après le sac (objets portés = objets du sac)
+	Stockage.importer(_dico(d.get("stockage")))
 	if inventaire_ui != null:
 		inventaire_ui.importer_menu(d.get("menu", {}))   # favoris du Sac (absents des anciennes sauvegardes : aucun)
 	if joueur.mains.get("magie") != null:
-		joueur.mains.magie.importer(d.get("magie", {}))
-	if d.has("aides_vues"):
+		joueur.mains.magie.importer(_dico(d.get("magie")))
+	if d.get("aides_vues") is Array:
 		aides.importer(d["aides_vues"])
 	else:
 		aides.tout_vu()
-	for nom in d.get("lieux_vus", []):
+	for nom in _tableau(d.get("lieux_vus")):
 		hud.lieux_vus[String(nom)] = true
+	return true
 
-func _importer_personnage_social(d: Dictionary) -> void:
+func _importer_personnage_social(d: Dictionary) -> bool:
 	if crime != null:
 		crime.restaurer(d["crime"] if d.get("crime") is Dictionary else {})
 	if rangs != null:
 		rangs.restaurer(d["rangs"] if d.get("rangs") is Dictionary else {})
-	var parles: Array = d.get("villageois_parles", [])
+	var parles := _tableau(d.get("villageois_parles"))
 	for v in _tous_les_villageois():
 		if v.donnees.get("id", "") in parles:
 			v.deja_parle = true
+	return true
 
 ## Lot 2a (réseau) : contributeur d'instantané « monde » (heure, jour, butin/graine, morts). Inerte hors ligne.
 func _brancher_rejoindre() -> void:
@@ -1924,6 +2010,11 @@ func _process(dt: float) -> void:
 	FeuFixe.jour = smoothstep(7.5, 10.0, cycle.heure) * (1.0 - smoothstep(16.5, 18.5, cycle.heure)) if cycle != null else 0.0
 	FeuFixe.regler_vent(Vector3.ZERO if _sous_terre_actif else Vector3(0.82, 0.0, 0.36) * rafale)
 	_remplir_audio()
+	_t_miroir += dt
+	if _t_miroir > 1.0:   # audit B-06 : monde reçu d'un hôte -> jamais écrit dans un emplacement solo, même après la déconnexion
+		_t_miroir = 0.0
+		if not _monde_miroir and _invite_coop():
+			_monde_miroir = true
 	_minuterie_sauvegarde += dt
 	if _minuterie_sauvegarde > INTERVALLE_AUTOSAUVEGARDE and not _arguments().has("capture"):
 		_minuterie_sauvegarde = 0.0

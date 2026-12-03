@@ -90,36 +90,40 @@ static func dossier() -> String:
 		return "user://personnages/"
 	return "user://personnages_test_%08x/" % (hash(ProjectSettings.globalize_path("res://")) & 0xffffffff)
 
-static func chemin_personnage(nom: String) -> String:
-	return dossier() + nom_fichier(nom) + ".json"
+## `nouveau` : fichier d'attente d'un personnage NEUF joué faute de confirmation de l'hôte (audit E-02) ; le vrai reste intact.
+static func chemin_personnage(nom: String, nouveau := false) -> String:
+	return dossier() + nom_fichier(nom) + (".nouveau.json" if nouveau else ".json")
 
 static func personnage_existe(nom: String) -> bool:
 	return not lire_personnage(nom).is_empty()
 
 ## Écrit le personnage de `nom` (écriture atomique, relue). `perso` : dictionnaire au format de sauvegarde (clés CLES_PERSONNAGE).
-static func ecrire_personnage(nom: String, perso: Dictionary) -> Error:
+## Le fichier précédent est gardé en .bak/.bak2 (Sauvegardes.ecrire) ; un fichier d'une version plus récente n'est jamais écrasé.
+static func ecrire_personnage(nom: String, perso: Dictionary, nouveau := false) -> Error:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier()))
 	var conteneur := {"format": "personnage", "version": VERSION_PERSONNAGE, "nom": nom, "date": Time.get_unix_time_from_system(),
 		"personnage": separer(perso)["personnage"]}
-	return Sauvegardes.ecrire(chemin_personnage(nom), JSON.stringify(conteneur, "\t"))
+	var texte := JSON.stringify(Sauvegardes.assainir(conteneur), "\t")   # NaN/INF -> 0 (audit E-13 : sinon null dans le fichier)
+	return Sauvegardes.ecrire(chemin_personnage(nom, nouveau), texte, VERSION_PERSONNAGE)
 
 ## Relit le personnage de `nom` : le dictionnaire de personnage, ou {} s'il n'y a pas de fichier / s'il est illisible.
+## Fichier abîmé : temporaire complet ou .bak relu à sa place (Sauvegardes.reparer). Version plus récente : lue au mieux.
 static func lire_personnage(nom: String) -> Dictionary:
 	var f := chemin_personnage(nom)
-	if not FileAccess.file_exists(f):
+	Sauvegardes.reparer(f)
+	var brut: Variant = Sauvegardes.lire_dict(f)
+	if brut == null:
 		return {}
-	var j := JSON.new()
-	if j.parse(FileAccess.get_file_as_string(f)) != OK or not j.data is Dictionary:
-		return {}
-	var c: Dictionary = j.data
+	var c: Dictionary = brut
 	if String(c.get("format", "")) != "personnage" or not c.get("personnage") is Dictionary:
 		return {}
+	if int(c.get("version", 1)) > VERSION_PERSONNAGE:
+		push_warning("Personnage %s : version %s plus récente que ce jeu (%d), lu au mieux, jamais écrasé." % [nom, str(c.get("version")), VERSION_PERSONNAGE])
 	return (c["personnage"] as Dictionary).duplicate(true)
 
 static func effacer_personnage(nom: String) -> void:
-	var f := chemin_personnage(nom)
-	if FileAccess.file_exists(f):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
+	Sauvegardes.effacer(chemin_personnage(nom))   # le fichier et ses copies (.bak, temporaires)
+	Sauvegardes.effacer(chemin_personnage(nom, true))
 
 # ---------- validation côté hôte ----------
 

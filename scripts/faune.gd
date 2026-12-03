@@ -467,9 +467,10 @@ func exporter() -> Dictionary:
 func importer(d: Dictionary) -> void:
 	temps = float(d.get("temps", 0.0))
 	tues.clear()
-	var t: Dictionary = d.get("tues", {})
+	var t: Dictionary = d["tues"] if d.get("tues") is Dictionary else {}   # audit E-06 : type faux = rien de tué
 	for k in t:
-		tues[int(k)] = float(t[k])
+		if Sauvegardes.nombre_fini(t[k]) and String(k).is_valid_int():
+			tues[int(k)] = float(t[k])
 
 # ------------------------------------------------------------------ coop (lot 4d) : marionnettes, apparitions, morts
 

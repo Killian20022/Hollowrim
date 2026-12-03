@@ -20,8 +20,8 @@ func _init() -> void:
 
 func _nettoyer() -> void:
 	for e: int in Sauvegardes.tous():
-		for suffixe in ["", ".tmp"]:
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(Sauvegardes.fichier(e) + suffixe))
+		Sauvegardes.effacer(Sauvegardes.fichier(e))   # le fichier, ses .bak et ses temporaires
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Sauvegardes.fichier(e) + ".tmp"))
 	Sauvegardes.actif = 1
 
 func _attendre(s: float) -> void:

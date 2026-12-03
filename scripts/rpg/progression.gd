@@ -455,21 +455,23 @@ func importer(d: Dictionary) -> void:
 	xp_niveau = maxf(0.0, float(d.get("xp_niveau", 0.0)))
 	points_perk = maxi(0, int(d.get("points_perk", 0)))
 	points_attribut = maxi(0, int(d.get("points_attribut", 0)))
-	var a: Dictionary = d.get("attributs", {})
+	var a: Dictionary = d["attributs"] if d.get("attributs") is Dictionary else {}   # audit E-06 : types faux = valeurs par défaut
 	for k in ATTRIBUTS:
-		attributs[k] = int(a.get(k, 0))
+		attributs[k] = int(a.get(k, 0)) if Sauvegardes.nombre_fini(a.get(k, 0)) else 0
 	perks = {}
 	_effets_cache = {}
-	var p: Dictionary = d.get("perks", {})
+	var p: Dictionary = d["perks"] if d.get("perks") is Dictionary else {}
 	for k in p:
+		if not Sauvegardes.nombre_fini(p[k]):
+			continue
 		if not perk(String(k)).is_empty() and int(p[k]) > 0:   # perk retiré de l'arbre : son point est rendu
 			perks[String(k)] = mini(int(p[k]), rangs_max(String(k)))
 			points_perk += maxi(0, int(p[k]) - perks[String(k)])
 		elif int(p[k]) > 0:
 			points_perk += int(p[k])
-	var c: Dictionary = d.get("competences", {})
-	var niv: Dictionary = c.get("niveaux", {})
-	var xp: Dictionary = c.get("experience", {})
+	var c: Dictionary = d["competences"] if d.get("competences") is Dictionary else {}
+	var niv: Dictionary = c["niveaux"] if c.get("niveaux") is Dictionary else {}
+	var xp: Dictionary = c["experience"] if c.get("experience") is Dictionary else {}
 	var interne_niv := {}
 	var interne_xp := {}
 	_comp_inconnues = {"niveaux": {}, "experience": {}}

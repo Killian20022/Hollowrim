@@ -358,7 +358,7 @@ static func exporter() -> Dictionary:
 static func importer(d: Dictionary) -> void:
 	reinitialiser()
 	heures = maxf(0.0, float(d.get("heures", 0.0)))
-	var e: Dictionary = d.get("etats", {})
+	var e: Dictionary = d["etats"] if d.get("etats") is Dictionary else {}   # audit E-06 : relecture tolérante
 	for id: String in e:
 		if not est_marchand(id) or not e[id] is Dictionary:
 			continue

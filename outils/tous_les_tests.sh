@@ -146,6 +146,7 @@ TESTS=(
 	"test_sortie|--nouvelle"   # sortie Hollowrim : migration, copie de secours, options (dossiers temporaires)
 	"test_sauvegarde|ecrire;verifier"   # deux processus à la suite
 	"test_autosave|--nouvelle"   # emplacements (3 manuels + 1 auto), écriture atomique, autosauvegarde (quête, maison, donjon, 10 min, hors combat)
+	"test_sauvegarde_robuste|robuste"   # lot S : écriture sûre (.bak/.bak2), écriture interrompue, JSON abîmé, schéma, concurrence, version future, NaN, fermeture pendant le chargement, invité sans réponse
 	"test_remappage|--nouvelle"   # touches = actions de l'InputMap, remappage et échange, aide du HUD, options graphiques (ombres)
 	"test_manette|--nouvelle"   # manette (événements InputEventJoypad simulés) : InputMap, zone morte, dernière entrée et aides en boutons, déplacement, caméra, saut, esquive, épée RT / LT, menu, dialogue, remappage, Options
 	"test_coffre_l1|ecrire;verifier"   # lot L1 : coffres en deux pièces, ouverture animée (S + rebond, 0,5 s), lueur brève, ouvert après rechargement, ouvert après la mort (crypte + grotte)
