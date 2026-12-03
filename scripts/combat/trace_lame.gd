@@ -294,6 +294,10 @@ func _rayon(espace: PhysicsDirectSpaceState3D, o: Vector3, p: Vector3, max_cible
 ## cibles_combat, hors cassables) PAS ENCORE TOUCHÉE par ce coup ? Pyramide presque plate (lame vue dans son axe, premier échantillon) : vrai (on lance
 ## les rayons, pas de volume fiable).
 const EPAISSEUR_MIN := 0.005
+## Lot V (mesuré) : une lame presque immobile entre deux échantillons (pointes déplacées de 6,4 et 8,8 mm, œil fixe) donnait une
+## épaisseur de 17,7 mm et pourtant « Hull building failed » (requête nulle, coup qui traverse) : sous ce déplacement des deux
+## extrémités du segment, la pyramide est une lamelle ; on lance la nappe de rayons.
+const BALAYAGE_MIN := 0.02
 
 ## Hauteur de `c` au-dessus du plan (a, b) passant par l'origine ; 0 si a et b sont alignés (plan indéfini).
 static func _epaisseur(a: Vector3, b: Vector3, c: Vector3) -> float:
@@ -311,6 +315,8 @@ func _volume_cible(espace: PhysicsDirectSpaceState3D, sommets: Array, exclus: Ar
 	# et le coup passerait à travers la cible. On juge l'ÉPAISSEUR réelle (hauteur d'un sommet au-dessus du plan des
 	# deux autres), pas un volume absolu : sous EPAISSEUR_MIN, on lance la nappe fine de rayons (sûr, un peu plus cher).
 	if maxf(_epaisseur(v1, v2, v3), _epaisseur(v2, v4, v3)) < EPAISSEUR_MIN:
+		return true
+	if maxf((v3 - v1).length(), (v4 - v2).length()) < BALAYAGE_MIN and (sommets[1] - sommets[0]).length() < BALAYAGE_MIN:
 		return true
 	_volume.points = PackedVector3Array(sommets)
 	_requete_volume.shape = _volume
