@@ -81,6 +81,7 @@ TESTS=(
 	"test_grotte|--nouvelle"
 	"test_entree_crypte|--nouvelle"
 	"test_gel_exterieur|--nouvelle"
+	"test_gel_distance|--nouvelle"   # audit lot G (HR-030) : draugrs de dehors gelés loin de tous les joueurs (ni visibles, ni en combat, ni marionnettes), réveil sans saut, villageois LOD 2 gelés
 	"test_grotte_acces|--nouvelle"
 	"test_grotte_jeu|--nouvelle"
 	"test_salle_active|--nouvelle"
