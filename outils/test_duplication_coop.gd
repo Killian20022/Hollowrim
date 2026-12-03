@@ -269,6 +269,7 @@ func _lancer() -> void:
 	else:
 		_verif(_inv().nombre("amulette_eirik") == 0, "N2 : invité (celui qui a rendu), amulette remise (%d)" % _inv().nombre("amulette_eirik"))
 	await _barriere("n2_fin")
+	await get_tree().create_timer(1.0).timeout   # laisse partir le « sync n2_fin » avant que l'invité coupe la connexion
 
 	# ===== B-06 / N3 : l'invité perd l'hôte, puis se reconnecte =====
 	var prix3 := Marchand.prix_vente(MID, vo)
