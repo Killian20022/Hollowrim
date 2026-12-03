@@ -17,14 +17,39 @@ var t := 0.0
 var stabiliser := false
 var _ignores: Array[RID] = []
 var _ign_noeuds: Array = []
+# lot R (HR-031) : une seule requête réutilisée, formes de l'objet et os des ragdolls ignorés gardés en cache (avant : find_children
+# et PhysicsShapeQueryParameters3D.new() à chaque pas). Mêmes listes qu'avant : les formes sont relues quand les enfants de l'objet
+# changent (child_order_changed : ajout, retrait, déplacement), les os quand un PhysicalBone3D entre ou sort de l'arbre, ou à ignorer().
+var _q := PhysicsShapeQueryParameters3D.new()
+var _formes: Array[Node] = []
+var _formes_ok := false
+var _os: Array[RID] = []
+var _os_vu := -1
+static var _version_os := 0
+static var _arbre_os: SceneTree
 
 func ignorer(n: Node) -> void:
 	_ign_noeuds.append(weakref(n))
 	if n is CollisionObject3D:
 		_ignores.append((n as CollisionObject3D).get_rid())
+	_os_vu = -1
 
 func _ready() -> void:
 	process_physics_priority = -10
+	if _arbre_os != get_tree():
+		if _arbre_os != null and is_instance_valid(_arbre_os):
+			_arbre_os.node_added.disconnect(_sur_noeud_os)
+			_arbre_os.node_removed.disconnect(_sur_noeud_os)
+		_arbre_os = get_tree()
+		_arbre_os.node_added.connect(_sur_noeud_os)
+		_arbre_os.node_removed.connect(_sur_noeud_os)
+
+static func _sur_noeud_os(n: Node) -> void:
+	if n is PhysicalBone3D:
+		_version_os += 1
+
+func _sur_enfants_objet() -> void:
+	_formes_ok = false
 
 func _physics_process(dt: float) -> void:
 	if not is_instance_valid(objet) or not objet.is_inside_tree() or ImpactsLances.plantee(objet):
@@ -43,7 +68,12 @@ func _physics_process(dt: float) -> void:
 		objet.global_basis = Basis(q) * objet.global_basis
 		objet.global_position = c
 		objet.angular_velocity = Vector3.ZERO
-	var formes := objet.find_children("*", "CollisionShape3D", false, false)
+	if not _formes_ok:
+		_formes = objet.find_children("*", "CollisionShape3D", false, false)
+		_formes_ok = true
+		if not objet.child_order_changed.is_connected(_sur_enfants_objet):
+			objet.child_order_changed.connect(_sur_enfants_objet)
+	var formes := _formes
 	if formes.is_empty():
 		return
 	var espace := objet.get_world_3d().direct_space_state
@@ -54,23 +84,28 @@ func _physics_process(dt: float) -> void:
 	for e in objet.get_collision_exceptions():
 		ex.append(e.get_rid())
 	# os des ragdolls d'un ennemi traversé : ignorés aussi
-	for w: WeakRef in _ign_noeuds:
-		var n := w.get_ref() as Node
-		if n != null:
-			for pb in n.find_children("*", "PhysicalBone3D", true, false):
-				ex.append((pb as PhysicalBone3D).get_rid())
+	if _os_vu != _version_os:
+		_os_vu = _version_os
+		_os.clear()
+		for w: WeakRef in _ign_noeuds:
+			var n := w.get_ref() as Node
+			if n != null:
+				for pb in n.find_children("*", "PhysicalBone3D", true, false):
+					_os.append((pb as PhysicalBone3D).get_rid())
+	ex.append_array(_os)
 	var mouvement := v * dt * 1.15
 	var meilleur := 2.0
 	var info := {}
+	var q := _q
+	q.collision_mask = MASQUE
+	q.exclude = ex
 	for f: CollisionShape3D in formes:
 		if f.shape == null or f.disabled:
 			continue
-		var q := PhysicsShapeQueryParameters3D.new()
 		q.shape = f.shape
 		q.transform = f.global_transform
 		q.motion = mouvement
-		q.collision_mask = MASQUE
-		q.exclude = ex
+		q.margin = 0.0      # valeur d'une requête neuve (le contact ci-dessous la met à 0,02)
 		var r := espace.cast_motion(q)
 		if r.size() == 2 and r[1] < 1.0 and r[1] < meilleur:
 			q.transform.origin += mouvement * r[1]

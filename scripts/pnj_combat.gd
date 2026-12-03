@@ -135,6 +135,7 @@ func _regler_groupes() -> void:
 	else:
 		remove_from_group("ennemis")
 		add_to_group("cibles_combat")
+	ExclusionsGroupes.invalider()   # lot R : bascule d'un groupe à l'autre, nombre de membres parfois inchangé
 
 ## Rend son corps au PNJ d'origine, à sa place actuelle, puis disparaît.
 func pacifier() -> void:

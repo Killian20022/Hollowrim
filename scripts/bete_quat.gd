@@ -447,9 +447,7 @@ func _sol_normale(p: Vector3) -> Dictionary:
 	var ex: Array[RID] = [get_rid()]
 	if joueur != null:
 		ex.append(joueur.get_rid())
-	for e in get_tree().get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D:
-			ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis")
 	q.exclude = ex
 	var h := get_world_3d().direct_space_state.intersect_ray(q)
 	return {} if h.is_empty() else {"p": h["position"], "n": h["normal"]}

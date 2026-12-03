@@ -22,6 +22,8 @@ extends CharacterBody3D
 ## Combat (branche combat/degats_gore) : dégâts, posture, réactions, sang, plaies et morts par le composant CombatEnnemi
 ## (scripts/combat/) ; finishers : finisher_possible(joueur) -> catégorie, subir_finisher(categorie, info) ; voir docs/DEGATS.md.
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 enum { DORT, REVEIL, GARDE, TRAQUE, ATTAQUE, TITUBE, MORT, PATROUILLE, VISE, APPEL, ANNONCE, SOUFFLE, ETOURDI, CHUTE }
 
 signal mort(ident: String)
@@ -464,9 +466,7 @@ func _ligne_de_vue() -> bool:
 	var vers_p: Vector3 = joueur.global_position + Vector3(0, 1.2, 0)
 	var q := PhysicsRayQueryParameters3D.create(de, vers_p)
 	var ex: Array[RID] = [get_rid(), joueur.get_rid()]
-	for e in get_tree().get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D and e != self:
-			ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis")   # contient aussi get_rid() : sans effet (ensemble)
 	q.exclude = ex
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
