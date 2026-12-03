@@ -360,9 +360,10 @@ func _noeud_ajoute(n: Node) -> void:
 	elif n is CharacterBody3D:
 		_figer_nouveau.call_deferred(n)
 
-func _figer_nouveau(n: Node) -> void:
-	if _reste <= 0.0 or not is_instance_valid(n) or not n.is_inside_tree():
+func _figer_nouveau(nv: Variant) -> void:      # non typé : le nœud peut être libéré avant l'appel différé
+	if _reste <= 0.0 or not is_instance_valid(nv) or not (nv as Node).is_inside_tree():
 		return
+	var n: Node = nv
 	if n is Projectile:
 		_figer_projectile(n)
 		return
@@ -372,9 +373,9 @@ func _figer_nouveau(n: Node) -> void:
 			return
 
 ## Sang et éclats nés d'un coup pendant l'arrêt : après leur jaillissement, suspendus en l'air (repartent à la reprise).
-func _figer_particules_nees(n: Node) -> void:
-	if _reste > 0.0 and is_instance_valid(n) and n.is_inside_tree():
-		_figer_particules(n)
+func _figer_particules_nees(nv: Variant) -> void:      # non typé : libérées avant la minuterie
+	if _reste > 0.0 and is_instance_valid(nv) and (nv as Node).is_inside_tree():
+		_figer_particules(nv)
 
 static func mat_fige() -> ShaderMaterial:
 	if _mat_fige == null:
@@ -454,10 +455,12 @@ func _reverifier() -> void:
 		_marquer_mains()
 	for id in _gele.keys():
 		var e: Dictionary = _gele[id]
-		var n: Node = e["n"]
-		if not is_instance_valid(n):
+		var nv: Variant = e["n"]      # audit C4 : jamais affecter une instance libérée à une variable typée (erreur qui arrête la boucle)
+		if not is_instance_valid(nv):
 			_gele.erase(id)
-		elif n.process_mode != Node.PROCESS_MODE_DISABLED and n.get("_gele") != true:
+			continue
+		var n: Node = nv
+		if n.process_mode != Node.PROCESS_MODE_DISABLED and n.get("_gele") != true:
 			n.process_mode = Node.PROCESS_MODE_DISABLED
 
 # ------------------------------------------------------------------ reprise
@@ -469,9 +472,10 @@ func _liberer(avec_effets: bool) -> void:
 		arbre.node_added.disconnect(_noeud_ajoute)
 	for id in _gele.keys():
 		var e: Dictionary = _gele[id]
-		var n: Node = e["n"]
-		if not is_instance_valid(n):
+		var nv: Variant = e["n"]      # audit C4 : entité libérée pendant l'arrêt -> on passe (avant : erreur, boucle arrêtée, ennemis figés à jamais)
+		if not is_instance_valid(nv):
 			continue
+		var n: Node = nv
 		for c in e["col"]:
 			if is_instance_valid(c[0]):
 				(c[0] as CollisionObject3D).disable_mode = c[1]
