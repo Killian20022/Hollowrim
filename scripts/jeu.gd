@@ -42,7 +42,7 @@ static func mode_outil() -> bool:
 ## familles, enchantées et uniques), tous les bijoux, tous les tomes, tous les sorts et 5000 pièces ; le sac n'a plus de limite de
 ## poids (même en chargeant une partie). Jamais en mode outil (tests, captures : Jeu.mode_outil()).
 ## FIN DE LA PÉRIODE DE TEST : repasser à false (seul réglage ; --test-butin / outils/Hollowrim_test.bat restent disponibles).
-const PERIODE_TEST_EQUIPEMENT := true
+const PERIODE_TEST_EQUIPEMENT := false   # désactivée le 2026-12-03 (demande utilisateur : « on part sur un vrai truc ») ; --test-butin garde le sac complet pour les tests
 
 ## Argument --test-butin (Hollowrim.exe -- --test-butin, outils/Hollowrim_test.bat) : sac plein d'armures, tomes et pièces au départ.
 ## Vrai aussi pendant la PÉRIODE_TEST_EQUIPEMENT hors mode outil (voir plus haut).

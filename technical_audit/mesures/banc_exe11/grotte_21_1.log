@@ -254,3 +254,488 @@ PropsMax : composition de grotte posée T2 s=0.7 (s global 300.7, côté -1) (q_
 PropsQuaternius : pq_* posés (cumul, à la fin du décor grotte/autre) 1130
 BANC_FPS placé : grotte pos=(39.52658, -223.6583, 36.62575) chargement=22104 ms
 Ennemis : 14 modèles préparés en 2510 ms (fil d'exécution)
+BANC_FPS {"appels":375.0,"args":"--nouvelle --banc-fps=grotte,21,20 --banc-sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/banc_exe11/grotte_21_1.json --detail-sorts=eleve --paisible --hors-ecran","carte":"Intel(R) Iris(R) Xe Graphics","chargement_ms":22104,"cpu_scripts_physics_med":0.620999991893768,"cpu_scripts_physics_p95":0.978999972343445,"cpu_scripts_physics_pas":1201,"cpu_scripts_process_med":2.40799999237061,"cpu_scripts_process_p95":6.26599979400635,"date":"2026-12-03T08:15:47","debug":false,"dt_max":25.5090007781982,"dt_med":7.11899995803833,"dt_p95":12.996000289917,"dt_p99":18.5100002288818,"duree":20.0,"exe_exporte":true,"fenetre":"(1280, 720)","fils":8,"fps_01pc_bas":40.2544078452976,"fps_1pc_bas":49.1680758711667,"fps_moy":123.220944517155,"godot":"4.7.2-stable (official)","gpu_max":5.71099996566772,"gpu_med":3.61400008201599,"gpu_p95":5.11700010299683,"heure":21.0,"lieu":"grotte","memoire_statique_mo":0.0,"memoire_video_mo":1032.24749755859,"n":2467,"noeuds":19321.0,"objets":956.699229833806,"physique_ilots":0.0,"physique_objets_actifs":0.0,"physique_paires":0.0,"pilote":"vulkan","pipelines_compiles_pendant_mesure":0,"prims":146566.398459668,"rendu":"mobile","rendu_cpu_med":1.12999999523163,"rendu_cpu_p95":1.8400000333786,"rendu_interne":"(640.0, 360.0)","sup_16_7":44,"sup_33":0,"temps_physics_med":1.25300002098084,"temps_process_med":13.121000289917,"ticks_physique":60}
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
