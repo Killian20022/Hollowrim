@@ -1,0 +1,10 @@
+check rc=0
+rep 1 temoin 12 : rc=116 autres=0 fps_moy=48.3 1%bas=11.5 dt_p99=66.90 >33=88 gpu_med=10.54
+rep 1 temoin 21 : rc=116 autres=1 fps_moy=44.1 1%bas=11.1 dt_p99=64.87 >33=120 gpu_med=10.99
+rep 1 place 12 : rc=116 autres=0 fps_moy=30.4 1%bas=2.1 dt_p99=107.09 >33=151 gpu_med=14.43
+rep 1 place 21 : rc=116 autres=0 fps_moy=27.3 1%bas=2.1 dt_p99=115.79 >33=173 gpu_med=14.70
+résultats : technical_audit/mesures/banc_exe11_joueur_neige
+rep 1 temoin 12 : rc=116 autres=0 fps_moy=52.8 1%bas=12.9 dt_p99=63.95 >33=58 gpu_med=9.99
+rep 1 place 12 : rc=116 autres=0 fps_moy=27.0 1%bas=2.1 dt_p99=111.04 >33=215 gpu_med=15.42
+résultats : technical_audit/mesures/banc_exe11_joueur_pluie
+CHAINE_B_FINIE

@@ -1,0 +1,385 @@
+0.27 ERROR: Condition "!FileAccess::exists(path)" is true. Returning: ERR_FILE_NOT_FOUND
+0.29    at: open_dynamic_library (platform/windows/os_windows.cpp:483)
+0.30 ERROR: GDExtension dynamic library not found: 'res://addons/epic-online-services-godot/eosg.gdextension'.
+0.31    at: open_library (core/extension/gdextension.cpp:810)
+0.33 ERROR: Error loading extension: 'res://addons/epic-online-services-godot/eosg.gdextension'.
+0.34    at: load_extensions (core/extension/gdextension_manager.cpp:333)
+0.35 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+1.52 Vulkan 1.3.297 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+2.74 
+13.98 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.01    at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:17)
+14.03 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.04    at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:22)
+14.07 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.09    at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:27)
+14.10 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.12    at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:36)
+14.14 ERROR: Failed to load script "res://addons/epic-online-services-godot/runtime.gd" with error "Parse error".
+14.16    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+14.18 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/runtime.gd' does not inherit from 'Node'.
+14.21    at: start (main/main.cpp:4539)
+14.23 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.26    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hplatform.gd:65)
+14.28 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hplatform.gd" with error "Parse error".
+14.30    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+14.32 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hplatform.gd' does not inherit from 'Node'.
+14.34    at: start (main/main.cpp:4539)
+14.36 SCRIPT ERROR: Parse Error: Could not find type "EOSGContinuanceToken" in the current scope.
+14.38    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:521)
+14.40 SCRIPT ERROR: Parse Error: Could not find type "EOSGContinuanceToken" in the current scope.
+14.42    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:539)
+14.44 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.46    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:93)
+14.48 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.50    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:156)
+14.53 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.55    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:209)
+14.58 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.59    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:226)
+14.61 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.62    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:254)
+14.64 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.65    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:300)
+14.67 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.68    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:318)
+14.70 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.71    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:326)
+14.73 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.74    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:359)
+14.76 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.77    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:390)
+14.79 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.80    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:421)
+14.82 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.83    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:455)
+14.85 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.86    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:527)
+14.87 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.89    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:545)
+14.91 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hauth.gd" with error "Parse error".
+14.92    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+14.94 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hauth.gd' does not inherit from 'Node'.
+14.95    at: start (main/main.cpp:4539)
+14.96 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+14.98    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:28)
+14.99 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.01    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:42)
+15.02 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.04    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:82)
+15.05 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.07    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:148)
+15.08 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hachievements.gd" with error "Parse error".
+15.10    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+15.11 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hachievements.gd' does not inherit from 'Node'.
+15.13    at: start (main/main.cpp:4539)
+15.14 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.17    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hfriends.gd:38)
+15.18 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hfriends.gd" with error "Parse error".
+15.19    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+15.21 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hfriends.gd' does not inherit from 'Node'.
+15.22    at: start (main/main.cpp:4539)
+15.23 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.25    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hstats.gd:41)
+15.26 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.28    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hstats.gd:72)
+15.29 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hstats.gd" with error "Parse error".
+15.30    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+15.32 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hstats.gd' does not inherit from 'Node'.
+15.33    at: start (main/main.cpp:4539)
+15.34 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.36    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hleaderboards.gd:42)
+15.37 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.38    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hleaderboards.gd:80)
+15.40 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hleaderboards.gd" with error "Parse error".
+15.41    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+15.42 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hleaderboards.gd' does not inherit from 'Node'.
+15.43    at: start (main/main.cpp:4539)
+15.45 SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+15.46    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:187)
+15.48 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.49    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:41)
+15.50 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.51    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:65)
+15.52 SCRIPT ERROR: Parse Error: Could not resolve external class member "_lobby_details".
+15.53    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:85)
+15.54 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.56    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:90)
+15.57 SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+15.59    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:109)
+15.60 SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+15.61    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:134)
+15.63 SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+15.64    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:154)
+15.65 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.66    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:192)
+15.68 SCRIPT ERROR: Parse Error: Could not resolve external class member "_init_from_details".
+15.69    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:209)
+15.70 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hlobbies.gd" with error "Parse error".
+15.71    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+15.72 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hlobbies.gd' does not inherit from 'Node'.
+15.74    at: start (main/main.cpp:4539)
+15.75 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+15.76    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hp2p.gd:25)
+15.78 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hp2p.gd" with error "Parse error".
+15.79    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+15.80 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hp2p.gd' does not inherit from 'Node'.
+15.82    at: start (main/main.cpp:4539)
+15.83 SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionModification" in the current scope.
+15.85    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:20)
+15.86 SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionModification" in the current scope.
+15.87    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:34)
+15.89 SCRIPT ERROR: Parse Error: Could not find type "EOSGActiveSession" in the current scope.
+15.90    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:49)
+15.92 SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionDetails" in the current scope.
+15.93    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:63)
+15.94 SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionSearch" in the current scope.
+15.96    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:106)
+15.97 SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionSearch" in the current scope.
+15.98    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:118)
+16.00 SCRIPT ERROR: Parse Error: Could not resolve external class member "session_modification".
+16.01    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:38)
+16.02 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+16.04    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:40)
+16.05 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+16.06    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:75)
+16.07 SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionSearch" in the current scope.
+16.09    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:92)
+16.10 SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+16.11    at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:123)
+16.13 ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hsessions.gd" with error "Parse error".
+16.15    at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+16.16 ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hsessions.gd' does not inherit from 'Node'.
+16.18    at: start (main/main.cpp:4539)
+16.19 BANC_FPS temoin heure=12.0 duree=5 sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/chargement/charge_2.json
+19.17 CHRONO moteur + scene (avant _ready) 18969.3 ms
+19.47 CHRONO textures de base             302.4 ms
+19.48 CHRONO   environnement+lune          16.1 ms
+19.66 CHRONO   arriere-plan               170.1 ms
+20.14 CHRONO terrain                      477.7 ms
+20.18 Lot 2 : 10 pins, 10 bouleaux dans la zone
+20.20 Biome lot E : zone 88 arbres avant, 19 anciens gardés + 69 nouveaux (dont 23 jeunes), 510 essais
+20.45 Lot 2 : textures et modèles d'arbres en 194 ms
+20.51 CHRONO arbres (placement+modeles+MultiMesh)   374.8 ms
+20.65 CHRONO   rochers                    143.8 ms
+20.80 Sous-bois : 35 souches, 90 branches, 400 touffes, 60 semis (10 rochers de zone)
+20.81 CHRONO   sous-bois                  147.7 ms
+20.83 SolV2 : 6 rochers et pierres posés
+20.85 SolV2 : 34 touffes
+20.98 SolV2 : 187 rochers et pierres ailleurs (dont 18 avec collision)
+21.26 SolV2 : 476 touffes ailleurs
+21.27 CHRONO   sol v2 (touffes, rochers)   454.0 ms
+21.37 CHRONO rochers+sous-bois+cercle     115.2 ms
+21.43 Sol : carte de sol lue (cache) en 52 ms
+21.44 CHRONO carte de sol                  53.4 ms
+21.45 Détails du sol : 280 cailloux
+21.46 CHRONO details du sol                27.0 ms
+22.90 Abords du village : 16280 triangles de dalles, 7170 triangles de pierre/neige, 21 sapins, 28 buissons, 159 touffes, 84 cailloux, 2 lumières
+22.91 CHRONO abords du village           1443.5 ms
+23.03 RuesVillage (lu) : 62198 tri pavés en 14 tuiles, 930 tri marches, 1188 tri murs, 1128 tri sillons, 132 formes de collision, 129 ms
+23.04 CHRONO rues du village              129.8 ms
+23.61 MobilierVillage : 88 props Quaternius (1404 triangles)
+23.62 PropsQuaternius : remplacements { "abords": 8, "village_marche": 19, "v5:q_chariot": 1, "v5:q_buche": 60 } ; pq_* posés (cumul) 36
+23.64 MobilierVillage : 43 poses, 25977 triangles, 10 matières, 6 tissus, 15 collisions, 583 ms
+23.65 CHRONO mobilier du village          587.9 ms
+23.66 CHRONO   village : matières bâti     26.0 ms
+23.70 CHRONO   village : matières intérieur    63.9 ms
+23.92 CHRONO   village : palissade+portes   211.6 ms
+24.23 CHRONO   maison halle : coque extérieure   313.5 ms
+24.36 CHRONO   maison sigrun : coque extérieure   123.5 ms
+24.48 CHRONO   maison chasseurs : coque extérieure   121.1 ms
+24.60 CHRONO   maison grima : coque extérieure   123.8 ms
+24.61 CHRONO   village : 4 maisons          0.0 ms
+24.71 CHRONO   village : forge            104.9 ms
+25.47 CHRONO   village : bâti v2 (façades, tour, moulins, fermes)   765.4 ms
+25.54 Occultation : 16 bâtiments, 243 rectangles de mur, 82 vitrages notés
+25.56 CHRONO   village : maillages fusionnés    72.5 ms
+25.57 CHRONO village (bati)                 0.1 ms
+26.49 EauVillage étapes (ms) : grille 24 source 286 ruisseau 127 riviere 47 moulin 9 pont 4 quai 94 gue 0 lac 258
+26.50 EauVillage : 939 ms (ruisseau 81 m², rivière 208 m², lac 3239 m²)
+26.51 CHRONO eau du village               942.3 ms
+30.34 CHRONO   corps du joueur 86.4 ms (cache lus=0)
+30.60 CHRONO joueur                      4089.9 ms
+31.33 CHRONO neige+interface              746.4 ms
+31.57 CHRONO draugrs du cercle            241.5 ms
+31.84 CHRONO betes                        265.8 ms
+33.36 WARNING: MageTextures : bake absent bake_capuche_femme.png
+33.37    at: push_warning (core/variant/variant_utility.cpp:1033)
+38.52 CHRONO   villageois : PNJ          6683.9 ms
+41.89 Gardes : 14 gardes au village (+ Haldor), créés en 3372 ms
+41.91 CHRONO   villageois : gardes       3373.0 ms
+41.92 Vie : 18 civils, 18 portes
+41.93 CHRONO   villageois : vie            28.7 ms
+41.94 CHRONO villageois                     8.9 ms
+41.95 CHRONO cache des corps : 13 lus, 0 à écrire en sortant ; refus : Armature/Skeleton3D/PoseArcher : script sans fichier
+42.71 Atmosphère (C9) : 0 nappes de brume, 3 halos de brume, lumières d'accent []
+42.72 PropsQuaternius : pq_* posés (cumul, à la fin du décor crypte) 327
+42.96 Crypte (lot 7a) : plan 610 ms + finition 286 ms = 896 ms
+42.97 CHRONO tertre+crypte               1026.4 ms
+42.98 CHRONO entree de la grotte            0.4 ms
+43.05 PropsQuaternius : pq_* posés (cumul, à la fin du décor grotte/autre) 347
+43.13 PropsMax : composition posée prep / ratelier (2.8, -31.4)
+43.21 Dallage Dallage0 : 4410 triangles de dalles (u 25.0 → 37.0)
+43.25 Dallage Dallage1 : 330 triangles de dalles (u 0.0 → 2.0)
+43.46 PropsMax : composition posée antichambre / autel (-4.4, -58.8)
+43.72 PropsMax : composition posée arene / v5_ossements (-2.7, -62.8)
+43.97 PropsMax : composition posée tombeau / v5_depot (16.2, -77.3)
+44.47 PropsMax : composition posée ossuaire / v5_ossements (-21.0, -25.3)
+44.49 PropsMax : composition posée ossuaire / v5_depot (-13.8, -16.9)
+44.70 PropsMax : composition posée reliquaires / scribe (-26.5, -50.4)
+44.71 PropsMax : composition posée reliquaires / v5_depot (-29.9, -50.3)
+44.84 PropsMax : composition posée tresor / v5_tresor (-36.8, -45.8)
+45.24 PropsMax : composition posée quartiers / table_tonneau (19.0, -5.3)
+45.25 PropsMax : composition posée quartiers / caisses (21.7, 0.3)
+45.30 PropsMax : composition posée armurerie / mannequin (28.7, -1.6)
+45.55 PropsMax : composition posée g4 / ratelier_n (53.2, -37.4)
+45.56 PropsMax : composition posée g4 / ratelier_s (53.2, -22.6)
+47.00 PropsMax : abords, composition posée charrette_champ_c (73.0, -6.5) lacet 180 sol 4.91
+47.02 PropsMax : abords, composition posée epouvantail_a (83.5, 35.2) lacet 20 sol 3.42
+47.03 PropsMax : composition posée lb2b / bivouac (-14.3, -55.4)
+47.04 PropsMax : abords, composition posée epouvantail_b (81.0, 45.8) lacet -15 sol 5.78
+47.08 PropsMax : abords, composition posée recolte_champ_b (76.4, 47.5) lacet 90 sol 3.60
+47.10 PropsMax : abords, composition posée recolte_champ_c (64.0, -12.8) lacet 180 sol 5.86
+47.13 PropsMax : abords, composition posée bucher_ferme_b (57.6, 9.0) lacet 30 sol 2.24
+47.18 PropsMax : abords, composition posée bucher_ferme_a (75.0, 19.5) lacet 0 sol 2.67
+47.21 PropsMax : abords, composition posée bucher_feu (8.5, -7.5) lacet 30 sol 0.08
+47.28 PropsMax : abords, composition posée camp_chasseur (6.0, -18.0) lacet 0 sol 1.04
+47.35 PropsMax : abords, composition posée offrandes_cercle (-38.0, -32.4) lacet 180 sol -2.01
+47.39 PropsMax : composition posée lb2a / v5_depot (6.0, -40.8)
+47.41 PropsMax : abords, composition posée offrandes_tumulus (-34.2, -46.1) lacet 170 sol -2.05
+47.42 PropsMax : abords, composition posée poteau_cercle (-6.0, -4.2) lacet 225 sol -0.03
+47.44 PropsMax : abords, composition posée poteau_tumulus (-32.6, -38.8) lacet 200 sol -2.01
+47.46 PropsMax : abords, composition posée poteau_grotte (74.5, 29.5) lacet 120 sol 2.67
+47.48 PropsMax : abords, composition posée reserve_grotte (86.5, -21.5) lacet 120 sol 10.51
+47.53 PropsMax : abords, composition posée tablee_place (40.0, 47.5) lacet 0 sol 3.60
+47.58 PropsMax : composition posée lb1 / garde_manger (24.6, -46.6)
+47.60 PropsMax : composition posée lb1 / ratelier_e (27.4, -54.1)
+47.61 PropsMax : abords, composition posée poste_porte_so (32.9, 26.1) lacet 45 sol 3.60
+47.65 Atmosphère (C9) : 144 nappes de brume, 66 halos de brume, lumières d'accent ["rituelle=non", "arene=oui", "g1=non", "g4=non"]
+47.66 PropsQuaternius : pq_* posés (cumul, à la fin du décor crypte) 963
+47.69 PropsMax : abords, composition posée poste_porte_n (59.5, 12.0) lacet 180 sol 3.60
+47.76 PropsMax : abords, composition posée poste_porte_e (68.0, 30.5) lacet -90 sol 3.60
+47.82 PropsMax : abords, composition posée table_marche (56.5, 39.0) lacet -90 sol 3.60
+47.94 PropsMax : abords, composition posée etabli_forge (28.5, 40.3) lacet 180 sol 3.60
+47.98 PropsMax : abords, composition posée etabli_ferme_a (81.5, 19.8) lacet 180 sol 2.67
+48.03 PropsMax : abords, composition posée etabli_ferme_b (60.0, -0.8) lacet 180 sol 2.16
+48.05 PropsMax : abords, composition posée jeu_bandits (83.5, -33.0) lacet 90 sol 10.03
+48.07 PropsMax : abords, 24 compositions en 1118 ms
+48.10 PropsQuaternius v5 : remplacements { "abords": 8, "village_marche": 19, "v5:q_chariot": 2, "v5:q_buche": 177, "village_ajouts": 6, "v5:q_brique_1": 7, "v5:q_brique_2": 13, "v5:q_brique_3": 9, "v5:q_brique_4": 6, "v5:q_bucher": 1, "v5:q_barriere_bois": 24, "interieurs": 609, "meubles_interieurs": 344, "lot4_interieurs": 119, "interieurs_ajouts": 3, "v5:q_marmite_camp": 2, "v5:q_rondin": 22, "v5:q_hache_camp": 5, "v5:q_tente": 2, "v5_tables_etals": 2, "souterrain_v5": 227, "crypte_grotte": 97, "crypte_lot4": 351, "grotte_abords": 20, "grotte_lot4": 1, "v5:q_piege_ours": 2, "v5:q_viande": 2, "v5:q_poisson": 1, "v5:q_bordure_1": 2, "v5:q_pomme": 4, "v5:q_crane": 2, "v5:q_pain": 3, "v5:q_planches_sol": 6, "exterieurs_v5": 87 }
+50.46 Donjon : bâti en 7509 ms (fil d'exécution)
+51.57 CHRONO TOTAL _ready               32404.2 ms
+51.66 CHRONO pose interieurs : 4.46 ms (reste 149 taches, 4 faits, 0 poses)
+56.19 WARNING: MageTextures : bake absent bake_capuche.png
+56.20    at: push_warning (core/variant/variant_utility.cpp:1033)
+56.70 CHRONO pose interieurs : 11.50 ms (reste 109 taches, 4 faits, 0 poses)
+56.93 CHRONO pose interieurs : 7.43 ms (reste 108 taches, 4 faits, 0 poses)
+57.64 CHRONO pose interieurs : 2.37 ms (reste 103 taches, 4 faits, 0 poses)
+58.08 CHRONO pose interieurs : 16.04 ms (reste 102 taches, 4 faits, 0 poses)
+58.33 CHRONO pose interieurs : 13.33 ms (reste 101 taches, 4 faits, 0 poses)
+58.71 CHRONO pose interieurs : 39.01 ms (reste 100 taches, 4 faits, 0 poses)
+58.91 CHRONO pose interieurs : 15.02 ms (reste 99 taches, 4 faits, 0 poses)
+59.02 CHRONO pose interieurs : 11.65 ms (reste 98 taches, 4 faits, 0 poses)
+59.13 CHRONO pose interieurs : 23.80 ms (reste 97 taches, 4 faits, 0 poses)
+59.18 CHRONO pose interieurs : 1.52 ms (reste 94 taches, 4 faits, 0 poses)
+59.27 CHRONO pose interieurs : 36.60 ms (reste 89 taches, 4 faits, 0 poses)
+59.38 CHRONO pose interieurs : 51.43 ms (reste 87 taches, 4 faits, 0 poses)
+59.54 CHRONO pose interieurs : 11.37 ms (reste 85 taches, 4 faits, 0 poses)
+59.79 CHRONO pose interieurs : 16.25 ms (reste 83 taches, 4 faits, 0 poses)
+59.99 CHRONO pose interieurs : 63.31 ms (reste 82 taches, 4 faits, 0 poses)
+60.20 CHRONO pose interieurs : 1.61 ms (reste 81 taches, 4 faits, 0 poses)
+60.42 CHRONO pose interieurs : 1.64 ms (reste 80 taches, 4 faits, 0 poses)
+60.55 CHRONO pose interieurs : 1.75 ms (reste 78 taches, 4 faits, 0 poses)
+60.63 CHRONO pose interieurs : 1.59 ms (reste 73 taches, 4 faits, 0 poses)
+60.67 CHRONO pose interieurs : 2.16 ms (reste 70 taches, 4 faits, 0 poses)
+60.72 CHRONO pose interieurs : 1.62 ms (reste 64 taches, 4 faits, 0 poses)
+60.79 CHRONO pose interieurs : 1.82 ms (reste 60 taches, 4 faits, 0 poses)
+60.81 Ennemis : 8 modèles préparés en 4729 ms (fil d'exécution)
+60.82 CHRONO pose interieurs : 1.78 ms (reste 57 taches, 4 faits, 0 poses)
+61.59 CHRONO pose interieurs : 1.70 ms (reste 52 taches, 4 faits, 0 poses)
+61.64 CHRONO pose interieurs : 2.19 ms (reste 50 taches, 4 faits, 0 poses)
+61.68 CHRONO pose interieurs : 1.53 ms (reste 49 taches, 4 faits, 0 poses)
+61.72 CHRONO pose interieurs : 1.52 ms (reste 45 taches, 4 faits, 0 poses)
+61.75 CHRONO pose interieurs : 1.74 ms (reste 41 taches, 4 faits, 0 poses)
+61.86 CHRONO pose interieurs : 1.70 ms (reste 37 taches, 4 faits, 0 poses)
+61.89 CHRONO pose interieurs : 1.70 ms (reste 34 taches, 4 faits, 0 poses)
+61.94 CHRONO pose interieurs : 1.63 ms (reste 30 taches, 4 faits, 0 poses)
+61.98 CHRONO pose interieurs : 1.88 ms (reste 26 taches, 4 faits, 0 poses)
+62.02 CHRONO pose interieurs : 1.66 ms (reste 23 taches, 4 faits, 0 poses)
+62.05 CHRONO pose interieurs : 1.79 ms (reste 19 taches, 4 faits, 0 poses)
+62.07 CHRONO pose interieurs : 1.56 ms (reste 17 taches, 4 faits, 0 poses)
+62.10 CHRONO pose interieurs : 1.65 ms (reste 13 taches, 4 faits, 0 poses)
+62.12 CHRONO pose interieurs : 1.68 ms (reste 9 taches, 4 faits, 0 poses)
+62.16 CHRONO pose interieurs : 1.58 ms (reste 7 taches, 4 faits, 0 poses)
+62.19 CHRONO pose interieurs : 1.95 ms (reste 4 taches, 4 faits, 0 poses)
+62.20 Donjon : intégré en 6137 ms (51 interactions, 36 gardiens, 10 mécanismes, 102 lumières)
+62.22 CHRONO pose interieurs : 1.52 ms (reste 2 taches, 4 faits, 0 poses)
+62.25 CHRONO pose interieurs : 2.56 ms (reste 97 taches, 3 faits, 1 poses)
+62.30 CHRONO pose interieurs : 8.07 ms (reste 57 taches, 3 faits, 1 poses)
+62.35 CHRONO pose interieurs : 16.98 ms (reste 53 taches, 3 faits, 1 poses)
+62.37 CHRONO pose interieurs : 5.48 ms (reste 48 taches, 3 faits, 1 poses)
+62.44 CHRONO pose interieurs : 29.04 ms (reste 37 taches, 3 faits, 1 poses)
+62.48 CHRONO pose interieurs : 15.98 ms (reste 36 taches, 3 faits, 1 poses)
+62.53 CHRONO pose interieurs : 28.14 ms (reste 34 taches, 3 faits, 1 poses)
+62.57 CHRONO pose interieurs : 1.91 ms (reste 30 taches, 3 faits, 1 poses)
+62.60 CHRONO pose interieurs : 1.81 ms (reste 27 taches, 3 faits, 1 poses)
+62.63 CHRONO pose interieurs : 1.59 ms (reste 26 taches, 3 faits, 1 poses)
+62.66 CHRONO pose interieurs : 1.66 ms (reste 24 taches, 3 faits, 1 poses)
+62.68 CHRONO pose interieurs : 1.55 ms (reste 21 taches, 3 faits, 1 poses)
+62.70 CHRONO pose interieurs : 1.65 ms (reste 19 taches, 3 faits, 1 poses)
+62.74 CHRONO pose interieurs : 1.67 ms (reste 16 taches, 3 faits, 1 poses)
+62.77 CHRONO pose interieurs : 1.72 ms (reste 14 taches, 3 faits, 1 poses)
+62.79 CHRONO pose interieurs : 1.67 ms (reste 11 taches, 3 faits, 1 poses)
+62.82 CHRONO pose interieurs : 1.75 ms (reste 8 taches, 3 faits, 1 poses)
+62.85 CHRONO pose interieurs : 1.71 ms (reste 4 taches, 3 faits, 1 poses)
+62.88 CHRONO pose interieurs : 1.76 ms (reste 2 taches, 3 faits, 1 poses)
+62.90 BANC_FPS placé : temoin pos=(2.5, -0.004479, 8.5) chargement=36539 ms
+62.92 CHRONO pose interieurs : 7.21 ms (reste 37 taches, 2 faits, 2 poses)
+62.94 CHRONO pose interieurs : 1.60 ms (reste 28 taches, 2 faits, 2 poses)
+62.97 CHRONO pose interieurs : 1.80 ms (reste 22 taches, 2 faits, 2 poses)
+63.03 CHRONO pose interieurs : 29.25 ms (reste 15 taches, 2 faits, 2 poses)
+63.05 CHRONO pose interieurs : 1.60 ms (reste 11 taches, 2 faits, 2 poses)
+63.09 CHRONO pose interieurs : 1.90 ms (reste 8 taches, 2 faits, 2 poses)
+63.12 CHRONO pose interieurs : 1.66 ms (reste 4 taches, 2 faits, 2 poses)
+63.15 CHRONO pose interieurs : 2.73 ms (reste 90 taches, 1 faits, 3 poses)
+63.21 CHRONO pose interieurs : 6.81 ms (reste 54 taches, 1 faits, 3 poses)
+63.24 CHRONO pose interieurs : 1.56 ms (reste 46 taches, 1 faits, 3 poses)
+63.26 CHRONO pose interieurs : 1.73 ms (reste 29 taches, 1 faits, 3 poses)
+63.31 CHRONO pose interieurs : 22.53 ms (reste 25 taches, 1 faits, 3 poses)
+63.33 CHRONO pose interieurs : 1.80 ms (reste 21 taches, 1 faits, 3 poses)
+63.36 CHRONO pose interieurs : 1.54 ms (reste 17 taches, 1 faits, 3 poses)
+63.38 CHRONO pose interieurs : 2.44 ms (reste 15 taches, 1 faits, 3 poses)
+63.42 CHRONO pose interieurs : 1.68 ms (reste 11 taches, 1 faits, 3 poses)
+63.44 CHRONO pose interieurs : 1.89 ms (reste 8 taches, 1 faits, 3 poses)
+63.46 CHRONO pose interieurs : 1.56 ms (reste 4 taches, 1 faits, 3 poses)
+63.48 CHRONO pose interieurs : 1.76 ms (reste 61 taches, 0 faits, 4 poses)
+63.53 CHRONO pose interieurs : 9.53 ms (reste 28 taches, 0 faits, 4 poses)
+63.56 CHRONO pose interieurs : 1.62 ms (reste 19 taches, 0 faits, 4 poses)
+63.62 CHRONO pose interieurs : 38.31 ms (reste 17 taches, 0 faits, 4 poses)
+63.65 CHRONO pose interieurs : 1.59 ms (reste 12 taches, 0 faits, 4 poses)
+63.73 CHRONO pose interieurs : 32.84 ms (reste 11 taches, 0 faits, 4 poses)
+63.75 CHRONO pose interieurs : 1.56 ms (reste 8 taches, 0 faits, 4 poses)
+63.78 CHRONO pose interieurs : 1.64 ms (reste 5 taches, 0 faits, 4 poses)
+63.81 CHRONO pose interieurs : 1.75 ms (reste 2 taches, 0 faits, 4 poses)
+63.83 CHRONO pose interieurs : 0.18 ms (reste 0 taches, 0 faits, 5 poses)
+70.07 cloison du goulet : poteaux 0.41 / 1.97, chapeau à 2.85 m (voûte 3.32), parois -0.57 / 2.12, 13 planches
+70.58 kit grotte : 18 modules rocheux Blender lus (res://assets/grotte/modules/roches_v2.dat)
+70.74 grotte v2 : pont de 20.5 m à s=18.5, tablier à 4.3 m
+70.78 grotte v2 : autel de l'arène à s=11.5 lat=-3.8
+70.80 grotte v2 : 3 lanternes de structure
+72.60 kit grotte : cascade 7.9 m de haut, 4.8 m de large au pied
+75.09 kit grotte : 1297 instances, 113871 triangles, 145 solides, 4 lumières cyan, 6 lanternes (4 lumières chaudes), 4508 ms { "stalac": 345, "pan": 340, "frange": 161, "caillou": 105, "pic": 31, "bloc": 136, "neige": 13, "dalle": 17, "stalag": 60, "grappe": 89, "marche": 17 }
+77.90 BANC_FPS {"appels":792.0,"args":"--nouvelle --paisible --chrono --banc-fps=temoin,12,5 --banc-sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/chargement/charge_2.json --pose=2.5,8.5,16,4 --hors-ecran","carte":"Intel(R) Iris(R) Xe Graphics","chargement_ms":36539,"cpu_scripts_physics_med":1.82200002670288,"cpu_scripts_physics_p95":2.65000009536743,"cpu_scripts_physics_pas":299,"cpu_scripts_process_med":4.89799976348877,"cpu_scripts_process_p95":18.3600006103516,"date":"2026-12-03T09:42:19","debug":false,"dt_max":59.8300018310547,"dt_med":22.1900005340576,"dt_p95":35.9900016784668,"dt_p99":41.4199981689453,"duree":5.0,"exe_exporte":true,"fenetre":"(1280, 720)","fils":8,"fps_01pc_bas":16.714022553831,"fps_1pc_bas":19.726394700819,"fps_moy":42.6172233398735,"godot":"4.7.2-stable (official)","gpu_max":27.0,"gpu_med":10.3280000686646,"gpu_p95":19.9619998931885,"heure":12.0,"lieu":"temoin","memoire_statique_mo":0.0,"memoire_video_mo":927.316467285156,"n":214,"noeuds":15925.0,"objets":1372.0,"physique_ilots":0.0,"physique_objets_actifs":0.0,"physique_paires":0.0,"pilote":"vulkan","pipelines_compiles_pendant_mesure":2,"prims":869221.0,"rendu":"mobile","rendu_cpu_med":3.39400005340576,"rendu_cpu_p95":4.82000017166138,"rendu_interne":"(640.0, 360.0)","sup_16_7":188,"sup_33":21,"temps_physics_med":3.47399997711182,"temps_process_med":28.9330005645752,"ticks_physique":60}
+78.63 grotte v2 : 7 toiles d'araignée
+78.87 PropsMax : composition de grotte posée T1 s=30.6 (s global 30.6, côté 1) (pq_banc)
+79.49 PropsMax : composition de grotte posée A s=27.7 (s global 127.7, côté 1) (pq_caisse)
+79.87 PropsMax : composition de grotte posée A s=10.4 (s global 110.4, côté 1) (q_os_tas)
+80.06 PropsMax : composition de grotte posée A s=42.5 (s global 142.5, côté -1) (pq_etabli)
+80.39 PropsMax : composition de grotte posée A s=64.5 (s global 164.5, côté 1) (pq_tabouret)
+80.53 PropsMax : composition de grotte posée B s=56.4 (s global 256.4, côté -1) (pq_caisse)
+80.61 PropsMax : composition de grotte posée B s=58.4 (s global 258.4, côté 1) (q_os_tas)
+81.68 WARNING: composition de grotte refusée partout : T2 pq_rack_armes
+81.69    at: push_warning (core/variant/variant_utility.cpp:1033)
+82.54 PropsMax : composition de grotte posée T2 s=2.4 (s global 302.4, côté -1) (pq_support_tonneau)
+83.50 PropsMax : composition de grotte posée T2 s=8.4 (s global 308.4, côté -1) (pq_tonneau)
+83.87 PropsMax : composition de grotte posée T2 s=0.7 (s global 300.7, côté -1) (q_coffre_d)
+83.88 PropsQuaternius : pq_* posés (cumul, à la fin du décor grotte/autre) 1130

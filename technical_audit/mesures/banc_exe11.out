@@ -10,3 +10,12 @@ rep 1 grotte 12 : rc=116 autres=0 fps_moy=108.1 1%bas=50.0 dt_p99=18.75 >33=0 gp
 rep 1 grotte 21 : rc=116 autres=0 fps_moy=123.2 1%bas=49.2 dt_p99=18.51 >33=0 gpu_med=3.61
 rep 2 temoin 12 : rc=116 autres=0 fps_moy=41.4 1%bas=12.2 dt_p99=41.32 >33=104 gpu_med=13.28
 rep 2 temoin 21 : rc=5 autres=0 fps_moy=42.0 1%bas=13.8 dt_p99=44.94 >33=102 gpu_med=12.39
+rep 2 place 12 : rc=116 autres=1 fps_moy=14.0 1%bas=0.7 dt_p99=170.89 >33=352 gpu_med=18.38
+rep 2 place 21 : rc=116 autres=1 fps_moy=16.2 1%bas=1.0 dt_p99=161.26 >33=337 gpu_med=21.56
+rep 2 foret 12 : rc=116 autres=0 fps_moy=68.7 1%bas=34.4 dt_p99=23.54 >33=1 gpu_med=8.70
+rep 2 foret 21 : rc=116 autres=0 fps_moy=63.8 1%bas=17.9 dt_p99=37.66 >33=15 gpu_med=8.62
+rep 2 crypte 12 : rc=116 autres=0 fps_moy=77.8 1%bas=19.5 dt_p99=42.00 >33=32 gpu_med=5.86
+rep 2 crypte 21 : rc=116 autres=1 fps_moy=68.9 1%bas=19.2 dt_p99=36.61 >33=18 gpu_med=5.82
+rep 2 grotte 12 : rc=116 autres=1 fps_moy=76.3 1%bas=40.0 dt_p99=22.47 >33=0 gpu_med=5.23
+rep 2 grotte 21 : rc=5 autres=0 fps_moy=87.5 1%bas=45.3 dt_p99=20.89 >33=0 gpu_med=5.22
+résultats : technical_audit/mesures/banc_exe11

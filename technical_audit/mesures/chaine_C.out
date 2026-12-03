@@ -1,0 +1,20 @@
+test_exe_script rc=124 PAS DE JSON (600 s)
+exe refuse --script : sondes propres sur l'éditeur
+propre_temoin_12_outil fps=21.5 1%=9.6 p99=100.2 >33=344 max=108 scrP=8.19 scrPh=5.70 rcpu=3.58 gpu=35.58 appels=790 fonds=138177
+propre_temoin_12_joueur fps=25.7 1%=13.2 p99=73.5 >33=344 max=77 scrP=7.54 scrPh=4.77 rcpu=3.52 gpu=25.58 appels=795 fonds=98336
+propre_place_12_outil fps=13.5 1%=5.8 p99=159.5 >33=272 max=193 scrP=21.55 scrPh=11.64 rcpu=6.19 gpu=46.92 appels=1063 fonds=92982
+propre_place_12_joueur fps=13.6 1%=7.2 p99=135.8 >33=272 max=142 scrP=21.45 scrPh=11.53 rcpu=6.62 gpu=45.52 appels=1066 fonds=96958
+ab_place_defaut_r1 fps=18.2 1%=9.7 p99=98.2 >33=351 max=111 scrP=17.56 scrPh=8.68 rcpu=6.24 gpu=23.86 appels=1050 fonds=88781
+ab_place_separe_r1 fps=16.9 1%=10.6 p99=92.4 >33=335 max=96 scrP=22.30 scrPh=11.51 rcpu=7.82 gpu=26.16 appels=1058 fonds=99694
+ab_place_defaut_r2 fps=17.4 1%=7.2 p99=132.6 >33=307 max=144 scrP=16.16 scrPh=8.37 rcpu=6.58 gpu=22.72 appels=1060 fonds=87338
+ab_place_separe_r2 fps=22.3 1%=11.7 p99=78.9 >33=380 max=92 scrP=10.02 scrPh=6.46 rcpu=6.06 gpu=22.55 appels=1058 fonds=106963
+echelle_d0 fps=38.9 1%=19.3 p99=47.7 >33=130 max=59 scrP=5.33 scrPh=2.96 rcpu=3.50 gpu=10.98 appels=791 fonds=84575
+echelle_d5 fps=41.3 1%=20.2 p99=44.6 >33=92 max=56 scrP=4.98 scrPh=2.73 rcpu=3.09 gpu=10.24 appels=795 fonds=71995
+echelle_d20 fps=35.4 1%=18.2 p99=51.4 >33=170 max=59 scrP=5.63 scrPh=4.28 rcpu=3.08 gpu=10.28 appels=801 fonds=72365
+echelle_d45 fps=26.8 1%=14.6 p99=63.7 >33=310 max=70 scrP=7.52 scrPh=6.41 rcpu=3.05 gpu=11.24 appels=825 fonds=76121
+echelle_d200 fps=7.9 1%=5.2 p99=190.6 >33=166 max=191 scrP=24.90 scrPh=52.15 rcpu=3.81 gpu=23.33 appels=960 fonds=74738
+route_300s fps=43.6 1%=14.1 p99=57.8 >33=1815 max=154 scrP=5.32 scrPh=1.28 rcpu=2.80 gpu=9.45 appels=517 fonds=86155
+lancement 1 : pret(_ready fini)=51.40s place=62.12s derniers_fonds=75.57s
+lancement 2 : pret(_ready fini)=51.57s place=62.90s derniers_fonds=75.09s
+lancement 3 : pret(_ready fini)=53.13s place=65.58s derniers_fonds=81.99s
+CHAINE_C_FINIE

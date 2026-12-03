@@ -1,0 +1,627 @@
+{
+	"appels": 959.83734939759,
+	"args": "--nouvelle --paisible --detail-sorts=eleve --sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/propres/echelle_d200.json --lieu=temoin --duree=20 --extra-draugrs=200 --inventaire --hors-ecran",
+	"chargement_instanciation_ms": 28088,
+	"chargement_pret_ms": 36084,
+	"date": "2026-12-03T09:31:54",
+	"debug": true,
+	"dt_max": 191.264999389648,
+	"dt_med": 121.922996520996,
+	"dt_p99": 190.585998535156,
+	"duree": 20.0,
+	"echantillons": [
+		{
+			"noeuds": 27445,
+			"objets": 54380,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(3.0, 0.0, 9.0)",
+			"ressources": 2118,
+			"statique_mo": 1021.4,
+			"t": 0.1,
+			"tampons_mo": 443.7,
+			"textures_mo": 507.4,
+			"video_mo": 1070.5
+		},
+		{
+			"noeuds": 27037,
+			"objets": 53770,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(3.0, 0.0, 9.0)",
+			"ressources": 2118,
+			"statique_mo": 1016.4,
+			"t": 10.2,
+			"tampons_mo": 413.3,
+			"textures_mo": 507.4,
+			"video_mo": 1040.1
+		},
+		{
+			"noeuds": 27037,
+			"objets": 53770,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(3.0, 0.0, 9.0)",
+			"ressources": 2118,
+			"statique_mo": 1016.4,
+			"t": 20.2,
+			"tampons_mo": 413.3,
+			"textures_mo": 507.4,
+			"video_mo": 1040.1
+		}
+	],
+	"editeur": true,
+	"extra_betes": 0,
+	"extra_draugrs": 200,
+	"extras_poses": 200,
+	"fonds_prets_ms": 74738,
+	"fps_1pc_bas": 5.23764507849694,
+	"fps_moy": 7.85162883904395,
+	"gpu_med": 23.3349990844727,
+	"inventaire": {
+		"area3d": 0,
+		"corps_physiques": 1978,
+		"draugrs_registre": 218,
+		"groupes": {
+			"cassables": 514,
+			"ennemis": 218,
+			"faune": 10,
+			"gardes_village": 14,
+			"interactifs": 0,
+			"joueur_local": 1,
+			"projectiles": 0,
+			"ragdolls": 0,
+			"villageois": 32
+		},
+		"lumieres_visibles": 212,
+		"mixers_actifs": 234,
+		"noeuds_total": 27036,
+		"process_par_script": [
+			[
+				"combat_ennemi.gd",
+				218,
+				200,
+				0
+			],
+			[
+				"arme_aplomb_tripo.gd",
+				205,
+				200,
+				0
+			],
+			[
+				"draugr.gd",
+				205,
+				0,
+				200
+			],
+			[
+				"villageois.gd",
+				18,
+				0,
+				18
+			],
+			[
+				"interieur.gd",
+				18,
+				18,
+				0
+			],
+			[
+				"garde_village.gd",
+				14,
+				0,
+				13
+			],
+			[
+				"(Node)",
+				7,
+				4,
+				3
+			],
+			[
+				"flamme_torche.gd",
+				7,
+				7,
+				0
+			],
+			[
+				"pixel_fx.gd",
+				6,
+				6,
+				0
+			],
+			[
+				"(Node3D)",
+				13,
+				1,
+				5
+			],
+			[
+				"rais_interieur.gd",
+				5,
+				5,
+				0
+			],
+			[
+				"eau.gd",
+				3,
+				3,
+				0
+			],
+			[
+				"joueur.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"telekinesie.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"arc_modele.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"objets_vivants.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"manette.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"replicateur.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"feu_fixe.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"etal_marchand.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"cascade.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"recits_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"mobilier_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"abords_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"gardes_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"arriere_plan.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"vie.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"reseau_monde_vivant.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"sommeil.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"vote_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"crime.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"crochetage.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"disposition.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"crime_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"tertre.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"monde.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"grotte_acces.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"musique.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"zone_son.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"gestion_magie.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"impact_corps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"effets_sol.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"compteur_ips.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"arret_temps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"pixel_fx_feux.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"combat_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"reseau_corps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"anim_lod.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"feu_buches.gd",
+				3,
+				1,
+				0
+			],
+			[
+				"pixel_fx_eau.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"sorts_esprit.gd",
+				1,
+				0,
+				1
+			],
+			[
+				"eau_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"corps_joueur.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"corps_coups_tps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"camera_tp.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"arc_joueur.gd",
+				1,
+				0,
+				1
+			],
+			[
+				"a_terre.gd",
+				1,
+				0,
+				1
+			],
+			[
+				"hud.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"hud_combat.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"hud_furtivite.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"reperes_allies.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"ecran_niveau.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"aides.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"narration.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"dialogue.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"inventaire_mains.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"onglet_competences.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"onglet_carte.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"onglet_personnage.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"fenetre_butin.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"marchand.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"services_pnj.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"fenetre_coffre.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"forge.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"effet_element_lame.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"sang_lame.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"mains.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"faune.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"quetes_coop.gd",
+				1,
+				1,
+				0
+			]
+		],
+		"squelettes": 255
+	},
+	"lieu": "temoin",
+	"mem_avant_monde": {
+		"noeuds": 10,
+		"objets": 2560,
+		"orphelins": 1,
+		"phys_actifs": 0,
+		"phys_paires": 0,
+		"pos": "",
+		"ressources": 843,
+		"statique_mo": 407.9,
+		"t": 0.0,
+		"tampons_mo": 0.0,
+		"textures_mo": 0.0,
+		"video_mo": 0.0
+	},
+	"mem_charge": {
+		"noeuds": 18603,
+		"objets": 44939,
+		"orphelins": 799,
+		"phys_actifs": 0,
+		"phys_paires": 0,
+		"pos": "(3.0, 0.0, 9.0)",
+		"ressources": 2117,
+		"statique_mo": 975.9,
+		"t": 0.0,
+		"tampons_mo": 401.1,
+		"textures_mo": 507.4,
+		"video_mo": 1027.8
+	},
+	"mem_fin": {
+		"noeuds": 27037,
+		"objets": 53769,
+		"orphelins": 799,
+		"phys_actifs": 0,
+		"phys_paires": 0,
+		"pos": "(3.0, 0.0, 9.0)",
+		"ressources": 2118,
+		"statique_mo": 1016.4,
+		"t": 30.0,
+		"tampons_mo": 413.3,
+		"textures_mo": 507.4,
+		"video_mo": 1040.1
+	},
+	"micro": {
+		"ennemis_groupe": 218,
+		"us_exclusion_ennemis": 72.315,
+		"us_ligne_de_vue_draugr": 110.175,
+		"us_tick_vie": 1325.8
+	},
+	"n": 166,
+	"noeuds": 27037,
+	"pipelines_pendant_mesure": 0,
+	"prims": 2619061.19277108,
+	"rendu_cpu_med": 3.80999994277954,
+	"route": false,
+	"scripts_physics_med": 52.1450004577637,
+	"scripts_physics_p95": 81.7259979248047,
+	"scripts_process_med": 24.8969993591309,
+	"sup_33": 166,
+	"time_physics_med": 14.0679998397827,
+	"time_process_med": 70.322998046875
+}

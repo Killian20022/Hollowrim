@@ -1,0 +1,748 @@
+ERROR: Condition "!FileAccess::exists(path)" is true. Returning: ERR_FILE_NOT_FOUND
+   at: open_dynamic_library (platform/windows/os_windows.cpp:483)
+ERROR: GDExtension dynamic library not found: 'res://addons/epic-online-services-godot/eosg.gdextension'.
+   at: open_library (core/extension/gdextension.cpp:810)
+ERROR: Error loading extension: 'res://addons/epic-online-services-godot/eosg.gdextension'.
+   at: load_extensions (core/extension/gdextension_manager.cpp:333)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.297 - Forward Mobile - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:17)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:22)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:27)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/runtime.gd:36)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/runtime.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/runtime.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hplatform.gd:65)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hplatform.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hplatform.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGContinuanceToken" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:521)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGContinuanceToken" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:93)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:156)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:209)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:226)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:254)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:300)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:318)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:326)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:359)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:390)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:421)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:455)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:527)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hauth.gd:545)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hauth.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hauth.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:28)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:42)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:82)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hachievements.gd:148)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hachievements.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hachievements.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hfriends.gd:38)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hfriends.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hfriends.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hstats.gd:41)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hstats.gd:72)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hstats.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hstats.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hleaderboards.gd:42)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hleaderboards.gd:80)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hleaderboards.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hleaderboards.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:187)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:41)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:65)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "_lobby_details".
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:85)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:90)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:109)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:134)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGLobbySearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:154)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:192)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "_init_from_details".
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hlobbies.gd:209)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hlobbies.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hlobbies.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hp2p.gd:25)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hp2p.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hp2p.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionModification" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:20)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionModification" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:34)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGActiveSession" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:49)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionDetails" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:63)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionSearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:106)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionSearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:118)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "session_modification".
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:38)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:40)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:75)
+SCRIPT ERROR: Parse Error: Could not find type "EOSGSessionSearch" in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:92)
+SCRIPT ERROR: Parse Error: Identifier "IEOS" not declared in the current scope.
+   at: GDScript::reload (res://addons/epic-online-services-godot/heos/hsessions.gd:123)
+ERROR: Failed to load script "res://addons/epic-online-services-godot/heos/hsessions.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+ERROR: Failed to instantiate an autoload, script 'res://addons/epic-online-services-godot/heos/hsessions.gd' does not inherit from 'Node'.
+   at: start (main/main.cpp:4539)
+BANC_FPS temoin heure=12.0 duree=20 sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/banc_exe11_joueur_pluie/temoin_12_1.json
+Lot 2 : 10 pins, 10 bouleaux dans la zone
+Biome lot E : zone 88 arbres avant, 19 anciens gardés + 69 nouveaux (dont 23 jeunes), 510 essais
+Lot 2 : textures et modèles d'arbres en 114 ms
+Sous-bois : 35 souches, 90 branches, 400 touffes, 60 semis (10 rochers de zone)
+SolV2 : 6 rochers et pierres posés
+SolV2 : 34 touffes
+SolV2 : 187 rochers et pierres ailleurs (dont 18 avec collision)
+SolV2 : 476 touffes ailleurs
+Sol : carte de sol lue (cache) en 29 ms
+Détails du sol : 280 cailloux
+Abords du village : 16280 triangles de dalles, 7170 triangles de pierre/neige, 21 sapins, 28 buissons, 159 touffes, 84 cailloux, 2 lumières
+RuesVillage (lu) : 62198 tri pavés en 14 tuiles, 930 tri marches, 1188 tri murs, 1128 tri sillons, 132 formes de collision, 100 ms
+MobilierVillage : 88 props Quaternius (1404 triangles)
+PropsQuaternius : remplacements { "abords": 8, "village_marche": 19, "v5:q_chariot": 1, "v5:q_buche": 60 } ; pq_* posés (cumul) 36
+MobilierVillage : 43 poses, 25977 triangles, 10 matières, 6 tissus, 15 collisions, 308 ms
+Occultation : 16 bâtiments, 243 rectangles de mur, 82 vitrages notés
+EauVillage étapes (ms) : grille 18 source 166 ruisseau 74 riviere 26 moulin 8 pont 2 quai 31 gue 0 lac 148
+EauVillage : 534 ms (ruisseau 81 m², rivière 208 m², lac 3239 m²)
+ENVMAISON actif : vent,chauves
+PIXELCRITTERS actif : corbeau,phalene
+WARNING: MageTextures : bake absent bake_capuche_femme.png
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+Gardes : 14 gardes au village (+ Haldor), créés en 1876 ms
+Vie : 18 civils, 18 portes
+Atmosphère (C9) : 0 nappes de brume, 3 halos de brume, lumières d'accent []
+PropsQuaternius : pq_* posés (cumul, à la fin du décor crypte) 327
+Crypte (lot 7a) : plan 399 ms + finition 186 ms = 585 ms
+PropsQuaternius : pq_* posés (cumul, à la fin du décor grotte/autre) 347
+PropsMax : composition posée prep / ratelier (2.8, -31.4)
+Dallage Dallage0 : 4410 triangles de dalles (u 25.0 → 37.0)
+Dallage Dallage1 : 330 triangles de dalles (u 0.0 → 2.0)
+PropsMax : composition posée antichambre / autel (-4.4, -58.8)
+PropsMax : composition posée arene / v5_ossements (-2.7, -62.8)
+PropsMax : composition posée tombeau / v5_depot (16.2, -77.3)
+PropsMax : composition posée ossuaire / v5_ossements (-21.0, -25.3)
+PropsMax : composition posée ossuaire / v5_depot (-13.8, -16.9)
+PropsMax : composition posée reliquaires / scribe (-26.5, -50.4)
+PropsMax : composition posée reliquaires / v5_depot (-29.9, -50.3)
+PropsMax : composition posée tresor / v5_tresor (-36.8, -45.8)
+PropsMax : composition posée quartiers / table_tonneau (19.0, -5.3)
+PropsMax : composition posée quartiers / caisses (21.7, 0.3)
+PropsMax : composition posée armurerie / mannequin (28.7, -1.6)
+PropsMax : composition posée g4 / ratelier_n (53.2, -37.4)
+PropsMax : composition posée g4 / ratelier_s (53.2, -22.6)
+PropsMax : abords, composition posée charrette_champ_c (73.0, -6.5) lacet 180 sol 4.91
+PropsMax : abords, composition posée epouvantail_a (83.5, 35.2) lacet 20 sol 3.42
+PropsMax : abords, composition posée epouvantail_b (81.0, 45.8) lacet -15 sol 5.78
+PropsMax : abords, composition posée recolte_champ_b (76.4, 47.5) lacet 90 sol 3.60
+PropsMax : abords, composition posée recolte_champ_c (64.0, -12.8) lacet 180 sol 5.86
+PropsMax : abords, composition posée bucher_ferme_b (57.6, 9.0) lacet 30 sol 2.24
+PropsMax : abords, composition posée bucher_ferme_a (75.0, 19.5) lacet 0 sol 2.67
+PropsMax : abords, composition posée bucher_feu (8.5, -7.5) lacet 30 sol 0.08
+PropsMax : abords, composition posée camp_chasseur (6.0, -18.0) lacet 0 sol 1.04
+PropsMax : abords, composition posée offrandes_cercle (-38.0, -32.4) lacet 180 sol -2.01
+PropsMax : abords, composition posée offrandes_tumulus (-34.2, -46.1) lacet 170 sol -2.05
+PropsMax : abords, composition posée poteau_cercle (-6.0, -4.2) lacet 225 sol -0.03
+PropsMax : abords, composition posée poteau_tumulus (-32.6, -38.8) lacet 200 sol -2.01
+PropsMax : abords, composition posée poteau_grotte (74.5, 29.5) lacet 120 sol 2.67
+PropsMax : composition posée lb2b / bivouac (-14.3, -55.4)
+PropsMax : abords, composition posée reserve_grotte (86.5, -21.5) lacet 120 sol 10.51
+PropsMax : abords, composition posée tablee_place (40.0, 47.5) lacet 0 sol 3.60
+PropsMax : abords, composition posée poste_porte_so (32.9, 26.1) lacet 45 sol 3.60
+PropsMax : abords, composition posée poste_porte_n (59.5, 12.0) lacet 180 sol 3.60
+PropsMax : abords, composition posée poste_porte_e (68.0, 30.5) lacet -90 sol 3.60
+PropsMax : abords, composition posée table_marche (56.5, 39.0) lacet -90 sol 3.60
+PropsMax : abords, composition posée etabli_forge (28.5, 40.3) lacet 180 sol 3.60
+PropsMax : abords, composition posée etabli_ferme_a (81.5, 19.8) lacet 180 sol 2.67
+PropsMax : composition posée lb2a / v5_depot (6.0, -40.8)
+PropsMax : abords, composition posée etabli_ferme_b (60.0, -0.8) lacet 180 sol 2.16
+PropsMax : abords, composition posée jeu_bandits (83.5, -33.0) lacet 90 sol 10.03
+PropsMax : abords, 24 compositions en 563 ms
+PropsQuaternius v5 : remplacements { "abords": 8, "village_marche": 19, "v5:q_chariot": 2, "v5:q_buche": 177, "village_ajouts": 6, "v5:q_brique_1": 7, "v5:q_brique_2": 13, "v5:q_brique_3": 9, "v5:q_brique_4": 6, "v5:q_bucher": 1, "v5:q_barriere_bois": 24, "interieurs": 609, "meubles_interieurs": 344, "lot4_interieurs": 119, "interieurs_ajouts": 3, "v5:q_marmite_camp": 2, "v5:q_rondin": 22, "v5:q_hache_camp": 5, "v5:q_tente": 2, "v5_tables_etals": 2, "souterrain_v5": 216, "crypte_grotte": 88, "crypte_lot4": 335, "grotte_abords": 20, "grotte_lot4": 1, "v5:q_piege_ours": 2, "v5:q_viande": 2, "v5:q_poisson": 1, "v5:q_bordure_1": 2, "v5:q_pomme": 4, "v5:q_crane": 2, "v5:q_pain": 3, "v5:q_planches_sol": 6, "exterieurs_v5": 87 }
+PropsMax : composition posée lb1 / garde_manger (24.6, -46.6)
+PropsMax : composition posée lb1 / ratelier_e (27.4, -54.1)
+Atmosphère (C9) : 144 nappes de brume, 66 halos de brume, lumières d'accent ["rituelle=non", "arene=oui", "g1=non", "g4=non"]
+PropsQuaternius : pq_* posés (cumul, à la fin du décor crypte) 977
+Donjon : bâti en 4392 ms (fil d'exécution)
+ENVMAISON arbres émetteurs de bouffées: 14 (sur 1296 arbres du monde)
+WARNING: MageTextures : bake absent bake_capuche.png
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+Ennemis : 8 modèles préparés en 2946 ms (fil d'exécution)
+Donjon : intégré en 3936 ms (51 interactions, 36 gardiens, 10 mécanismes, 102 lumières)
+BANC_FPS placé : temoin pos=(2.5, -0.004479, 8.5) chargement=19940 ms
+cloison du goulet : poteaux 0.41 / 1.97, chapeau à 2.85 m (voûte 3.32), parois -0.57 / 2.12, 13 planches
+kit grotte : 18 modules rocheux Blender lus (res://assets/grotte/modules/roches_v2.dat)
+grotte v2 : pont de 20.5 m à s=18.5, tablier à 4.3 m
+grotte v2 : autel de l'arène à s=11.5 lat=-3.8
+grotte v2 : 3 lanternes de structure
+kit grotte : cascade 7.9 m de haut, 4.8 m de large au pied
+kit grotte : 1297 instances, 113931 triangles, 145 solides, 4 lumières cyan, 6 lanternes (4 lumières chaudes), 3752 ms { "stalac": 345, "pan": 340, "frange": 161, "caillou": 105, "pic": 31, "bloc": 136, "neige": 13, "dalle": 17, "stalag": 60, "grappe": 89, "marche": 17 }
+grotte v2 : 7 toiles d'araignée
+PropsMax : composition de grotte posée T1 s=30.6 (s global 30.6, côté 1) (pq_banc)
+PropsMax : composition de grotte posée A s=27.7 (s global 127.7, côté 1) (pq_caisse)
+PropsMax : composition de grotte posée A s=10.4 (s global 110.4, côté 1) (q_os_tas)
+PropsMax : composition de grotte posée A s=42.5 (s global 142.5, côté -1) (pq_etabli)
+PropsMax : composition de grotte posée A s=64.5 (s global 164.5, côté 1) (pq_tabouret)
+PropsMax : composition de grotte posée B s=56.4 (s global 256.4, côté -1) (pq_caisse)
+PropsMax : composition de grotte posée B s=58.4 (s global 258.4, côté 1) (q_os_tas)
+WARNING: composition de grotte refusée partout : T2 pq_rack_armes
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+PropsMax : composition de grotte posée T2 s=2.4 (s global 302.4, côté -1) (pq_support_tonneau)
+PropsMax : composition de grotte posée T2 s=8.4 (s global 308.4, côté -1) (pq_tonneau)
+PropsMax : composition de grotte posée T2 s=0.7 (s global 300.7, côté -1) (q_coffre_d)
+PropsQuaternius : pq_* posés (cumul, à la fin du décor grotte/autre) 1130
+Ennemis : 14 modèles préparés en 2898 ms (fil d'exécution)
+BANC_FPS {"appels":806.056818181818,"args":"--nouvelle --banc-fps=temoin,12,20 --banc-sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/banc_exe11_joueur_pluie/temoin_12_1.json --detail-sorts=eleve --env-maison --critters --meteo=averse --meteo-net --paisible --pose=2.5,8.5,16,4 --hors-ecran","carte":"Intel(R) Iris(R) Xe Graphics","chargement_ms":19940,"cpu_scripts_physics_med":1.28699994087219,"cpu_scripts_physics_p95":3.43099999427795,"cpu_scripts_physics_pas":1199,"cpu_scripts_process_med":5.2189998626709,"cpu_scripts_process_p95":15.6529998779297,"date":"2026-12-03T08:42:22","debug":false,"dt_max":131.820999145508,"dt_med":16.3110008239746,"dt_p95":34.7080001831055,"dt_p99":63.9529991149902,"duree":20.0,"exe_exporte":true,"fenetre":"(1280, 720)","fils":8,"fps_01pc_bas":7.58604476132191,"fps_1pc_bas":12.9034075114384,"fps_moy":52.7870222783341,"godot":"4.7.2-stable (official)","gpu_max":13.4270000457764,"gpu_med":9.98999977111816,"gpu_p95":13.1429996490479,"heure":12.0,"lieu":"temoin","memoire_statique_mo":0.0,"memoire_video_mo":1002.18762207031,"n":1056,"noeuds":18221.0,"objets":1386.05681818182,"physique_ilots":0.0,"physique_objets_actifs":0.0,"physique_paires":0.0,"pilote":"vulkan","pipelines_compiles_pendant_mesure":49,"prims":908608.273674242,"rendu":"mobile","rendu_cpu_med":2.55800008773804,"rendu_cpu_p95":3.48399996757507,"rendu_interne":"(640.0, 360.0)","sup_16_7":475,"sup_33":58,"temps_physics_med":2.92499995231628,"temps_process_med":24.9139995574951,"ticks_physique":60}
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)
+ERROR: Texture (binding: 1, index 0) is not a valid texture.
+   at: uniform_set_create (servers/rendering/rendering_device.cpp:4502)
+ERROR: Parameter "us" is null.
+   at: uniform_set_set_invalidation_callback (servers/rendering/rendering_device.cpp:4809)

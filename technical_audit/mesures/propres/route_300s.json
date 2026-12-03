@@ -1,0 +1,1007 @@
+{
+	"appels": 517.15119302539,
+	"args": "--nouvelle --paisible --detail-sorts=eleve --sortie=C:/Users/lopezk19/Jeux/nordique_audit/technical_audit/mesures/propres/route_300s.json --duree=300 --route --inventaire --hors-ecran",
+	"chargement_instanciation_ms": 28333,
+	"chargement_pret_ms": 38430,
+	"date": "2026-12-03T09:39:13",
+	"debug": true,
+	"dt_max": 153.792999267578,
+	"dt_med": 19.3589992523193,
+	"dt_p99": 57.7970008850098,
+	"duree": 300.0,
+	"echantillons": [
+		{
+			"noeuds": 18607,
+			"objets": 44946,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(3.0, 0.0, 16.0)",
+			"ressources": 2117,
+			"statique_mo": 975.8,
+			"t": 0.0,
+			"tampons_mo": 401.1,
+			"textures_mo": 507.4,
+			"video_mo": 1091.4
+		},
+		{
+			"noeuds": 18829,
+			"objets": 45622,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(55.0, 4.0, 43.0)",
+			"ressources": 2119,
+			"statique_mo": 979.3,
+			"t": 10.1,
+			"tampons_mo": 370.4,
+			"textures_mo": 509.2,
+			"video_mo": 1062.4
+		},
+		{
+			"noeuds": 18991,
+			"objets": 45969,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(75.0, 4.0, -2.0)",
+			"ressources": 2119,
+			"statique_mo": 983.2,
+			"t": 20.1,
+			"tampons_mo": 373.9,
+			"textures_mo": 509.2,
+			"video_mo": 1065.9
+		},
+		{
+			"noeuds": 18209,
+			"objets": 44422,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(47.0, 3.0, -53.0)",
+			"ressources": 2119,
+			"statique_mo": 978.9,
+			"t": 30.1,
+			"tampons_mo": 371.0,
+			"textures_mo": 509.2,
+			"video_mo": 1063.0
+		},
+		{
+			"noeuds": 18269,
+			"objets": 44513,
+			"orphelins": 799,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-1.0, 2.0, -72.0)",
+			"ressources": 2119,
+			"statique_mo": 979.7,
+			"t": 40.1,
+			"tampons_mo": 374.8,
+			"textures_mo": 509.2,
+			"video_mo": 1066.8
+		},
+		{
+			"noeuds": 18245,
+			"objets": 44774,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-47.0, -2.0, -37.0)",
+			"ressources": 2127,
+			"statique_mo": 981.7,
+			"t": 50.1,
+			"tampons_mo": 373.9,
+			"textures_mo": 509.6,
+			"video_mo": 1066.3
+		},
+		{
+			"noeuds": 18257,
+			"objets": 44796,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-80.0, 4.0, 13.0)",
+			"ressources": 2127,
+			"statique_mo": 982.1,
+			"t": 60.1,
+			"tampons_mo": 374.5,
+			"textures_mo": 509.6,
+			"video_mo": 1066.9
+		},
+		{
+			"noeuds": 18233,
+			"objets": 44760,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-65.0, 6.0, 62.0)",
+			"ressources": 2127,
+			"statique_mo": 981.9,
+			"t": 70.1,
+			"tampons_mo": 373.3,
+			"textures_mo": 509.6,
+			"video_mo": 1065.7
+		},
+		{
+			"noeuds": 18209,
+			"objets": 44725,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-14.0, 5.0, 87.0)",
+			"ressources": 2127,
+			"statique_mo": 981.8,
+			"t": 80.1,
+			"tampons_mo": 372.1,
+			"textures_mo": 509.6,
+			"video_mo": 1064.5
+		},
+		{
+			"noeuds": 18994,
+			"objets": 46269,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(28.0, 4.0, 57.0)",
+			"ressources": 2127,
+			"statique_mo": 987.1,
+			"t": 90.1,
+			"tampons_mo": 373.4,
+			"textures_mo": 509.6,
+			"video_mo": 1065.8
+		},
+		{
+			"noeuds": 18375,
+			"objets": 45048,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(13.0, 3.0, 21.0)",
+			"ressources": 2127,
+			"statique_mo": 983.4,
+			"t": 100.1,
+			"tampons_mo": 373.4,
+			"textures_mo": 509.6,
+			"video_mo": 1065.8
+		},
+		{
+			"noeuds": 19120,
+			"objets": 46520,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(65.0, 4.0, 41.0)",
+			"ressources": 2127,
+			"statique_mo": 987.7,
+			"t": 110.2,
+			"tampons_mo": 374.8,
+			"textures_mo": 509.6,
+			"video_mo": 1067.2
+		},
+		{
+			"noeuds": 18994,
+			"objets": 46294,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(71.0, 5.0, -12.0)",
+			"ressources": 2127,
+			"statique_mo": 987.1,
+			"t": 120.2,
+			"tampons_mo": 374.4,
+			"textures_mo": 509.6,
+			"video_mo": 1066.9
+		},
+		{
+			"noeuds": 18236,
+			"objets": 44773,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(39.0, 3.0, -61.0)",
+			"ressources": 2127,
+			"statique_mo": 982.5,
+			"t": 130.2,
+			"tampons_mo": 372.7,
+			"textures_mo": 509.6,
+			"video_mo": 1065.1
+		},
+		{
+			"noeuds": 18296,
+			"objets": 44863,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-11.0, -1.0, -68.0)",
+			"ressources": 2127,
+			"statique_mo": 983.2,
+			"t": 140.2,
+			"tampons_mo": 376.5,
+			"textures_mo": 509.6,
+			"video_mo": 1069.0
+		},
+		{
+			"noeuds": 18248,
+			"objets": 44794,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-54.0, 0.0, -28.0)",
+			"ressources": 2127,
+			"statique_mo": 983.0,
+			"t": 150.2,
+			"tampons_mo": 373.9,
+			"textures_mo": 509.6,
+			"video_mo": 1066.3
+		},
+		{
+			"noeuds": 18260,
+			"objets": 44812,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-86.0, 10.0, 23.0)",
+			"ressources": 2127,
+			"statique_mo": 983.1,
+			"t": 160.2,
+			"tampons_mo": 374.5,
+			"textures_mo": 509.6,
+			"video_mo": 1066.9
+		},
+		{
+			"noeuds": 18236,
+			"objets": 44776,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-58.0, 12.0, 70.0)",
+			"ressources": 2127,
+			"statique_mo": 982.8,
+			"t": 170.2,
+			"tampons_mo": 373.3,
+			"textures_mo": 509.6,
+			"video_mo": 1065.7
+		},
+		{
+			"noeuds": 18212,
+			"objets": 44741,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-4.0, 2.0, 89.0)",
+			"ressources": 2127,
+			"statique_mo": 982.7,
+			"t": 180.2,
+			"tampons_mo": 372.1,
+			"textures_mo": 509.6,
+			"video_mo": 1064.5
+		},
+		{
+			"noeuds": 19030,
+			"objets": 46331,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(23.0, 4.0, 48.0)",
+			"ressources": 2127,
+			"statique_mo": 987.7,
+			"t": 190.2,
+			"tampons_mo": 376.0,
+			"textures_mo": 509.6,
+			"video_mo": 1068.4
+		},
+		{
+			"noeuds": 18375,
+			"objets": 45056,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(22.0, 4.0, 26.0)",
+			"ressources": 2127,
+			"statique_mo": 983.7,
+			"t": 200.3,
+			"tampons_mo": 373.4,
+			"textures_mo": 509.6,
+			"video_mo": 1065.8
+		},
+		{
+			"noeuds": 19017,
+			"objets": 46323,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(72.0, 4.0, 34.0)",
+			"ressources": 2127,
+			"statique_mo": 987.5,
+			"t": 210.3,
+			"tampons_mo": 374.1,
+			"textures_mo": 509.6,
+			"video_mo": 1066.5
+		},
+		{
+			"noeuds": 18706,
+			"objets": 45720,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(67.0, 8.0, -22.0)",
+			"ressources": 2127,
+			"statique_mo": 985.5,
+			"t": 220.3,
+			"tampons_mo": 373.0,
+			"textures_mo": 509.6,
+			"video_mo": 1065.4
+		},
+		{
+			"noeuds": 18236,
+			"objets": 44771,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(31.0, 2.0, -69.0)",
+			"ressources": 2127,
+			"statique_mo": 982.7,
+			"t": 230.3,
+			"tampons_mo": 372.7,
+			"textures_mo": 509.6,
+			"video_mo": 1065.1
+		},
+		{
+			"noeuds": 18248,
+			"objets": 44789,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-21.0, -2.0, -63.0)",
+			"ressources": 2127,
+			"statique_mo": 982.9,
+			"t": 240.3,
+			"tampons_mo": 374.9,
+			"textures_mo": 509.6,
+			"video_mo": 1067.3
+		},
+		{
+			"noeuds": 18248,
+			"objets": 44794,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-60.0, 2.0, -19.0)",
+			"ressources": 2127,
+			"statique_mo": 983.1,
+			"t": 250.3,
+			"tampons_mo": 373.9,
+			"textures_mo": 509.6,
+			"video_mo": 1066.3
+		},
+		{
+			"noeuds": 18260,
+			"objets": 44812,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-88.0, 13.0, 32.0)",
+			"ressources": 2127,
+			"statique_mo": 983.3,
+			"t": 260.3,
+			"tampons_mo": 374.5,
+			"textures_mo": 509.6,
+			"video_mo": 1066.9
+		},
+		{
+			"noeuds": 18212,
+			"objets": 44741,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(-51.0, 14.0, 79.0)",
+			"ressources": 2127,
+			"statique_mo": 982.8,
+			"t": 270.3,
+			"tampons_mo": 372.1,
+			"textures_mo": 509.6,
+			"video_mo": 1064.5
+		},
+		{
+			"noeuds": 18200,
+			"objets": 44723,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(5.0, 1.0, 85.0)",
+			"ressources": 2127,
+			"statique_mo": 982.9,
+			"t": 280.3,
+			"tampons_mo": 371.3,
+			"textures_mo": 509.6,
+			"video_mo": 1063.8
+		},
+		{
+			"noeuds": 18964,
+			"objets": 46209,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(17.0, 4.0, 39.0)",
+			"ressources": 2127,
+			"statique_mo": 987.6,
+			"t": 290.4,
+			"tampons_mo": 374.6,
+			"textures_mo": 509.6,
+			"video_mo": 1067.1
+		},
+		{
+			"noeuds": 18579,
+			"objets": 45462,
+			"orphelins": 1060,
+			"phys_actifs": 0,
+			"phys_paires": 0,
+			"pos": "(32.0, 4.0, 32.0)",
+			"ressources": 2127,
+			"statique_mo": 985.1,
+			"t": 300.4,
+			"tampons_mo": 373.6,
+			"textures_mo": 509.6,
+			"video_mo": 1066.0
+		}
+	],
+	"editeur": true,
+	"extra_betes": 0,
+	"extra_draugrs": 0,
+	"extras_poses": 0,
+	"fonds_prets_ms": 86155,
+	"fps_1pc_bas": 14.1437569430575,
+	"fps_moy": 43.5802865114635,
+	"gpu_med": 9.44900035858154,
+	"inventaire": {
+		"area3d": 0,
+		"corps_physiques": 1782,
+		"draugrs_registre": 19,
+		"groupes": {
+			"cassables": 514,
+			"ennemis": 19,
+			"faune": 11,
+			"gardes_village": 14,
+			"interactifs": 0,
+			"joueur_local": 1,
+			"projectiles": 0,
+			"ragdolls": 0,
+			"villageois": 32
+		},
+		"lumieres_visibles": 215,
+		"mixers_actifs": 35,
+		"noeuds_total": 18309,
+		"process_par_script": [
+			[
+				"villageois.gd",
+				18,
+				0,
+				18
+			],
+			[
+				"interieur.gd",
+				18,
+				18,
+				0
+			],
+			[
+				"pixel_fx.gd",
+				16,
+				16,
+				0
+			],
+			[
+				"garde_village.gd",
+				14,
+				0,
+				14
+			],
+			[
+				"(Node)",
+				7,
+				4,
+				3
+			],
+			[
+				"flamme_torche.gd",
+				7,
+				7,
+				0
+			],
+			[
+				"(Node3D)",
+				13,
+				1,
+				5
+			],
+			[
+				"rais_interieur.gd",
+				6,
+				6,
+				0
+			],
+			[
+				"eau.gd",
+				3,
+				3,
+				0
+			],
+			[
+				"manette.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"objets_vivants.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"arc_modele.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"telekinesie.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"joueur.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"replicateur.gd",
+				1,
+				1,
+				1
+			],
+			[
+				"feu_fixe.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"etal_marchand.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"cascade.gd",
+				2,
+				2,
+				0
+			],
+			[
+				"quetes_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"recits_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"mobilier_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"abords_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"gardes_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"arriere_plan.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"vie.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"reseau_monde_vivant.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"sommeil.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"vote_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"crime.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"crochetage.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"disposition.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"crime_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"tertre.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"monde.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"grotte_acces.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"musique.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"zone_son.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"gestion_magie.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"impact_corps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"effets_sol.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"compteur_ips.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"arret_temps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"pixel_fx_feux.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"combat_coop.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"reseau_corps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"anim_lod.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"feu_buches.gd",
+				3,
+				1,
+				0
+			],
+			[
+				"effet_element_lame.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"mains.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"sang_lame.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"pixel_fx_eau.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"eau_village.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"sorts_esprit.gd",
+				1,
+				0,
+				1
+			],
+			[
+				"interactif.gd",
+				127,
+				1,
+				0
+			],
+			[
+				"corps_joueur.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"corps_coups_tps.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"camera_tp.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"arc_joueur.gd",
+				1,
+				0,
+				1
+			],
+			[
+				"a_terre.gd",
+				1,
+				0,
+				1
+			],
+			[
+				"hud.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"hud_combat.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"hud_furtivite.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"reperes_allies.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"ecran_niveau.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"aides.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"narration.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"dialogue.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"inventaire_mains.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"onglet_competences.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"onglet_carte.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"onglet_personnage.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"fenetre_butin.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"marchand.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"services_pnj.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"fenetre_coffre.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"forge.gd",
+				1,
+				1,
+				0
+			],
+			[
+				"faune.gd",
+				1,
+				1,
+				0
+			]
+		],
+		"squelettes": 56
+	},
+	"lieu": "temoin",
+	"mem_avant_monde": {
+		"noeuds": 10,
+		"objets": 2560,
+		"orphelins": 1,
+		"phys_actifs": 0,
+		"phys_paires": 0,
+		"pos": "",
+		"ressources": 843,
+		"statique_mo": 407.9,
+		"t": 0.0,
+		"tampons_mo": 0.0,
+		"textures_mo": 0.0,
+		"video_mo": 0.0
+	},
+	"mem_charge": {
+		"noeuds": 18603,
+		"objets": 44943,
+		"orphelins": 799,
+		"phys_actifs": 0,
+		"phys_paires": 0,
+		"pos": "(3.0, 0.0, 9.0)",
+		"ressources": 2117,
+		"statique_mo": 975.8,
+		"t": 0.0,
+		"tampons_mo": 401.1,
+		"textures_mo": 507.4,
+		"video_mo": 1091.3
+	},
+	"mem_fin": {
+		"noeuds": 19015,
+		"objets": 46335,
+		"orphelins": 1060,
+		"phys_actifs": 0,
+		"phys_paires": 0,
+		"pos": "(75.0, 3.0, 26.0)",
+		"ressources": 2127,
+		"statique_mo": 987.9,
+		"t": 310.0,
+		"tampons_mo": 374.1,
+		"textures_mo": 509.6,
+		"video_mo": 1066.5
+	},
+	"micro": {
+		"ennemis_groupe": 19,
+		"us_exclusion_ennemis": 19.33,
+		"us_ligne_de_vue_draugr": 43.205,
+		"us_tick_vie": 546.2
+	},
+	"n": 13076,
+	"noeuds": 19015,
+	"pipelines_pendant_mesure": 44,
+	"prims": 660814.131921077,
+	"rendu_cpu_med": 2.79800009727478,
+	"route": true,
+	"scripts_physics_med": 1.28100001811981,
+	"scripts_physics_p95": 5.91699981689453,
+	"scripts_process_med": 5.32399988174438,
+	"sup_33": 1815,
+	"time_physics_med": 2.64800000190735,
+	"time_process_med": 32.1510009765625
+}
