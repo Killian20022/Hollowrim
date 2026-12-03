@@ -49,7 +49,7 @@ func _tester() -> void:
 	print("fils réels : %s (serveur %s)" % [str(DisplayServer.get_name() != "headless" and not FilVerrou.sans_fil), DisplayServer.get_name()])
 	await _w3()
 	v = m.village
-	for i in 600:
+	for i in 4800:                 # avec une fenêtre, le village se bâtit en fil : bien plus de 10 s
 		if v.prets:
 			break
 		await physics_frame
