@@ -1761,7 +1761,8 @@ func sauvegarder_personnage() -> bool:
 ## Vrai si cette machine est un INVITÉ d'une partie coop en cours (le monde et son fichier appartiennent à l'hôte).
 func _invite_coop() -> bool:
 	var r := get_node_or_null("/root/Reseau")   # résolu à l'exécution : monde.gd est préchargé par des tests en `-s`
-	return r != null and bool(r.call("est_en_ligne")) and not bool(r.call("est_hote"))
+	# audit lot C (B-06) : aussi pendant la reconnexion (hôte perdu : Reseau se croit en solo, le monde reste le miroir de l'hôte)
+	return r != null and ((bool(r.call("est_en_ligne")) and not bool(r.call("est_hote"))) or bool(r.get("monde_miroir_orphelin")))
 
 ## --test-butin (ou Jeu.PERIODE_TEST_EQUIPEMENT sur une NOUVELLE partie) : remplit le sac (pièces, toutes les armes, armures et bijoux
 ## du registre, flèches, tous les tomes de sorts). Les sorts, eux, ne sont PAS donnés : même règle pour l'hôte, les invités et la solo

@@ -427,6 +427,7 @@ func _reconnecter(ancien_id: int) -> void:
 					break
 		if ok:
 			reconnexion_en_cours = false
+			r.set("monde_miroir_orphelin", false)   # audit lot C (B-06) : de nouveau invité en ligne, l'hôte arbitre
 			derniere_raison = ""
 			if geler_ennemis:
 				_geler_ennemis(false)   # marionnettes de nouveau (elles ne simulent rien : voir CombatCoop)

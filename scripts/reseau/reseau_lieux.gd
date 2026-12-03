@@ -42,7 +42,25 @@ static func _init_reseau() -> void:
 	reseau().abonner(EV_PRIS, ReseauLieux._sur_pris_evt)
 	reseau().abonner(EV_PORTE_DEMANDE, ReseauLieux._sur_porte_demande)
 	reseau().abonner(EV_PORTE, ReseauLieux._sur_porte_evt)
+	if reseau().has_signal("hote_perdu") and not reseau().is_connected("hote_perdu", ReseauLieux._sur_hote_perdu):
+		reseau().connect("hote_perdu", ReseauLieux._sur_hote_perdu)
 	_brancher_contributeur()
+
+## Audit lot C (N3) : l'hôte est perdu, ses réponses aux demandes en cours n'arriveront jamais. Sans cela les clés restaient dans `_attente`
+## et `reclamer` ignorait toute nouvelle demande de ces coffres / objets après la reconnexion (figés pour toujours).
+static func _sur_hote_perdu(_raison: String) -> void:
+	_attente.clear()
+
+## Audit lot C (B-06) : invité qui a perdu l'hôte (reconnexion en cours) : rien ne s'obtient localement.
+static func _orphelin() -> bool:
+	var r := reseau()
+	return r != null and bool(r.get("monde_miroir_orphelin"))
+
+## Faut-il passer par `reclamer` (coop en ligne, OU invité qui a perdu l'hôte) plutôt que d'agir tout de suite ? Les appelants qui
+## testaient `est_en_ligne()` pour choisir le chemin direct pillaient localement pendant la reconnexion (audit lot C, B-06).
+static func coop_actif() -> bool:
+	var r := reseau()
+	return r != null and (r.est_en_ligne() or bool(r.get("monde_miroir_orphelin")))
 
 ## Branche le contributeur « lieux » sur l'autoload Rejoindre (lot 2a) s'il existe (recherche dynamique : aucun couplage de compilation).
 static func _brancher_contributeur() -> void:
@@ -116,6 +134,8 @@ static func deja_pris(cle: String) -> bool:
 # ---------------------------------------------------------------------------------------------------- premier arrivé
 static func reclamer(cle: String, si_gagne: Callable, si_perdu := Callable(), type := "coffre") -> void:
 	if not _en_ligne():
+		if _orphelin():
+			return      # audit lot C (B-06) : hôte perdu, monde miroir : l'hôte pillera peut-être la même chose (rien d'accordé, rien de marqué)
 		si_gagne.call()
 		return
 	_init_reseau()
