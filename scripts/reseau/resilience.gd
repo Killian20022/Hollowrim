@@ -427,6 +427,7 @@ func _reconnecter(ancien_id: int) -> void:
 					break
 		if ok:
 			reconnexion_en_cours = false
+			r.set("monde_miroir_orphelin", false)   # audit lot C (B-06) : de nouveau invité en ligne, l'hôte arbitre
 			derniere_raison = ""
 			if geler_ennemis:
 				_geler_ennemis(false)   # marionnettes de nouveau (elles ne simulent rien : voir CombatCoop)
@@ -474,6 +475,7 @@ func _sur_reprise(expediteur: int, _id: Variant, d: Variant) -> void:
 			r.registre.definir_info(expediteur, k, infos[k])
 		if multiplayer.get_peers().has(ancien):
 			multiplayer.multiplayer_peer.disconnect_peer(ancien, true)
+		ReseauLieux.reattribuer(ancien, expediteur)   # audit lot C (N3) : coffres / objets obtenus avant la coupure
 	if d.has("nom") and String(d["nom"]) != "":
 		r.registre.definir_info(expediteur, "nom", String(d["nom"]))
 

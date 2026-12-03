@@ -30,6 +30,7 @@ TESTS=(
 	"test_integration5|PORT=$((PORT_BASE+58)) GODOT_MAX=${GODOT_MAX:-4} bash outils/test_integration5.sh"
 	"test_integration6|PORT=$((PORT_BASE+62)) GODOT_MAX=${GODOT_MAX:-4} bash outils/test_integration6.sh"
 	"test_resilience|PORT0=$((PORT_BASE+70)) GODOT_MAX=${GODOT_MAX:-4} bash outils/test_resilience.sh"   # ~15 min (13 scénarios, dont 2 à 4 joueurs) ; ports PORT_BASE+70..+83
+	"test_duplication_coop|PORT=$((PORT_BASE+86)) GODOT_MAX=${GODOT_MAX:-4} bash outils/test_duplication_coop.sh"   # audit lot C : duplications coop
 	"test_transport_choix|SOLO"
 	"test_villageois|SOLO --nouvelle"
 	"test_menu_personnage|SOLO --nouvelle"

@@ -347,6 +347,27 @@ static func importer(d: Dictionary) -> void:
 			if e is Dictionary and (e as Dictionary).get("pos", []) is Array and ((e as Dictionary)["pos"] as Array).size() == 3 and a_reste(String(id)):
 				corps[String(id)] = {"pos": ((e as Dictionary)["pos"] as Array).duplicate(), "nom": String((e as Dictionary).get("nom", "Dépouille")), "modele": ((e as Dictionary).get("modele", {}) as Dictionary).duplicate() if (e as Dictionary).get("modele", {}) is Dictionary else {}}
 
+## Audit lot C (B-03, N3) : instantané « monde » reçu de l'hôte par un INVITÉ (arrivée en cours de partie ou reconnexion).
+## Les objets laissés dans un COFFRE ouvert appartiennent à celui qui l'a ouvert (seul le gagnant de ReseauLieux.reclamer les a) :
+##   - ceux de l'hôte ne sont PAS recopiés (sinon l'invité les fouillait en local, sans arbitrage : duplication) ;
+##   - ceux que l'invité avait gagnés sont GARDÉS (la reconnexion les effaçait par reinitialiser()).
+## Corps d'ennemis (« ennemi: ») et objets lâchés (« lache: ») : état de l'hôte, comme avant (leur fouille passe par l'arbitrage des corps).
+static func importer_instantane_coop(d: Dictionary) -> void:
+	var locaux := {}
+	for id: String in restes:
+		if est_reste_de_coffre(id) and not (restes[id] as Dictionary).is_empty():
+			locaux[id] = (restes[id] as Dictionary).duplicate()
+	importer(d)
+	for id: String in restes.keys():
+		if est_reste_de_coffre(id):
+			restes.erase(id)
+	for id: String in locaux:
+		restes[id] = locaux[id]
+
+## Clé de `restes` d'un contenant de lieu (coffre de crypte, de grotte…) plutôt que d'un corps ou d'un objet lâché.
+static func est_reste_de_coffre(id: String) -> bool:
+	return not id.begins_with("ennemi:") and not id.begins_with("lache:") and not corps.has(id)
+
 ## Nouvelle partie.
 static func reinitialiser() -> void:
 	graine_monde = GRAINE_MONDE_DEFAUT

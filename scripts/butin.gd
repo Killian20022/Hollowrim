@@ -236,7 +236,7 @@ func _creer_fouille() -> void:
 func fouiller() -> bool:
 	if objets.is_empty():
 		return false
-	if cle_reseau != "" and not gagnant and ReseauCorps.en_ligne():
+	if cle_reseau != "" and not gagnant and ReseauLieux.coop_actif():
 		# coop : premier arrivé (l'hôte arbitre) ; l'invité attend la réponse, le perdant voit un corps déjà vidé
 		ReseauLieux.reclamer(cle_reseau, Callable(self, "_fouille_gagnee"), Callable(self, "perdre_fouille"), "corps")
 		return true
@@ -449,7 +449,7 @@ func _process(dt: float) -> void:
 			tous_poses = false
 	# corps : versement UNE fois, quand le joueur s'approche des pièces retombées ; coffre : déjà versé, aspiration d'office
 	if not _verse and tous_poses and (deja_verse or proche) and not joueur.get("mort"):
-		if cle_reseau != "" and not deja_verse and ReseauCorps.en_ligne():
+		if cle_reseau != "" and not deja_verse and ReseauLieux.coop_actif():
 			if not or_demande:
 				or_demande = true      # coop : les pièces d'un corps ne sont versées qu'à UN joueur (premier arrivé)
 				ReseauLieux.reclamer(cle_reseau + ":or", Callable(self, "_verser"), Callable(self, "perdre_or"), "corps")

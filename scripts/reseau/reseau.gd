@@ -33,6 +33,11 @@ var derniere_erreur := ""
 var infos_partie := {}
 ## Invité : informations reçues de l'hôte à la poignée de main.
 var infos_hote := {}
+## Audit lot C (B-06) : vrai quand cette machine était un INVITÉ et a perdu l'hôte (reconnexion en cours, ou abandonnée avant la relance).
+## Pendant ce temps `deconnecter()` fait croire au jeu qu'il est en solo (est_hote() vrai, hors ligne) alors que le monde chargé est le
+## MIROIR de celui de l'hôte : aucune autorité locale (pillage, commerce) ni écriture de l'emplacement solo. Remis à faux par une
+## reconnexion confirmée (Resilience) ou par heberger().
+var monde_miroir_orphelin := false
 
 var _en_ligne := false
 var _hote := true
@@ -64,6 +69,7 @@ func heberger(port: int = PORT_DEFAUT) -> Error:
 	multiplayer.multiplayer_peer = pair
 	_en_ligne = true
 	_hote = true
+	monde_miroir_orphelin = false
 	derniere_erreur = ""
 	_remettre_registre()
 	return OK
@@ -101,6 +107,15 @@ func est_hote() -> bool:
 
 func est_en_ligne() -> bool:
 	return _en_ligne
+
+## Audit lot C (B-06) : cette machine peut-elle décider seule (solo ou hôte en ligne) ? Faux pour un invité en ligne ET pour un invité
+## qui a perdu l'hôte (monde miroir orphelin : reconnexion en cours). À utiliser avant toute action « l'hôte arbitre » faite localement.
+func autorite_locale() -> bool:
+	return _hote and not monde_miroir_orphelin
+
+## Audit lot C (B-06) : le monde chargé appartient à un hôte (invité en ligne, ou hôte perdu) : il ne doit pas être écrit chez nous.
+func monde_d_un_hote() -> bool:
+	return (_en_ligne and not _hote) or monde_miroir_orphelin
 
 func mon_id() -> int:
 	return multiplayer.get_unique_id() if _en_ligne else ID_HOTE
@@ -206,6 +221,8 @@ func _connexion_ratee() -> void:
 	_echec("Impossible de joindre l'hôte : vérifier l'adresse, le port et le pare-feu.")
 
 func _serveur_perdu() -> void:
+	if not _hote:
+		monde_miroir_orphelin = true   # audit lot C (B-06) : posé AVANT hote_perdu et deconnecter() (qui rend est_hote() vrai)
 	hote_perdu.emit("serveur_deconnecte")   # lot 7
 	var anciens := registre.ids()
 	deconnecter()

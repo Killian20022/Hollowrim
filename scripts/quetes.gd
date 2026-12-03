@@ -28,6 +28,9 @@ var hud: Control
 ## en retour (scripts/reseau/quetes_coop.gd). Chacun reçoit la récompense de fin de quête dans son propre sac. Hors ligne : `_coop` ne fait rien.
 var _coop: QuetesCoop = null
 var _objets_test: Dictionary = {}     # inventaire de l'invité dont l'hôte traite l'évènement (vide : celui de l'hôte)
+## Audit lot C (N2) : les objets REMIS au donneur ne sortent que du sac de celui qui a rendu la quête (avant : du sac de TOUS les joueurs).
+var _op_de := 0                       # hôte : pair dont l'hôte traite l'opération (0 = l'hôte lui-même) ; posé par QuetesCoop._sur_op
+var _remettants := {}                 # hôte : quête -> pair qui l'a rendue (diffusé dans l'état partagé) ; invité : dernier reçu
 
 var donnees := {}
 ## JOURNAL À INDEX ENTIER (idée OpenMW) : `etat[quête]` EST l'index de la quête = nombre d'étapes faites. 0 / absent = pas commencée,
@@ -239,8 +242,21 @@ func _completer(q: Dictionary, i: int) -> void:
 ## la reçoit chez lui (l'hôte à la fin de la quête, les invités quand l'état partagé leur arrive : QuetesCoop).
 func _donner_recompense(q: Dictionary) -> void:
 	var remis: Dictionary = REMIS.get(q["id"], q.get("remis", {}))
-	for id in remis:
-		joueur.inventaire.retirer(id, mini(int(remis[id]), joueur.inventaire.nombre(id)) if _coop != null and _coop.invite() else remis[id])
+	var invite := _coop != null and _coop.invite()
+	var remettant := 0      # pair qui a rendu la quête (0 = moi, toujours en solo)
+	if invite:
+		remettant = int(_remettants.get(String(q["id"]), 1))
+	elif _op_de > 0:
+		remettant = _op_de
+	if not remis.is_empty():
+		_remettants[String(q["id"])] = _op_de if _op_de > 0 else 1
+	var moi := 0
+	if invite:
+		var r: Node = _coop._r()
+		moi = int(r.mon_id()) if r != null else 0
+	if remettant == moi:
+		for id in remis:
+			joueur.inventaire.retirer(id, mini(int(remis[id]), joueur.inventaire.nombre(id)) if invite else remis[id])
 	var r: Dictionary = recompense_de(String(q["id"]))
 	joueur.progression.gagner_xp(float(r.get("xp", Progression.XP_QUETE_DEFAUT)))   # RPG : XP de niveau (lot B : recompense.xp)
 	if int(r.get("pieces", 0)) > 0:
@@ -486,12 +502,16 @@ func importer(d: Dictionary) -> void:
 # ------------------------------------------------------------------------------------------- coop (lot 5a) : état partagé
 ## Partie PARTAGÉE de l'état (envoyée par l'hôte à chaque changement) : index, événements vus, dates, échecs.
 func exporter_partage() -> Dictionary:
-	return exporter()
+	var d := exporter()
+	d["remettants"] = _remettants.duplicate()      # audit lot C (N2) : qui a rendu chaque quête (seul lui perd les objets remis)
+	return d
 
 ## Invité : adopte l'état de l'hôte. `notifier` (message en direct, pas l'instantané de connexion) : annonces et RÉCOMPENSES des étapes
 ## franchies depuis le dernier état connu (nouvelle quête, objectif, fin de quête = récompense dans MON sac).
 func appliquer_partage(d: Dictionary, notifier: bool) -> void:
 	var avant := etat.duplicate()
+	if d.get("remettants") is Dictionary:
+		_remettants = (d["remettants"] as Dictionary).duplicate()
 	var benie := benediction()
 	etat = {}
 	for id in d.get("etat", {}):

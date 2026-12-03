@@ -12,6 +12,10 @@ extends Node
 var quetes: Node
 var _sale := false
 var _vu_etat := 0
+## Audit lot C (N1) : invité, un état complet de l'hôte a déjà servi de référence. Le PREMIER état reçu (instantané ou « quete_etat ») est
+## adopté SANS récompense : avant, un invité arrivé avec un monde par défaut recevait au premier « quete_etat » les récompenses de toutes
+## les quêtes déjà finies chez l'hôte.
+var synchro := false
 
 static func installer(q: Node) -> QuetesCoop:
 	var n := QuetesCoop.new()
@@ -76,6 +80,7 @@ func _sur_op(_exp: int, _id: Variant, d: Variant) -> void:
 	if r == null or not r.est_hote() or not (d is Dictionary):
 		return
 	quetes._objets_test = (d.get("inv", {}) as Dictionary) if d.get("inv") is Dictionary else {}
+	quetes._op_de = _exp      # audit lot C (N2) : la quête rendue pendant cette opération l'est par CE joueur
 	var a: Array = d.get("args", [])
 	match String(d.get("op", "")):
 		"signaler":
@@ -85,15 +90,18 @@ func _sur_op(_exp: int, _id: Variant, d: Variant) -> void:
 		"echouer":
 			quetes.echouer(String(a[0]))
 	quetes._objets_test = {}
+	quetes._op_de = 0
 
 ## Invité : état de l'hôte en direct.
 func _sur_etat(exp: int, _id: Variant, d: Variant) -> void:
 	if exp != 1 or not invite() or not (d is Dictionary):
 		return
-	quetes.appliquer_partage(d, true)
+	quetes.appliquer_partage(d, synchro)
+	synchro = true
 
 func _importer_instantane(d: Dictionary) -> void:
 	var r := _r()
 	if r != null and r.est_hote():
 		return
 	quetes.appliquer_partage(d, false)
+	synchro = true

@@ -32,6 +32,7 @@ static var _rappels_etat: Array[Callable] = []
 static var _quetes: Object = null
 static var _prefixes: Array = ["crypte:", "meca:"]
 static var _contributeur_ok := false
+static var _juges := {}              # préfixe de clé -> Callable(cle) -> bool : « déjà pris » propre à un système (audit lot C : objets de décor)
 
 # ---------------------------------------------------------------------------------------------------- mise en route
 static func _init_reseau() -> void:
@@ -42,7 +43,25 @@ static func _init_reseau() -> void:
 	reseau().abonner(EV_PRIS, ReseauLieux._sur_pris_evt)
 	reseau().abonner(EV_PORTE_DEMANDE, ReseauLieux._sur_porte_demande)
 	reseau().abonner(EV_PORTE, ReseauLieux._sur_porte_evt)
+	if reseau().has_signal("hote_perdu") and not reseau().is_connected("hote_perdu", ReseauLieux._sur_hote_perdu):
+		reseau().connect("hote_perdu", ReseauLieux._sur_hote_perdu)
 	_brancher_contributeur()
+
+## Audit lot C (N3) : l'hôte est perdu, ses réponses aux demandes en cours n'arriveront jamais. Sans cela les clés restaient dans `_attente`
+## et `reclamer` ignorait toute nouvelle demande de ces coffres / objets après la reconnexion (figés pour toujours).
+static func _sur_hote_perdu(_raison: String) -> void:
+	_attente.clear()
+
+## Audit lot C (B-06) : invité qui a perdu l'hôte (reconnexion en cours) : rien ne s'obtient localement.
+static func _orphelin() -> bool:
+	var r := reseau()
+	return r != null and bool(r.get("monde_miroir_orphelin"))
+
+## Faut-il passer par `reclamer` (coop en ligne, OU invité qui a perdu l'hôte) plutôt que d'agir tout de suite ? Les appelants qui
+## testaient `est_en_ligne()` pour choisir le chemin direct pillaient localement pendant la reconnexion (audit lot C, B-06).
+static func coop_actif() -> bool:
+	var r := reseau()
+	return r != null and (r.est_en_ligne() or bool(r.get("monde_miroir_orphelin")))
 
 ## Branche le contributeur « lieux » sur l'autoload Rejoindre (lot 2a) s'il existe (recherche dynamique : aucun couplage de compilation).
 static func _brancher_contributeur() -> void:
@@ -70,6 +89,7 @@ static func vider() -> void:
 	_portes_appliquer.clear()
 	_rappels_pris.clear()
 	_rappels_etat.clear()
+	_juges.clear()
 	_quetes = null
 
 static func poser_quetes(q: Object, prefixes: Array = []) -> void:
@@ -111,11 +131,34 @@ static func _vus() -> Dictionary:
 
 ## Clé déjà prise (hôte) : attribuée cette session, coffre déjà vidé (vus) ou contenant pillé.
 static func deja_pris(cle: String) -> bool:
-	return _attribue.has(cle) or _vus().has(cle) or ButinTables.est_pille(cle)
+	if _attribue.has(cle) or _vus().has(cle) or ButinTables.est_pille(cle):
+		return true
+	for p: String in _juges:
+		if cle.begins_with(p) and (_juges[p] as Callable).is_valid() and bool((_juges[p] as Callable).call(cle)):
+			return true
+	return false
+
+## Audit lot C : un système ajoute son propre test « déjà pris » pour les clés qui commencent par `prefixe` (état sauvegardé hors de `vus`).
+static func juger_pris(prefixe: String, juge: Callable) -> void:
+	_juges[prefixe] = juge
+	_init_reseau()
+
+## Audit lot C (N3) : hôte, un invité reconnecté a changé d'identifiant réseau : ce qu'il avait obtenu reste à lui. S'il redemande une clé
+## dont la réponse s'est perdue avec la liaison, l'hôte lui répond « à toi » (il reçoit enfin le contenu) au lieu de « déjà pris ».
+static func reattribuer(ancien: int, nouvel: int) -> void:
+	for k in _attribue:
+		if int(_attribue[k]) == ancien:
+			_attribue[k] = nouvel
+
+## Audit lot C : la clé redevient libre (objet revenu, ex. denrée réassortie) : oubliée des attributions locales.
+static func oublier(cle: String) -> void:
+	_attribue.erase(cle)
 
 # ---------------------------------------------------------------------------------------------------- premier arrivé
 static func reclamer(cle: String, si_gagne: Callable, si_perdu := Callable(), type := "coffre") -> void:
 	if not _en_ligne():
+		if _orphelin():
+			return      # audit lot C (B-06) : hôte perdu, monde miroir : l'hôte pillera peut-être la même chose (rien d'accordé, rien de marqué)
 		si_gagne.call()
 		return
 	_init_reseau()

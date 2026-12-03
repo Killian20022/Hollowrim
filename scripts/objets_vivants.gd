@@ -741,6 +741,7 @@ static func _appliquer(o: ObjetVivant) -> void:
 	if st.has("pris"):
 		if _revient(o, float(st["pris"])):
 			etats.erase(o.ident)
+			ReseauLieux.oublier(CLE_RESEAU + o.ident)      # audit lot C : denrée revenue, de nouveau « à prendre » en coop
 			_restaurer(o)
 		else:
 			_retirer(o)
@@ -855,6 +856,9 @@ static func creer(monde: Node) -> ObjetsVivants:
 	g.hud = monde.get("hud")
 	monde.add_child(g)
 	_abonner_reseau()
+	if ReseauLieux.reseau() != null:
+		ReseauLieux.sur_pris(ObjetsVivants._sur_pris_reseau)              # audit lot C (B-04) : objet pris par un autre joueur
+		ReseauLieux.juger_pris(CLE_RESEAU, ObjetsVivants._deja_pris_reseau)  # hôte : déjà pris dans une session précédente
 	return g
 
 func _ready() -> void:
@@ -948,8 +952,86 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 ## Met l'objet au sac. Objet possédé : marqué volé au sac et signalé au lot crime (groupe « crime », signaler_vol) s'il existe.
+## Audit lot C (B-04) : en coop la prise est arbitrée par l'hôte (avant : chacun prenait en local, l'objet allait dans le sac de TOUS) :
+##   - objet de décor : « premier arrivé » sur la clé « ov:<ident> » (ReseauLieux.reclamer) ; le perdant le voit disparaître ;
+##   - pièce d'un étal : l'hôte, seul maître du stock, accorde la pièce (MarchandCoop, op « etal ») ; l'hôte qui prend diffuse le stock.
+## Vrai = pris tout de suite, ou demande envoyée (invité : l'objet arrive à la réponse).
 func prendre(o: ObjetVivant) -> bool:
+	if o == null or o.has_meta("pris") or o.has_meta("demande_reseau") or joueur == null:
+		return false
+	if o.ident != "" and ReseauLieux.coop_actif():
+		if o.has_meta("marchand"):
+			if MarchandCoop.orphelin():
+				if hud != null and hud.has_method("avis"):
+					hud.avis(MarchandCoop.TEXTE_ORPHELIN)
+				return false
+			if MarchandCoop.invite():
+				var reponse := func(accorde: int) -> void:
+					if not is_instance_valid(o):
+						return
+					o.remove_meta("demande_reseau")
+					if accorde > 0:
+						_prendre_local(o)
+					elif not o.has_meta("pris"):
+						_retirer(o)      # plus en stock chez l'hôte : la pièce n'est plus exposée
+				var annule := func() -> void:
+					if is_instance_valid(o):
+						o.remove_meta("demande_reseau")
+				o.set_meta("demande_reseau", true)
+				MarchandCoop.demander("etal", String(o.get_meta("marchand")), o.oid, 1, 0, reponse, annule)
+				return true
+			return _prendre_local(o)
+		var gagne := func() -> void:
+			if is_instance_valid(o):
+				o.remove_meta("demande_reseau")
+				_prendre_local(o)
+		var perdu := func() -> void:
+			if is_instance_valid(o):
+				o.remove_meta("demande_reseau")
+				_pris_ailleurs(o)
+		o.set_meta("demande_reseau", true)
+		ReseauLieux.reclamer(CLE_RESEAU + o.ident, gagne, perdu, "objet")
+		if not ReseauLieux.reseau().est_en_ligne():
+			o.remove_meta("demande_reseau")      # hôte perdu : rien n'est accordé (B-06), l'objet reste où il est
+			return false
+		return true
+	return _prendre_local(o)
+
+## Audit lot C (B-04) : préfixe des clés « premier arrivé » des objets de décor.
+const CLE_RESEAU := "ov:"
+
+## Un autre joueur a pris l'objet (l'hôte l'a attribué) : il disparaît ici aussi, noté pris comme si on l'avait pris.
+static func _pris_ailleurs(o: ObjetVivant) -> void:
+	if o == null or o.has_meta("pris"):
+		return
+	if not o.has_meta("marchand"):
+		etats[o.ident] = {"pris": Marchand.heures}
+	o.tenu = false
+	_retirer(o)
+
+## Rappel ReseauLieux.sur_pris : clé « ov:<ident> » gagnée par un autre joueur.
+static func _sur_pris_reseau(cle: String, _type: String, _qui: int) -> void:
+	if not cle.begins_with(CLE_RESEAU):
+		return
+	var ident := cle.substr(CLE_RESEAU.length())
+	for o: ObjetVivant in _vivants():
+		if o.ident == ident:
+			_pris_ailleurs(o)
+			return
+	if not etats.has(ident):
+		etats[ident] = {"pris": Marchand.heures}     # objet d'un intérieur pas encore construit : il naîtra pris
+
+## Hôte : l'objet « ov:<ident> » est-il déjà pris (sauvegarde d'une session précédente, ou brisé) ? Complète ReseauLieux.deja_pris.
+static func _deja_pris_reseau(cle: String) -> bool:
+	var st: Variant = etats.get(cle.substr(CLE_RESEAU.length()))
+	return st is Dictionary and ((st as Dictionary).has("pris") or (st as Dictionary).has("casse"))
+
+func _prendre_local(o: ObjetVivant) -> bool:
 	if o == null or o.has_meta("pris") or joueur == null:
+		return false
+	if o.has_meta("marchand") and not MarchandCoop.invite() and ReseauLieux.coop_actif() \
+			and int(Marchand.stock(String(o.get_meta("marchand"))).get(o.oid, 0)) <= 0:
+		_retirer(o)      # coop (hôte) : un invité a déjà eu la dernière pièce ; l'étal affiché n'était pas à jour (lot C)
 		return false
 	var inv: Inventaire = joueur.inventaire
 	var proprio := o.proprietaire()
@@ -962,10 +1044,12 @@ func prendre(o: ObjetVivant) -> bool:
 		if crime != null and crime.has_method("signaler_vol"):
 			crime.signaler_vol(o, proprio, o.global_position)
 	if o.has_meta("marchand"):      # pièce d'étal : sort du stock du marchand
-		var st := Marchand.stock(String(o.get_meta("marchand")))
-		st[o.oid] = int(st.get(o.oid, 0)) - 1
-		if int(st[o.oid]) <= 0:
-			st.erase(o.oid)
+		if not MarchandCoop.invite():      # invité : l'hôte a déjà retiré la pièce, son stock à jour est arrivé avec la réponse (lot C)
+			var st := Marchand.stock(String(o.get_meta("marchand")))
+			st[o.oid] = int(st.get(o.oid, 0)) - 1
+			if int(st[o.oid]) <= 0:
+				st.erase(o.oid)
+			MarchandCoop.diffuser(String(o.get_meta("marchand")))      # coop (hôte) : le stock part chez les invités ; solo : sans effet
 	else:
 		etats[o.ident] = {"pris": Marchand.heures}
 	if _tenu == o:
