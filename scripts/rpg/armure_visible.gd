@@ -1021,7 +1021,9 @@ static func _filtrer(orig: Mesh, nom: String, z: Array, lim := {}) -> ArrayMesh:
 			a = _couper(a, idx, bas_g, haut_g, lim)
 			if (a[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
 				a[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 0, 0])
-			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+			# lot V : avec des formes (joueur de base), la surface doit fournir TOUTES les formes, sinon le moteur la refuse
+			# (« p_blend_shapes.size() != blend_shapes.size() ») : le pantalon disparaissait et les surfaces suivantes se décalaient
+			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, _formes_surface(orig, m, s, a, formes))
 			m.surface_set_material(s, orig.surface_get_material(s))
 			continue
 		var a_couper := PackedInt32Array()
@@ -1054,29 +1056,34 @@ static func _filtrer(orig: Mesh, nom: String, z: Array, lim := {}) -> ArrayMesh:
 		if garde.is_empty():
 			garde = PackedInt32Array([0, 0, 0])     # surface gardée (index des matériaux surchargés), sans aire
 		a[Mesh.ARRAY_INDEX] = garde
-		var fa: Array = []
-		if formes > 0:
-			fa = orig.surface_get_blend_shape_arrays(s)
-			if fa.size() != formes or (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() != (fa[0][Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
-				fa = []          # sommets ajoutés par une coupe : formes abandonnées (pas sur la peau)
-		if formes > 0 and fa.is_empty():
-			for k in formes:       # une surface doit fournir toutes les formes : formes neutres (= base)
-				var neutre: Array = []
-				neutre.resize(Mesh.ARRAY_MAX)
-				if m.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE:    # décalages nuls
-					var zv := PackedVector3Array(); zv.resize((a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
-					neutre[Mesh.ARRAY_VERTEX] = zv
-				else:
-					neutre[Mesh.ARRAY_VERTEX] = a[Mesh.ARRAY_VERTEX]
-					neutre[Mesh.ARRAY_NORMAL] = a[Mesh.ARRAY_NORMAL]
-					neutre[Mesh.ARRAY_TANGENT] = a[Mesh.ARRAY_TANGENT]
-				fa.append(neutre)
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, fa)
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, _formes_surface(orig, m, s, a, formes))
 		m.surface_set_material(s, orig.surface_get_material(s))
 	return m
 
 ## Découpe des triangles par les plans horizontaux y = bas et y = haut (on garde l'entre-deux) ; sommets créés interpolés (position,
 ## normale, tangente, couleur, UV, poids d'os mêlés et renormalisés).
+## Formes (blend shapes) de la surface `s` filtrée (tableaux `a`) : celles de l'original si les sommets sont les mêmes, sinon des
+## formes neutres (= base) — sommets ajoutés par une coupe, formes abandonnées (pas sur la peau). [] sans formes.
+static func _formes_surface(orig: Mesh, m: ArrayMesh, s: int, a: Array, formes: int) -> Array:
+	if formes <= 0:
+		return []
+	var fa: Array = orig.surface_get_blend_shape_arrays(s)
+	if fa.size() == formes and (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == (fa[0][Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
+		return fa
+	fa = []
+	for k in formes:       # une surface doit fournir toutes les formes : formes neutres (= base)
+		var neutre: Array = []
+		neutre.resize(Mesh.ARRAY_MAX)
+		if m.blend_shape_mode == Mesh.BLEND_SHAPE_MODE_RELATIVE:    # décalages nuls
+			var zv := PackedVector3Array(); zv.resize((a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
+			neutre[Mesh.ARRAY_VERTEX] = zv
+		else:
+			neutre[Mesh.ARRAY_VERTEX] = a[Mesh.ARRAY_VERTEX]
+			neutre[Mesh.ARRAY_NORMAL] = a[Mesh.ARRAY_NORMAL]
+			neutre[Mesh.ARRAY_TANGENT] = a[Mesh.ARRAY_TANGENT]
+		fa.append(neutre)
+	return fa
+
 static func _couper(a: Array, idx: PackedInt32Array, bas: float, haut: float, lim := {}) -> Array:
 	var v: PackedVector3Array = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
 	var n: PackedVector3Array = (a[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate() if a[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
