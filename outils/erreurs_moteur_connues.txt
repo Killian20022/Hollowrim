@@ -1,0 +1,12 @@
+# Liste blanche des « ERROR: » du moteur tolérées par tous_les_tests.sh en STRICT=1 (lot T, audit 2026-12-03).
+# Une expression régulière ÉTENDUE par ligne (grep -E), appliquée à la ligne « ERROR: … » du journal du test.
+# N'y mettre QUE des erreurs expliquées (cause connue, sans effet sur le joueur), avec en commentaire : cause, preuve, lot qui la corrigera.
+# Volontairement VIDE au départ : STRICT=1 échoue sur toute ERROR: tant qu'aucune n'a été justifiée.
+# Candidats relevés par l'audit E (brouillons/E §3.1, suite du 2026-11-23/24), NON justifiés à ce jour :
+#   Parameter "material" is null      (70 journaux)
+#   Parameter "mem" is null           (78 journaux)
+#   RID allocations of type .* leaked (94 journaux ; compté à part, STRICT=2)
+# Environnement (justifié, lot T 2026-12-03) : l'addon EOS est .gitignore (addons/epic-online-services-godot/), absent des worktrees,
+# alors que .godot/extension_list.cfg (copié) le référence → ~30 ERROR: au démarrage de CHAQUE processus (extension + autoloads EOS), sans lien avec le jeu testé.
+# Preuve : journal de test_filet (lot T) : ~30 lignes EOS au démarrage, avant tout script du jeu. Rien à corriger dans le jeu.
+epic-online-services-godot/

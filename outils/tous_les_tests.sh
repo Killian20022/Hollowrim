@@ -5,6 +5,15 @@
 #   une fenêtre : test_biome comparer, test_menus, test_gel_cache_persos), JOURNAUX=<dossier> (défaut captures/tests : un .log par test).
 #   AVEC_BANC=1 : ajoute le banc de perf à seuils (fenêtre hors écran, ~1 h 15 à 2 h ; outils/banc_perf.sh + banc_perf.gd, docs/BANC_PERF.md).
 # Verdict : code de sortie 0, aucune « SCRIPT ERROR » et aucun « ÉCHEC » (ni « ECHECS : n » avec n>0) dans la sortie.
+# RELEVÉ (lot T, audit 2026-12-03) : chaque ligne du résumé porte [SE n ERR n WARN n FUITE n RID n ORPH n] = lignes « SCRIPT ERROR »,
+#   « ERROR: » du moteur, « WARNING: », « ObjectDB instances leaked », « RID allocations of type … leaked », « orphan » du journal du test ;
+#   même relevé dans $JOURNAUX/releve_suite.csv. Sans STRICT, le verdict est INCHANGÉ (les ERROR: et fuites sont seulement comptés).
+#   STRICT=1 : un test échoue aussi sur toute « ERROR: » du moteur absente de la liste blanche outils/erreurs_moteur_connues.txt
+#   (une expression régulière étendue par ligne, # = commentaire) ; STRICT=2 : en plus sur les fuites à la sortie (ObjectDB / RID).
+#   (« SCRIPT ERROR » fait échouer un test dans TOUS les modes, depuis toujours.)
+#   SUITE=etendue : ajoute les tests hors suite qui tournent sans fenêtre et en un seul processus (TESTS_ETENDUS) ;
+#   SUITE=hors : seulement ceux-là. Les tests à 2 instances (outils/test_*.sh, test_tout_reseau.sh) et à fenêtre restent à part
+#   (liste : technical_audit/lots/LOT_T.md). HORODATE=1 : journaux dans $JOURNAUX/<date_heure>/ (rien d'écrasé).
 # --fixed-fps 60 : la simulation tourne aussi vite que possible (au lieu du temps réel : test_degats_sanctuaire > 240 s → ~55 s).
 # Tous les lancements portent des arguments (« -- … ») : le jeu écrit alors user://sauvegarde_test_<dossier>.json (un par worktree), jamais la vraie partie.
 # Code de sortie du script : nombre de tests en échec.
@@ -12,7 +21,26 @@ set -u
 G="${GODOT:-/mnt/c/Users/lopezk19/Outils/godot/Godot_v4.7.2-stable_win64_console.exe}"
 ICI="$(cd "$(dirname "$0")/.." && pwd)"
 P="$(wslpath -w "$ICI")"
-LOGS="${JOURNAUX:-$ICI/captures/tests}"; mkdir -p "$LOGS"
+LOGS="${JOURNAUX:-$ICI/captures/tests}"; [[ -n "${HORODATE:-}" ]] && LOGS="$LOGS/$(date +%Y%m%d_%H%M%S)"; mkdir -p "$LOGS"
+LISTE_BLANCHE="$ICI/outils/erreurs_moteur_connues.txt"
+# motifs actifs de la liste blanche dans un fichier temporaire (une substitution <(…) dans $(…) se lit parfois VIDE sous WSL)
+LB_MOTIFS="$(mktemp)"; trap 'rm -f "$LB_MOTIFS"' EXIT
+[[ -f "$LISTE_BLANCHE" ]] && grep -vE '^\s*(#|$)' "$LISTE_BLANCHE" > "$LB_MOTIFS"
+CSV="$LOGS/releve_suite.csv"; [[ -f "$CSV" ]] || echo "test,statut,duree_s,script_error,error,warning,objectdb_leaked,rid_leaked,orphan,error_hors_liste" > "$CSV"
+# relevé d'un journal : « se err warn fuite rid orph hors_liste »
+releve_journal() {
+	local f="$1" se err warn fu rid orph hl=0
+	se=$(grep -ac "SCRIPT ERROR" "$f"); err=$(grep -ac "^ERROR:" "$f"); warn=$(grep -ac "^WARNING:" "$f")
+	# fuites À LA SORTIE (STRICT=2) : ObjectDB, « resources still in use at exit », « Pages in use exist at exit » ; RID compté à part
+	fu=$(grep -acE "ObjectDB instances leaked|resources still in use at exit|Pages in use exist at exit" "$f"); rid=$(grep -ac "RID allocations of type" "$f"); orph=$(grep -aci "orphan" "$f")
+	if [[ $err -gt 0 ]]; then   # STRICT=1 : ERROR: hors liste blanche ET hors fuites de sortie (celles-ci relèvent de STRICT=2)
+		local sortie_re='RID allocations of type|resources still in use at exit|Pages in use exist at exit|ObjectDB instances leaked'
+		if [[ -s "$LB_MOTIFS" ]]; then
+			hl=$(grep -a "^ERROR:" "$f" | grep -avE "$sortie_re" | grep -cavEf "$LB_MOTIFS")
+		else hl=$(grep -a "^ERROR:" "$f" | grep -cavE "$sortie_re"); fi
+	fi
+	echo "$se $err $warn $fu $rid $orph $hl"
+}
 MOTIF="${1:-}"
 # journal du moteur (godot.log, %APPDATA%\Hollowrim\logs) : copié à côté du journal du test à chaque ÉCHEC, pour garder la trace d'un plantage
 # sans sortie (rc=255 / 5, shader, fil d'exécution…). Le fichier est partagé par tous les Godot de la machine : au mieux, la fin est la bonne.
@@ -192,11 +220,66 @@ TESTS=(
 	"test_dragon_sous_terre|--nouvelle"   # audit lot F (W5) : joueur réfugié sous terre -> le dragon quitte le combat (autosauvegarde débloquée)
 	"test_fils_construction|--nouvelle --tours=8 --grottes=1"   # audit lot F (W1-W3) : intérieur A en fil + B sur le fil principal + grotte en fil, x8 (--tours=20 --grottes=2 à la main) : collisions et nœuds identiques ; grotte d avance reprise
 )
+# Tests HORS de la suite de fusion (audit E §3 : 73 fichiers lancés par aucun script) qui tournent sans fenêtre, en UN processus :
+# SUITE=etendue / SUITE=hors (lot T). Chaque ligne a été lancée au moins une fois par le lot T (résultat : technical_audit/lots/LOT_T.md) ;
+# un test qui échoue reste listé (c'est un résultat, pas une raison de le cacher). Passage du 2026-12-03 (STRICT=1, 3 417 s) :
+# 26 OK, 8 échecs propres (sauvegarde_multi, ecran_multi, eos_plugin, son, degats_projection, gardes_armes, joueur_base,
+# releve_sol), 8 échecs dus à STRICT seul (ERROR: hors liste : surtout `Parameter "material" is null`).
+TESTS_ETENDUS=(
+	"test_determinisme_monde|--nouvelle"   # génération : mêmes hauteurs / arbres / rochers / carte de sol pour la même graine (2 systèmes, 1 processus)
+	"test_relief|--nouvelle"   # relief de la neige (profondeurs, grille)
+	"test_meteo|--pixelfx"   # météo : états, fondus, particules
+	"test_eau|--nouvelle"   # eau : préréglages, glace, profondeur, cascade, shaders
+	"test_sauvegarde_multi|--nouvelle"   # sauvegarde coop en solo : v1 -> v2 dans le vrai monde, personnage invité
+	"test_ecran_multi|--port=25734"   # panneau Multijoueur piloté par script (port local, pas de 2e instance)
+	"test_transport_choix|--nouvelle"   # sélecteur de transport, repli sans plugin EOS
+	"test_eos_plugin|--nouvelle"   # plugin EOSG sans compte Epic — EXIGE l'addon EOS (.gitignore) : échoue dans un worktree sans lui (lot T 2026-12-03)
+	"test_son|--nouvelle"   # mixage, pas par matériau — coupé au délai (240 s) par le lot T le 2026-12-03, sans verdict : à revoir
+	"test_torche|--nouvelle"   # flamme de torche en gros pixels
+	"test_feu_v2|--nouvelle"
+	"test_feu_buches|--nouvelle"
+	"test_foudre_v2|--nouvelle"
+	"test_effets_sol|--nouvelle"   # empreintes, fonte par le feu
+	"test_effets_elements|--nouvelle"
+	"test_neige_pente|--nouvelle"
+	"test_nuit_gfx|--nouvelle"
+	"test_pixel_fx|--nouvelle"
+	"test_pixel_fx_feux|--pixelfx"
+	"test_pixel_fx_magie|--pixelfx"
+	"test_pixel_fx_pickups|--nouvelle"
+	"test_sobriete|--nouvelle"
+	"test_mains_aura|--nouvelle --pixelfx"
+	"test_lancer_double|--nouvelle"
+	"test_arc_equipement|--nouvelle"
+	"test_articulations_bras|--nouvelle"
+	"test_cadavres_visibles|--nouvelle"
+	"test_casse_realiste|--nouvelle"
+	"test_compagnon_mort|--nouvelle"
+	"test_controle_modele|--nouvelle"
+	"test_degats_projection|--nouvelle"
+	"test_garde_mort_repulsion|--nouvelle --paisible"
+	"test_gardes_armes|--nouvelle"
+	"test_joueur_base|--nouvelle"
+	"test_os_mort|--nouvelle --test"
+	"test_pieces_vides|--nouvelle"
+	"test_pieds_opti|--nouvelle"
+	"test_porte_repaire|--nouvelle"
+	"test_projectiles_plantes|--nouvelle"
+	"test_releve_sol|--nouvelle"
+	"test_tk_camp_depart|--nouvelle"
+	"test_compteur_ips|--nouvelle"
+)
 # tests dont le résultat dépend du pas de physique : lancés en temps réel (test_ragdoll : OK aussi en --fixed-fps depuis la correction du signe des limites de charnière, 10/10 sous charge ; gardé en temps réel par prudence)
 TEMPS_REEL="test_ragdoll test_mort_ragdoll test_cadavres_couches"
 nok=0; nko=0; RES=(); t_debut=$SECONDS
+case "${SUITE:-}" in
+	etendue) TESTS+=("${TESTS_ETENDUS[@]}");;
+	hors) TESTS=("${TESTS_ETENDUS[@]}");;
+	"") ;;
+	*) echo "SUITE inconnue : ${SUITE} (etendue | hors)"; exit 99;;
+esac
 for t in "${TESTS[@]}"; do
-	nom="${t%%|*}"; args="${t#*|}"
+	nom="${t%%|*}"; args="${t#*|}"; etiquette_args=""; [[ "$nom" == "test_chargement" ]] && etiquette_args="[${args// /}]"
 	[[ -n "$MOTIF" && "$nom" != *"$MOTIF"* ]] && continue
 	d0=$SECONDS; sortie="$LOGS/$nom.log"; note=""
 	DELAI="${TEMPS_MAX:-240}"; [[ "$nom" == "test_degats_sanctuaire" && -z "${TEMPS_MAX:-}" ]] && DELAI=600   # ~245 s seul, davantage sur machine chargee
@@ -212,11 +295,16 @@ for t in "${TESTS[@]}"; do
 			r=$?; [[ $r -ne 0 ]] && rc=$r
 		done
 		if [[ $rc -eq 0 ]] && ! grep -qE "SCRIPT ERROR|(^|[^0] )ÉCHEC|ECHEC([^S]|$)|ECHECS *: *[1-9]" "$sortie"; then ok=1; else ok=0; fi
+		read -r r_se r_err r_warn r_fu r_rid r_orph r_hl <<< "$(releve_journal "$sortie")"
+		strict_note=""
+		if [[ $ok -eq 1 && "${STRICT:-0}" -ge 1 && $r_hl -gt 0 ]]; then ok=0; strict_note=", STRICT : $r_hl ERROR: hors liste"; fi
+		if [[ $ok -eq 1 && "${STRICT:-0}" -ge 2 && $((r_fu + r_rid)) -gt 0 ]]; then ok=0; strict_note=", STRICT : fuites à la sortie"; fi
 		[[ $ok -eq 1 || $REEL -eq 0 ]] && break
 		note=", 2e essai"  # test sensible à la charge de la machine : un seul nouvel essai
 	done
 	if [[ $ok -eq 1 ]]; then s="OK    "; nok=$((nok+1)); else s="ÉCHEC "; nko=$((nko+1)); garder_journal_moteur "$nom"; fi
-	RES+=("$s $nom ($((SECONDS-d0)) s$note)")
+	RES+=("$s $nom ($((SECONDS-d0)) s$note$strict_note) [SE $r_se ERR $r_err WARN $r_warn FUITE $r_fu RID $r_rid ORPH $r_orph]")
+	echo "$nom${etiquette_args},${s// /},$((SECONDS-d0)),$r_se,$r_err,$r_warn,$r_fu,$r_rid,$r_orph,$r_hl" >> "$CSV"
 done
 if [[ -n "${AVEC_FENETRE:-}" && ( -z "$MOTIF" || "test_biome" == *"$MOTIF"* ) ]]; then
 	d0=$SECONDS; sortie="$LOGS/test_biome.log"
