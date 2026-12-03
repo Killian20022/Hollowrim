@@ -79,13 +79,20 @@ const PQ_SATURATION := 0.62
 const PQ_TEINTE := Color(0.78, 0.72, 0.68)
 static var _shader_brillant: Shader
 
+## Audit lot F (2026-12-03) : créations paresseuses partagées (shader, texture d'ombre) faites sous verrou : les décors se bâtissent dans
+## plusieurs fils à la fois (donjon de la crypte, grotte) ; deux affectations simultanées d'une référence statique ne sont pas sûres.
+static var _paresseux_verrou := Mutex.new()
+
 static func shader_brillant() -> Shader:
+	FilVerrou.verrouiller(_paresseux_verrou)   # fil principal avec fenêtre : vide la file du serveur de rendu en attendant
 	if _shader_brillant == null:
 		var s := Shader.new()
 		# specular_disabled jetterait SPECULAR_LIGHT écrit par light() : la variante rend le spéculaire (SPECULAR = 0 : pas de reflet ambiant)
 		s.code = CRYPTE_SHADER.code.replace("render_mode diffuse_lambert, specular_disabled;", "render_mode diffuse_lambert, specular_schlick_ggx;\n#define BRILLANT")
 		_shader_brillant = s
-	return _shader_brillant
+	var r := _shader_brillant
+	_paresseux_verrou.unlock()
+	return r
 const FLAMME_SHADER := preload("res://shaders/flamme_fixe.gdshader")
 
 var racine: Node3D
@@ -1852,6 +1859,7 @@ static var _tex_ombre: ImageTexture
 func ombre_sol(pos: Vector3, taille: float) -> void:
 	if muet or racine == null:
 		return
+	FilVerrou.verrouiller(_paresseux_verrou)   # fil principal avec fenêtre : vide la file du serveur de rendu en attendant
 	if _tex_ombre == null:
 		var n := 16
 		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
@@ -1860,6 +1868,7 @@ func ombre_sol(pos: Vector3, taille: float) -> void:
 				var dd := Vector2(x + 0.5 - n * 0.5, y + 0.5 - n * 0.5).length() / (n * 0.5)
 				img.set_pixel(x, y, Color(0, 0, 0, 0.5 if dd < 0.45 else (0.3 if dd < 0.7 else (0.13 if dd < 0.95 else 0.0))))
 		_tex_ombre = ImageTexture.create_from_image(img)
+	_paresseux_verrou.unlock()
 	var mi := MeshInstance3D.new()
 	mi.name = "OmbreCrane"
 	var pm := PlaneMesh.new()

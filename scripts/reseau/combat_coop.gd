@@ -259,6 +259,16 @@ static func noter_menace(e: Node, pair: int, degats: float) -> void:
 
 ## Appelé par l'IA de l'ennemi à chaque image physique (hôte / solo). Hors ligne : ne fait rien.
 static func maj_cible(e: Node3D, dt: float) -> void:
+	# audit W6 (2026-12-03) : la cible peut être l'avatar d'un joueur déconnecté (libéré) ; testé AVANT en_ligne(), sinon une partie repassée
+	# hors ligne garde pour toujours une cible libérée (erreur à chaque image, IA cassée). Retour au joueur local.
+	var cible_v: Variant = e.get("joueur")
+	if not is_instance_valid(cible_v):
+		var loc := joueur_local()
+		if loc != null:
+			e.set("joueur", loc)
+			var ls0: Variant = e.get("lanceur_sorts")
+			if ls0 != null:
+				ls0.set("cible_joueur", loc)
 	if not en_ligne() or bool(e.get("marionnette")):
 		return
 	var t := float(e.get_meta("coop_t_cible", 0.0)) - dt

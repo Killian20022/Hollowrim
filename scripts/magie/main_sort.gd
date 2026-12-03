@@ -427,6 +427,33 @@ func _couper(main: String, interruption: bool) -> void:
 	if interruption:
 		_refuser(main, "Incantation interrompue.")
 
+## Audit C1 (2026-12-03) : mort, dialogue, sommeil, « à terre » (joueur.en_dialogue) : plus rien n'est tenu. Avant, la canalisation, la
+## charge et la télékinésie continuaient tant que `tenu` restait vrai (dégâts posthumes, PNJ brûlé pendant un dialogue = crime, objet
+## tenu qui suivait le joueur jusqu'à sa réapparition, sort qui reprenait après la résurrection). Les mains sont relâchées SANS lancer
+## (coupées), la télékinésie et la lévitation lâchent leur prise. Appelé à chaque image par avancer().
+var _etait_hors_jeu := false
+
+func _hors_jeu() -> bool:
+	var hors: bool = joueur != null and (bool(joueur.get("mort")) or bool(joueur.get("en_dialogue")))
+	if hors:
+		tout_relacher(not _etait_hors_jeu)
+	_etait_hors_jeu = hors
+	return hors
+
+## Relâche tout sans rien lancer : incantations des deux mains coupées, appuis oubliés ; `prises` : télékinésie et lévitation lâchées.
+func tout_relacher(prises := true) -> void:
+	for m in MAINS:
+		var i: Incantation = inc[m]
+		i.tenu = false
+		i.tampon = -1.0
+		if i.active():
+			_couper(m, false)
+	if prises:
+		if tk != null:
+			tk.tout_lacher()
+		if esprit != null:
+			esprit.tout_lacher()
+
 func interrompre(cause := "coup") -> void:
 	for m in MAINS:
 		if inc[m].active():
@@ -503,6 +530,7 @@ func est_lanceur() -> bool:
 ## Appelée par mains.avancer à la FIN de chaque image (après la pose de l'épée).
 func avancer(dt: float) -> void:
 	horloge += dt
+	_hors_jeu()
 	t_sans_sort = 0.0 if (inc["gauche"].active() or inc["droite"].active()) else t_sans_sort + dt
 	lanceur.avancer(dt)
 	for k in recharges.keys():

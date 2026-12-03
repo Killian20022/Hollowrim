@@ -140,11 +140,17 @@ static func materiaux() -> Dictionary:
 	Palette.suivre(vit)
 	return d
 
+## Audit lot F (2026-12-03) : initialisations paresseuses partagées sous verrou (intérieur A bâti dans le fil pendant que B se bâtit sur le
+## fil principal : construire_interieur_maintenant).
+static var _init_verrou := Mutex.new()
+
 static func _textures_feu() -> void:
+	FilVerrou.verrouiller(_init_verrou)   # fil principal avec fenêtre : vide la file du serveur de rendu en attendant
 	if _atlas == null:
-		_atlas = ObjetsTextures.tex("flamme")
 		_halo = ImageTexture.create_from_image(CrypteTextures.halo_image())
 		_rai = ImageTexture.create_from_image(CrypteTextures.rai_image())
+		_atlas = ObjetsTextures.tex("flamme")      # en dernier : témoin « tout est prêt »
+	_init_verrou.unlock()
 
 # ------------------------------------------------------------------------------------------------ construction
 
@@ -306,10 +312,14 @@ func peau_murale(centre: Vector3, lacet: float, w: float, h: float, mat := "peau
 # ------------------------------------------------------------------------------------------------ modules Blender (lot L6)
 
 static func _modules() -> Dictionary:
+	if not _mods.is_empty():
+		return _mods
+	FilVerrou.verrouiller(_init_verrou)   # fil principal avec fenêtre : vide la file du serveur de rendu en attendant
 	if _mods.is_empty():
 		var brut = bytes_to_var(FileAccess.get_file_as_bytes(DAT_MOBILIER))
 		if not brut is Dictionary:
 			push_error("Interieurs : %s illisible" % DAT_MOBILIER)
+			_init_verrou.unlock()
 			return _mods
 		var res := {}
 		for cle: String in brut:
@@ -327,6 +337,7 @@ static func _modules() -> Dictionary:
 				res[mc[0]] = []
 			(res[mc[0]] as Array).append([mc[1], arrays])
 		_mods = res
+	_init_verrou.unlock()
 	return _mods
 
 ## Pose un module Blender : `xf` dans le repère de la pièce ; `mats` remplace les matières génériques (PEAU, MAT, BOUCLIER).

@@ -723,6 +723,12 @@ func _exit_tree() -> void:
 		if _g_fil != null and is_instance_valid(_g_fil) and not _g_fil.is_inside_tree():
 			_g_fil.free()
 		_g_fil = null
+	if _pre_tache >= 0:      # audit W3 : construction lancée d'avance jamais reprise (sortie pendant le chargement) : attendue et libérée
+		FilVerrou.attendre(_pre_tache)
+		_pre_tache = -1
+		if _pre_g != null and is_instance_valid(_pre_g) and not _pre_g.is_inside_tree():
+			_pre_g.free()
+		_pre_g = null
 	for b in _coque_a_poser + _enfants_a_poser:
 		if is_instance_valid(b) and not b.is_inside_tree():
 			b.free()
@@ -736,6 +742,8 @@ func obtenir() -> Grotte:
 		_finir_pose()
 		_poser_coque()
 		return grotte
+	if _tache < 0 and _pre_tache >= 0:
+		_lancer_fil()      # audit W3 : construction lancée d'avance (prelancer) reprise, au lieu d'une 2e construction sur le fil principal
 	if _tache >= 0:
 		_integrer()
 	else:

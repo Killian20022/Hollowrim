@@ -66,7 +66,19 @@ var _jobs: Array = []                    # [Interieurs, Callable] : travaux du f
 var _fil := -1                           # tâche WorkerThreadPool
 var _mutex := Mutex.new()
 var _faits: Array = []                   # [Interieur réel, Interieur temporaire, collisions, specs vivants, paresseux] construits, à poser
-var _coll_fil: Array = []                # collisions demandées par le fil : [parent, forme, transform local]
+## Collisions demandées par une construction hors de l'arbre : [parent, forme, transform local]. Audit W1 (2026-12-03) : DEUX tampons,
+## comme les lots (`_lots`) : le fil des intérieurs (_construire_interieurs / _fil_paresseux) et `construire_interieur_maintenant`
+## (fil principal, joueur téléporté dans B pendant que A se bâtit dans le fil) écrivaient le même tableau sans verrou -> collisions de A
+## posées dans B, collisions perdues, ou Array Variant corrompu. Chacun a le sien, choisi comme `_lots` (FilVerrou.en_construction).
+var _coll_principal: Array = []
+var _coll_tache: Array = []
+var _coll_fil: Array:
+	get: return _coll_tache if FilVerrou.en_construction() else _coll_principal
+	set(v):
+		if FilVerrou.en_construction():
+			_coll_tache = v
+		else:
+			_coll_principal = v
 var _a_poser: Array[Callable] = []       # petites tâches de pose (fil principal)
 var _nb_poses := 0
 var prets := false           # vrai quand tous les intérieurs sont construits et posés
