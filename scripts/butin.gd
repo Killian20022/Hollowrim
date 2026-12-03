@@ -316,6 +316,12 @@ static func retirer_depouille(b: Node, diffuser := true) -> void:
 		(e as Node).queue_free()      # le ragdoll part avec sa bourse (monde.draugrs le purge à sa libération)
 	b.remove_from_group("depouille_butin")
 	b.remove_from_group("corps_butin")
+	# lueur éteinte AVANT la libération : rendue au pool depuis _exit_tree, pool plein, elle faisait remove_child sur un parent
+	# occupé à retirer la bourse (« Parent node is busy adding/removing children », vu au stress après le lot D)
+	var lu: Variant = b.get("_lueur")
+	if is_instance_valid(lu):
+		PixelFxPickups.eteindre(lu, b)
+	b.set("_lueur", null)      # déjà éteinte (et peut-être libérée) : _exit_tree ne la repasse pas à eteindre (paramètre typé)
 	b.queue_free()
 
 ## Position du corps (posée par l'appelant après add_child) notée pour la sauvegarde.
