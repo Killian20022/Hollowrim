@@ -28,6 +28,7 @@ const QUETES := preload("res://scripts/quetes.gd")
 const TERTRE := preload("res://scripts/tertre.gd")
 const GROTTE_ACCES := preload("res://scripts/grotte_acces.gd")
 const DRAGON := preload("res://scripts/dragon.gd")
+const MONDE_LEGER := preload("res://scripts/monde_leger.gd")   # lot L : --monde=leger (tests) ; sans argument, tout est bâti
 const TUMULUS := Vector3(-38.0, 0.0, -48.0)  # façade du tertre, au nord du cercle
 
 var bruit := FastNoiseLite.new()
@@ -144,7 +145,7 @@ func _ready() -> void:
 	_lune()
 	_chrono("  environnement+lune")
 	await _souffle()
-	if not _arguments().has("sans-arriere-plan"):  # --sans-arriere-plan : mesures A/B de performance
+	if MONDE_LEGER.construit("arriere_plan") and not _arguments().has("sans-arriere-plan"):  # --sans-arriere-plan : mesures A/B de performance
 		arriere_plan = ArrierePlan.creer(self)
 		add_child(arriere_plan)
 	_chrono("  arriere-plan")
@@ -152,48 +153,49 @@ func _ready() -> void:
 	await _terrain()
 	_chrono("terrain")
 	await _souffle()
-	arbres = await Vegetation.creer(self)
+	if MONDE_LEGER.construit("foret"): arbres = await Vegetation.creer(self)
 	_chrono("arbres (placement+modeles+MultiMesh)")
 	await _souffle()
-	await Rochers.creer(self)
+	if MONDE_LEGER.construit("foret"): await Rochers.creer(self)
 	_chrono("  rochers")
 	await _souffle()
-	SousBois.creer(self)  # lot E : après les rochers (touffes collées aux pierres)
+	if MONDE_LEGER.construit("foret"): SousBois.creer(self)  # lot E : après les rochers (touffes collées aux pierres)
 	_chrono("  sous-bois")
 	await _souffle()
-	await SolV2.creer(self)  # extérieurs v2 : touffes et rochers de la portion témoin
+	if MONDE_LEGER.construit("foret"): await SolV2.creer(self)  # extérieurs v2 : touffes et rochers de la portion témoin
 	_chrono("  sol v2 (touffes, rochers)")
 	await _souffle()
-	CercleRunique.creer(self)
+	if MONDE_LEGER.construit("foret"): CercleRunique.creer(self)
 	_chrono("rochers+sous-bois+cercle")
 	await _souffle()
-	Sol.appliquer(mat_terrain, self, arbres)
-	SolV2.appliquer(self)
+	if MONDE_LEGER.construit("foret"): Sol.appliquer(mat_terrain, self, arbres)   # lot L : la carte de sol (et sa signature de cache) dépend des arbres
+	if MONDE_LEGER.construit("foret"): SolV2.appliquer(self)
 	if _arguments().has("sol-debug"):
 		mat_terrain.set_shader_parameter("sol_debug", int(_arguments()["sol-debug"]))
 	_chrono("carte de sol")
 	await _souffle()
-	DetailsSol.creer(self)  # lot 3 : cailloux du sol (après la carte de sol)
+	if MONDE_LEGER.construit("foret"): DetailsSol.creer(self)  # lot 3 : cailloux du sol (après la carte de sol)
 	_chrono("details du sol")
 	await _souffle()
-	if not _arguments().has("sans-abords"): await AbordsVillage.creer(self)  # refonte : abords de l'entrée du village (avant le fil des intérieurs ; --sans-abords : A/B)
+	if MONDE_LEGER.construit("village") and not _arguments().has("sans-abords"): await AbordsVillage.creer(self)  # refonte : abords de l'entrée du village (avant le fil des intérieurs ; --sans-abords : A/B)
 	_chrono("abords du village")
 	await _souffle()
-	if not _arguments().has("sans-rues"):  # C7a : pavés, escaliers, murs, champs, mobilier du village v2 (--sans-rues : A/B)
+	if MONDE_LEGER.construit("village") and not _arguments().has("sans-rues"):  # C7a : pavés, escaliers, murs, champs, mobilier du village v2 (--sans-rues : A/B)
 		RuesVillage.creer(self)
 		_chrono("rues du village")
 		await _souffle()
 		MobilierVillage.creer(self)
 		_chrono("mobilier du village")
 		await _souffle()
-	await _village()
+	if MONDE_LEGER.construit("village"): await _village()
 	_chrono("village (bati)")
 	await _souffle()
-	var eau_v: EauVillage = await EauVillage.creer(self)  # C7c : rivière, pont, quai, moulin à eau, lac fermé (--sans-eau-village : rien n'est posé, A/B)
+	var eau_v: EauVillage = null   # lot L : absente en monde léger sans village (PixelFxEau.installer accepte null)
+	if MONDE_LEGER.construit("village"): eau_v = await EauVillage.creer(self)  # C7c : rivière, pont, quai, moulin à eau, lac fermé (--sans-eau-village : rien n'est posé, A/B)
 	PixelFxEau.installer(self, eau_v)   # PixelFX v2 (--pixelfx) : clapotis lointains et gerbes sur l'eau libre
 	_chrono("eau du village")
 	await _souffle()
-	_feu_de_camp()
+	if MONDE_LEGER.construit("feu"): _feu_de_camp()
 	await _souffle()
 	_joueur()
 	_chrono("joueur")
@@ -203,9 +205,9 @@ func _ready() -> void:
 	_interface()
 	_chrono("neige+interface")
 	await _souffle()
-	await _draugrs()
+	if MONDE_LEGER.construit("ennemis"): await _draugrs()
 	_chrono("draugrs du cercle")
-	await _betes()
+	if MONDE_LEGER.construit("faune"): await _betes()
 	_chrono("betes")
 	await _souffle()
 	await _villageois()
@@ -223,19 +225,19 @@ func _ready() -> void:
 	await _souffle()
 	_persos_tous()
 	await _souffle()
-	await _tertre()
+	if MONDE_LEGER.construit("tertre"): await _tertre()
 	_chrono("tertre+crypte")
 	await _souffle()
-	_grotte_acces()
+	if MONDE_LEGER.construit("grotte"): _grotte_acces()
 	_chrono("entree de la grotte")
 	await _souffle()
 	_temoins_shaders = Piege.temoins_shaders()   # shaders des pièges compilés ici (pendant le chargement), pas à leur pose en pleine marche
 	await _souffle()
-	AbordsTumulus.creer(self)  # lot F : abords du tertre (après sa création)
+	if MONDE_LEGER.construit("abords"): AbordsTumulus.creer(self)  # lot F : abords du tertre (après sa création)
 	await _souffle()
-	await Dallage.poser(self)  # C1b : sentiers en dalles hors zone témoin + dalles du village moins enneigées
+	if MONDE_LEGER.construit("abords"): await Dallage.poser(self)  # C1b : sentiers en dalles hors zone témoin + dalles du village moins enneigées
 	await _souffle()
-	await AbordsProps.creer(self)  # props/maximum v3 : compositions des abords (mode pq seulement)
+	if MONDE_LEGER.construit("abords"): await AbordsProps.creer(self)  # props/maximum v3 : compositions des abords (mode pq seulement)
 	await _souffle()
 	if _arguments().has("res"):  # résolution interne : 640x360 par défaut (project.godot) ; --res=480x270 pour comparer
 		var wh := String(_arguments()["res"]).split("x")
@@ -832,8 +834,8 @@ func _joueur_mort() -> void:
 	t.tween_method(func(v: float) -> void: post.set_shader_parameter("fondu", v), 0.0, 1.0, 2.0)
 	t.tween_interval(1.5)
 	t.tween_callback(func() -> void:
-		tertre.reinitialiser()            # mort dans la crypte : ennemis, bourses et portes selon la sauvegarde
-		grotte_acces.reinitialiser()      # mort sous terre : la grotte se referme, le monde reprend sa lumière
+		if tertre != null: tertre.reinitialiser()            # mort dans la crypte : ennemis, bourses et portes selon la sauvegarde
+		if grotte_acces != null: grotte_acces.reinitialiser()      # mort sous terre : la grotte se referme, le monde reprend sa lumière
 		joueur.ressusciter(depart_joueur, atan2(depart_joueur.x, depart_joueur.z)))
 	t.tween_method(func(v: float) -> void: post.set_shader_parameter("fondu", v), 1.0, 0.0, 1.5)
 
@@ -850,6 +852,8 @@ func _villageois() -> void:
 	quetes.hud = hud
 	add_child(quetes)
 	hud.quetes = quetes
+	if village == null:   # lot L : monde léger sans village (dialogue et quêtes seuls ; vie, sommeil, crime restent null)
+		return
 	village.activer_interieurs(joueur, dialogue)   # portes des maisons (touche E)
 	for ip in village.interieurs:   # autosauvegarde : porte d'une maison, fin de quête
 		ip.porte_actionnee.connect(func(_ouverte: bool) -> void: demander_autosauvegarde("maison", 1.5))
@@ -1713,10 +1717,10 @@ func exporter_monde() -> Dictionary:
 	for id in draugrs:
 		if not is_instance_valid(draugrs[id]) or not draugrs[id].vivant():
 			morts.append(id)
-	for id in tertre.morts_charges:        # gardiens du donjon tués dans une partie précédente et pas (encore) réapparus
+	for id in (tertre.morts_charges if tertre != null else []):        # gardiens du donjon tués dans une partie précédente et pas (encore) réapparus
 		if not morts.has(id):
 			morts.append(id)
-	for id in grotte_acces.morts_charges:  # idem pour les bandits de la grotte
+	for id in (grotte_acces.morts_charges if grotte_acces != null else []):  # idem pour les bandits de la grotte
 		if not morts.has(id):
 			morts.append(id)
 	return {
@@ -1724,7 +1728,7 @@ func exporter_monde() -> Dictionary:
 		"heure": cycle.heure,
 		"jour": cycle.jour,
 		"quetes": quetes.exporter(),
-		"herse": tertre._herse_ouverte,
+		"herse": tertre._herse_ouverte if tertre != null else false,
 		"dragon_vaincu": dragon_vaincu,
 		"draugrs_morts": morts,
 		"vie": vie.exporter() if vie != null else {},
@@ -1894,11 +1898,12 @@ func importer_monde(d: Dictionary) -> bool:
 	dragon_vaincu = d.get("dragon_vaincu") == true or (Sauvegardes.nombre_fini(d.get("dragon_vaincu")) and d["dragon_vaincu"] != 0)
 	quetes.importer(_dico(d.get("quetes")))
 	_actualiser_uniques_village()      # L9 : épée de la forge selon la quête et le butin relus
-	tertre.restaurer(d.get("herse") == true or (Sauvegardes.nombre_fini(d.get("herse")) and d["herse"] != 0))
+	if tertre != null: tertre.restaurer(d.get("herse") == true or (Sauvegardes.nombre_fini(d.get("herse")) and d["herse"] != 0))
 	var morts_lus: Array = d["draugrs_morts"] if d.get("draugrs_morts") is Array else []
-	grotte_acces.morts_charges = morts_lus.duplicate()
-	grotte_acces.restaurer()      # sauvegardé dans la grotte : on y revient (position du fichier)
-	tertre.morts_charges = morts_lus.duplicate()      # le donjon de la crypte ne refait pas ceux-là
+	if grotte_acces != null:
+		grotte_acces.morts_charges = morts_lus.duplicate()
+		grotte_acces.restaurer()      # sauvegardé dans la grotte : on y revient (position du fichier)
+	if tertre != null: tertre.morts_charges = morts_lus.duplicate()      # le donjon de la crypte ne refait pas ceux-là
 	for id in morts_lus:
 		if draugrs.has(id):
 			draugrs[id].queue_free()
@@ -1933,7 +1938,7 @@ func _importer_personnage_corps(d: Dictionary, position := true) -> bool:
 	var p := _tableau(j.get("position"))
 	if position and p.size() == 3 and Sauvegardes.nombre_fini(p[0]) and Sauvegardes.nombre_fini(p[1]) and Sauvegardes.nombre_fini(p[2]):
 		joueur.position = Vector3(p[0], p[1] + 0.2, p[2])
-		joueur.position = village.position_sure(joueur.position)   # C7b : sauvé dans l'ancien village (bâtiment, rivière, sous le sol) → point sûr
+		if village != null: joueur.position = village.position_sure(joueur.position)   # C7b : sauvé dans l'ancien village (bâtiment, rivière, sous le sol) → point sûr
 	if position:
 		joueur.rotation.y = _nombre(j.get("lacet"), joueur.rotation.y)
 	joueur.vie = _nombre(j.get("vie"), joueur.vie_max)
@@ -2127,7 +2132,7 @@ func _audio() -> void:
 	gf.reference()
 	feu.stream = gf
 	feu.unit_size = 2.5
-	feu.position = feu_pixels.position + Vector3(0, 0.9, 0)
+	feu.position = (feu_pixels.position if feu_pixels != null else Vector3.ZERO) + Vector3(0, 0.9, 0)   # lot L : sans feu de camp (monde léger), à l'origine
 	add_child(feu)
 	feu.play()
 	_audio_feu = feu.get_stream_playback()
