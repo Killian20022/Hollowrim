@@ -170,7 +170,7 @@ le rapport du lot), test_projectiles (réseau), la suite complète `tous_les_tes
 
 **Fait** — liste ciblée lancée sur b583333d (code corrigé), un Godot à la fois, délai 600 s ; résultats dans
 `technical_audit/mesures_lotR/tests_cibles_apres_resume.txt` (journaux complets : `/tmp/lotR/tests_apres_v2/`).
-- 26 tests passés, dont les 4 de suivi_lancer : OK test_exclusions_rayons, arc_joueur, archer, magie, effets_magie,
+- 25 tests lancés sur 35 : 23 OK, dont les 4 de suivi_lancer : OK test_exclusions_rayons, arc_joueur, archer, magie, effets_magie,
   articulations_magie, gestes_magie, sons_magie, pixel_fx_magie, **impacts_lances, lancer_double**, projectiles_plantes,
   **releve_sol**, degats_projection, degats_ragdoll, degats_sanctuaire (523 s), ragdoll, ragdoll_esprit, mort_ragdoll,
   **telekinesie**, sorts_charges, sorts_esprit, draugr. 0 SCRIPT ERROR partout.
