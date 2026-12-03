@@ -34,6 +34,10 @@ HORODATE=1 JOURNAUX=/tmp/suite bash outils/tous_les_tests.sh   # journaux dans /
 - **Constat** : « SCRIPT ERROR » faisait DÉJÀ échouer un test (expression du verdict, l.205 d'origine) ; ce qui était ignoré, ce sont les
   `ERROR:` du moteur et les fuites. `STRICT=1/2` les rend bloquants ; sans `STRICT` rien ne change (usage actuel préservé).
 - `erreurs_moteur_connues.txt` : une regex étendue par ligne ; n'y entrer qu'une erreur expliquée (cause, preuve, lot correcteur).
+  Seule entrée : `epic-online-services-godot/` — l'addon EOS est `.gitignore`, absent des worktrees, et `.godot/extension_list.cfg`
+  le référence → ~30 `ERROR:` au démarrage de CHAQUE processus (extension + 10 autoloads), sans lien avec le jeu. Les fuites à la
+  sortie (`RID allocations … leaked`, `resources still in use at exit`, `Pages in use exist at exit`) sont comptées en FUITE/RID et
+  relèvent de `STRICT=2`, pas de `STRICT=1`.
 
 ### Tests hors suite (73 fichiers `outils/test_*.gd` lancés par aucune entrée de la suite)
 - **42 sans fenêtre, 1 processus → `TESTS_ETENDUS`** (résultats du passage de validation : §6).
@@ -79,10 +83,14 @@ set du processus Windows, 60 s), `session.log`, `moteur.log` (`--log-file` dédi
 
 **Verdict** (`LT VERDICT OK|ECHEC`, rc 0 / 1 ; 3 = monde non prêt ; autre = plantage / délai) — ÉCHEC si : SCRIPT ERROR > 0 ;
 une anomalie d'invariant (time_scale < 1 plus de 10 s, pause plus de 30 s hors menus, en_dialogue plus de 60 s, mort plus de 25 s,
-joueur hors bornes, entrée / sortie de lieu ratée) ; orphelins > 0 au dernier relevé ; nœuds : pente de la 2e moitié > 0,5 % de la
-référence / h ET fin > référence + 5 % ; MEMORY_STATIC : pente 2e moitié > 1 Mo / 10 min (C §5.5) ; OBJECT_COUNT : pente > 1 % / h ;
-images > 250 ms hors transitions > 1 par 10 min. Le résumé ajoute la pente de la RAM du processus (critère C : < 5 Mo/h) et les
-fuites à la sortie du journal moteur. Moins de 10 relevés = pentes « COURT : indicatif ».
+joueur hors bornes — y > -60 dehors, > -320 dans la crypte (-140) ou la grotte (≈ -220) —, entrée / sortie de lieu ratée) ;
+orphelins au dernier relevé > référence + max(5, 1 %) (référence = max de la 1re moitié des relevés : le jeu garde ~450 nœuds hors
+de l'arbre au repos, et la grotte y ajoute ses copies d'ennemis préparées à la 1re entrée ; en cas d'échec la liste
+`Node.print_orphan_nodes()` suit « LT ORPHELINS ») ; et, à partir de 10 relevés seulement : nœuds (pente 2e moitié > 0,5 % de la
+référence / h ET fin > référence + 5 %), MEMORY_STATIC (pente 2e moitié > 1 Mo / 10 min, C §5.5), OBJECT_COUNT (pente > 1 % / h) ;
+images > 250 ms hors transitions > 1 par 10 min (significatif machine calme seulement : le résumé donne le nombre d'« autres Godot
+lourds au départ »). Le résumé ajoute la pente de la RAM du processus (critère C : < 5 Mo/h) et les fuites à la sortie.
+`LT ACTION t=… <action> lieu=…` à chaque action : l'enchaînement autour d'une anomalie se relit dans `session.log`.
 
 ---
 
@@ -97,10 +105,12 @@ Options : `--phases=combat,crypte,grotte,interieurs`, `--cycles-combat=12`, `--n
 `--combat-s=20`, `--cycles-lieux=50`, `--sejour=10`, `--orphelins-detail` (`Node.print_orphan_nodes()` en fin de cycle).
 Durée : combat ≈ 12 × (20 + 30) s ≈ 10 min ; chaque lieu ≈ 50 × (2 × séjour + 5) s ≈ 21 min (séjour 10). Sorties : CSV par cycle
 (avant / plein / fin, ou dedans / fin), lignes `LT CYCLE`, `LT CRITERE … OK|ECHEC`, `LT DOC`, `LT VERDICT`.
-Critères (C §5.1-5.2) : orphelins = 0 en fin de cycle ; nœuds de fin ≤ chauffe + 1 % (combat : chauffe = 2 cycles ; lieux : 5) ;
+Critères (C §5.1-5.2), tous contre la FIN DU DERNIER CYCLE DE CHAUFFE (combat : 2 cycles ; lieux : 5) — le relevé « avant » tombe
+pendant la mise en place (orphelins transitoires, ~2 600) : orphelins ≤ chauffe + max(5, 1 %) ; nœuds de fin ≤ chauffe + 1 % ;
 MEMORY_STATIC fin ≤ chauffe + 3 % et pente ≤ 0,3 %/cycle ; vidéo ≤ chauffe + 2 % (fenêtre) ; `Palette.materiaux` sans hausse ;
-particules / sons 3D / lumières revenus au niveau d'avant (± 2) ; intérieurs : ressources ± 0,5 %, aucune image > 100 ms.
-Variante B : la pente des nœuds est documentée (dépouilles plafonnées) ; échec seulement sans borne (4 derniers cycles en hausse).
+particules / sons 3D / lumières ≤ chauffe + max(2, 2 %) ; intérieurs (paresseux d'abord, puis rotation sur tous) : ressources ± 0,5 %,
+aucune image > 100 ms (jugé en FENÊTRE ; documenté en --headless). Variante B : pente des nœuds documentée ; échec seulement sans
+borne (4 derniers cycles en hausse stricte). Pente et borne exigent ≥ 4 cycles après la chauffe, sinon « non évalué ».
 
 ## 4. Stress de charge — `outils/stress_charge.gd`
 
@@ -110,8 +120,9 @@ bash outils/lot_t_outil.sh stress_charge --delai=3600 -- --scenarios=ennemis100,
 ```
 Options : `--scenarios=ennemis50,ennemis100,projectiles500,accumulation,sorts`, `--mesure-s=30`, `--accu=200`, `--sans-perf`.
 Durée ≈ 15-25 min (tout, défauts). Par phase : FPS moyen, 1 % bas, p99, pire image, ms process / physique, nœuds, orphelins, erreurs.
-Critères : SCRIPT ERROR = 0 ; ennemisN joué deux fois, 2e nettoyage ≤ 1er + 1 % de nœuds, orphelins = 0 ; projectiles : en scène +
-armes plantées après la 2e salve ≤ 1re + 10 % ; accumulation : dernier quart ≤ avant-dernier + 2 % (hors ~6 nœuds par sac lâché, objets
+Critères : SCRIPT ERROR = 0 ; ennemisN joué deux fois, 2e nettoyage ≤ 1er + 1 % de nœuds, orphelins sans hausse vs repos ;
+projectiles (≈ 4 min) : après chaque salve, attente de `Projectile.VIE_RAMASSABLE` (90 s, durée de vie d'une flèche ramassable)
++ 9 s, puis projectiles + armes plantées ≤ max(10, 2 % de la salve) ; accumulation : dernier quart ≤ avant-dernier + 2 % (hors ~6 nœuds par sac lâché, objets
 sauvegardés du joueur) ; sorts : orphelins = 0 et time_scale revenu à 1 ; **en fenêtre seulement** : 50 ennemis → FPS moyen ≥ 30 et
 1 % bas ≥ 15 (« PERF ECHEC » sinon, compté sauf `--sans-perf`).
 
@@ -127,5 +138,43 @@ sauvegardés du joueur) ; sorts : orphelins = 0 et time_scale revenu à 1 ; **en
 | 5 | session 30 min headless, puis 1 h `--config-joueur --fenetre` | 1 h 30 | 1 |
 | 6 | sessions 4 h puis 8 h `--config-joueur` (nuit) | 12 h | 1 |
 
-## 6. Validation du lot (lancements courts réels)
-(à compléter : sorties ci-dessous)
+## 6. Validation du lot (lancements courts réels, 2026-12-03, headless, machine PARTAGÉE avec 0-4 autres Godot)
+Chaque lancement a d'abord révélé des défauts DE L'OUTIL, corrigés et recommités (rien dans le jeu). FPS / images longues ci-dessous
+non significatifs (machine chargée, headless).
+
+| Lancement | Durée réelle | Résultat utile | Défauts d'outil trouvés → corrigés |
+|---|---|---|---|
+| `--check-only` des 4 scripts | 4 × ~60 s | compilent après correction | types inférés sur `m.*` non typé, `Butin` sans class_name (preload) |
+| `STRICT=1 HORODATE=1 tous_les_tests.sh test_filet` | 170 s | `ÉCHEC test_filet (170 s, STRICT : 42 ERROR: hors liste) [SE 0 ERR 45 WARN 132 FUITE 0 RID 8 ORPH 0]` ; relu après correction : 2 hors liste (`Parameter "material" is null` ×2) | liste blanche lue VIDE (substitution `<(…)` dans `$(…)` sous WSL → fichier temporaire) ; fuites de sortie comptées en STRICT=1 (→ STRICT=2) ; EOS en liste blanche |
+| session 180 s graine 1 | 405 s | 0 SCRIPT ERROR, 3 relevés, RAM 546 → 1515 Mo (chargement) | vagues à 0 ennemi (le monde en a déjà 20 : borne → ennemis du bot seulement) ; critère orphelins = 0 impossible (447 au repos) ; pentes jugées sur 3 points ; EOS dans le résumé |
+| session 240 s graine 2 `--config-joueur` | ~7 min | météo / EnvMaison / critters sans erreur ; liste des orphelins obtenue | bornes y > -60 fausses sous terre (grotte à -215) → `_rentrer()` refermait la grotte (fausse « entrée impossible ») |
+| session 240 s graine 3 combat / crypte / grotte seuls | 598 s | 29 ennemis en 5 vagues, crypte et grotte entrées et quittées ; **2 SCRIPT ERROR du jeu** (§7.1) | `dessous` non typé ; E ne déclenche pas la porte dans ce cadrage → repli `_passer` (compté `*_par_passer`) |
+| `audit_memoire_cycles` 3 × 15 ennemis, 3 cycles / lieu, séjour 3 s | 872 s | crypte et grotte STABLES dès le 2e cycle (21 236 / 21 286-21 290 nœuds en sortie) ; combat : registre `draugrs` +15 / cycle ; **9 SCRIPT ERROR** = §7.1 | référence « avant » transitoire (2 615 orphelins) → fin de chauffe ; pente sur 1 point ; intérieurs non paresseux testés en premier ; images > 100 ms jugées en headless |
+| `stress_charge` mesures 8 s, accu 40 | 617 s | 0 SCRIPT ERROR ; accumulation OK ; sorts OK (time_scale 1) ; orphelins stables (789) ; ennemis50/100 : 2e nettoyage +9 % / +14 % de nœuds (§7.2) | flèches ramassables jugées après 20 s alors qu'elles vivent 90 s par conception (confirmé : 877 → 466 → 0) → attente VIE_RAMASSABLE |
+
+## 7. Constats sur le jeu relevés par les outils (NON corrigés : hors lot T, à confier au lot concerné)
+1. **SCRIPT ERROR reproductible — `monde.gd:1277-1278` `_geler_exterieur`** : `Trying to assign invalid previously freed instance`
+   à CHAQUE entrée dans la crypte ou la grotte après un combat dehors. Cause : `Butin` libère les cadavres au-delà de son plafond
+   (`butin.gd:195`, `n.queue_free()`) sans les retirer de `monde.draugrs` ; la boucle typée `for d: Node in draugrs.values()` échoue
+   sur l'instance libérée AVANT le `is_instance_valid(d)`, et le reste de `_geler_exterieur` est sauté → l'extérieur (village,
+   villageois, abords, interactifs) n'est PAS gelé sous terre ce jour-là (perf + logique). Preuve : session graine 3 (×2),
+   audit cycles (×9). Pistes : boucle non typée + `is_instance_valid`, et/ou purge du registre quand Butin libère un corps.
+2. **Corps fouillables sans plafond** (groupe `corps_butin`) : un par ennemi tué non fouillé, persistant et sauvegardé
+   (`ButinTables.corps`) jusqu'à la fouille ; ~42 nœuds chacun. Stress : 44 → 87 → 182 → 268 → 373 ; ennemis50 : +1 800 nœuds par
+   vague, ennemis100 : +3 600. Le plafond (10) ne vaut que pour les ragdolls. À trancher : conception assumée ou plafond / fusion.
+3. **Registre `monde.draugrs` qui grossit** de 15 par cycle de combat (entrées libérées gardées, cf. 1) : 35 → 50 → 65.
+4. **Orphelins au repos ≈ 450-790** et +340 à la 1re entrée dans la grotte : modèles complets (TripoDraugr ×16, GardienNordique ×9…)
+   gardés hors de l'arbre — copies préparées (`GrotteJeu._preparer_ennemis`) ; vraisemblablement voulu, à confirmer par le lot mémoire.
+5. **Première entrée dans la grotte** : image de 1,6 à 2,6 s (intégration synchrone de `obtenir()` quand la construction en fil
+   n'est pas finie) ; `Palette.materiaux` +3 sur 3 cycles de combat (à surveiller sur 12 cycles).
+
+## 8. Limites
+- En `--headless`, VIDEO = 0, appels = 0 et les FPS sont une cadence de boucle CPU : VRAM et perf réelles exigent `--fenetre`
+  (fenêtre hors écran via godot_slot) et une machine CALME (règle BANC_PERF ; le résumé compte les autres Godot au départ).
+- MEMORY_STATIC vaut 0 dans un exe release : critère mémoire = `ram.csv` (working set du processus Windows, tasklist).
+- Le bot entre dans la crypte / grotte par `_passer` quand la touche E ne déclenche pas la porte (compté `crypte_par_passer`,
+  `grotte_par_passer`) : le passage, le fondu et le gel sont réels, pas la visée de l'interactif.
+- Les outils partagent `user://sauvegarde_test_<hash du worktree>.json` avec les tests du même worktree : un seul à la fois.
+- Une session de 8 h occupe un slot Godot 8 h 20 ; machine chargée = chargement du monde 2 à 6,5 min.
+- Les pentes (session) et la borne (cycles) ne sont jugées qu'à partir de 10 relevés / 4 cycles après chauffe : les lancements
+  courts ci-dessus valident les OUTILS, pas le jeu.
