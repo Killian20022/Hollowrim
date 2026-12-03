@@ -398,6 +398,19 @@ func recevoir_coup(quantite: float, origine_coup: Vector3, puissant := false, _i
 
 # ---------------------------------------------------------------- outils
 
+## Audit W5 (2026-12-03) : cible perdue = joueur mort OU sous terre (crypte -140, grotte -214 : bien sous le terrain). La distance n'est
+## mesurée qu'à l'horizontale : un joueur réfugié dans la crypte, presque à la verticale, relançait PIQUE -> ATTERRIT -> DECOLLE sans fin
+## (en_combat() toujours vrai, autosauvegarde bloquée pendant toute la descente).
+const SOUS_TERRE_M := 12.0
+
+func _cible_perdue() -> bool:
+	if joueur == null or joueur.mort:
+		return true
+	if not hauteur_sol.is_valid():
+		return false      # sans relief connu, pas de « sous terre » (scènes de test)
+	var jp := joueur.global_position
+	return jp.y < _sol(jp) - SOUS_TERRE_M
+
 func _sol(p: Vector3) -> float:
 	if hauteur_sol.is_valid():
 		return float(hauteur_sol.call(p.x, p.z))
@@ -610,12 +623,12 @@ func _physics_process(dt: float) -> void:
 			if _cri_t <= 0.0:
 				_cri_t = randf_range(8.0, 14.0)
 				_cri()
-			if dist < DETECTION and not joueur.mort:
+			if dist < DETECTION and not _cible_perdue():
 				_entrer_pique()
 		PIQUE:
 			_t_phase += dt
 			_vitesse = move_toward(_vitesse, 18.0, 6.0 * dt)
-			if joueur.mort:
+			if _cible_perdue():
 				_souffler(false)
 				_changer(TOURNOIE)
 			elif _phase == 0:
@@ -668,7 +681,10 @@ func _physics_process(dt: float) -> void:
 					_poudre_t = 0.25
 					_poudrerie(Vector3(global_position.x, _sol(global_position) + 0.3, global_position.z), 14, 5.0)
 		AU_SOL:
-			_logique_sol(dt, jp, vers, dist)
+			if _cible_perdue():
+				_decoller()       # audit W5 : joueur parti sous terre -> il redécolle puis tournoie (fin du combat)
+			else:
+				_logique_sol(dt, jp, vers, dist)
 		DECOLLE:
 			_vitesse = move_toward(_vitesse, 0.0 if _t < 1.0 else 12.0, 5.0 * dt)
 			if _t > 0.8:
@@ -678,7 +694,7 @@ func _physics_process(dt: float) -> void:
 				_poudre_t = 0.18
 				_poudrerie(Vector3(global_position.x, _sol(global_position) + 0.3, global_position.z), 18, 6.0)
 			if _alt >= 14.0:
-				if not joueur.mort and dist < 110.0:
+				if not _cible_perdue() and dist < 110.0:
 					_entrer_pique()
 				else:
 					_changer(TOURNOIE)
