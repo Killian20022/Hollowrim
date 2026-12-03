@@ -1895,7 +1895,7 @@ func _brancher_rejoindre() -> void:
 	func(d: Dictionary) -> void:
 		cycle.heure = float(d.get("heure", cycle.heure))
 		cycle.jour = maxi(1, int(d.get("jour", 1)))
-		ButinTables.importer(d.get("butin", {}))
+		ButinTables.importer_instantane_coop(d.get("butin", {}))   # audit lot C (B-03, N3) : restes de coffres = au joueur qui l'a ouvert
 		for id in d.get("morts", []):
 			if draugrs.has(id):
 				draugrs[id].queue_free()
