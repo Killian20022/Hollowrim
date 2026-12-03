@@ -64,7 +64,7 @@ func _reset(pos := Vector3(0, 0, 1.2)) -> void:
 
 func _viser_point(c: Vector3) -> void:
 	for k in 3:
-		var d := c - j.camera.global_position
+		var d: Vector3 = c - j.camera.global_position
 		j.rotation.y = atan2(-d.x, -d.z)
 		j.tete.rotation.x = atan2(d.y, Vector2(d.x, d.z).length())
 		await physics_frame
