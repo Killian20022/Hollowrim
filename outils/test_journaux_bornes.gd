@@ -4,6 +4,7 @@ extends SceneTree
 ## plus récentes / encore utiles, et qu'aucune erreur n'apparaît. Sans fenêtre :
 ##   godot --headless --script res://outils/test_journaux_bornes.gd -- --nouvelle
 var echecs := 0
+var _vivants_fx: Array = []
 
 func ok(cond: bool, msg: String) -> void:
 	print(("OK     " if cond else "ECHEC  ") + msg)
@@ -82,10 +83,21 @@ func _registres() -> void:
 	PixelFxV4._dernier.clear()
 	var t := 1000.0
 	for i in 20000:
-		PixelFxV4._en_rafale(100000 + i, t)
+		var c := Node.new()   # vrais ids d'instance (un id inventé ferait lire hors de l'ObjectDB)
+		PixelFxV4._en_rafale(c.get_instance_id(), t)
+		if i % 2 == 0:
+			c.free()           # la moitié des corps libérés, l'autre moitié vivants mais échus (> 0,3 s)
+		else:
+			_vivants_fx.append(c)
 		t += 0.01
 	ok(PixelFxV4._dernier.size() <= 512, "PixelFxV4._dernier : 20 000 corps foudroyés -> %d entrées" % PixelFxV4._dernier.size())
-	ok(not PixelFxV4._en_rafale(7, t) and PixelFxV4._en_rafale(7, t + 0.1) and not PixelFxV4._en_rafale(7, t + 0.45), "PixelFxV4 : anti-rafale 0,3 s inchangé")
+	var c7 := Node.new()
+	var id7 := c7.get_instance_id()
+	ok(not PixelFxV4._en_rafale(id7, t) and PixelFxV4._en_rafale(id7, t + 0.1) and not PixelFxV4._en_rafale(id7, t + 0.45), "PixelFxV4 : anti-rafale 0,3 s inchangé")
+	c7.free()
+	for c: Node in _vivants_fx:
+		c.free()
+	_vivants_fx.clear()
 	PixelFxV4._dernier.clear()
 	# os de foudre par squelette : 1 000 squelettes foudroyés puis libérés
 	FoudreV2._os_cache.clear()
