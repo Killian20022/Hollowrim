@@ -1659,9 +1659,6 @@ func _suivre_autosauvegarde(attendre := false) -> void:
 		_autosauvegarde_finie(String(_sauv_resultat[1]))
 	else:
 		push_warning("Sauvegarde impossible (%s) : %s" % [error_string(err), _sauv_resultat[2]])
-		if err == ERR_FILE_CORRUPT and not _assainir_tout:   # E-13 : on réessaie avec les valeurs non finies remplacées
-			_assainir_tout = true
-			demander_autosauvegarde(String(_sauv_resultat[1]))
 
 ## Écrit la partie. `emplacement` : -1 = l'emplacement en cours (Sauvegardes.actif), 0 = automatique, 1 à 3 = manuels.
 ## Un emplacement manuel devient l'emplacement en cours ; l'automatique, non, et ne fait pas de copie de secours.
@@ -1680,10 +1677,6 @@ func sauvegarder(emplacement := -1) -> bool:
 		return sauvegarder_personnage()
 	var chemin := Sauvegardes.fichier(emplacement)
 	var err := Sauvegardes.ecrire(chemin, _texte_partie(), Migration.VERSION)   # E-10 : jamais par-dessus un fichier d'un exe plus récent
-	if err == ERR_FILE_CORRUPT and not _assainir_tout:   # E-13 : valeur non finie dans la partie
-		push_warning("Sauvegarde : valeur non finie (NaN/INF) dans la partie, remplacée par 0")
-		_assainir_tout = true
-		err = Sauvegardes.ecrire(chemin, _texte_partie(), Migration.VERSION)
 	if err != OK:
 		push_warning("Sauvegarde impossible (%s) : %s" % [error_string(err), chemin])
 		return false
@@ -1700,15 +1693,11 @@ func ecriture_permise() -> bool:
 	var res := Resilience.instance()
 	return res == null or not res.reconnexion_en_cours
 
-## Texte JSON de la partie (monde + personnage local). Audit E-13 : une valeur non finie (NaN, INF) donne un texte que JSON
-## ne relit pas (Sauvegardes.ecrire refuse : ERR_FILE_CORRUPT) ; sans rien faire, TOUTES les sauvegardes échoueraient jusqu'à
-## la fin de la session. Après un tel refus, les valeurs non finies sont remplacées par 0 (coût nul tant que tout va bien).
-var _assainir_tout := false
+## Texte JSON de la partie (monde + personnage local). Audit E-13 (mesuré, Godot 4.7.2) : JSON.stringify écrit NaN en `null`
+## et INF en `1e99999` ; le fichier se relit, mais un `null` à la place d'un nombre (position, vie, heure…) faisait échouer
+## l'import (float(null)) ou refuser la position. Les valeurs non finies sont donc remplacées par 0 avant l'écriture.
 func _texte_partie() -> String:
-	var donnees := SauvegardeMulti.fusionner(exporter_monde(), exporter_personnage())
-	if _assainir_tout:
-		donnees = Sauvegardes.assainir(donnees)
-	return JSON.stringify(donnees, "\t")
+	return JSON.stringify(Sauvegardes.assainir(SauvegardeMulti.fusionner(exporter_monde(), exporter_personnage())), "\t")
 
 ## Bloque toute écriture de partie pour la session, avec la raison (affichée au joueur).
 func _bloquer_sauvegarde(raison: String) -> void:
@@ -1892,18 +1881,18 @@ func charger() -> bool:
 
 ## Relit le MONDE d'un dictionnaire de sauvegarde (déjà migré). Idempotent ; ignore les clés du personnage.
 func importer_monde(d: Dictionary) -> bool:
-	cycle.heure = float(d.get("heure", cycle.heure))
-	cycle.jour = maxi(1, int(d.get("jour", 1)))   # ancienne sauvegarde : jour 1
+	cycle.heure = _nombre(d.get("heure"), cycle.heure)
+	cycle.jour = maxi(1, int(_nombre(d.get("jour"), 1)))   # ancienne sauvegarde : jour 1
 	ButinTables.importer(_dico(d.get("butin")))
 	preload("res://scripts/butin.gd").restaurer(self, joueur, hud)      # corps fouillables d'ennemis tués (objets laissés)
 	Marchand.importer(_dico(d.get("marchands")))
 	ObjetsVivants.importer(_dico(d.get("objets_vivants")))   # après l'horloge des marchands (réassort des étals)
 	if marchand != null:
 		marchand.recaler_horloge()
-	dragon_vaincu = bool(d.get("dragon_vaincu", false))
+	dragon_vaincu = d.get("dragon_vaincu") == true or (Sauvegardes.nombre_fini(d.get("dragon_vaincu")) and d["dragon_vaincu"] != 0)
 	quetes.importer(_dico(d.get("quetes")))
 	_actualiser_uniques_village()      # L9 : épée de la forge selon la quête et le butin relus
-	tertre.restaurer(bool(d.get("herse", false)))
+	tertre.restaurer(d.get("herse") == true or (Sauvegardes.nombre_fini(d.get("herse")) and d["herse"] != 0))
 	var morts_lus: Array = d["draugrs_morts"] if d.get("draugrs_morts") is Array else []
 	grotte_acces.morts_charges = morts_lus.duplicate()
 	grotte_acces.restaurer()      # sauvegardé dans la grotte : on y revient (position du fichier)
@@ -1933,6 +1922,10 @@ static func _dico(v: Variant) -> Dictionary:
 static func _tableau(v: Variant) -> Array:
 	return v if v is Array else []
 
+## Nombre fini lu, sinon `defaut` (null d'un ancien NaN, texte, INF : audit E-13).
+static func _nombre(v: Variant, defaut: float) -> float:
+	return float(v) if Sauvegardes.nombre_fini(v) else defaut
+
 func _importer_personnage_corps(d: Dictionary, position := true) -> bool:
 	var j := _dico(d.get("joueur"))
 	var p := _tableau(j.get("position"))
@@ -1940,14 +1933,14 @@ func _importer_personnage_corps(d: Dictionary, position := true) -> bool:
 		joueur.position = Vector3(p[0], p[1] + 0.2, p[2])
 		joueur.position = village.position_sure(joueur.position)   # C7b : sauvé dans l'ancien village (bâtiment, rivière, sous le sol) → point sûr
 	if position:
-		joueur.rotation.y = float(j.get("lacet", joueur.rotation.y))
-	joueur.vie = float(j.get("vie", joueur.vie_max))
-	joueur.vigueur = float(j.get("vigueur", joueur.vigueur_max))
+		joueur.rotation.y = _nombre(j.get("lacet"), joueur.rotation.y)
+	joueur.vie = _nombre(j.get("vie"), joueur.vie_max)
+	joueur.vigueur = _nombre(j.get("vigueur"), joueur.vigueur_max)
 	if Jeu.apparence_arg() == "":   # joueur_base : partie sans choix (anciennes sauvegardes) = homme
 		joueur.definir_apparence(String(j.get("apparence", JoueurBase.DEFAUT)))
 	joueur.progression.importer(_dico(d.get("progression")))
 	joueur.inventaire.importer(_dico(d.get("inventaire")))
-	_test_butin_fait = bool(d.get("test_butin_fait", false))
+	_test_butin_fait = d.get("test_butin_fait") == true or (Sauvegardes.nombre_fini(d.get("test_butin_fait")) and d["test_butin_fait"] != 0)
 	joueur.equipement_corps.importer(_dico(d.get("equipement_corps")))   # après le sac (objets portés = objets du sac)
 	Stockage.importer(_dico(d.get("stockage")))
 	if inventaire_ui != null:

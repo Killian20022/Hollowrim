@@ -131,7 +131,7 @@ func _fichiers_seuls() -> void:
 		"vide": PackedByteArray(),
 		"zéros (coupure de courant)": _zeros(bon.length()),
 		"octets aléatoires": _aleatoires(512),
-		"UTF-8 invalide": PackedByteArray([0x7b, 0x22, 0xff, 0xfe, 0xc3, 0x28, 0x22, 0x3a, 0x31, 0x7d]),
+		"encodé en UTF-16 (octets UTF-8 invalides)": _utf16(bon),
 		"tableau JSON au lieu d'un objet": "[1, 2, 3]".to_utf8_buffer(),
 	}
 	for nom: String in cas:
@@ -144,11 +144,19 @@ func _fichiers_seuls() -> void:
 		var avec_bak := Sauvegardes.partie_valide(x) and _pieces(x) == 21
 		_v(seul and avec_bak, "T-S2 %s : refusé seul (fichier laissé tel quel), relu depuis le .bak sinon" % nom)
 
+	# octets UTF-8 invalides DANS une chaîne : Godot les remplace par U+FFFD, l'objet reste lisible (pas d'erreur de script)
+	Sauvegardes.effacer(x)
+	var o := _partie(22).to_utf8_buffer()
+	var i_guillemet := _partie(22).find("\"inventaire\"")
+	o[i_guillemet + 1] = 0xff
+	_ecrire_octets(x, o)
+	_v(Sauvegardes.lire_dict(x) != null, "T-S2 octets UTF-8 invalides dans une clé : remplacés par U+FFFD, fichier relu sans erreur de script")
+
 	# --- T-S3 schéma : types faux des clés principales ---
 	var refus := 0
 	var essais := 0
 	var faux := {"joueur": [null, [], "x", 0], "inventaire": [null, [], 3], "quetes": ["x", []], "faune": [[], 1], "draugrs_morts": [{}, "x"],
-		"heure": ["midi", null, {}], "jour": ["3"], "herse": ["oui"], "progression": [[]], "objets_vivants": ["x"], "version": ["2"]}
+		"heure": ["midi", {}, []], "jour": ["3"], "herse": ["oui"], "progression": [[]], "objets_vivants": ["x"], "version": ["2"]}
 	for k: String in faux:
 		for val: Variant in faux[k]:
 			essais += 1
@@ -159,7 +167,7 @@ func _fichiers_seuls() -> void:
 			else:
 				print("   accepté à tort : %s = %s" % [k, str(val)])
 	_v(refus == essais, "T-S3 : %d/%d sauvegardes aux clés de type faux refusées avant tout import" % [refus, essais])
-	_v(Sauvegardes.valider_partie({"joueur": {"position": [1.0, "haut", 3.0]}}) != "" and Sauvegardes.valider_partie({"joueur": {"position": [1, 2]}}) != "", "T-S3 : position du joueur illisible refusée")
+	_v(Sauvegardes.valider_partie({"heure": null, "herse": null, "joueur": {"position": [null, 1, 2], "vie": null}}) == "", "T-S3 / E-13 : un null (ancien NaN) n'invalide pas la partie (valeur par défaut à l'import)")
 	_v(Sauvegardes.valider_partie({}) == "" and Sauvegardes.valider_partie({"version": 2, "heure": 5, "inconnue": "x"}) == "", "T-S3 : clés manquantes ou inconnues permises (anciennes / futures sauvegardes)")
 	var v1: Variant = Sauvegardes.lire_dict(V1_REELLE)
 	_v(v1 != null and Sauvegardes.valider_partie(v1) == "" and Sauvegardes.valider_partie(Migration.migrer(v1)) == "", "T-S10 : la vraie sauvegarde v1 archivée passe la validation (avant et après migration)")
@@ -190,12 +198,18 @@ func _fichiers_seuls() -> void:
 
 	# --- E-13 NaN / INF : comportement réel du moteur ---
 	var t_nan := JSON.stringify({"a": NAN, "b": INF})
-	var nan_relu := JSON.new().parse(t_nan) == OK
-	print("   JSON.stringify({a: NAN, b: INF}) = %s ; relu par JSON : %s" % [t_nan.replace("\n", " "), "oui" if nan_relu else "NON"])
-	_v(Sauvegardes.ecrire(x, t_nan) == ERR_FILE_CORRUPT or nan_relu, "E-13 : un texte avec NaN/INF n'écrase jamais une sauvegarde (refusé s'il est illisible)")
+	var j_nan := JSON.new()
+	var nan_relu := j_nan.parse(t_nan) == OK
+	print("   JSON.stringify({a: NAN, b: INF}) = %s ; relu par JSON : %s -> %s" % [t_nan.replace("\n", " "), "oui" if nan_relu else "NON", str(j_nan.data)])
+	_v(nan_relu and j_nan.data["a"] == null, "E-13 (constat moteur) : NaN est écrit en null (fichier lisible, mais nombre perdu) : d'où assainir() avant l'écriture")
 	var propre: Dictionary = Sauvegardes.assainir({"p": [NAN, 1.5, -INF], "q": {"r": INF}, "s": "x"})
 	_v(JSON.new().parse(JSON.stringify(propre)) == OK and float(propre["p"][1]) == 1.5 and float(propre["p"][0]) == 0.0, "E-13 : assainir() remplace NaN/INF par 0 et garde le reste")
 	Sauvegardes.effacer(x)
+
+func _utf16(t: String) -> PackedByteArray:
+	var o := PackedByteArray([0xff, 0xfe])
+	o.append_array(t.to_utf16_buffer())
+	return o
 
 func _zeros(n: int) -> PackedByteArray:
 	var o := PackedByteArray()
@@ -235,7 +249,7 @@ func _monde() -> void:
 	var t := 0.0
 	while not m.pret and t < 200.0:
 		if not m.partie_relue:
-			m.notification(NOTIFICATION_WM_CLOSE_REQUEST)
+			m.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 			fermetures_avant += 1
 			intact = intact and FileAccess.get_md5(f1) == md5_v1
 		await process_frame
@@ -245,7 +259,7 @@ func _monde() -> void:
 	# la fenêtre où ça écrasait (monde bâti, état NEUF, avant charger()) : rejouée à la main sur le monde prêt
 	m.partie_relue = false
 	m.joueur.inventaire.pieces = 1
-	m.notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	m.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	_v(FileAccess.get_md5(f1) == md5_v1 and not m.sauvegarder() and not m.autosauvegarder(), "T-S7 : partie pas encore relue -> fermeture, F5 et autosauvegarde n'écrivent rien (fichier identique)")
 	m.partie_relue = true
 	m.charger()   # l'état (pièces = 1 ci-dessus) est remis à celui du fichier
@@ -302,7 +316,7 @@ func _monde() -> void:
 		var relu: bool = m.charger()
 		var refus_propre: bool = not relu and m.sauvegarde_bloquee != "" and j.inventaire.pieces == 4321 and m.partie_relue
 		var rien_ecrit: bool = not m.sauvegarder() and not m.autosauvegarder()
-		m.notification(NOTIFICATION_WM_CLOSE_REQUEST)
+		m.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 		_v(refus_propre and rien_ecrit and FileAccess.get_md5(f1) == md5, "T-S3 : « %s » = %s -> chargement refusé (%s), rien d'importé, F5/autosauvegarde/fermeture n'écrivent rien" % [cv[0], str(cv[1]), m.sauvegarde_bloquee])
 		m.sauvegarde_bloquee = ""
 		_ecrire_brut(f1, JSON.stringify(sain, "\t"))
@@ -340,11 +354,30 @@ func _monde() -> void:
 	_v(_pieces(fa) == 222 and _pieces(Sauvegardes.chemin_bak(fa)) == 111 and _temporaires(fa) == 0, "E-08 : la sauvegarde la plus récente gagne (222), l'autosauvegarde (111) en .bak, aucun temporaire")
 
 	# --- E-13 : NaN dans la partie ---
+	var brut: Dictionary = SauvegardeMulti.fusionner(m.exporter_monde(), m.exporter_personnage())
+	var t0 := Time.get_ticks_usec()
+	for i in 10:
+		Sauvegardes.assainir(brut)
+	var t1 := Time.get_ticks_usec()
+	for i in 10:
+		JSON.stringify(brut, "\t")
+	print("   coût mesuré (moyenne de 10) : assainir() %.2f ms, JSON.stringify %.2f ms" % [(t1 - t0) / 10000.0, (Time.get_ticks_usec() - t1) / 10000.0])
 	var lacet: float = j.rotation.y
 	j.rotation.y = NAN
 	var ok_nan: bool = m.sauvegarder(2)
 	j.rotation.y = lacet
-	_v(ok_nan and Sauvegardes.partie_valide(Sauvegardes.fichier(2)), "E-13 : lacet NaN -> la sauvegarde réussit quand même (valeur remplacée par 0), fichier lisible")
+	var d_nan: Variant = Sauvegardes.lire_dict(Sauvegardes.fichier(2))
+	_v(ok_nan and d_nan != null and Sauvegardes.nombre_fini(d_nan["joueur"].get("lacet")), "E-13 : lacet NaN -> sauvegarde écrite avec un lacet fini (0), pas null (%s)" % str(d_nan["joueur"].get("lacet") if d_nan != null else "?"))
+	# fichier d'avant le correctif : null à la place de nombres -> chargé, valeurs par défaut, aucune erreur de script
+	Sauvegardes.actif = 1
+	var ancien_nan: Dictionary = Sauvegardes.lire_dict(f1)
+	ancien_nan["joueur"]["lacet"] = null
+	ancien_nan["joueur"]["vie"] = null
+	ancien_nan["joueur"]["position"] = [null, 2.0, 3.0]
+	ancien_nan["heure"] = null
+	_ecrire_brut(f1, JSON.stringify(ancien_nan, "\t"))
+	_v(m.charger() == true and m.sauvegarde_bloquee == "" and is_finite(j.rotation.y) and is_finite(j.vie) and is_finite(m.cycle.heure), "E-13 : ancienne sauvegarde avec des null (NaN) relue, valeurs par défaut, écriture permise")
+	_v(m.sauvegarder(1), "emplacement 1 réécrit proprement")
 	Sauvegardes.actif = 1
 
 	# --- T-S9 : invité sans réponse / refusé : son vrai personnage n'est jamais écrasé ---

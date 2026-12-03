@@ -103,9 +103,7 @@ static func ecrire_personnage(nom: String, perso: Dictionary, nouveau := false) 
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dossier()))
 	var conteneur := {"format": "personnage", "version": VERSION_PERSONNAGE, "nom": nom, "date": Time.get_unix_time_from_system(),
 		"personnage": separer(perso)["personnage"]}
-	var texte := JSON.stringify(conteneur, "\t")
-	if JSON.new().parse(texte) != OK:   # valeur non finie (audit E-13)
-		texte = JSON.stringify(Sauvegardes.assainir(conteneur), "\t")
+	var texte := JSON.stringify(Sauvegardes.assainir(conteneur), "\t")   # NaN/INF -> 0 (audit E-13 : sinon null dans le fichier)
 	return Sauvegardes.ecrire(chemin_personnage(nom, nouveau), texte, VERSION_PERSONNAGE)
 
 ## Relit le personnage de `nom` : le dictionnaire de personnage, ou {} s'il n'y a pas de fichier / s'il est illisible.

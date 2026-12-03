@@ -214,7 +214,8 @@ static func effacer(chemin: String) -> void:
 		DirAccess.remove_absolute(_abs(chemin_bak(chemin, n)))
 	_verrou.unlock()
 
-## Copie de `v` où toute valeur à virgule non finie (NaN, INF) devient 0.0 (audit E-13 : JSON ne relit pas « nan »).
+## Copie de `v` où toute valeur à virgule non finie (NaN, INF) devient 0.0 (audit E-13 : JSON.stringify écrirait NaN en
+## `null` et INF en `1e99999`).
 static func assainir(v: Variant) -> Variant:
 	if v is float:
 		return v if is_finite(v) else 0.0
@@ -259,17 +260,13 @@ static func valider_partie(d: Variant) -> String:
 		var attendu: Variant = TYPES_PARTIE[k]
 		var bon := false
 		if attendu is String and attendu == "nombre":
-			bon = nombre_fini(v)
+			bon = nombre_fini(v) or (v == null and k != "version")   # null = ancien NaN (E-13) : valeur par défaut à l'import
 		elif attendu is String and attendu == "booleen":
-			bon = v is bool or nombre_fini(v)
+			bon = v is bool or nombre_fini(v) or v == null
 		else:
 			bon = typeof(v) == int(attendu)
 		if not bon:
 			return "clé « %s » de type inattendu (%s)" % [k, type_string(typeof(v))]
-	if (d as Dictionary).has("joueur"):
-		var j: Dictionary = d["joueur"]
-		if j.has("position") and not (j["position"] is Array and (j["position"] as Array).size() == 3 and nombre_fini(j["position"][0]) and nombre_fini(j["position"][1]) and nombre_fini(j["position"][2])):
-			return "position du joueur illisible"
 	if int((d as Dictionary).get("version", 1)) < 1:
 		return "version %s invalide" % str(d["version"])
 	return ""
