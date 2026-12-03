@@ -6,6 +6,13 @@ signal instantane_applique(noms: Array)
 
 var _contrib := {}      # nom -> {exp: Callable, imp: Callable}
 var _attente := {}      # nom -> données reçues avant l'enregistrement du contributeur
+## Audit lot C (N1) : lancement depuis le salon, l'invité demandait l'instantané à la connexion, quand le monde de l'hôte n'existait pas
+## encore (instantané sans « monde », jamais redemandé : monde par défaut chez l'invité). Désormais l'invité dont le contributeur « monde »
+## existe redemande l'instantané tant qu'il n'en a pas reçu un qui contient « monde » (toutes les 2 s, 60 essais au plus).
+var _monde_recu := false
+var _relances := 0
+const RELANCE_S := 2.0
+const RELANCES_MAX := 60
 
 func _ready() -> void:
 	Reseau.abonner("rejoindre_demande", _sur_demande)
@@ -19,6 +26,20 @@ func contributeur(nom: String, exporter: Callable, importer: Callable) -> void:
 		_attente.erase(nom)
 		importer.call(d)
 		instantane_applique.emit([nom])
+	if nom == "monde" and _invite() and not _monde_recu:
+		demander.call_deferred()
+
+func _invite() -> bool:
+	return Reseau.est_en_ligne() and not Reseau.est_hote()
+
+## Invité : instantané reçu sans « monde » alors que le nôtre attend (monde de l'hôte pas encore construit) : on redemande plus tard.
+func _relancer() -> void:
+	if _relances >= RELANCES_MAX:
+		return
+	_relances += 1
+	get_tree().create_timer(RELANCE_S).timeout.connect(func() -> void:
+		if _invite() and not _monde_recu:
+			demander())
 
 func retirer_contributeur(nom: String) -> void:
 	_contrib.erase(nom)
@@ -39,6 +60,10 @@ func demander() -> void:
 		Reseau.envoyer_evenement("rejoindre_demande", 0, null)
 
 func appliquer(snap: Dictionary) -> void:
+	if snap.has("monde"):
+		_monde_recu = true
+	elif _contrib.has("monde") and _invite():
+		_relancer()      # audit lot C (N1)
 	var noms: Array = []
 	for nom in snap:
 		if _contrib.has(nom):
