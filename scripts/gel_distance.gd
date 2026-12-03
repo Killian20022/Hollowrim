@@ -43,8 +43,15 @@ func passe() -> void:
 		return
 	var pj: Vector3 = (j as Node3D).global_position
 	for d: Variant in monde.get("draugrs").values():
-		if not is_instance_valid(d) or not (d as Node).has_meta("exterieur") or not (d as Node).has_method("peut_geler") \
-				or bool(d.get("marionnette")):
+		if not is_instance_valid(d) or not (d as Node).has_meta("exterieur") or not (d as Node).has_method("peut_geler"):
+			continue
+		if bool(d.get("marionnette")):
+			# contradictoire STABILITE_COOP P1 : gelé ici pendant une fenêtre de reconnexion (invité repassé hôte hors ligne), puis redevenu
+			# marionnette à la reconnexion → il doit être dégelé, sinon statue qui glisse sous les « vis » de l'hôte
+			if d.has_meta(META):
+				d.remove_meta(META)
+				if d.est_gele():
+					d.degeler()
 			continue
 		var dist := ReseauMondeVivant.distance_joueurs(d.global_position, pj)
 		if d.has_meta(META):
