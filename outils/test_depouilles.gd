@@ -208,5 +208,17 @@ func _tester() -> void:
 	await _images(3)
 	var vieux := get_nodes_in_group("depouille_butin").filter(func(b: Node) -> bool: return not _parti(b) and b.cle_sauvegarde == "ennemi:vieux")
 	_verif(vieux.size() == 1 and not vieux[0].garantie(), "ancienne sauvegarde : corps reposé, suivi, non garanti")
+
+	# --- 6. sac LÂCHÉ par le joueur relu d'une sauvegarde : jamais une dépouille, jamais retiré (contradictoire SAUVEGARDES_TESTS P0)
+	var p_loin := _point(BUTIN.DEPOUILLE_LOIN + 20.0, false)
+	ButinTables.importer({"graine": 5, "restes": {"lache:1_2": {"os_draugr": 3.0}}, "corps": {"lache:1_2": {"pos": [p_loin.x, p_loin.y, p_loin.z], "nom": "Sac"}}})
+	BUTIN.restaurer(m, m.joueur, m.hud)
+	await _images(3)
+	var sacs := get_nodes_in_group("corps_butin").filter(func(b: Node) -> bool: return not _parti(b) and b.cle_sauvegarde == "lache:1_2")
+	_verif(sacs.size() == 1 and not sacs[0].depouille and not sacs[0].is_in_group("depouille_butin"), "sac lâché relu : pas une dépouille")
+	for i in 3:
+		BUTIN.entretenir_depouilles(m, m.joueur, 5000.0)      # bien au-delà de tous les délais, loin et hors champ
+	await _images(2)
+	_verif(sacs.size() == 1 and not _parti(sacs[0]) and ButinTables.a_reste("lache:1_2"), "sac lâché relu : jamais retiré ni effacé de la sauvegarde")
 	print("ECHECS : %d" % _echecs)
 	quit(_echecs)

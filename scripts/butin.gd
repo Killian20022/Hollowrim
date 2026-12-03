@@ -348,7 +348,7 @@ static func restaurer(parent: Node, joueur_: CharacterBody3D, hud_: Control) -> 
 		b.nom_corps = String(e.get("nom", "Dépouille"))
 		b.contenu = (ButinTables.restes[cle] as Dictionary).duplicate()
 		b.cle_sauvegarde = cle
-		b.depouille = true      # audit lot D : un corps relu suit la même règle de retrait
+		b.depouille = cle.begins_with("ennemi:")      # audit lot D : un corps d ennemi relu suit la même règle de retrait ; un sac lâché par le joueur (« lache: ») n est JAMAIS une dépouille
 		b.modele_spec = (e.get("modele", {}) as Dictionary).duplicate()
 		b.add_child(modele_depouille(b.modele_spec, b))      # le cadavre d'origine (ragdoll) n'est pas sauvegardé : même modèle, posé
 		parent.add_child(b)

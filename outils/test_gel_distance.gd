@@ -110,6 +110,12 @@ func _tester() -> void:
 	_verif(not loin.est_gele() and loin.can_process(), "alerté pendant le gel : dégelé par alerter()")
 	gel.passe()
 	_verif(not loin.est_gele() and not loin.has_meta(GEL.META), "alerté (traque) : la passe ne le regèle pas et l'oublie")
+	# --- gelé puis devenu marionnette (invité reconnecté après une fenêtre hors ligne) : la passe le DÉGÈLE (contradictoire STABILITE_COOP P1)
+	_verif(dort.est_gele() and dort.has_meta(GEL.META), "loin, endormi : gelé par la distance")
+	dort.set("marionnette", true)
+	gel.passe()
+	_verif(not dort.est_gele() and dort.can_process() and not dort.has_meta(GEL.META), "gelé puis marionnette : dégelé, plus suivi")
+	dort.set("marionnette", false)
 	# --- sous terre : le gel du dehors ne réveille pas un draugr gelé par la distance ; au retour, dégel en mode hérité
 	var sous := dort
 	gel.passe()
