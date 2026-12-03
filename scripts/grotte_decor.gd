@@ -474,16 +474,16 @@ func congere(base: Vector3, r: float, h: float, graine: int, sol := Callable(), 
 		h *= clampf(r / r_ini, 0.0, 1.0)
 		if r < maxf(0.45, r_ini * 0.45):
 			neige_refus += 1
-			refus_neige["contenant"] = int(refus_neige.get("contenant", 0)) + 1
+			_compter_refus("contenant")
 			return false
 	var pl := plan_neige(sol, base, r * 1.15)
 	if not pl.is_empty() and float(pl["pente"]) > lerpf(PENTE_NEIGE, 22.0, clampf((r - 1.0) / 1.2, 0.0, 1.0)):
-		refus_neige["pente"] = int(refus_neige.get("pente", 0)) + 1
+		_compter_refus("pente")
 		pl = {}                                                  # grand tas sur forte pente : une plaque, pas une congère
 	if pl.is_empty():
 		neige_refus += 1
 		var k_r := "congère r < 0,5" if r < 0.5 else "congère r ≥ 0,5"
-		refus_neige[k_r] = int(refus_neige.get(k_r, 0)) + 1
+		_compter_refus(k_r)
 		return false
 	objet_debut("congere")
 	var k: float = pl["k"]
@@ -501,7 +501,7 @@ func congere(base: Vector3, r: float, h: float, graine: int, sol := Callable(), 
 			objets.append(e)                                     # posé au sol dans le disque (pas un objet sur une corniche au-dessus)
 	if lisse and not objets.is_empty():
 		neige_refus += 1                                         # petite congère sur une caisse, un rocher : pas de tas là
-		refus_neige["objet"] = int(refus_neige.get("objet", 0)) + 1
+		_compter_refus("objet")
 		objet_fin()
 		return false
 	var adoucir := [false]                                       # bord du bas aplani (voir plus bas) : lu par drape
@@ -578,6 +578,14 @@ static func _haut_profil(profil: Array, d: float) -> float:
 	return (profil[profil.size() - 1] as Vector2).y
 
 static var refus_neige := {}       # motif -> nombre de tas refusés par plan_neige (diagnostic, test_neige_pente)
+## Audit W2 (2026-12-03) : `refus_neige` est écrit par plusieurs constructions en fil à la fois (extérieur de la grotte, grotte lancée d'avance,
+## grotte reconstruite sur le fil principal) : compteurs sous verrou (un Dictionary n'est pas sûr entre fils).
+static var _refus_verrou := Mutex.new()
+
+static func _compter_refus(motif: String) -> void:
+	_refus_verrou.lock()
+	refus_neige[motif] = int(refus_neige.get(motif, 0)) + 1
+	_refus_verrou.unlock()
 ## Pente maximale (degrés) où un tas de neige tient : au-delà, la neige glisse (pas de tas).
 const PENTE_NEIGE := 34.0
 ## Plan du sol sous un disque de neige (centre c, rayon r) : 9 échantillons (centre + 8 au bord) de `sol` (Callable(x, z) -> y).
@@ -596,12 +604,12 @@ static func plan_neige(sol: Callable, c: Vector3, r: float) -> Dictionary:
 		var y: float = sol.call(c.x + ds[i].x, c.z + ds[i].y)
 		if y < -1e8 or y > 1e8:
 			if i == 0:
-				refus_neige["sans sol"] = int(refus_neige.get("sans sol", 0)) + 1
+				_compter_refus("sans sol")
 				return {}
 			continue
 		pts.append(Vector3(ds[i].x, y, ds[i].y))
 	if pts.size() < 5:
-		refus_neige["sans sol"] = int(refus_neige.get("sans sol", 0)) + 1
+		_compter_refus("sans sol")
 		return {}
 	# moindres carrés y = y0 + gx·dx + gz·dz (équations normales 3 x 3)
 	var n := float(pts.size())
@@ -624,14 +632,14 @@ static func plan_neige(sol: Callable, c: Vector3, r: float) -> Dictionary:
 		szy += p.z * p.y
 	var M := Basis(Vector3(n, sx, sz), Vector3(sx, sxx, sxz), Vector3(sz, sxz, szz))   # colonnes (matrice symétrique)
 	if absf(M.determinant()) < 1e-9:
-		refus_neige["sans sol"] = int(refus_neige.get("sans sol", 0)) + 1
+		_compter_refus("sans sol")
 		return {}
 	var sol3 := M.inverse() * Vector3(sy, sxy, szy)
 	var y0 := sol3.x
 	var grad := Vector2(sol3.y, sol3.z)
 	var pente := rad_to_deg(atan(grad.length()))
 	if pente > PENTE_NEIGE:
-		refus_neige["pente"] = int(refus_neige.get("pente", 0)) + 1
+		_compter_refus("pente")
 		return {}
 	var creux := 0.0
 	var bosse := 0.0
@@ -640,7 +648,7 @@ static func plan_neige(sol: Callable, c: Vector3, r: float) -> Dictionary:
 		creux = maxf(creux, e)
 		bosse = maxf(bosse, -e)
 	if creux > 0.1 + 0.15 * r or bosse > 0.1 + 0.15 * r:        # marche, rebord de corniche, trou : pas un sol où la neige s'étale
-		refus_neige["marche"] = int(refus_neige.get("marche", 0)) + 1
+		_compter_refus("marche")
 		return {}
 	var aval := -grad.normalized() if grad.length() > 1e-4 else Vector2.ZERO
 	return {"y": y0, "grad": grad, "pente": pente, "k": smoothstep(8.0, PENTE_NEIGE, pente), "aval": aval, "creux": creux, "bosse": bosse}
