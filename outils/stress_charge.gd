@@ -268,7 +268,7 @@ func _sc_projectiles(n: int) -> void:
 			await process_frame
 		_ligne(sc, "salve_%d" % (salve + 1), await _mesurer(6.0, debut))
 		# flèches ramassables : durée de vie Projectile.VIE_RAMASSABLE (90 s) par conception → on attend qu'elles aient toutes expiré
-		await LT.secondes(self, Projectile.VIE_RAMASSABLE + Projectile.VIE_VOL + 5.0)
+		await LT.secondes_physiques(self, Projectile.VIE_RAMASSABLE + Projectile.VIE_VOL + 5.0)   # temps de jeu, pas l'horloge
 		apres.append(_ligne(sc, "apres_%d" % (salve + 1), await _mesurer(2.0)))
 	await _tuer(cibles)
 	var p1 := int(apres[0]["projectiles"]) + int(apres[0]["armes_plantees"])

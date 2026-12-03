@@ -91,6 +91,13 @@ static func secondes(arbre: SceneTree, s: float) -> void:
 	while Time.get_ticks_msec() - t < int(s * 1000.0):
 		await arbre.process_frame
 
+## `s` secondes de TEMPS PHYSIQUE (ticks de physique) : sur une machine chargée la physique prend du retard sur l'horloge
+## (pas par image plafonnés), et les durées de vie du jeu (_t += dt dans _physics_process) suivent ce temps-là.
+static func secondes_physiques(arbre: SceneTree, s: float) -> void:
+	var n := int(ceil(s * Engine.physics_ticks_per_second))
+	for i in n:
+		await arbre.physics_frame
+
 ## Construit le monde comme l'écran de chargement du jeu ; renvoie le monde (ou null après `delai_s`).
 ## Attend ensuite les fils de fond qui pourraient rester (grotte_acces.fonds_prets, tertre._donjon_pret, village.prets).
 static func construire_monde(arbre: SceneTree, delai_s := 420.0) -> Node3D:
