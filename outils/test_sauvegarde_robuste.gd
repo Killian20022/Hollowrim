@@ -161,14 +161,18 @@ func _fichiers_seuls() -> void:
 	_v(refus == essais, "T-S3 : %d/%d sauvegardes aux clés de type faux refusées avant tout import" % [refus, essais])
 	_v(Sauvegardes.valider_partie({"joueur": {"position": [1.0, "haut", 3.0]}}) != "" and Sauvegardes.valider_partie({"joueur": {"position": [1, 2]}}) != "", "T-S3 : position du joueur illisible refusée")
 	_v(Sauvegardes.valider_partie({}) == "" and Sauvegardes.valider_partie({"version": 2, "heure": 5, "inconnue": "x"}) == "", "T-S3 : clés manquantes ou inconnues permises (anciennes / futures sauvegardes)")
-	var v1 := Sauvegardes.lire_dict(V1_REELLE)
+	var v1: Variant = Sauvegardes.lire_dict(V1_REELLE)
 	_v(v1 != null and Sauvegardes.valider_partie(v1) == "" and Sauvegardes.valider_partie(Migration.migrer(v1)) == "", "T-S10 : la vraie sauvegarde v1 archivée passe la validation (avant et après migration)")
 
 	# --- T-S6 écritures concurrentes (fil + fil principal, même fichier) ---
 	Sauvegardes.effacer(x)
-	var tache := WorkerThreadPool.add_task(func() -> void:
-		for i in 40:
-			Sauvegardes.ecrire(x, _partie(1000 + i)), false, "test_robuste")
+	var textes_fil: Array[String] = []
+	for i in 40:
+		textes_fil.append(_partie(1000 + i))
+	var ecrire_fil := func() -> void:
+		for t in textes_fil:
+			Sauvegardes.ecrire(x, t)
+	var tache := WorkerThreadPool.add_task(ecrire_fil, false, "test_robuste")
 	var erreurs := 0
 	for i in 40:
 		if Sauvegardes.ecrire(x, _partie(2000 + i)) != OK:
