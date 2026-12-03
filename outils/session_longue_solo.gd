@@ -118,6 +118,7 @@ func _go() -> void:
 		action = nom
 		err.etiquette = nom
 		compte_actions[nom] = int(compte_actions.get(nom, 0)) + 1
+		print("LT ACTION t=%.0f %s lieu=%s" % [_ecoule(), nom, lieu])   # ~1 ligne / 20 s : retrouve l'enchaînement autour d'une anomalie
 		await call("_a_" + nom)
 		await _rendre_la_main()
 		if LT.arg("config-joueur") != "" and _ecoule() - _t_meteo > 300.0:
@@ -177,7 +178,10 @@ func _invariants() -> void:
 		_dial_debut = _suivre(bool(j.en_dialogue) and not bool(j.mort), _dial_debut, now, 60000, "en_dialogue_bloque")
 		_mort_debut = _suivre(bool(j.mort), _mort_debut, now, 25000, "mort_bloquee")
 		var p := j.global_position
-		if not (absf(p.x) < 600.0 and absf(p.z) < 600.0 and p.y > -60.0 and is_finite(p.x) and is_finite(p.y)):
+		# sous terre par conception : crypte à y = -140 (Tertre.PROFONDEUR), grotte vers -220 (sous GrotteAcces.SEUIL_Y = -182)
+		var dessous: bool = (m.tertre != null and m.tertre.dedans) or (m.grotte_acces != null and m.grotte_acces.dedans)
+		var y_min := -320.0 if (dessous or _transition) else -60.0
+		if not (absf(p.x) < 600.0 and absf(p.z) < 600.0 and p.y > y_min and is_finite(p.x) and is_finite(p.y)):
 			_anomalie("joueur_hors_bornes", "pos %s" % p)
 			_rentrer()
 	else:
@@ -570,7 +574,7 @@ func _donjon(acces: Node3D, nom: String) -> void:
 	_transition = true
 	await _taper(KEY_E)
 	var t := Time.get_ticks_msec()
-	while not acces.dedans and Time.get_ticks_msec() - t < 4000:
+	while not acces.dedans and Time.get_ticks_msec() - t < 10000:   # 1re entrée : la grotte s'intègre d'un coup (image de ~1,6 s)
 		await process_frame
 	if not acces.dedans:
 		compte_actions[nom + "_par_passer"] = int(compte_actions.get(nom + "_par_passer", 0)) + 1
@@ -579,7 +583,7 @@ func _donjon(acces: Node3D, nom: String) -> void:
 		while not acces.dedans and Time.get_ticks_msec() - t < 30000:
 			await process_frame
 	if not acces.dedans:
-		_anomalie(nom + "_entree_impossible", "")
+		_anomalie(nom + "_entree_impossible", "dedans=%s pos=%s pause=%s" % [acces.dedans, j.global_position, paused])
 		_transition = false
 		return
 	lieu = nom
@@ -709,7 +713,8 @@ func _changer_meteo() -> void:
 ## Critères (ECHEC si un seul est vrai) :
 ##  - SCRIPT ERROR > 0 pendant la session (les ERROR moteur sont comptées et listées, échec seulement avec --strict) ;
 ##  - une anomalie d'invariant (time_scale, pause, dialogue, mort, bornes, entrée/sortie de lieu) ;
-##  - orphelins au dernier relevé > référence + max(5, 1 %) (le jeu en garde ~450 hors de l'arbre par conception) ;
+##  - orphelins au dernier relevé > référence + max(5, 1 %) ; référence = max de la 1re moitié (≥ 4 relevés), car le jeu en garde
+##    ~450 hors de l'arbre par conception et la grotte y ajoute ses copies d'ennemis préparées à la 1re entrée ;
 ##  - nœuds en hausse continue : pente de la 2e moitié > 0,5 % de la référence par heure ET dernier relevé > référence + 5 % ;
 ##  - mémoire statique : pente de la 2e moitié > 1 Mo / 10 min (C §5.5), si mesurée (> 0) ;
 ##  - objets moteur (OBJECT_COUNT) : pente de la 2e moitié > 1 % de la référence par heure ;
@@ -733,9 +738,15 @@ func _verdict() -> void:
 		echecs.append("ERROR moteur : %d (--strict)" % err.moteur_err)
 	for a in anomalies:
 		echecs.append("invariant %s ×%d (1re pendant « %s » %s)" % [a, anomalies[a][0], anomalies[a][1], anomalies[a][2]])
-	if not s_orph.is_empty() and not LT.orphelins_ok(int(s_orph[-1]), int(_ref["orphelins"])):
-		echecs.append("orphelins au dernier relevé : %d (référence %d) — liste : lignes après « LT ORPHELINS »" % [s_orph[-1], _ref["orphelins"]])
-		print("LT ORPHELINS (Node.print_orphan_nodes, référence prise après stabilisation = %d) :" % _ref["orphelins"])
+	# orphelins : le jeu en garde hors de l'arbre par conception, et la 1re entrée dans la grotte ajoute son lot de copies d'ennemis
+	# préparées (GrotteJeu._preparer_ennemis) : référence = MAX de la 1re moitié des relevés (≥ 4 relevés), sinon celle d'après stabilisation
+	var ref_orph := int(_ref["orphelins"])
+	if s_orph.size() >= 4:
+		for k in moitie:
+			ref_orph = maxi(ref_orph, int(s_orph[k]))
+	if not s_orph.is_empty() and not LT.orphelins_ok(int(s_orph[-1]), ref_orph):
+		echecs.append("orphelins au dernier relevé : %d (référence %d) — liste : lignes après « LT ORPHELINS »" % [s_orph[-1], ref_orph])
+		print("LT ORPHELINS (Node.print_orphan_nodes ; référence %d, au repos %d) :" % [ref_orph, _ref["orphelins"]])
 		Node.print_orphan_nodes()
 	if court:
 		print("LT BILAN pentes NON évaluées (moins de 10 relevés : lancer au moins 10 périodes pour juger nœuds / mémoire / objets)")
