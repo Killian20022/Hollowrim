@@ -1,9 +1,10 @@
-class_name MondeLeger
-## Lot L (audit 2026-12-03) : MONDE LÉGER pour les tests automatisés. Outillage seulement, aucun effet sur le jeu.
+extends RefCounted
+## MondeLeger — lot L (audit 2026-12-03) : MONDE LÉGER pour les tests automatisés. Outillage seulement, aucun effet sur le jeu.
 ##
+## Préchargé (const MONDE_LEGER := preload("res://scripts/monde_leger.gd")), sans class_name : rien à enregistrer dans le cache des classes.
 ## Sans argument, `construit()` répond TOUJOURS vrai : monde.gd bâtit tout, dans le même ordre, avec le même RNG (graine 1234).
-## Avec `-- --monde=leger`, monde._ready ne bâtit que le SOCLE (textures, environnement, lune, terrain et sa collision, joueur,
-## neige, interface, dialogue et quêtes) plus les sous-systèmes demandés par `--construire=a,b,c`. Les autres restent ABSENTS
+## Avec `-- --monde=leger`, monde._ready ne bâtit que le SOCLE (textures, environnement, lune, terrain et sa collision, carte de sol
+## et cailloux, joueur, neige, météo, interface, dialogue et quêtes, musique, audio) plus les sous-systèmes demandés par `--construire=a,b,c`. Les autres restent ABSENTS
 ## (leurs variables valent null / vides) : le code qui les appelle est gardé par `!= null`.
 ##
 ##   godot --headless --path . --script res://outils/test_x.gd -- --nouvelle --monde=leger
@@ -12,7 +13,6 @@ class_name MondeLeger
 ## Sous-systèmes (un nom = un bloc de monde._ready, bâti seul, sans rien exiger d'un autre sauf mention) :
 ##   arriere_plan  montagnes et château lointains (ArrierePlan)
 ##   foret         sapins, rochers, sous-bois, touffes et rochers v2, cercle runique (consomment le RNG global dans cet ordre)
-##   sol           carte de sol (Sol / SolV2.appliquer) et cailloux (DetailsSol) ; lit monde.arbres (vide sans « foret »)
 ##   village       abords, rues, mobilier, bâti, eau du village, PNJ, gardes, vie, sommeil, crime, services, objets vivants
 ##   feu           feu de camp (bivouac de départ, sa lumière, ses bancs)
 ##   ennemis       draugrs de surface (dont monde.sbire, le rôdeur du premier combat guidé)
@@ -21,7 +21,7 @@ class_name MondeLeger
 ##   grotte        entrée et grotte des bandits
 ##   abords        abords du tertre, dallages, compositions des abords (gardés seuls : utiles surtout avec tertre et village)
 ## Profil : « leger » = socle seul ; « complet » (ou pas d'argument) = tout.
-const SOUS_SYSTEMES := ["arriere_plan", "foret", "sol", "village", "feu", "ennemis", "faune", "tertre", "grotte", "abords"]
+const SOUS_SYSTEMES := ["arriere_plan", "foret", "village", "feu", "ennemis", "faune", "tertre", "grotte", "abords"]
 
 static var _lu := false
 static var _actif := false

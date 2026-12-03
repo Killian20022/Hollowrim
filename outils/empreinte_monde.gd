@@ -24,10 +24,26 @@ static func _v(p: Vector3) -> String:
 static func _xf(t: Transform3D) -> String:
 	return "%s|%s|%s|%s" % [_v(t.basis.x), _v(t.basis.y), _v(t.basis.z), _v(t.origin)]
 
+static func _dans_un_corps(n: Node, racine: Node) -> bool:
+	var p := n.get_parent()
+	while p != null and p != racine:
+		if p is CharacterBody3D or p is Skeleton3D:
+			return true
+		p = p.get_parent()
+	return false
+
 func _lancer() -> void:
 	var m: Node3D = SCENE.instantiate()
 	m.set_meta("test", true)
-	root.add_child(m)   # sans chargement étalé, _ready s'exécute ici en entier (aucune attente)
+	paused = true   # ennemis, PNJ et faune figés : leurs positions restent celles de leur pose ; _ready continue (process_frame)
+	var t0 := Time.get_ticks_msec()
+	root.add_child(m)   # partie synchrone de _ready
+	_note("sync_rng_etat", m.rng.state)
+	_note("sync_node3d_n", m.find_children("*", "Node3D", true, false).size())
+	while not m.pret and Time.get_ticks_msec() - t0 < 300000:
+		await process_frame
+	print("EMPREINTE monde pret=%s en %.1f s" % [str(m.pret), (Time.get_ticks_msec() - t0) / 1000.0])
+	_note("pret", m.pret)
 	_note("rng_etat", m.rng.state)
 	_note("rng_graine", m.rng.seed)
 	var arbres: PackedStringArray = []
@@ -61,7 +77,9 @@ func _lancer() -> void:
 		var nom := String(n3.name)
 		if nom.begins_with("@"):
 			nom = nom.get_slice("@", 1)
-		var cle := "%s:%s@%s" % [n3.get_class(), nom, _v(n3.global_position)]
+		# dans un corps animé (CharacterBody3D : squelette, cibles des pieds, arme tenue), la pose dépend de l'image où l'on lit :
+		# seul le corps porte sa position, ses descendants sont comptés sans position
+		var cle := "%s:%s@%s" % [n3.get_class(), nom, "corps" if _dans_un_corps(n3, m) else _v(n3.global_position)]
 		noeuds.append(cle)
 		var fam := n3.get_class()
 		familles[fam] = int(familles.get(fam, 0)) + 1
@@ -79,6 +97,8 @@ func _lancer() -> void:
 		_lignes.append("multimesh " + l)
 	_note("node3d_n", noeuds.size())
 	_note("node3d_hash", "|".join(noeuds).hash())
+	for l in noeuds:
+		_lignes.append("noeud " + l)
 	var fk := familles.keys()
 	fk.sort()
 	for f in fk:
@@ -93,6 +113,7 @@ func _lancer() -> void:
 			f.store_string("\n".join(_lignes) + "\n")
 			f.close()
 	print("EMPREINTE FIN")
+	paused = false
 	m.queue_free()
 	await process_frame
 	quit(0)
