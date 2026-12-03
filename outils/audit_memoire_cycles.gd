@@ -101,11 +101,11 @@ func _stabiliser() -> void:
 
 func _clairiere() -> Vector3:
 	# près du départ, côté opposé au village : sol plat recherché sur une petite grille (pente < 0,15)
-	var best := m.depart_joueur
+	var best: Vector3 = m.depart_joueur
 	var bscore := 1e9
 	for x in range(-70, -20, 6):
 		for z in range(-70, -20, 6):
-			var h := m.hauteur(x, z)
+			var h: float = m.hauteur(x, z)
 			var s := absf(m.hauteur(x + 6, z) - h) + absf(m.hauteur(x, z + 6) - h) + absf(m.hauteur(x - 6, z) - h) + absf(m.hauteur(x, z - 6) - h)
 			if s < bscore:
 				bscore = s
@@ -127,7 +127,7 @@ func _phase_combat() -> void:
 	print("LT COMBAT %d cycles × %d ennemis, variante %s, centre %s" % [n_cycles, n, variante, centre])
 	for c in n_cycles:
 		_cycle = c + 1
-		var morts_avant := m.draugrs.size()
+		var morts_avant: int = m.draugrs.size()
 		for i in n:
 			var a := TAU * i / n + rng.randf_range(-0.05, 0.05)
 			var d := rng.randf_range(7.0, 14.0)

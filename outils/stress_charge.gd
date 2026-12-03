@@ -144,11 +144,11 @@ func _critere(ok: bool, sc: String, texte: String) -> void:
 		echecs.append(sc + " : " + texte)
 
 func _clairiere() -> Vector3:
-	var best := m.depart_joueur
+	var best: Vector3 = m.depart_joueur
 	var bscore := 1e9
 	for x in range(-70, -20, 6):
 		for z in range(-70, -20, 6):
-			var h := m.hauteur(x, z)
+			var h: float = m.hauteur(x, z)
 			var s := absf(m.hauteur(x + 6, z) - h) + absf(m.hauteur(x, z + 6) - h) + absf(m.hauteur(x - 6, z) - h) + absf(m.hauteur(x, z - 6) - h)
 			if s < bscore:
 				bscore = s

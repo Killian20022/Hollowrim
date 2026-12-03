@@ -12,6 +12,7 @@ extends RefCounted
 ## - pente() : régression linéaire (pente par minute) pour les critères.
 
 const SCENE_MONDE := "res://scenes/foret_test.tscn"
+const BUTIN := preload("res://scripts/butin.gd")
 
 ## Compteur d'erreurs branché sur le journal du moteur. Appelé depuis N'IMPORTE QUEL fil : tout passe sous verrou, jamais de print ici.
 class CompteurErreurs extends Logger:
@@ -193,7 +194,7 @@ static func releve(arbre: SceneTree, m: Node, err: CompteurErreurs, extra := {})
 		r["ennemis_vivants"] = en.x
 		r["ennemis_morts"] = en.y
 		r["registre_draugrs"] = (m.draugrs as Dictionary).size()
-		r["cadavres_suivis"] = Butin.nb_cadavres_suivis()
+		r["cadavres_suivis"] = BUTIN.nb_cadavres_suivis()
 		r["corps_butin"] = arbre.get_nodes_in_group("corps_butin").size()
 		r["armes_plantees"] = arbre.get_nodes_in_group("armes_plantees").size()
 		r["flaques"] = arbre.get_nodes_in_group("flaques").size()
