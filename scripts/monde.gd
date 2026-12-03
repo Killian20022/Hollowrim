@@ -168,13 +168,13 @@ func _ready() -> void:
 	if MONDE_LEGER.construit("foret"): CercleRunique.creer(self)
 	_chrono("rochers+sous-bois+cercle")
 	await _souffle()
-	Sol.appliquer(mat_terrain, self, arbres)
-	SolV2.appliquer(self)
+	if MONDE_LEGER.construit("foret"): Sol.appliquer(mat_terrain, self, arbres)   # lot L : la carte de sol (et sa signature de cache) dépend des arbres
+	if MONDE_LEGER.construit("foret"): SolV2.appliquer(self)
 	if _arguments().has("sol-debug"):
 		mat_terrain.set_shader_parameter("sol_debug", int(_arguments()["sol-debug"]))
 	_chrono("carte de sol")
 	await _souffle()
-	DetailsSol.creer(self)  # lot 3 : cailloux du sol (après la carte de sol)
+	if MONDE_LEGER.construit("foret"): DetailsSol.creer(self)  # lot 3 : cailloux du sol (après la carte de sol)
 	_chrono("details du sol")
 	await _souffle()
 	if MONDE_LEGER.construit("village") and not _arguments().has("sans-abords"): await AbordsVillage.creer(self)  # refonte : abords de l'entrée du village (avant le fil des intérieurs ; --sans-abords : A/B)
@@ -1937,7 +1937,7 @@ func _importer_personnage_corps(d: Dictionary, position := true) -> bool:
 	var p := _tableau(j.get("position"))
 	if position and p.size() == 3 and Sauvegardes.nombre_fini(p[0]) and Sauvegardes.nombre_fini(p[1]) and Sauvegardes.nombre_fini(p[2]):
 		joueur.position = Vector3(p[0], p[1] + 0.2, p[2])
-		joueur.position = village.position_sure(joueur.position)   # C7b : sauvé dans l'ancien village (bâtiment, rivière, sous le sol) → point sûr
+		if village != null: joueur.position = village.position_sure(joueur.position)   # C7b : sauvé dans l'ancien village (bâtiment, rivière, sous le sol) → point sûr
 	if position:
 		joueur.rotation.y = _nombre(j.get("lacet"), joueur.rotation.y)
 	joueur.vie = _nombre(j.get("vie"), joueur.vie_max)
@@ -2131,7 +2131,7 @@ func _audio() -> void:
 	gf.reference()
 	feu.stream = gf
 	feu.unit_size = 2.5
-	feu.position = feu_pixels.position + Vector3(0, 0.9, 0)
+	feu.position = (feu_pixels.position if feu_pixels != null else Vector3.ZERO) + Vector3(0, 0.9, 0)   # lot L : sans feu de camp (monde léger), à l'origine
 	add_child(feu)
 	feu.play()
 	_audio_feu = feu.get_stream_playback()

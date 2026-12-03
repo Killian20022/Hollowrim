@@ -3,8 +3,8 @@ extends RefCounted
 ##
 ## Préchargé (const MONDE_LEGER := preload("res://scripts/monde_leger.gd")), sans class_name : rien à enregistrer dans le cache des classes.
 ## Sans argument, `construit()` répond TOUJOURS vrai : monde.gd bâtit tout, dans le même ordre, avec le même RNG (graine 1234).
-## Avec `-- --monde=leger`, monde._ready ne bâtit que le SOCLE (textures, environnement, lune, terrain et sa collision, carte de sol
-## et cailloux, joueur, neige, météo, interface, dialogue et quêtes, musique, audio) plus les sous-systèmes demandés par `--construire=a,b,c`. Les autres restent ABSENTS
+## Avec `-- --monde=leger`, monde._ready ne bâtit que le SOCLE (textures, environnement, lune, terrain et sa collision,
+## joueur, neige, météo, interface, dialogue et quêtes, musique, audio) plus les sous-systèmes demandés par `--construire=a,b,c`. Les autres restent ABSENTS
 ## (leurs variables valent null / vides) : le code qui les appelle est gardé par `!= null`.
 ##
 ##   godot --headless --path . --script res://outils/test_x.gd -- --nouvelle --monde=leger
@@ -12,7 +12,9 @@ extends RefCounted
 ##
 ## Sous-systèmes (un nom = un bloc de monde._ready, bâti seul, sans rien exiger d'un autre sauf mention) :
 ##   arriere_plan  montagnes et château lointains (ArrierePlan)
-##   foret         sapins, rochers, sous-bois, touffes et rochers v2, cercle runique (consomment le RNG global dans cet ordre)
+##   foret         sapins, rochers, sous-bois, touffes et rochers v2, cercle runique (consomment le RNG global dans cet ordre),
+##                 carte de sol et cailloux (Sol / SolV2.appliquer, DetailsSol : leur cache est signé par les arbres ; sans forêt,
+##                 le sol reste celui de l'ancien biome, état déjà prévu par Sol.appliquer quand ZoneBiome.actif est faux)
 ##   village       abords, rues, mobilier, bâti, eau du village, PNJ, gardes, vie, sommeil, crime, services, objets vivants
 ##   feu           feu de camp (bivouac de départ, sa lumière, ses bancs)
 ##   ennemis       draugrs de surface (dont monde.sbire, le rôdeur du premier combat guidé)
