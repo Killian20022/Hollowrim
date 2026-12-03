@@ -40,7 +40,7 @@ HORODATE=1 JOURNAUX=/tmp/suite bash outils/tous_les_tests.sh   # journaux dans /
   relèvent de `STRICT=2`, pas de `STRICT=1`.
 
 ### Tests hors suite (73 fichiers `outils/test_*.gd` lancés par aucune entrée de la suite)
-- **42 sans fenêtre, 1 processus → `TESTS_ETENDUS`** (résultats du passage de validation : §6).
+- **42 sans fenêtre, 1 processus → `TESTS_ETENDUS`** (résultats du passage de validation : §6.1 — 26 OK, 8 échecs propres, 8 STRICT seul).
 - **25 à deux instances ou plus** (scripts `.sh` dédiés) — à lancer à part, ports distincts, 2 slots :
   - inclus dans `outils/test_tout_reseau.sh` : test_avatars, test_cadavres, test_combat_coop, test_economie_quetes, test_integration2/4/5/6,
     test_lieux, test_monde_vivant, test_pause_vote, test_projectiles, test_rejoindre, test_resilience, test_sauvegarde_multi_reseau
@@ -152,6 +152,23 @@ non significatifs (machine chargée, headless).
 | `audit_memoire_cycles` 3 × 15 ennemis, 3 cycles / lieu, séjour 3 s | 872 s | crypte et grotte STABLES dès le 2e cycle (21 236 / 21 286-21 290 nœuds en sortie) ; combat : registre `draugrs` +15 / cycle ; **9 SCRIPT ERROR** = §7.1 | référence « avant » transitoire (2 615 orphelins) → fin de chauffe ; pente sur 1 point ; intérieurs non paresseux testés en premier ; images > 100 ms jugées en headless |
 | `stress_charge` mesures 8 s, accu 40 | 617 s | 0 SCRIPT ERROR ; accumulation OK ; sorts OK (time_scale 1) ; orphelins stables (789) ; ennemis50/100 : 2e nettoyage +9 % / +14 % de nœuds (§7.2) | flèches ramassables jugées après 20 s alors qu'elles vivent 90 s par conception (confirmé : 877 → 466 → 0) → attente VIE_RAMASSABLE |
 | `stress_charge --scenarios=projectiles500` (2 relances) | 549 s puis 498 s | 1re relance : 41 et 339 restantes après 99 s d'HORLOGE (physique en retard à 2-4 FPS) ; 2e relance, attente en temps physique : **VERDICT OK** — 500 → 0 et 478 → 0 projectiles, nœuds revenus (18 679 / 18 731), orphelins 789 stables | attente à l'horloge → `LT.secondes_physiques` (ticks de physique) |
+
+### 6.1 Suite étendue — `STRICT=1 SUITE=hors HORODATE=1 JOURNAUX=/tmp/lotT_hors bash outils/tous_les_tests.sh` (3 417 s, 1 slot)
+`== 26 OK, 16 ÉCHEC`. Tous les 42 tournent en headless à un processus (aucun à retirer). Classement :
+- **OK (26)** : relief, meteo, eau, transport_choix, torche, feu_v2, feu_buches, foudre_v2, effets_sol, effets_elements, pixel_fx,
+  pixel_fx_feux, pixel_fx_magie, pixel_fx_pickups, sobriete, mains_aura, lancer_double, arc_equipement, articulations_bras,
+  casse_realiste, controle_modele, os_mort, pieces_vides, pieds_opti, projectiles_plantes, compteur_ips.
+- **Échec dû à STRICT seul (8)**, verdict propre du test OK : determinisme_monde (36 hors liste), neige_pente, nuit_gfx,
+  cadavres_visibles, compagnon_mort, porte_repaire, tk_camp_depart (2 chacun : `Parameter "material" is null`),
+  garde_mort_repulsion (120 : `Disabling a CollisionObject node during a physics callback…` ×32 et
+  `Can't disable contact monitoring during in/out callback…` ×32 — désactivation de collision à différer, piste réelle).
+- **Échec propre (8)** : sauvegarde_multi (« ancienne sauvegarde » : sac, heure / jour, compétences, position non relus — format
+  ancien), ecran_multi (1 SCRIPT ERROR `Index p_index = 0 is out of bounds`, messages de formulaire vides), eos_plugin (addon EOS
+  absent du worktree : environnement), son (coupé au délai de 240 s, aucun verdict), degats_projection (répulsion : l'ennemi
+  projeté prend 12 PV), gardes_armes (grand marteau 1re personne : main gauche hors cadre 30 images), joueur_base (partie
+  rechargée : modèle homme au lieu de la femme, cuirasse perdue), releve_sol (pas de relevé après un lancer vertical ; relevé tardif
+  sur la table).
+Ces 16 lignes sont des RÉSULTATS à confier aux lots concernés ; `TESTS_ETENDUS` les garde (eos_plugin et son annotés).
 
 ## 7. Constats sur le jeu relevés par les outils (NON corrigés : hors lot T, à confier au lot concerné)
 1. **SCRIPT ERROR reproductible — `monde.gd:1277-1278` `_geler_exterieur`** : `Trying to assign invalid previously freed instance`

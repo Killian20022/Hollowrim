@@ -217,7 +217,9 @@ TESTS=(
 )
 # Tests HORS de la suite de fusion (audit E §3 : 73 fichiers lancés par aucun script) qui tournent sans fenêtre, en UN processus :
 # SUITE=etendue / SUITE=hors (lot T). Chaque ligne a été lancée au moins une fois par le lot T (résultat : technical_audit/lots/LOT_T.md) ;
-# un test qui échoue reste listé (c'est un résultat, pas une raison de le cacher).
+# un test qui échoue reste listé (c'est un résultat, pas une raison de le cacher). Passage du 2026-12-03 (STRICT=1, 3 417 s) :
+# 26 OK, 8 échecs propres (sauvegarde_multi, ecran_multi, eos_plugin, son, degats_projection, gardes_armes, joueur_base,
+# releve_sol), 8 échecs dus à STRICT seul (ERROR: hors liste : surtout `Parameter "material" is null`).
 TESTS_ETENDUS=(
 	"test_determinisme_monde|--nouvelle"   # génération : mêmes hauteurs / arbres / rochers / carte de sol pour la même graine (2 systèmes, 1 processus)
 	"test_relief|--nouvelle"   # relief de la neige (profondeurs, grille)
@@ -226,8 +228,8 @@ TESTS_ETENDUS=(
 	"test_sauvegarde_multi|--nouvelle"   # sauvegarde coop en solo : v1 -> v2 dans le vrai monde, personnage invité
 	"test_ecran_multi|--port=25734"   # panneau Multijoueur piloté par script (port local, pas de 2e instance)
 	"test_transport_choix|--nouvelle"   # sélecteur de transport, repli sans plugin EOS
-	"test_eos_plugin|--nouvelle"   # plugin EOSG sans compte Epic
-	"test_son|--nouvelle"   # mixage, pas par matériau
+	"test_eos_plugin|--nouvelle"   # plugin EOSG sans compte Epic — EXIGE l'addon EOS (.gitignore) : échoue dans un worktree sans lui (lot T 2026-12-03)
+	"test_son|--nouvelle"   # mixage, pas par matériau — coupé au délai (240 s) par le lot T le 2026-12-03, sans verdict : à revoir
 	"test_torche|--nouvelle"   # flamme de torche en gros pixels
 	"test_feu_v2|--nouvelle"
 	"test_feu_buches|--nouvelle"
