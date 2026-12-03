@@ -37,6 +37,19 @@ const IGNORES := ["Eyes", "Eyebrows", "OmbreFusion"]   # (OmbreFusion : maillage
 ## Cache des échantillons par signature de maillage : {"b": PackedInt32Array (bind du skin, -1 = rigide),
 ## "p": PackedVector3Array (repère du maillage), "n": PackedVector3Array}.
 static var _cache := {}
+## Plafond du cache (audit lot J, HR-101) : une signature par FORME de pièce, donc borné par le contenu, sauf les formes uniques
+## (morceaux tranchés, démembrés) qui s'ajouteraient sans fin ; au-delà, la plus ancienne est oubliée (relue si elle resservait).
+const CACHE_MAX := 512
+
+## Échantillons d'un maillage par signature (lus une fois, puis gardés dans le cache borné).
+static func _echantillons(sig: String, m: Mesh) -> Dictionary:
+	var e: Variant = _cache.get(sig)
+	if e == null:
+		e = _echantillonner(m)
+		_cache[sig] = e
+		while _cache.size() > CACHE_MAX:
+			_cache.erase(_cache.keys()[0])   # ordre d'insertion : la plus ancienne
+	return e
 static var lectures := 0          # maillages lus (tests, débogage)
 static var duree_lectures_us := 0
 
@@ -169,7 +182,7 @@ static func preparer_un(c: Node3D) -> bool:
 	for mi in maillages(c):
 		var sig := signature(mi)
 		if not _cache.has(sig):
-			_cache[sig] = _echantillonner(mi.mesh)
+			_echantillons(sig, mi.mesh)
 			return true
 	return false
 
@@ -267,9 +280,7 @@ static func _echantillonner(m: Mesh) -> Dictionary:
 
 func _ajouter(mi: MeshInstance3D) -> void:
 	var sig := signature(mi)
-	if not _cache.has(sig):
-		_cache[sig] = _echantillonner(mi.mesh)
-	var e: Dictionary = _cache[sig]
+	var e: Dictionary = _echantillons(sig, mi.mesh)
 	var skin := mi.skin
 	var sq := squelette if skin != null else null
 	if skin != null and mi.skeleton != NodePath(""):

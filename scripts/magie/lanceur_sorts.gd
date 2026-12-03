@@ -19,6 +19,7 @@ var cible_joueur: Node3D
 ## Horloge (s) et derniers coups de sort par cible (bonus « épée après sort » du guerrier-mage).
 var horloge := 0.0
 var derniers_coups := {}
+var _seuil_coups := 64
 ## Journal des coups portés (tests) : [{sort, cible, degats, resultat}].
 var journal: Array = []
 ## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
@@ -195,6 +196,9 @@ func _infliger(cible: Node, quantite: float, s: DonneesSort, point: Vector3, dir
 	var res := DegatsCombat.appliquer(cible, quantite, origine, st >= 24.0, info)
 	if res in ["touche", "tue"]:
 		derniers_coups[cible.get_instance_id()] = horloge
+		if derniers_coups.size() >= _seuil_coups:   # cibles libérées purgées (audit lot J) : le lanceur du joueur vit toute la session
+			Bornes.purger_ids(derniers_coups)
+			_seuil_coups = Bornes.seuil_suivant(derniers_coups.size(), 64)
 	return res
 
 ## Coop, hôte : applique le coup de sort d'un invité (quantité déjà multipliée par SES perks ; lanceur = son avatar).
