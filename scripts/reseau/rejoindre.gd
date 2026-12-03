@@ -10,6 +10,7 @@ var _attente := {}      # nom -> données reçues avant l'enregistrement du cont
 ## encore (instantané sans « monde », jamais redemandé : monde par défaut chez l'invité). Désormais l'invité dont le contributeur « monde »
 ## existe redemande l'instantané tant qu'il n'en a pas reçu un qui contient « monde » (toutes les 2 s, 60 essais au plus).
 var _monde_recu := false
+var _snap_recu := false   # un instantané (complet) est déjà arrivé
 var _relances := 0
 const RELANCE_S := 2.0
 const RELANCES_MAX := 60
@@ -26,8 +27,8 @@ func contributeur(nom: String, exporter: Callable, importer: Callable) -> void:
 		_attente.erase(nom)
 		importer.call(d)
 		instantane_applique.emit([nom])
-	if nom == "monde" and _invite() and not _monde_recu:
-		demander.call_deferred()
+	if nom == "monde" and _invite() and _snap_recu and not _monde_recu:
+		_demander_monde.call_deferred()
 
 func _invite() -> bool:
 	return Reseau.est_en_ligne() and not Reseau.est_hote()
@@ -39,16 +40,23 @@ func _relancer() -> void:
 	_relances += 1
 	get_tree().create_timer(RELANCE_S).timeout.connect(func() -> void:
 		if _invite() and not _monde_recu:
-			demander())
+			_demander_monde())
+
+## Relance : on ne redemande QUE « monde » (l'hôte n'exporte que lui ; rien d'autre n'est réappliqué chez l'invité).
+func _demander_monde() -> void:
+	if _invite():
+		Reseau.envoyer_evenement("rejoindre_demande", 0, ["monde"])
 
 func retirer_contributeur(nom: String) -> void:
 	_contrib.erase(nom)
 	_attente.erase(nom)
 
 ## Hôte : {nom: exporter()} de tous les contributeurs.
-func instantane() -> Dictionary:
+func instantane(filtre: Array = []) -> Dictionary:
 	var r := {}
 	for nom in _contrib:
+		if not filtre.is_empty() and not filtre.has(nom):
+			continue
 		var c: Callable = _contrib[nom]["exp"]
 		if c.is_valid():
 			r[nom] = c.call()
@@ -56,10 +64,14 @@ func instantane() -> Dictionary:
 
 ## Invité : (re)demande l'instantané à l'hôte (appelé automatiquement à la connexion).
 func demander() -> void:
+	_monde_recu = false   # nouvelle connexion (ou reconnexion) : on repart de zéro
+	_snap_recu = false
+	_relances = 0
 	if Reseau.est_en_ligne() and not Reseau.est_hote():
 		Reseau.envoyer_evenement("rejoindre_demande", 0, null)
 
 func appliquer(snap: Dictionary) -> void:
+	_snap_recu = true
 	if snap.has("monde"):
 		_monde_recu = true
 	elif _contrib.has("monde") and _invite():
@@ -76,10 +88,10 @@ func appliquer(snap: Dictionary) -> void:
 	if not noms.is_empty():
 		instantane_applique.emit(noms)
 
-func _sur_demande(expediteur: int, _id: Variant, _d: Variant) -> void:
+func _sur_demande(expediteur: int, _id: Variant, d: Variant) -> void:
 	if not Reseau.est_hote():
 		return
-	var brut := var_to_bytes(instantane())
+	var brut := var_to_bytes(instantane(d if d is Array else []))
 	Reseau.envoyer_evenement("rejoindre_instantane", brut.size(), brut.compress(FileAccess.COMPRESSION_ZSTD), expediteur)
 
 func _sur_instantane(expediteur: int, taille: Variant, donnees: Variant) -> void:
