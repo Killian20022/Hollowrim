@@ -12,6 +12,10 @@ extends SceneTree
 ##   appels de dessin ; échantillon mémoire toutes les 10 s (statique, vidéo, nœuds, objets, ressources, orphelins, corps physiques) ;
 ## - --inventaire : nombre de nœuds par script ayant _process / _physics_process actifs, tailles des groupes, AnimationMixer
 ##   actifs, Skeleton3D, Area3D surveillantes, corps physiques, lumières (à la fin de la stabilisation).
+## Lot R (HR-031) : --proches : les extras sont posés à 8-28 m du joueur, TOUS éveillés (garde), un sur deux archer (vraies flèches) :
+##   combat rapproché + pluie de flèches (le joueur est rendu immortel par la sonde) ; --ablation=anim : AnimationMixer des extras
+##   inactifs (attribution du coût, documentation seulement). Ajoute au JSON : pas de physique par image, temps physique moteur
+##   (TIME_PHYSICS_PROCESS − scripts), projectiles en vol, compteurs du cache ExclusionsGroupes s'il existe, micro move_and_slide.
 const SCENE := preload("res://scenes/foret_test.tscn")
 
 var m: Node3D
@@ -39,6 +43,10 @@ var res := {}
 var _route_pts: Array[Vector2] = [Vector2(2.5, 16), Vector2(30, 30), Vector2(48, 44), Vector2(70, 40), Vector2(80, 10), Vector2(60, -40),
 	Vector2(20, -80), Vector2(-30, -60), Vector2(-60, -20), Vector2(-90, 30), Vector2(-50, 80), Vector2(0, 90), Vector2(30, 60), Vector2(2.5, 16)]
 var _route_s := 0.0
+var extras: Array = []
+var phys_par_img := PackedFloat32Array()
+var _pf_prec := 0
+var projs := 0.0
 
 class Sonde extends Node:
 	var debut := false
@@ -150,20 +158,36 @@ func _ajouter_extras() -> void:
 	var poses := 0
 	var essais := 0
 	var types := ["guerrier", "sbire", "squelette"]
+	var proches := _arg("proches") != ""
 	while poses < nd + nb and essais < 20000:
 		essais += 1
 		var x := rng.randf_range(-105.0, 105.0)
 		var z := rng.randf_range(-105.0, 105.0)
-		if Vector2(x, z).distance_to(Vector2(2.5, 16.0)) < 45.0 or Vector2(x, z).distance_to(Vector2(44, 40)) < 30.0:
+		if proches:
+			var a := rng.randf() * TAU
+			var r := rng.randf_range(8.0, 28.0)
+			x = 2.5 + sin(a) * r
+			z = 16.0 + cos(a) * r
+		elif Vector2(x, z).distance_to(Vector2(2.5, 16.0)) < 45.0 or Vector2(x, z).distance_to(Vector2(44, 40)) < 30.0:
 			continue
 		var p := Vector3(x, m.hauteur(x, z) + 0.05, z)
 		if poses < nd:
-			var d: Node = m.creer_draugr(types[poses % 3], p, rng.randf() * TAU, poses % 2 == 0, {"ident": "audit_extra_%d" % poses})
+			var opts := {"ident": "audit_extra_%d" % poses}
+			if proches and poses % 2 == 1:
+				opts["archer"] = true
+			var d: Node = m.creer_draugr(types[poses % 3], p, rng.randf() * TAU, poses % 2 == 0 and not proches, opts)
 			d.set_meta("exterieur", true)
+			extras.append(d)
 		else:
 			m.creer_ennemi(load("res://scripts/bete_quat.gd"), p, rng.randf() * TAU, {"espece": "loup", "ident": "audit_loup_%d" % poses})
 		poses += 1
 	res["extras_poses"] = poses
+	res["proches"] = proches
+	if _arg("ablation") == "anim":
+		for d: Node in extras:
+			for mx in d.find_children("*", "AnimationMixer", true, false):
+				(mx as AnimationMixer).active = false
+		res["ablation"] = "anim"
 
 func _inventaire() -> Dictionary:
 	var par_script := {}
@@ -228,6 +252,24 @@ func _micro() -> Dictionary:
 		for k in 200:
 			d.call("_ligne_de_vue")
 		r["us_ligne_de_vue_draugr"] = (Time.get_ticks_usec() - t0) / 200.0
+	# micro move_and_slide (vitesse nulle : aucun déplacement) d'un extra, pour l'attribution du coût par draugr
+	var ex0: Node = null
+	for e in extras:
+		if is_instance_valid(e) and e.is_inside_tree():
+			ex0 = e
+			break
+	if ex0 != null:
+		var v0: Vector3 = ex0.velocity
+		ex0.velocity = Vector3.ZERO
+		t0 = Time.get_ticks_usec()
+		for k in 200:
+			ex0.move_and_slide()
+		r["us_move_and_slide_extra"] = (Time.get_ticks_usec() - t0) / 200.0
+		ex0.velocity = v0
+	if ResourceLoader.exists("res://scripts/combat/exclusions_groupes.gd"):
+		var eg: Script = load("res://scripts/combat/exclusions_groupes.gd")
+		r["eg_appels"] = eg.get("appels")
+		r["eg_reconstructions"] = eg.get("reconstructions")
 	var vie: Node = m.get("vie")
 	if vie != null:
 		t0 = Time.get_ticks_usec()
@@ -295,6 +337,11 @@ func _process(dt: float) -> bool:
 		sph[1].dernier = 0.0
 		return false
 	dts.append(d_ms)
+	var pf := Engine.get_physics_frames()
+	if _pf_prec > 0:
+		phys_par_img.append(pf - _pf_prec)
+	_pf_prec = pf
+	projs += get_nodes_in_group("projectiles").size()
 	tp.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 	tph.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
@@ -325,6 +372,9 @@ func _finir() -> void:
 		"pipelines_pendant_mesure": _pipelines() - _pip0, "prims": prims / maxf(1, n), "noeuds": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), "dt_med": _pct(dts, 0.5), "dt_p99": _pct(dts, 0.99), "sup_33": s33,
 		"time_process_med": _pct(tp, 0.5), "time_physics_med": _pct(tph, 0.5),
 		"scripts_process_med": _pct(scr_p, 0.5), "scripts_physics_med": _pct(scr_ph, 0.5), "scripts_physics_p95": _pct(scr_ph, 0.95),
+		"pas_physique_par_image_moy": (Array(phys_par_img).reduce(func(a, b): return a + b, 0.0) / maxf(1, phys_par_img.size())),
+		"physique_moteur_med": _pct(tph, 0.5) - _pct(scr_ph, 0.5), "projectiles_moy": projs / maxf(1, n),
+		"eg_fin": ({"appels": load("res://scripts/combat/exclusions_groupes.gd").get("appels"), "reconstructions": load("res://scripts/combat/exclusions_groupes.gd").get("reconstructions")} if ResourceLoader.exists("res://scripts/combat/exclusions_groupes.gd") else {}),
 		"rendu_cpu_med": _pct(rcpu, 0.5), "gpu_med": _pct(gpu, 0.5), "appels": appels / maxf(1, n),
 		"mem_fin": _mem(), "echantillons": echant, "debug": OS.is_debug_build(), "editeur": OS.has_feature("editor"),
 		"args": " ".join(OS.get_cmdline_user_args()), "date": Time.get_datetime_string_from_system()})
