@@ -101,14 +101,14 @@ func _fichiers_seuls() -> void:
 	DirAccess.rename_absolute(ProjectSettings.globalize_path(x), ProjectSettings.globalize_path(Sauvegardes.chemin_bak(x)))
 	_ecrire_brut(x + ".4242_7.tmp", _partie(5))
 	_v(not FileAccess.file_exists(x), "T-S1 : état simulé « cible absente + temporaire complet »")
-	_v(Sauvegardes.partie_valide(x) and _pieces(x) == 5 and _temporaires(x) == 0, "T-S1 : le temporaire complet est promu (pièces 5), plus de temporaire")
+	_v(bool(Sauvegardes.lire_partie(x)["ok"]) and _pieces(x) == 5 and _temporaires(x) == 0, "T-S1 : le temporaire complet est promu (pièces 5), plus de temporaire")
 	# coupure PENDANT l'écriture du temporaire : temporaire tronqué, cible intacte -> la cible reste, le temporaire est jeté
 	_ecrire_brut(x + ".4242_8.tmp", _partie(6).left(20))
-	_v(Sauvegardes.partie_valide(x) and _pieces(x) == 5 and _temporaires(x) == 0, "T-S1 : temporaire tronqué jeté, la cible saine reste")
+	_v(bool(Sauvegardes.lire_partie(x)["ok"]) and _pieces(x) == 5 and _temporaires(x) == 0, "T-S1 : temporaire tronqué jeté, la cible saine reste")
 	# ancien nom de temporaire (avant le lot S) : récupéré aussi
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(x))
 	_ecrire_brut(x + ".tmp", _partie(7))
-	_v(Sauvegardes.partie_valide(x) and _pieces(x) == 7, "T-S1 : ancien <cible>.tmp orphelin récupéré")
+	_v(bool(Sauvegardes.lire_partie(x)["ok"]) and _pieces(x) == 7, "T-S1 : ancien <cible>.tmp orphelin récupéré")
 	# cible absente SANS temporaire : jamais « ressuscitée » depuis le .bak (effacement voulu)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(x))
 	_v(not Sauvegardes.partie_valide(x) and not FileAccess.file_exists(x), "cible effacée exprès : pas ressuscitée depuis le .bak")
@@ -121,6 +121,7 @@ func _fichiers_seuls() -> void:
 	var lu := Sauvegardes.lire_partie(x)
 	_v(bool(lu["ok"]) and int(lu["donnees"]["inventaire"]["pieces"]) == 10 and _pieces(x) == 10 and FileAccess.file_exists(x + ".corrompue"),
 		"T-S1 : cible tronquée -> .bak relu (pièces 10), remis en place, l'abîmé gardé en .corrompue (%s)" % Sauvegardes.derniere_recuperation)
+	_lot_s2_fichiers()
 
 	# --- T-S2 JSON tronqué / abîmé ---
 	var bon := _partie(20)
@@ -141,7 +142,7 @@ func _fichiers_seuls() -> void:
 		var seul := not Sauvegardes.partie_valide(x) and not bool(Sauvegardes.lire_partie(x)["ok"]) and FileAccess.file_exists(x)
 		# même fichier abîmé, mais une copie .bak saine à côté
 		_ecrire_brut(Sauvegardes.chemin_bak(x), _partie(21))
-		var avec_bak := Sauvegardes.partie_valide(x) and _pieces(x) == 21
+		var avec_bak := Sauvegardes.partie_valide(x) and bool(Sauvegardes.lire_partie(x)["ok"]) and _pieces(x) == 21
 		_v(seul and avec_bak, "T-S2 %s : refusé seul (fichier laissé tel quel), relu depuis le .bak sinon" % nom)
 
 	# octets UTF-8 invalides DANS une chaîne : Godot les remplace par U+FFFD, l'objet reste lisible (pas d'erreur de script)
@@ -205,6 +206,97 @@ func _fichiers_seuls() -> void:
 	var propre: Dictionary = Sauvegardes.assainir({"p": [NAN, 1.5, -INF], "q": {"r": INF}, "s": "x"})
 	_v(JSON.new().parse(JSON.stringify(propre)) == OK and float(propre["p"][1]) == 1.5 and float(propre["p"][0]) == 0.0, "E-13 : assainir() remplace NaN/INF par 0 et garde le reste")
 	Sauvegardes.effacer(x)
+
+# ------------------------------------------------------------------------------------------------ LOT_S2 (audit contradictoire)
+
+func _abs(p: String) -> String:
+	return ProjectSettings.globalize_path(p)
+
+func _effacer_tout(chemin: String) -> void:
+	Sauvegardes.effacer(chemin)
+	DirAccess.remove_absolute(_abs(chemin + ".corrompue"))
+
+## Constats P1 2, 3, 4 et P2 6 de technical_audit/contradictoire/SAUVEGARDES_TESTS.md, côté fichiers (technical_audit/lots/LOT_S2.md).
+func _lot_s2_fichiers() -> void:
+	var x := _fichier_x()
+	var bak := Sauvegardes.chemin_bak(x)
+	var bak2 := Sauvegardes.chemin_bak(x, 2)
+	# --- S2-1 (P1 n°2) : une lecture de VÉRIFICATION (écran titre) ne répare rien ; le chargement répare et le signale ---
+	_effacer_tout(x)
+	_ecrire_brut(bak, _partie(40))
+	_ecrire_brut(x, "{ abîmé")
+	var md5 := FileAccess.get_md5(x)
+	_v(Sauvegardes.partie_valide(x) and FileAccess.get_md5(x) == md5 and not FileAccess.file_exists(x + ".corrompue"),
+		"S2-1 : vérification (écran titre) : partie vue valide grâce au .bak, mais RIEN réparé sur le disque")
+	var lu := Sauvegardes.lire_partie(x)
+	_v(bool(lu["ok"]) and _pieces(x) == 40 and String(lu.get("recuperation", "")) != "",
+		"S2-1 : le chargement répare ET signale la récupération (« %s »)" % String(lu.get("recuperation", "")))
+
+	# --- S2-2 (P1 n°3) : « Continuer » : l'emplacement ancien et abîmé ne devient pas « le plus récent » ---
+	for e: int in Sauvegardes.tous():
+		_effacer_tout(Sauvegardes.fichier(e))
+	var f1 := Sauvegardes.fichier(1)
+	var f2 := Sauvegardes.fichier(2)
+	_ecrire_brut(Sauvegardes.chemin_bak(f1), _partie(50))
+	_ecrire_brut(f1, "{ abîmé")   # emplacement 1 : joué « hier », abîmé, .bak sain
+	OS.delay_msec(2100)
+	_ecrire_brut(f2, _partie(51))   # emplacement 2 : joué ensuite, sain
+	OS.delay_msec(1100)   # une réparation faite maintenant daterait l'emplacement 1 d'après l'emplacement 2
+	var recent := Sauvegardes.plus_recent()
+	var r1 := Sauvegardes.resume(1)
+	_v(recent == 2 and int(r1["pieces"]) == 50 and FileAccess.get_file_as_string(f1) == "{ abîmé",
+		"S2-2 : plus_recent() = %d (attendu 2, l'emplacement joué en dernier) ; emplacement 1 listé depuis son .bak (%d pièces), pas réparé" % [recent, int(r1["pieces"])])
+	for e: int in Sauvegardes.tous():
+		_effacer_tout(Sauvegardes.fichier(e))
+
+	# --- S2-3 (P1 n°4) : renommage « temporaire -> cible » refusé (Windows) : le temporaire complet PLUS RÉCENT est adopté ---
+	_effacer_tout(x)
+	for p in [28, 29, 30]:
+		Sauvegardes.ecrire(x, _partie(p))   # cible 30, .bak 29, .bak2 28
+	# état exact laissé par _ecrire quand « cible -> .bak » puis « temporaire -> cible » sont refusés : .bak -> .bak2 fait, cible COPIÉE
+	# en .bak, temporaire complet resté sur le disque
+	DirAccess.remove_absolute(_abs(bak2))
+	DirAccess.rename_absolute(_abs(bak), _abs(bak2))
+	DirAccess.copy_absolute(_abs(x), _abs(bak))
+	OS.delay_msec(1100)
+	_ecrire_brut(x + ".4242_9.tmp", _partie(31))
+	md5 = FileAccess.get_md5(x)
+	_v(Sauvegardes.partie_valide(x) and FileAccess.get_md5(x) == md5 and _temporaires(x) == 1, "S2-3 : vérification : temporaire plus récent gardé, rien touché")
+	lu = Sauvegardes.lire_partie(x)
+	_v(bool(lu["ok"]) and int(lu["donnees"]["inventaire"]["pieces"]) == 31 and _pieces(x) == 31 and _temporaires(x) == 0 and _pieces(bak) == 30 and _pieces(bak2) == 29,
+		"S2-3 : temporaire complet plus récent ADOPTÉ (lu %s, cible %d) ; .bak %d, .bak2 %d (attendus 30 et 29 : aucune génération perdue)"
+		% [str(lu["donnees"].get("inventaire", {}).get("pieces", "?")) if bool(lu["ok"]) else "rien", _pieces(x), _pieces(bak), _pieces(bak2)])
+	# temporaire complet PLUS ANCIEN que la cible (écriture dépassée par une suivante réussie) : jeté
+	_ecrire_brut(x + ".4242_10.tmp", _partie(27))
+	OS.delay_msec(1100)
+	Sauvegardes.ecrire(x, _partie(32))
+	lu = Sauvegardes.lire_partie(x)
+	_v(bool(lu["ok"]) and _pieces(x) == 32 and _temporaires(x) == 0, "S2-3 : temporaire complet plus ANCIEN que la cible jeté, la cible (32) reste")
+	# verrou réel : la cible ouverte en lecture pendant l'écriture (antivirus, indexeur)
+	OS.delay_msec(1100)
+	var verrou := FileAccess.open(x, FileAccess.READ)
+	var e_verrou := Sauvegardes.ecrire(x, _partie(33))
+	verrou.close()
+	verrou = null
+	print("   verrou de lecture sur la cible pendant ecrire() : %s, temporaires restants %d, cible %d" % [error_string(e_verrou), _temporaires(x), _pieces(x)])
+	if e_verrou != OK:
+		lu = Sauvegardes.lire_partie(x)
+		_v(bool(lu["ok"]) and _pieces(x) == 33 and _temporaires(x) == 0, "S2-3 : verrou réel (renommage refusé) : la sauvegarde 33 restée en temporaire est adoptée au chargement (cible %d)" % _pieces(x))
+	else:
+		_v(_pieces(x) == 33, "S2-3 : verrou réel sans effet sur ce système : écriture faite (cas couvert par la simulation)")
+
+	# --- S2-6 (P2 n°6) : coupure entre « cible -> .bak » et « temporaire -> cible », temporaire vide : le .bak est relu ---
+	_effacer_tout(x)
+	Sauvegardes.ecrire(x, _partie(60))
+	Sauvegardes.ecrire(x, _partie(61))   # cible 61, .bak 60
+	DirAccess.remove_absolute(_abs(bak2))
+	DirAccess.rename_absolute(_abs(bak), _abs(bak2))
+	DirAccess.rename_absolute(_abs(x), _abs(bak))   # cible -> .bak fait (61)
+	_ecrire_brut(x + ".4242_11.tmp", "")   # temporaire vide (flush n'est pas fsync)
+	lu = Sauvegardes.lire_partie(x)
+	_v(bool(lu["ok"]) and int(lu["donnees"].get("inventaire", {}).get("pieces", -1)) == 61 and _pieces(x) == 61 and _temporaires(x) == 0,
+		"S2-6 : cible absente + temporaire vide + .bak sain : le .bak (61) est relu et remis en place, pas une partie neuve")
+	_effacer_tout(x)
 
 func _utf16(t: String) -> PackedByteArray:
 	var o := PackedByteArray([0xff, 0xfe])
@@ -330,6 +422,7 @@ func _monde() -> void:
 	_v(m.charger() == true and m.sauvegarde_bloquee == "" and FileAccess.get_md5(f1) == md5_bak and FileAccess.file_exists(f1 + ".corrompue"),
 		"T-S2 : cible tronquée -> .bak chargé et remis en place, l'abîmé gardé en .corrompue")
 	_v(Jeu.sauvegarde_valide(f1) and Sauvegardes.valide(1), "« Continuer » / « Charger » voient l'emplacement comme valide")
+	await _lot_s2_monde(m, f1)
 
 	# --- E-10 : version future = lecture seule ---
 	var futur: Dictionary = Sauvegardes.lire_dict(f1)
@@ -384,6 +477,53 @@ func _monde() -> void:
 	await _invite(m)
 	m.queue_free()
 	await process_frame
+
+## Constats P1 2 et 5 dans le vrai monde (technical_audit/lots/LOT_S2.md).
+func _lot_s2_monde(m: Node, f1: String) -> void:
+	var j = m.joueur
+	# --- S2-1 (P1 n°2) : retour sur le .bak2 (cible ET .bak abîmés) jamais silencieux : écran titre puis « Continuer » ---
+	for p in [701, 702, 703]:
+		j.inventaire.pieces = p
+		m.sauvegarder(1)   # cible 703, .bak 702, .bak2 701
+	DirAccess.remove_absolute(_abs(f1 + ".corrompue"))
+	var md5_bak2 := FileAccess.get_md5(Sauvegardes.chemin_bak(f1, 2))
+	for c in [f1, Sauvegardes.chemin_bak(f1)]:
+		var tx := FileAccess.get_file_as_string(c)
+		_ecrire_brut(c, tx.left(tx.length() / 3))
+	var md5_titre := FileAccess.get_md5(f1)
+	# ce que lit l'écran titre avant « Continuer » : _ready (plus_recent), menu (sauvegarde_valide), panneau Charger (resume, valide)
+	var recent := Sauvegardes.plus_recent()
+	var titre_ok := Jeu.sauvegarde_valide() and Sauvegardes.valide(1) and int(Sauvegardes.resume(1)["pieces"]) == 701
+	_v(titre_ok and FileAccess.get_md5(f1) == md5_titre and not FileAccess.file_exists(f1 + ".corrompue"),
+		"S2-1 : l'écran titre voit la partie (.bak2, 701 pièces ; plus récent : %d) sans rien réparer (fichier abîmé laissé tel quel jusqu'au chargement)" % recent)
+	m.hud._avis.clear()
+	var relu: bool = m.charger()
+	var avis := false
+	for a: Array in m.hud._avis:
+		avis = avis or String(a[0]) == "Sauvegarde abîmée : copie de secours chargée"
+	_v(relu and j.inventaire.pieces == 701 and FileAccess.get_md5(f1) == md5_bak2 and avis,
+		"S2-1 : « Continuer » charge le .bak2 (%d pièces) ET l'avis « Sauvegarde abîmée : copie de secours chargée » est affiché (%s)" % [j.inventaire.pieces, "oui" if avis else "NON"])
+
+	# --- S2-4 (P1 n°5) : erreur de script DANS un importeur imbriqué (quetes.importer) : refus, rien de réécrit ---
+	_v(m.sauvegarder(1), "remise d'une sauvegarde saine")
+	var sain: Dictionary = Sauvegardes.lire_dict(f1)
+	var imbrique := sain.duplicate(true)
+	var q: Dictionary = imbrique["quetes"]
+	q["dates"] = {"bienvenue": [[1], 2.0]}   # bon type au 1er niveau, mauvais dedans : int([1]) interrompt quetes.importer
+	_ecrire_brut(f1, JSON.stringify(imbrique, "\t"))
+	var md5 := FileAccess.get_md5(f1)
+	print("ERREURS DE SCRIPT ATTENDUES : 1   (S2-4 : int([1]) volontaire dans quetes.importer, voir tous_les_tests.sh)")
+	var relu4: bool = m.charger()
+	var errs: Variant = m.get("erreurs_chargement")
+	var bloque: String = m.sauvegarde_bloquee
+	var rien_ecrit: bool = not m.sauvegarder() and not m.autosauvegarder()
+	m.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	_v(not relu4 and bloque != "" and rien_ecrit and FileAccess.get_md5(f1) == md5,
+		"S2-4 : erreur dans un importeur imbriqué -> chargement refusé (« %s »), F5/autosauvegarde/fermeture n'écrivent rien (fichier identique)" % bloque)
+	_v(errs is Array and (errs as Array).size() == 1 and String(errs[0]).contains("quetes.gd"), "S2-4 : l'erreur relevée est celle de quetes.gd (%s)" % str(errs))
+	m.sauvegarde_bloquee = ""
+	_ecrire_brut(f1, JSON.stringify(sain, "\t"))
+	_v(m.charger() == true and m.sauvegarde_bloquee == "", "S2-4 : partie saine relue ensuite, écriture permise")
 
 func _invite(m: Node) -> void:
 	var R: Node = root.get_node("Reseau")

@@ -283,7 +283,7 @@ static func _elaguer(dossier: String, prefixe: String, suffixe: String) -> void:
 static func sauvegarde_valide(fichier := "") -> bool:
 	if fichier == "":
 		fichier = load("res://scripts/monde.gd").fichier_sauvegarde()
-	return Sauvegardes.partie_valide(fichier)   # audit lot S : JSON + version + types, réparation depuis un .tmp / .bak
+	return Sauvegardes.partie_valide(fichier)   # audit lot S : JSON + version + types (.tmp / .bak en secours) ; LOT_S2 : sans rien réparer
 
 ## Restaure la copie de secours valide la plus récente à la place de la sauvegarde locale ; une sauvegarde locale
 ## illisible est gardée à côté (« .corrompue »), jamais effacée. Renvoie true si une copie a été restaurée.
@@ -297,8 +297,10 @@ static func restaurer_secours(dossier := "") -> bool:
 ## Restaure UNE copie de secours (panneau « Charger » de l'écran titre) à la place de la sauvegarde locale. La sauvegarde locale
 ## n'est jamais effacée : gardée à côté en « .corrompue » si elle est illisible, en « .avant_restauration » sinon.
 static func restaurer_copie(copie: String) -> bool:
-	if not sauvegarde_valide(copie):
+	var lu := Sauvegardes.lire_partie(copie, false, false)   # LOT_S2 : la copie de l'utilisateur n'est jamais modifiée par une lecture
+	if not bool(lu["ok"]):
 		return false
+	copie = String(lu["source"])   # le fichier réellement lisible (la copie elle-même, sauf temporaire / .bak à côté)
 	var abs_locale := ProjectSettings.globalize_path(load("res://scripts/monde.gd").fichier_sauvegarde())
 	if FileAccess.file_exists(abs_locale):
 		_copier_atomique(abs_locale, abs_locale + (".avant_restauration" if sauvegarde_valide(abs_locale) else ".corrompue"))
@@ -307,18 +309,24 @@ static func restaurer_copie(copie: String) -> bool:
 		return true
 	return false
 
+static func _niveau(prog: Variant) -> float:
+	return float((prog as Dictionary).get("niveau", 0)) if prog is Dictionary and Sauvegardes.nombre_fini((prog as Dictionary).get("niveau", 0)) else 0.0
+
 ## Résumé d'une sauvegarde pour le panneau « Charger » : {date (texte), heure (heure du jeu, -1 si absente), pieces, vie} ;
 ## {} si le fichier est absent ou illisible.
 static func resume_sauvegarde(fichier := "") -> Dictionary:
 	if fichier == "":
 		fichier = load("res://scripts/monde.gd").fichier_sauvegarde()
-	if not sauvegarde_valide(fichier):
+	var lu := Sauvegardes.lire_partie(fichier, false, false)   # LOT_S2 : simple consultation, rien de réparé (la partie qui serait chargée)
+	if not bool(lu["ok"]):
 		return {}
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(fichier))
-	var t := Time.get_datetime_dict_from_unix_time(FileAccess.get_modified_time(fichier) + int(Time.get_time_zone_from_system().get("bias", 0)) * 60)
+	var d: Dictionary = lu["donnees"]
+	var t := Time.get_datetime_dict_from_unix_time(FileAccess.get_modified_time(String(lu["source"])) + int(Time.get_time_zone_from_system().get("bias", 0)) * 60)
 	var inv: Variant = d.get("inventaire", {})
 	var j: Variant = d.get("joueur", {})
+	var prog: Variant = d.get("progression", {})
 	return {
+		"niveau": int(_niveau(prog)),
 		"date": "%02d/%02d/%04d à %02dh%02d" % [t.day, t.month, t.year, t.hour, t.minute],
 		"heure": float(d.get("heure", -1.0)),
 		"pieces": int(inv.get("pieces", 0)) if inv is Dictionary else 0,

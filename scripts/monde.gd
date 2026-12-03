@@ -281,6 +281,9 @@ func _ready() -> void:
 		await _souffle()
 	Chrono.total()
 	pret = true
+	for texte in _avis_en_attente:   # LOT_S2 : avis du chargement (récupération, refus) montrés une fois l'écran de chargement levé
+		hud.avis(texte)
+	_avis_en_attente.clear()
 	Resilience.annoncer_chargement(false)
 	PiloteGraphique.monde_pret()   # lancement jugé réussi (repli après plantage : voir PiloteGraphique)
 	if joueur != null and joueur.mains != null and joueur.mains.get("magie") != null and joueur.mains.magie.get("eq") != null:
@@ -340,6 +343,27 @@ var partie_relue := false
 ## Audit lot S (E-06/E-10/B-07) : raison pour laquelle plus rien ne doit être écrit dans cette session ("" = écriture permise) :
 ## sauvegarde refusée au chargement, chargement interrompu à mi-chemin, ou fichier d'une version plus récente (lecture seule).
 var sauvegarde_bloquee := ""
+## LOT_S2 (P1 n°5) : erreurs de script relevées pendant le dernier import de charger() (« fichier:ligne : message »), vide sinon.
+var erreurs_chargement: Array = []
+var _avis_en_attente: Array[String] = []
+
+## Avis au joueur : tout de suite si le monde est prêt, sinon gardé jusqu'à la fin du chargement (il ne s'éteint pas derrière
+## l'écran de chargement).
+func _avis_joueur(texte: String) -> void:
+	if pret and hud != null:
+		hud.avis(texte)
+	else:
+		_avis_en_attente.append(texte)
+
+## Relève les erreurs de SCRIPT du fil principal pendant l'import (LOT_S2 : une erreur dans un importeur imbriqué n'interrompt que
+## cette fonction ; l'étape appelante renvoyait quand même vrai et l'état partiel était ensuite réécrit sur la bonne partie).
+class _ErreursImport extends Logger:
+	var erreurs: Array = []
+	func _log_error(_function: String, file: String, line: int, code: String, rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type == Logger.ERROR_TYPE_SCRIPT and OS.get_thread_caller_id() == OS.get_main_thread_id():
+			erreurs.append("%s:%d : %s" % [file, line, rationale if rationale != "" else code])
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
 ## Audit B-06 : ce monde est (ou a été) le MIROIR de la partie d'un hôte : jamais écrit dans un emplacement de partie solo.
 var _monde_miroir := false
 var _t_miroir := 0.0
@@ -1742,8 +1766,7 @@ func _texte_partie() -> String:
 func _bloquer_sauvegarde(raison: String) -> void:
 	sauvegarde_bloquee = raison
 	push_warning("Sauvegarde bloquée : " + raison)
-	if hud != null:
-		hud.avis(raison)
+	_avis_joueur(raison)
 
 ## Le MONDE : tout ce qui appartient à la partie et non à un joueur (voir SauvegardeMulti.CLES_PERSONNAGE pour le partage des clés).
 func exporter_monde() -> Dictionary:
@@ -1906,17 +1929,23 @@ func charger() -> bool:
 		_bloquer_sauvegarde("Sauvegarde illisible (%s) : partie non chargée, rien ne sera écrit dans cette session." % String(lu["raison"]))
 		partie_relue = true
 		return false
-	if String(lu["source"]) != chemin and hud != null:
-		hud.avis("Sauvegarde abîmée : copie de secours chargée")
+	if String(lu["recuperation"]) != "":   # LOT_S2 : toute récupération (temporaire, .bak, .bak2) est signalée, jamais silencieuse
+		_avis_joueur("Sauvegarde abîmée : copie de secours chargée")
 	var d: Dictionary = lu["donnees"]   # déjà migré (v1 -> v2)
 	var etapes: Array = []
+	var releve := _ErreursImport.new()
+	OS.add_logger(releve)
 	etapes.append(_importer_personnage_corps(d))    # d'abord le personnage (position, sac…), dont dépendent la grotte et le butin
 	etapes.append(importer_monde(d))
 	etapes.append(_importer_personnage_social(d))   # puis ce qui parle aux PNJ restaurés (prime, rangs, dialogues vus)
+	OS.remove_logger(releve)
+	erreurs_chargement = releve.erreurs
+	var complet := erreurs_chargement.is_empty()   # une erreur À N'IMPORTE QUELLE PROFONDEUR d'un importeur (LOT_S2)
 	for e: Variant in etapes:
-		if not (e is bool and e == true):   # une fonction interrompue par une erreur de script ne renvoie pas vrai
-			_bloquer_sauvegarde("Chargement incomplet : la partie n'est pas réécrite (fichier d'origine gardé intact).")
-			break
+		complet = complet and e is bool and e == true   # une fonction interrompue par une erreur de script ne renvoie pas vrai
+	if not complet:
+		push_warning("Chargement incomplet : %s" % str(erreurs_chargement))
+		_bloquer_sauvegarde("Chargement incomplet : la partie n'est pas réécrite (fichier d'origine gardé intact).")
 	if bool(lu["version_future"]):
 		_bloquer_sauvegarde("Sauvegarde d'une version plus récente du jeu : lecture seule, rien ne sera écrit.")
 	partie_relue = true

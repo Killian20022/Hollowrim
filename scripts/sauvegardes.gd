@@ -52,9 +52,10 @@ static func plus_recent() -> int:
 	var meilleur := -1
 	var t_max := -1
 	for e: int in [1, 2, 3, AUTO]:
-		if not valide(e):
+		var lu := lire_partie(fichier(e), false, false)   # simple consultation : rien de réparé, aucune date changée (LOT_S2)
+		if not bool(lu["ok"]):
 			continue
-		var t := int(FileAccess.get_modified_time(fichier(e)))
+		var t := int(FileAccess.get_modified_time(String(lu["source"])))   # date de la partie qui serait chargée
 		if t > t_max:
 			t_max = t
 			meilleur = e
@@ -129,27 +130,43 @@ static func _ecrire(chemin: String, texte: String, version_max: int) -> Error:
 	if lire_dict(tmp) == null:   # on ne remplace la bonne sauvegarde que par un fichier relu et valide
 		DirAccess.remove_absolute(_abs(tmp))
 		return ERR_FILE_CORRUPT
-	var abs_cible := _abs(chemin)
 	if FileAccess.file_exists(chemin):
 		var actuel: Variant = lire_dict(chemin)
 		if actuel != null and version_max >= 0 and int((actuel as Dictionary).get("version", 1)) > version_max:
 			DirAccess.remove_absolute(_abs(tmp))
 			push_warning("Écriture refusée : %s vient d'une version plus récente du jeu (%s > %d)." % [chemin, str((actuel as Dictionary).get("version")), version_max])
 			return ERR_UNAVAILABLE
-		var garde := chemin_bak(chemin) if actuel != null else chemin + ".corrompue"
 		if actuel != null:
-			for n in range(GENERATIONS, 1, -1):   # .bak -> .bak2 (la plus ancienne disparaît)
-				if FileAccess.file_exists(chemin_bak(chemin, n - 1)):
-					DirAccess.remove_absolute(_abs(chemin_bak(chemin, n)))
-					DirAccess.rename_absolute(_abs(chemin_bak(chemin, n - 1)), _abs(chemin_bak(chemin, n)))
-		DirAccess.remove_absolute(_abs(garde))
-		if DirAccess.rename_absolute(abs_cible, _abs(garde)) != OK:
-			DirAccess.copy_absolute(abs_cible, _abs(garde))   # cible verrouillée (antivirus, OneDrive) : au moins une copie
-	err = DirAccess.rename_absolute(_abs(tmp), abs_cible)
-	if err != OK and FileAccess.file_exists(chemin):   # Windows : renommer sur un fichier existant peut exiger de le retirer d'abord
-		DirAccess.remove_absolute(abs_cible)
-		err = DirAccess.rename_absolute(_abs(tmp), abs_cible)
-	return err   # en cas d'échec le .tmp complet reste sur le disque : `reparer` le promeut au prochain chargement
+			_tourner(chemin)
+		else:
+			_garder_corrompue(chemin, true)
+	return _poser(tmp, chemin)   # en cas d'échec le .tmp complet reste sur le disque : `lire_partie` / `reparer` l'adoptent ensuite
+
+## Rotation des copies de secours : .bak -> .bak2 (la plus ancienne disparaît), puis la cible LISIBLE -> .bak (renommée ; copiée
+## si elle est verrouillée par un antivirus ou OneDrive : elle reste alors en place).
+static func _tourner(chemin: String) -> void:
+	for n in range(GENERATIONS, 1, -1):
+		if FileAccess.file_exists(chemin_bak(chemin, n - 1)):
+			DirAccess.remove_absolute(_abs(chemin_bak(chemin, n)))
+			DirAccess.rename_absolute(_abs(chemin_bak(chemin, n - 1)), _abs(chemin_bak(chemin, n)))
+	DirAccess.remove_absolute(_abs(chemin_bak(chemin)))
+	if DirAccess.rename_absolute(_abs(chemin), _abs(chemin_bak(chemin))) != OK:
+		DirAccess.copy_absolute(_abs(chemin), _abs(chemin_bak(chemin)))
+
+## La cible illisible gardée à part en <cible>.corrompue (jamais poussée dans les .bak). `deplacer` : renommée (copiée si le
+## renommage échoue) ; sinon copiée, la cible restant en place jusqu'à ce qu'on la remplace.
+static func _garder_corrompue(chemin: String, deplacer: bool) -> void:
+	DirAccess.remove_absolute(_abs(chemin + ".corrompue"))
+	if not deplacer or DirAccess.rename_absolute(_abs(chemin), _abs(chemin + ".corrompue")) != OK:
+		DirAccess.copy_absolute(_abs(chemin), _abs(chemin + ".corrompue"))
+
+## Renomme le temporaire `tmp` sur `chemin` (Windows : renommer sur un fichier existant peut exiger de le retirer d'abord).
+static func _poser(tmp: String, chemin: String) -> Error:
+	var err := DirAccess.rename_absolute(_abs(tmp), _abs(chemin))
+	if err != OK and FileAccess.file_exists(chemin):
+		DirAccess.remove_absolute(_abs(chemin))
+		err = DirAccess.rename_absolute(_abs(tmp), _abs(chemin))
+	return err
 
 ## Temporaires d'écriture de `chemin` (<cible>.<pid>_<n>.tmp et l'ancien <cible>.tmp), du plus récent au plus ancien.
 static func _temporaires(chemin: String) -> Array[String]:
@@ -164,10 +181,67 @@ static func _temporaires(chemin: String) -> Array[String]:
 	res.sort_custom(func(a: String, b: String) -> bool: return FileAccess.get_modified_time(a) > FileAccess.get_modified_time(b))
 	return res
 
-## Récupération (audit E-03/E-04) : cible lisible -> temporaires orphelins supprimés, rien d'autre. Cible ABSENTE -> le
-## temporaire complet le plus récent est promu (coupure pendant le renommage). Cible PRÉSENTE mais illisible (tronquée, zéros)
-## -> gardée en .corrompue, remplacée par le premier lisible parmi les temporaires, .bak, .bak2. Une cible absente n'est jamais
-## « ressuscitée » depuis un .bak (fichier effacé exprès). Renvoie vrai si la cible est lisible à la sortie.
+## Fichiers où lire `chemin`, du meilleur au moins bon, SANS rien modifier (audit contradictoire, LOT_S2) :
+##   1. les temporaires complets (objet JSON) plus récents que la cible lisible, ou tous si elle est absente ou illisible : écriture
+##      achevée dont le renommage a été refusé (Windows : antivirus, OneDrive), ou coupée entre deux renommages ;
+##   2. la cible ;
+##   3. .bak puis .bak2, si la cible est présente (illisible ou invalide) OU si un temporaire montre une écriture interrompue
+##      (coupure entre « cible -> .bak » et « temporaire -> cible »). Cible absente SANS temporaire : effacement voulu, rien.
+## Égalité de date (résolution d'une seconde) : la cible lisible l'emporte sur un temporaire.
+static func _candidats(chemin: String) -> Array[String]:
+	var tmps := _temporaires(chemin)
+	var present := FileAccess.file_exists(chemin)
+	var cible_lisible := present and lire_dict(chemin) != null
+	var t_cible := FileAccess.get_modified_time(chemin) if cible_lisible else 0
+	var res: Array[String] = []
+	for t in tmps:
+		if lire_dict(t) != null and (not cible_lisible or FileAccess.get_modified_time(t) > t_cible):
+			res.append(t)
+	if present:
+		res.append(chemin)
+	if present or not tmps.is_empty():
+		for n in range(1, GENERATIONS + 1):
+			res.append(chemin_bak(chemin, n))
+	return res
+
+## Met le fichier `source` (un candidat de `_candidats`) à la place de `chemin`, puis jette les autres temporaires.
+##   - temporaire : la cible lisible devient .bak (rotation), sauf si le .bak en est déjà la copie (renommage refusé par
+##     _ecrire : pas de génération perdue) ; illisible, elle est gardée en .corrompue ; puis renommage ;
+##   - .bak / .bak2 : la cible présente est copiée en .corrompue, puis la copie de secours est COPIÉE sur la cible.
+## Échec (cible verrouillée) : rien n'est jeté, la lecture suivante recommencera.
+static func _adopter(chemin: String, source: String) -> Error:
+	var tmps := _temporaires(chemin)
+	var err := OK
+	if source != chemin:
+		var present := FileAccess.file_exists(chemin)
+		var lisible := present and lire_dict(chemin) != null
+		if source.ends_with(".tmp"):
+			if lisible and not (FileAccess.file_exists(chemin_bak(chemin)) and FileAccess.get_md5(chemin) == FileAccess.get_md5(chemin_bak(chemin))):
+				_tourner(chemin)
+			elif present and not lisible:
+				_garder_corrompue(chemin, true)
+			err = _poser(source, chemin)
+		else:
+			if present:
+				_garder_corrompue(chemin, false)
+			err = DirAccess.copy_absolute(_abs(source), _abs(chemin))
+	if err != OK:
+		return err
+	for t in tmps:
+		if t != source:
+			DirAccess.remove_absolute(_abs(t))
+	return OK
+
+## Texte lisible d'une récupération (avis au joueur, journal).
+static func _texte_recuperation(chemin: String, source: String, raison: String) -> String:
+	if source.ends_with(".tmp"):
+		return "%s récupéré depuis %s (écriture inachevée)" % [chemin.get_file(), source.get_file()]
+	if not FileAccess.file_exists(chemin):
+		return "%s absent après une écriture interrompue : copie de secours %s chargée" % [chemin.get_file(), source.get_file()]
+	return "%s abîmé (%s) : copie de secours %s chargée, l'abîmé gardé en .corrompue" % [chemin.get_file(), raison, source.get_file()]
+
+## Récupération d'un fichier JSON quelconque (fichiers personnage ; les parties passent par `lire_partie`) : le premier candidat
+## lisible de `_candidats` est mis à la place de la cible. Renvoie vrai si la cible est lisible à la sortie.
 static func reparer(chemin: String) -> bool:
 	_verrou.lock()
 	var ok := _reparer(chemin)
@@ -175,33 +249,17 @@ static func reparer(chemin: String) -> bool:
 	return ok
 
 static func _reparer(chemin: String) -> bool:
-	var tmps := _temporaires(chemin)
-	if lire_dict(chemin) != null:
-		for t in tmps:
-			DirAccess.remove_absolute(_abs(t))   # écriture jamais achevée (la cible, elle, est saine)
-		return true
-	var present := FileAccess.file_exists(chemin)
-	var candidats: Array[String] = []
-	candidats.assign(tmps)
-	if present:
-		candidats.append(chemin_bak(chemin, 1))
-		for n in range(2, GENERATIONS + 1):
-			candidats.append(chemin_bak(chemin, n))
-	for c in candidats:
+	for c in _candidats(chemin):
 		if lire_dict(c) == null:
 			continue
-		if present:
-			DirAccess.remove_absolute(_abs(chemin + ".corrompue"))
-			DirAccess.rename_absolute(_abs(chemin), _abs(chemin + ".corrompue"))
-		var err := DirAccess.rename_absolute(_abs(c), _abs(chemin)) if c.ends_with(".tmp") else DirAccess.copy_absolute(_abs(c), _abs(chemin))
-		if err != OK:
-			continue
-		for t in tmps:
-			if t != c:
-				DirAccess.remove_absolute(_abs(t))
-		derniere_recuperation = "%s récupéré depuis %s%s" % [chemin.get_file(), c.get_file(), " (l'illisible gardé en .corrompue)" if present else ""]
-		push_warning("Sauvegarde : " + derniere_recuperation)
-		return true
+		if c != chemin:
+			var texte := _texte_recuperation(chemin, c, "fichier illisible")
+			if _adopter(chemin, c) == OK:
+				derniere_recuperation = texte
+				push_warning("Sauvegarde : " + texte)
+		else:
+			_adopter(chemin, c)
+		return lire_dict(chemin) != null
 	return false
 
 ## Efface un fichier de sauvegarde ET ses copies (.bak, .bak2, temporaires) : outils de test, effacement voulu.
@@ -271,52 +329,57 @@ static func valider_partie(d: Variant) -> String:
 		return "version %s invalide" % str(d["version"])
 	return ""
 
-## Lit une partie AVANT de l'appliquer : réparation (temporaire, .bak), JSON, version, types des clés principales.
-## Cible illisible ou mal formée -> .bak puis .bak2 (la cible abîmée est gardée en .corrompue et le .bak sain remis à sa place,
-## pour que la prochaine écriture ne pousse pas le fichier abîmé dans les copies de secours).
-## Renvoie {"ok": bool, "absent": bool, "donnees": Dictionary (migré), "source": chemin lu, "version_future": bool, "raison": String}.
-static func lire_partie(chemin: String, migrer := true) -> Dictionary:
-	var r := {"ok": false, "absent": false, "donnees": {}, "source": "", "version_future": false, "raison": ""}
-	reparer(chemin)
-	if not FileAccess.file_exists(chemin):
-		r["absent"] = true
-		r["raison"] = "aucune sauvegarde"
-		return r
-	var sources: Array[String] = [chemin]
-	for n in range(1, GENERATIONS + 1):
-		sources.append(chemin_bak(chemin, n))
-	for c in sources:
-		var d: Variant = lire_dict(c)
-		var raison := "fichier illisible (JSON tronqué ou abîmé)" if d == null else valider_partie(d)
+## Lit une partie AVANT de l'appliquer : JSON, version, types des clés principales, sur le premier bon candidat de `_candidats`
+## (temporaire complet plus récent, cible, .bak, .bak2).
+## `reparer_fichiers` (chargement : Monde.charger) : le candidat retenu est mis à la place de la cible (la cible abîmée gardée en
+## .corrompue), pour que la prochaine écriture ne pousse pas le fichier abîmé dans les copies de secours. FAUX (écran titre, listes,
+## « Continuer » : partie_valide, plus_recent, resume) : AUCUN fichier n'est modifié (LOT_S2 : la réparation n'a lieu qu'au
+## chargement, qui l'annonce au joueur ; la date de l'emplacement ne change pas en simple consultation).
+## Renvoie {"ok": bool, "absent": bool, "donnees": Dictionary (migré), "source": fichier lu, "version_future": bool, "raison": String,
+## "recuperation": texte si la partie vient d'ailleurs que la cible ("" sinon : à SIGNALER au joueur)}.
+static func lire_partie(chemin: String, migrer := true, reparer_fichiers := true) -> Dictionary:
+	var r := {"ok": false, "absent": false, "donnees": {}, "source": "", "version_future": false, "raison": "", "recuperation": ""}
+	_verrou.lock()
+	var d: Variant = null
+	var choisi := ""
+	for c in _candidats(chemin):
+		var dc: Variant = lire_dict(c)
+		var raison := "fichier illisible (JSON tronqué ou abîmé)" if dc == null else valider_partie(dc)
 		if raison != "":
 			if c == chemin:
 				r["raison"] = raison
 			continue
-		if c != chemin:
-			_verrou.lock()
-			DirAccess.remove_absolute(_abs(chemin + ".corrompue"))
-			DirAccess.copy_absolute(_abs(chemin), _abs(chemin + ".corrompue"))
-			DirAccess.copy_absolute(_abs(c), _abs(chemin))
-			_verrou.unlock()
-			derniere_recuperation = "%s abîmé (%s) : copie de secours %s chargée, l'abîmé gardé en .corrompue" % [chemin.get_file(), r["raison"], c.get_file()]
+		choisi = c
+		d = dc
+		break
+	if choisi != "":
+		if choisi != chemin:
+			r["recuperation"] = _texte_recuperation(chemin, choisi, String(r["raison"]))
+		if reparer_fichiers and _adopter(chemin, choisi) == OK and choisi != chemin:
+			derniere_recuperation = r["recuperation"]
 			push_warning("Sauvegarde : " + derniere_recuperation)
-		r["ok"] = true
-		r["source"] = c
-		r["version_future"] = Migration.version_de(d) > Migration.VERSION
-		if not migrer:   # simple vérification (écran titre, listes) : pas de migration
-			r["donnees"] = d
-			return r
-		r["donnees"] = Migration.migrer(d)
-		var apres := valider_partie(r["donnees"])
-		if apres != "":   # migration qui produirait une forme inattendue : on refuse plutôt que d'importer à moitié
-			r["ok"] = false
-			r["raison"] = "après migration : " + apres
+	_verrou.unlock()
+	if choisi == "":
+		if not FileAccess.file_exists(chemin):
+			r["absent"] = true
+			r["raison"] = "aucune sauvegarde"
 		return r
+	r["ok"] = true
+	r["source"] = choisi
+	r["version_future"] = Migration.version_de(d) > Migration.VERSION
+	if not migrer:   # simple vérification (écran titre, listes) : pas de migration
+		r["donnees"] = d
+		return r
+	r["donnees"] = Migration.migrer(d)
+	var apres := valider_partie(r["donnees"])
+	if apres != "":   # migration qui produirait une forme inattendue : on refuse plutôt que d'importer à moitié
+		r["ok"] = false
+		r["raison"] = "après migration : " + apres
 	return r
 
-## Vrai si `chemin` est une partie chargeable (cible saine, ou réparée depuis un temporaire / un .bak).
+## Vrai si `chemin` est une partie chargeable (cible saine, ou récupérable depuis un temporaire / un .bak). Ne modifie RIEN.
 static func partie_valide(chemin: String) -> bool:
-	return bool(lire_partie(chemin, false)["ok"])
+	return bool(lire_partie(chemin, false, false)["ok"])
 
 ## Résumé d'un emplacement pour les listes : {emplacement, nom, vide (bool), date, heure, pieces, niveau}.
 static func resume(emplacement: int) -> Dictionary:
@@ -329,10 +392,7 @@ static func resume(emplacement: int) -> Dictionary:
 	r["date"] = base["date"]
 	r["heure"] = base["heure"]
 	r["pieces"] = base["pieces"]
-	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(f))
-	var prog: Variant = d.get("progression", {})
-	if prog is Dictionary:
-		r["niveau"] = int((prog as Dictionary).get("niveau", 0))
+	r["niveau"] = int(base.get("niveau", 0))
 	return r
 
 ## Une ligne lisible : « Emplacement 2 — niveau 4 — 12 pièces — 04/11/2026 à 21h30 » ou « Emplacement 3 — vide ».
