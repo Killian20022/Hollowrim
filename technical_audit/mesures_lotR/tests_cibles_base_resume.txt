@@ -1,0 +1,7 @@
+ECHEC test_combat_epee rc=1 68s SE=0 ERR_hors_eos=0
+ECHEC test_coups_tps rc=1 35s SE=0 ERR_hors_eos=0
+OK test_arc_joueur rc=0 39s SE=0 ERR_hors_eos=12
+OK test_archer rc=0 50s SE=0 ERR_hors_eos=2
+OK test_degats_sanctuaire rc=0 232s SE=0 ERR_hors_eos=2
+OK test_mort_ragdoll rc=0 84s SE=0 ERR_hors_eos=2
+OK test_telekinesie rc=0 72s SE=0 ERR_hors_eos=2

@@ -143,12 +143,25 @@ corrigé) puis APRÈS (0798b385) :
 - **signatures SIG identiques avant / après** (lignes de vue draugr ×36, EnnemiBase/BeteQuat ×36, Rivalites ×14, Sang.sol_sous ×108,
   ProjectileSort ×36, 12 flèches ennemies réelles : mêmes points d'impact au centième).
 
-**Non exécutés** (le lancement enchaîné a dû être arrêté) : la liste ciblée avant/après (combat_epee, coups_tps, arc_joueur, archer,
-magie*, impacts_lances, lancer_double, projectiles_plantes, releve_sol, degats_*, ragdoll*, telekinesie, sorts_*, draugr*, camera_corps,
-sang_v2/v3, critters, betes_quat, mage_ia, troll_ia, crime, patrouille — script prêt : `technical_audit/mesures_lotR/tests_cibles.sh`, liste dans
-le rapport du lot), test_projectiles (réseau), la suite complète `tous_les_tests.sh`. suivi_lancer n'est couvert par aucun test lancé :
-**à lancer avant fusion** (test_impacts_lances, test_lancer_double, test_telekinesie, test_releve_sol).
+### 4.1 Liste ciblée (35 tests, code corrigé 1dbc1e77)
+Lancée un Godot à la fois, `--fixed-fps 60` sauf tests temps réel, délai 600 s (900 s sur la base), en deux fois à cause de la pause.
+Résumés : `technical_audit/mesures_lotR/tests_cibles_apres_resume.txt` et `tests_cibles_base_resume.txt`.
 
+**33 OK, 2 ÉCHECS, 0 SCRIPT ERROR.**
+- OK : exclusions_rayons, arc_joueur, archer, magie, effets_magie, articulations_magie, gestes_magie, sons_magie, pixel_fx_magie,
+  **impacts_lances, lancer_double, releve_sol, telekinesie** (les 4 qui passent par suivi_lancer), projectiles_plantes,
+  degats_projection, degats_ragdoll, degats_sanctuaire, ragdoll, ragdoll_esprit, mort_ragdoll, sorts_charges, sorts_esprit, draugr,
+  draugr_zombie, camera_corps, sang_v2, sang_v3, critters, betes_quat, mage_ia, troll_ia, crime, patrouille.
+- ÉCHEC test_combat_epee : « coup 3 : le tranchant mène (fil moyen 31° ≥ 70) » — **même échec, même valeur, sur la base 77cab59d** :
+  préexistant, sans lien avec le lot (animation de l'épée).
+- ÉCHEC test_coups_tps : « torche levée pendant les coups (la main gauche ne retombe pas) » — **même échec sur la base** :
+  préexistant (animation de la main gauche).
+- Erreurs moteur hors EOS dans des tests OK, **identiques en nombre et en nature sur la base** pour les 5 relancés :
+  arc_joueur 12 × `!is_inside_tree()` (Transform3D) ; archer, degats_sanctuaire, mort_ragdoll, telekinesie 2 × `Parameter "material"
+  is null` (material_get_instance_shader_parameters du rendu factice headless). crime et patrouille ont ces mêmes 2 erreurs de rendu
+  factice (non relancés sur la base : même message, sans rapport avec les rayons).
+
+Donc : **aucune régression** sur la liste ciblée. **Non exécutés** : `tous_les_tests.sh` complet, test_projectiles (réseau).
 
 ## 5. Risques et limites
 
@@ -166,27 +179,6 @@ le rapport du lot), test_projectiles (réseau), la suite complète `tous_les_tes
 - Mesures sur machine partagée, une passe : chiffres relatifs, pas absolus.
 
 
-## ÉTAT À LA PAUSE (2026-12-03)
+## État final
 
-**Fait** — liste ciblée lancée sur b583333d (code corrigé), un Godot à la fois, délai 600 s ; résultats dans
-`technical_audit/mesures_lotR/tests_cibles_apres_resume.txt` (journaux complets : `/tmp/lotR/tests_apres_v2/`).
-- 25 tests lancés sur 35 : 23 OK, dont les 4 de suivi_lancer : OK test_exclusions_rayons, arc_joueur, archer, magie, effets_magie,
-  articulations_magie, gestes_magie, sons_magie, pixel_fx_magie, **impacts_lances, lancer_double**, projectiles_plantes,
-  **releve_sol**, degats_projection, degats_ragdoll, degats_sanctuaire (523 s), ragdoll, ragdoll_esprit, mort_ragdoll,
-  **telekinesie**, sorts_charges, sorts_esprit, draugr. 0 SCRIPT ERROR partout.
-- 2 ÉCHECS, critères d'animation sans erreur de script, **pas encore vérifiés sur la base 77cab59d** :
-  - test_combat_epee : « coup 3 : le tranchant mène (fil moyen 31° ≥ 70) » ;
-  - test_coups_tps : « torche levée pendant les coups (la main gauche ne retombe pas) ».
-- Erreurs moteur hors EOS à comparer à la base : arc_joueur 12 × `!is_inside_tree()` (Transform3D), archer 2,
-  degats_sanctuaire 2, mort_ragdoll 2, telekinesie 2.
-
-**Reste**
-1. Les 10 tests non lancés : test_draugr_zombie (interrompu par la pause), camera_corps, sang_v2, sang_v3, critters, betes_quat,
-   mage_ia, troll_ia, crime, patrouille.
-2. Relancer sur la base 77cab59d test_combat_epee, test_coups_tps et les 5 tests à erreurs moteur (dans ce worktree :
-   `git checkout --detach 77cab59d`, lancer, puis `git checkout audit/lot_R_acteurs`).
-3. Compléter §4 avec les résultats, commiter, rapport au coordinateur.
-
-**Prochaine commande** (depuis `/mnt/c/Users/lopezk19/Jeux/nordique_lotR`, aucun autre Godot de ce lot ne doit tourner) :
-`LISTE="test_draugr_zombie test_camera_corps test_sang_v2 test_sang_v3 test_critters test_betes_quat test_mage_ia test_troll_ia test_crime test_patrouille" DELAI=600 bash technical_audit/mesures_lotR/tests_cibles.sh apres_v3`
-(en cas de dépassement dû à la charge, relancer le test seul avec `DELAI=900`).
+Tests ciblés terminés après la reprise (§4.1). Rien en cours. Reste avant fusion : `tous_les_tests.sh` une fois, au calme.

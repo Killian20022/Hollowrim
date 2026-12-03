@@ -23,3 +23,13 @@ OK test_telekinesie rc=0 126s SE=0 ERR_hors_eos=2
 OK test_sorts_charges rc=0 142s SE=0 ERR_hors_eos=0
 OK test_sorts_esprit rc=0 181s SE=0 ERR_hors_eos=0
 OK test_draugr rc=0 54s SE=0 ERR_hors_eos=0
+OK test_draugr_zombie rc=0 32s SE=0 ERR_hors_eos=0
+OK test_camera_corps rc=0 38s SE=0 ERR_hors_eos=0
+OK test_sang_v2 rc=0 32s SE=0 ERR_hors_eos=0
+OK test_sang_v3 rc=0 40s SE=0 ERR_hors_eos=0
+OK test_critters rc=0 22s SE=0 ERR_hors_eos=0
+OK test_betes_quat rc=0 25s SE=0 ERR_hors_eos=0
+OK test_mage_ia rc=0 40s SE=0 ERR_hors_eos=0
+OK test_troll_ia rc=0 29s SE=0 ERR_hors_eos=0
+OK test_crime rc=0 82s SE=0 ERR_hors_eos=2
+OK test_patrouille rc=0 72s SE=0 ERR_hors_eos=2
