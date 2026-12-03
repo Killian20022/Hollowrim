@@ -9,8 +9,8 @@ extends SceneTree
 ## ennemisN : N ennemis (draugrs guerrier/sbire/squelette + ~10 % mages et trolls) réveillés en anneau autour du joueur (clairière),
 ##   --mesure-s s de mêlée (le joueur frappe et pare, soigné), puis tous tués et 15 s de nettoyage. Le scénario est joué DEUX fois :
 ##   le 2e nettoyage doit revenir au niveau du 1er (± 1 % de nœuds) — sinon fuite par vague.
-## projectiles500 : 2 salves de 500 flèches du joueur (Projectile.tirer_joueur, 50 par image, vers le sol, les ennemis et le ciel) ;
-##   après 20 s, les projectiles en scène et le groupe armes_plantees doivent être BORNÉS (2e salve ≤ 1re + 10 %).
+## projectiles500 (≈ 4 min : 2 × (6 s + 99 s d'expiration)) : 2 salves de 500 flèches du joueur (Projectile.tirer_joueur, 50 par image, vers le sol, les ennemis et le ciel) ;
+##   après VIE_RAMASSABLE (90 s) + VIE_VOL + 5 s, projectiles en scène + groupe armes_plantees ≤ max(10, 2 % de la salve) : tout a expiré.
 ## accumulation : --accu morts (vagues de 10), --accu lâchers d'objets (Lacher.lacher), --accu casses (Cassable.frapper) ; relevé tous
 ##   les quarts : la courbe des nœuds doit s'aplatir (dernier quart ≤ avant-dernier + 2 %) hors sacs lâchés (un sac = un objet
 ##   sauvegardé du joueur : leur nombre est documenté, pas une fuite).
@@ -267,12 +267,14 @@ func _sc_projectiles(n: int) -> void:
 					_tires += 1
 			await process_frame
 		_ligne(sc, "salve_%d" % (salve + 1), await _mesurer(6.0, debut))
-		await LT.secondes(self, 20.0)
+		# flèches ramassables : durée de vie Projectile.VIE_RAMASSABLE (90 s) par conception → on attend qu'elles aient toutes expiré
+		await LT.secondes(self, Projectile.VIE_RAMASSABLE + Projectile.VIE_VOL + 5.0)
 		apres.append(_ligne(sc, "apres_%d" % (salve + 1), await _mesurer(2.0)))
 	await _tuer(cibles)
 	var p1 := int(apres[0]["projectiles"]) + int(apres[0]["armes_plantees"])
 	var p2 := int(apres[1]["projectiles"]) + int(apres[1]["armes_plantees"])
-	_critere(p2 <= int(p1 * 1.1) + 2, sc, "projectiles + armes plantées bornés (après salve 1 : %d, salve 2 : %d)" % [p1, p2])
+	var tol := maxi(10, n / 50)
+	_critere(p1 <= tol and p2 <= tol, sc, "projectiles + armes plantées expirés après VIE_RAMASSABLE + 9 s (salve 1 : %d, salve 2 : %d ; tolérance %d)" % [p1, p2, tol])
 	_critere(LT.orphelins_ok(int(apres[1]["orphelins"]), _orph_ref), sc, "orphelins sans hausse (%d, repos %d)" % [apres[1]["orphelins"], _orph_ref])
 
 func _sc_accumulation(n: int) -> void:
