@@ -118,13 +118,14 @@ func _ready() -> void:
 ## Réglage de l'image : `pluie` 0..1 (densité), `brume` 0..1 (bancs), `vent` (vecteur, m/s ressentis ~0..1), `jour` 0..1 (teinte des gouttes).
 func regler(pluie: float, brume: float, vent: Vector3, teinte_brume: Color, jour: float) -> void:
 	_pluie = pluie
-	_brume = brume
+	# Bancs de brume basse SUPPRIMÉS (2026-12-03, retour exe 11) : des masses de brouillard dérivant à 3-15 m autour du joueur.
+	_brume = 0.0
 	var actif := pluie > 0.01
 	gouttes.emitting = actif
 	gouttes.visible = actif
 	gouttes.amount_ratio = clampf(pluie, 0.0, 1.0) if actif else 0.0
 	impacts.visible = actif
-	bancs.visible = brume > 0.02
+	bancs.visible = false
 	if (vent - _vent_pris).length() > 0.03:
 		_vent_pris = vent
 		var pm := gouttes.process_material as ParticleProcessMaterial
