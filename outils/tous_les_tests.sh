@@ -14,6 +14,9 @@
 #   SUITE=etendue : ajoute les tests hors suite qui tournent sans fenêtre et en un seul processus (TESTS_ETENDUS) ;
 #   SUITE=hors : seulement ceux-là. Les tests à 2 instances (outils/test_*.sh, test_tout_reseau.sh) et à fenêtre restent à part
 #   (liste : technical_audit/lots/LOT_T.md). HORODATE=1 : journaux dans $JOURNAUX/<date_heure>/ (rien d'écrasé).
+# MONDE LÉGER (lot L, technical_audit/lots/LOT_L.md) : les tests marqués « --monde=leger » ne bâtissent que le socle du monde (terrain,
+#   joueur, interface, dialogue, quêtes) + les sous-systèmes de « --construire=… » ; ~20-45 s de moins chacun. N'y passer un test
+#   qu'après preuve (mêmes vérifications, même verdict, échec provoqué détecté) ; jamais un test dont l'objet est le monde lui-même.
 # --fixed-fps 60 : la simulation tourne aussi vite que possible (au lieu du temps réel : test_degats_sanctuaire > 240 s → ~55 s).
 # Tous les lancements portent des arguments (« -- … ») : le jeu écrit alors user://sauvegarde_test_<dossier>.json (un par worktree), jamais la vraie partie.
 # Code de sortie du script : nombre de tests en échec.
@@ -51,8 +54,8 @@ garder_journal_moteur() {   # $1 = nom du test
 }
 # nom_du_test|arguments après « -- » (toujours au moins un, voir plus haut)
 TESTS=(
-	"test_filet|--nouvelle"
-	"test_armes_ennemis|--nouvelle"   # vraies armes des ennemis (catalogue) : tirage stable, prise, jamais horizontale, stats de combat, chute au sol, butin, dépouille
+	"test_filet|--nouvelle --monde=leger"
+	"test_armes_ennemis|--nouvelle --monde=leger"   # vraies armes des ennemis (catalogue) : tirage stable, prise, jamais horizontale, stats de combat, chute au sol, butin, dépouille
 	"test_terrain_sans_discard|--nouvelle"   # le sol n'a aucun discard (early-Z : ×1,9 de GPU dehors sinon)
 	"test_shaders_sans_discard|--nouvelle"   # idem généralisé : aucun shader ne gagne de discard (liste dans banc_perf_reference.json)
 	"test_quetes|--nouvelle"
@@ -62,10 +65,10 @@ TESTS=(
 	"test_combat_guide|--nouvelle"   # premier combat guidé (bloquer → frapper → coup puissant → se soigner, une fois, sautable) + bulles vol / prime / sommeil / serrure / rang
 	"test_prologue|--nouvelle --prologue --aides"   # accueil (arrivée, premier objectif, bulles d'aide), quêtes qui se répondent, répliques « après », fin du chapitre
 	"test_quetes_sans_combat|--nouvelle"   # « Le grenier qui maigrit » et « L'écorce au fil rouge » : chaque fin par le vrai dialogue (choix), heure, indices, journal par issue, sauvegarde
-	"test_archer|--nouvelle"
+	"test_archer|--nouvelle --monde=leger"
 	"test_arc_joueur|--nouvelle"   # arc du joueur (armes/arc v7) : bander, tirer, balistique, 1re et 3e personne
-	"test_patrouille|--nouvelle"
-	"test_boss_phases|--nouvelle"
+	"test_patrouille|--nouvelle --monde=leger"
+	"test_boss_phases|--nouvelle --monde=leger"
 	"test_vegetation_biome|--nouvelle"
 	"test_chemin_biome|--nouvelle --paisible"
 	"test_collisions_biome|--nouvelle"
@@ -85,13 +88,13 @@ TESTS=(
 	"test_grotte_jeu|--nouvelle"
 	"test_salle_active|--nouvelle"
 	"test_cycle_midi|--nouvelle"
-	"test_mecanismes|--nouvelle"
+	"test_mecanismes|--nouvelle --monde=leger"
 	"test_degats_sanctuaire|--nouvelle"
 	"test_dragon|--nouvelle"
 	"test_dragon_monde|--nouvelle"
 	"test_marche_pnj|--nouvelle"
-	"test_mort_ragdoll|--nouvelle"
-	"test_cadavres_couches|--nouvelle"   # cadavres debout (correctifs/cadavres_debout) : chaque draugr tué finit couché (ragdoll 3 s / 10 s, dépouille statique figée)
+	"test_mort_ragdoll|--nouvelle --monde=leger"
+	"test_cadavres_couches|--nouvelle --monde=leger"   # cadavres debout (correctifs/cadavres_debout) : chaque draugr tué finit couché (ragdoll 3 s / 10 s, dépouille statique figée)
 	"test_ragdoll|--nouvelle"
 	"test_musique|--nouvelle"
 	"test_villageois|--nouvelle"
@@ -180,14 +183,14 @@ TESTS=(
 	"test_manette|--nouvelle"   # manette (événements InputEventJoypad simulés) : InputMap, zone morte, dernière entrée et aides en boutons, déplacement, caméra, saut, esquive, épée RT / LT, menu, dialogue, remappage, Options
 	"test_coffre_l1|ecrire;verifier"   # lot L1 : coffres en deux pièces, ouverture animée (S + rebond, 0,5 s), lueur brève, ouvert après rechargement, ouvert après la mort (crypte + grotte)
 	"test_butin_l2|--nouvelle"   # lot L2 : pièces qui jaillissent (au sol, versées une fois à 1,5 m, aspirées, sans double), pièces du coffre versées à l'ouverture, or_tas v3
-	"test_butin_corps|--nouvelle"   # butin des corps sauvegardé (ButinTables.corps / restes, Butin.restaurer, ancienne sauvegarde)
-	"test_mode_butin|--nouvelle --test-butin"   # mode --test-butin (exe de test) : sac plein (armures + tomes lus dans data/), 5000 pièces, sorts appris, pas de doublon au rechargement
+	"test_butin_corps|--nouvelle --monde=leger"   # butin des corps sauvegardé (ButinTables.corps / restes, Butin.restaurer, ancienne sauvegarde)
+	"test_mode_butin|--nouvelle --test-butin --monde=leger"   # mode --test-butin (exe de test) : sac plein (armures + tomes lus dans data/), 5000 pièces, sorts appris, pas de doublon au rechargement
 	"test_fenetre_butin|--nouvelle"   # lot L3 : fenêtre de butin (tri par rareté, E / R / Échap / Tab, pause, unique → pièces, objets laissés sauvegardés, corps « Fouiller », coffre « Fouiller le coffre »)
 	"test_marchands|--nouvelle"   # lot L8 : marchands (achat, vente, objets de quête, stock vide, réassort 2 jours, sauvegarde, boutique en pause, dialogue « Commercer »)
 	"test_economie|--nouvelle"   # gameplay/economie : receleur Bersi (objets volés), marchands honnêtes qui refusent le volé, marge minimale anti-arbitrage, leçons des maîtres (docs/ECONOMIE.md)
 	"test_objets_uniques|ecrire;verifier"   # lot L9 : objets uniques posés (hache de Kolbeinn sur le trône, épées sur râteliers / chevalet), prise sauvegardée, jamais deux fois, marchand, reflet de lame, « tout disponible » préparé
 	"test_potions|--nouvelle"   # potions à effet progressif (durée, délai par famille, HUD) et poids du sac limité (surcharge, butin, marchands, anciennes sauvegardes)
-	"test_lacher|--nouvelle"   # Lâcher dans l inventaire (L, Maj+L, boutons) : sac au sol sauvegardé, uniques et quête refusés
+	"test_lacher|--nouvelle --monde=leger"   # Lâcher dans l inventaire (L, Maj+L, boutons) : sac au sol sauvegardé, uniques et quête refusés
 	"test_icones_objets|--nouvelle"   # icônes dessinées depuis les modèles 3D (atlas complet, pixels nets, replis) + aperçu 3D tournant des fiches Sac / Équipement
 	"test_chargement|--nouvelle"   # caches signés à jour (rues, carte de sol), grille des arbres, étals différés
 	"test_chargement|--nouvelle --etale"   # villageois nés après le chargement (écran de chargement)
@@ -197,7 +200,7 @@ TESTS=(
 	"test_jambieres|--nouvelle"   # jambières : emplacement à part (données, butin, boutique, sauvegarde ancienne), chausses par défaut du torse remplacées / rétablies
 	"test_armures_hd|--nouvelle"   # armures HD (données) : 5 ensembles par matériau, variantes enchantées, clés coup_* / resist_magie / vol_vie, butin par palier 1..5 (ButinTables.tirer_armure), Brodd, équilibrage
 	"test_armure_visible|--nouvelle"   # rpg/armures_legeres : armure PORTÉE visible (pièces skinnées sur le corps, masquage de la tenue, aucune traversée sur locomotion / coups / sorts tps, gants sur les bras FPS)
-	"test_periode_test_equipement|--nouvelle --test-butin"   # période de test de l'équipement (Jeu.PERIODE_TEST_EQUIPEMENT) : toutes les armes, armures, bijoux dans le sac, sans limite de poids
+	"test_periode_test_equipement|--nouvelle --test-butin --monde=leger"   # période de test de l'équipement (Jeu.PERIODE_TEST_EQUIPEMENT) : toutes les armes, armures, bijoux dans le sac, sans limite de poids
 	"test_migration_v2|v1;v2"   # sauvegarde v2 : migration v1 -> v2 sur une copie d'une vraie sauvegarde (niveau recalculé, points à dépenser), relue par un 2e processus
 	"test_progression|--nouvelle"   # RPG lot B : 8 compétences à l'usage, niveau (compétences + quêtes), arbre data/competences/arbre.json (achat, prérequis, réinit. Sigrún), effets des perks, sauvegarde
 	"test_onglets_rpg|--nouvelle"   # RPG lot D : onglets Compétences / Personnage / Quêtes (OngletMenu, coquille d'essai), arbre lu au mieux, choix d'attribut, annonce de niveau + gains de compétence discrets (EcranNiveau)
@@ -266,7 +269,7 @@ TESTS_ETENDUS=(
 	"test_porte_repaire|--nouvelle"
 	"test_projectiles_plantes|--nouvelle"
 	"test_releve_sol|--nouvelle"
-	"test_tk_camp_depart|--nouvelle"
+	"test_tk_camp_depart|--nouvelle --monde=leger --construire=feu"
 	"test_compteur_ips|--nouvelle"
 )
 # tests dont le résultat dépend du pas de physique : lancés en temps réel (test_ragdoll : OK aussi en --fixed-fps depuis la correction du signe des limites de charnière, 10/10 sous charge ; gardé en temps réel par prudence)
