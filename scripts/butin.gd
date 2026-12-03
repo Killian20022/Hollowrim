@@ -124,9 +124,13 @@ static func modele_depouille(spec: Dictionary, butin_ref: Node3D = null) -> Node
 	if butin_ref != null:
 		ArmesEnnemis.deposer_depouille(m, butin_ref)      # l'arme n'est plus en main : au sol près du corps (si elle est encore dans son butin)
 	# une fois en scène (après la pose Death01 rejouée par Draugr.figer_pose_allongee) : épouse la pente du sol
+	# weakref, pas de capture (audit lot V §2) : une dépouille libérée avant l'image physique (deux charger() dans la même image,
+	# retrait immédiat) donnait « Lambda capture at index 0 was freed ».
+	var ref: WeakRef = weakref(m)
 	m.tree_entered.connect(func() -> void:
-		if is_instance_valid(m) and m.is_inside_tree():
-			m.get_tree().physics_frame.connect(func() -> void: poser_sur_terrain(m), CONNECT_ONE_SHOT), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+		var n := ref.get_ref() as Node3D
+		if n != null and n.is_inside_tree():
+			n.get_tree().physics_frame.connect(func() -> void: poser_sur_terrain(ref.get_ref() as Node3D), CONNECT_ONE_SHOT), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 	return m
 
 ## Dépouille posée à plat sur une pente : la tête (ou les pieds) flottait au-dessus du sol qui descend. On mesure le sol (calque 1,
