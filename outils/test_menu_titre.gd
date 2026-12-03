@@ -1,8 +1,9 @@
 extends SceneTree
 ## Test sans fenêtre du menu principal (scripts/ecran_titre.gd, mode_test : ni relance ni monde) :
-## - Continuer grisé et hors du parcours sans sauvegarde, et avec une sauvegarde illisible ; actif (et focus initial) avec une valide ;
+## - Continuer grisé et hors du parcours sans sauvegarde, et avec une sauvegarde illisible sans copie de secours ; actif (et focus
+##   initial) avec une valide, et avec une illisible dont le .bak est sain (récupération du lot S) ;
 ## - parcours au clavier (EcranTitre.verifier_clavier : Bas/Haut en boucle, Échap → Quitter, Entrée sur Options, Échap retour).
-## Ne touche qu'à la sauvegarde de TEST de ce worktree (Monde.fichier_test), remise à la fin.
+## Ne touche qu'à la sauvegarde de TEST de ce worktree (Monde.fichier_test) et à ses satellites (.bak…), remis à la fin.
 ##   godot --headless --path . --script res://outils/test_menu_titre.gd -- --nouvelle
 
 var echecs := 0
@@ -19,6 +20,9 @@ func _tester() -> void:
 	var f: String = load("res://scripts/monde.gd").fichier_sauvegarde()
 	ok(f.contains("sauvegarde_test_"), "sauvegarde de test utilisée (%s)" % f)
 	var garde := FileAccess.get_file_as_bytes(f) if FileAccess.file_exists(f) else PackedByteArray()
+	# Isolement (lot V) : les copies de secours (.bak, .bak2), .corrompue et temporaires laissés à côté par d'autres tests sont
+	# mis de côté (l'écran titre les utilise depuis le lot S : une sauvegarde illisible est récupérée depuis un .bak sain).
+	var satellites := _satellites_mis_de_cote(f)
 	var titre: Control = (load("res://scenes/ecran_titre.tscn") as PackedScene).instantiate()
 	titre.mode_test = true
 	root.add_child(titre)
@@ -33,13 +37,26 @@ func _tester() -> void:
 	ok(root.gui_get_focus_owner() == titre._b_continuer, "sauvegarde valide : focus initial sur Continuer")
 	var r: Dictionary = Jeu.resume_sauvegarde()
 	ok(r.get("pieces", -1) == 7 and absf(float(r.get("heure", 0)) - 21.5) < 0.01, "résumé de la sauvegarde pour Charger %s" % [r])
-	# sauvegarde illisible
+	# sauvegarde illisible, SANS copie de secours : Continuer grisé
+	_effacer_satellites(f)
 	_ecrire(f, "{ corrompue")
 	titre._menu_principal()
 	for i in 3:
 		await process_frame
-	ok(titre._b_continuer.disabled and titre._b_continuer.focus_mode == Control.FOCUS_NONE, "sauvegarde illisible : Continuer grisé, non sélectionnable")
-	ok(root.gui_get_focus_owner() == titre._b_nouvelle, "sauvegarde illisible : focus initial sur Nouvelle partie")
+	ok(titre._b_continuer.disabled and titre._b_continuer.focus_mode == Control.FOCUS_NONE, "sauvegarde illisible sans secours : Continuer grisé, non sélectionnable")
+	ok(root.gui_get_focus_owner() == titre._b_nouvelle, "sauvegarde illisible sans secours : focus initial sur Nouvelle partie")
+	# sauvegarde illisible AVEC un .bak sain (lot S, E-05/E-06) : récupérée depuis le .bak, l'illisible gardé en .corrompue, Continuer actif
+	_effacer_satellites(f)
+	_ecrire(Sauvegardes.chemin_bak(f, 1), '{"version": 1, "joueur": {"position": [4, 5, 6], "vie": 40}, "heure": 8.0, "inventaire": {"pieces": 3}}')
+	_ecrire(f, "{ corrompue")
+	titre._menu_principal()
+	for i in 3:
+		await process_frame
+	ok(not titre._b_continuer.disabled, "sauvegarde illisible avec .bak sain : Continuer actif (partie récupérée)")
+	ok(root.gui_get_focus_owner() == titre._b_continuer, "sauvegarde illisible avec .bak sain : focus initial sur Continuer")
+	ok(Jeu.resume_sauvegarde().get("pieces", -1) == 3, "sauvegarde illisible avec .bak sain : la partie est celle du .bak")
+	ok(FileAccess.get_file_as_string(f + ".corrompue") == "{ corrompue", "sauvegarde illisible avec .bak sain : l'illisible gardé en .corrompue")
+	_effacer_satellites(f)
 	# sans sauvegarde + parcours clavier (verifier_clavier met la sauvegarde de côté et la remet)
 	ok(await titre.verifier_clavier(), "parcours au clavier sans sauvegarde")
 	ok(titre._decor != null, "décor animé chargé (scenes/menu_decor/menu_decor.tscn)")
@@ -115,6 +132,11 @@ func _tester() -> void:
 		fa.close()
 	elif FileAccess.file_exists(f):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
+	_effacer_satellites(f)
+	for c: String in satellites:
+		var fa := FileAccess.open(c, FileAccess.WRITE)
+		fa.store_buffer(satellites[c])
+		fa.close()
 	print("TOUT OK" if echecs == 0 else "ECHECS : %d" % echecs)
 	quit(0 if echecs == 0 else 1)
 
@@ -122,3 +144,24 @@ func _ecrire(chemin: String, texte: String) -> void:
 	var fa := FileAccess.open(chemin, FileAccess.WRITE)
 	fa.store_string(texte)
 	fa.close()
+
+## Fichiers à côté de la sauvegarde de test (<f>.bak, .bak2, .corrompue, temporaires .tmp…), sauf la sauvegarde elle-même.
+func _satellites(f: String) -> Array[String]:
+	var res: Array[String] = []
+	var dossier := f.get_base_dir()
+	for n in DirAccess.get_files_at(dossier):
+		if n.begins_with(f.get_file() + "."):
+			res.append(dossier.path_join(n))
+	return res
+
+## Lit puis efface les satellites de `f` : {chemin: octets}, remis à la fin du test.
+func _satellites_mis_de_cote(f: String) -> Dictionary:
+	var d := {}
+	for c in _satellites(f):
+		d[c] = FileAccess.get_file_as_bytes(c)
+	_effacer_satellites(f)
+	return d
+
+func _effacer_satellites(f: String) -> void:
+	for c in _satellites(f):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(c))
