@@ -143,6 +143,13 @@ static func juger_pris(prefixe: String, juge: Callable) -> void:
 	_juges[prefixe] = juge
 	_init_reseau()
 
+## Audit lot C (N3) : hôte, un invité reconnecté a changé d'identifiant réseau : ce qu'il avait obtenu reste à lui. S'il redemande une clé
+## dont la réponse s'est perdue avec la liaison, l'hôte lui répond « à toi » (il reçoit enfin le contenu) au lieu de « déjà pris ».
+static func reattribuer(ancien: int, nouvel: int) -> void:
+	for k in _attribue:
+		if int(_attribue[k]) == ancien:
+			_attribue[k] = nouvel
+
 ## Audit lot C : la clé redevient libre (objet revenu, ex. denrée réassortie) : oubliée des attributions locales.
 static func oublier(cle: String) -> void:
 	_attribue.erase(cle)

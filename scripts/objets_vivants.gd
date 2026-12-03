@@ -1019,6 +1019,10 @@ static func _deja_pris_reseau(cle: String) -> bool:
 func _prendre_local(o: ObjetVivant) -> bool:
 	if o == null or o.has_meta("pris") or joueur == null:
 		return false
+	if o.has_meta("marchand") and not MarchandCoop.invite() and ReseauLieux.coop_actif() \
+			and int(Marchand.stock(String(o.get_meta("marchand"))).get(o.oid, 0)) <= 0:
+		_retirer(o)      # coop (hôte) : un invité a déjà eu la dernière pièce ; l'étal affiché n'était pas à jour (lot C)
+		return false
 	var inv: Inventaire = joueur.inventaire
 	var proprio := o.proprietaire()
 	var res := ButinTables.prendre(inv, [{"id": o.oid, "n": 1, "rarete": ButinTables.rarete_de(o.oid)}])

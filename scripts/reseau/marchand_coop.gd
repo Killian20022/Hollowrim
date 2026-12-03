@@ -14,7 +14,16 @@ const EV_ETAT := "march_etat"
 static var _pret := false
 static var _req := 0
 static var _attente := {}      # numéro de demande -> Callable(accorde: int)
-static var _annuler := {}      # numéro de demande -> Callable() : défait une réservation locale si la réponse n'arrive jamais (hôte perdu)
+## Audit lot C (B-05, B-06) : chaque demande porte un JETON unique (sel de session + numéro). L'hôte garde la réponse de chaque jeton : une
+## demande reçue deux fois (renvoi après une reconnexion) reçoit la MÊME réponse sans nouvel échange (idempotence). L'invité qui perd l'hôte
+## garde ses demandes en cours et les renvoie à la reconnexion ; s'il abandonne, les réservations locales sont rendues (`annuler`).
+static var _demandes := {}     # invité : numéro -> données envoyées (renvoyées telles quelles après une reconnexion)
+static var _annuler := {}      # invité : numéro -> Callable() : défait une réservation locale si la transaction est abandonnée
+static var _a_renvoyer := false
+static var _sel := 0
+static var _journal := {}      # hôte : jeton -> quantité accordée
+static var _journal_ordre: Array = []
+const JOURNAL_MAX := 512
 
 const TEXTE_ORPHELIN := "Connexion à l'hôte perdue : commerce impossible."
 
@@ -41,33 +50,70 @@ static func brancher() -> void:
 	r.abonner(EV_ETAT, MarchandCoop._sur_etat)
 	if r.has_signal("hote_perdu") and not r.is_connected("hote_perdu", MarchandCoop._sur_hote_perdu):
 		r.connect("hote_perdu", MarchandCoop._sur_hote_perdu)
+	if r.has_signal("connexion_reussie") and not r.is_connected("connexion_reussie", MarchandCoop._sur_reconnexion):
+		r.connect("connexion_reussie", MarchandCoop._sur_reconnexion)
 	var rj := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Rejoindre")
 	if rj != null:
 		rj.contributeur("marchands", Callable(MarchandCoop, "exporter"), Callable(MarchandCoop, "importer"))
 
 static func reinitialiser() -> void:
 	_attente.clear()
+	_demandes.clear()
 	_annuler.clear()
+	_a_renvoyer = false
+	_journal.clear()
+	_journal_ordre.clear()
 	_req = 0
 
-## Audit lot C (B-05) : l'hôte est perdu, les réponses en cours n'arriveront pas : les réservations locales (objets mis en vente) sont rendues.
+## Audit lot C : l'hôte est perdu. Les demandes en cours sont GARDÉES (renvoyées à la reconnexion, l'hôte répond par jeton) ; si la
+## reconnexion est abandonnée, les réservations sont rendues.
 static func _sur_hote_perdu(_raison: String) -> void:
+	if _demandes.is_empty():
+		return
+	_a_renvoyer = true
+	var res := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Resilience")
+	if res != null and res.has_signal("reconnexion_abandonnee") and not res.is_connected("reconnexion_abandonnee", MarchandCoop._sur_abandon):
+		res.connect("reconnexion_abandonnee", MarchandCoop._sur_abandon, CONNECT_ONE_SHOT)
+
+static func _sur_reconnexion() -> void:
+	if not _a_renvoyer or not invite():
+		return
+	_a_renvoyer = false
+	var r := R()
+	for req in _demandes:
+		r.envoyer_evenement(EV_DEMANDE, req, _demandes[req])
+
+static func _sur_abandon(_texte: String) -> void:
+	abandonner_en_cours()
+
+## Transactions en cours abandonnées (reconnexion impossible) : réservations rendues, réponses oubliées.
+static func abandonner_en_cours() -> void:
 	for req in _annuler.keys():
 		var c: Callable = _annuler[req]
 		if c.is_valid():
 			c.call()
 	_annuler.clear()
 	_attente.clear()
+	_demandes.clear()
+	_a_renvoyer = false
+
+## Nombre de transactions en attente de réponse (tests).
+static func en_cours() -> int:
+	return _demandes.size()
 
 ## Invité : demande à l'hôte `k` exemplaires de `oid` (op « acheter », « vendre », « rendre_achat » ou « etal ») au prix unitaire `prix`.
-## `rappel.call(accorde)` à la réponse (0 = refusé). `annuler` (facultatif) : appelé à la place si l'hôte est perdu avant la réponse.
+## `rappel.call(accorde)` à la réponse (0 = refusé). `annuler` (facultatif) : appelé à la place si la transaction est abandonnée.
 static func demander(op: String, id: String, oid: String, k: int, prix: int, rappel: Callable, annuler := Callable()) -> void:
 	brancher()
+	if _sel == 0:
+		_sel = randi_range(1, 0x7fffffff)
 	_req += 1
 	_attente[_req] = rappel
 	if annuler.is_valid():
 		_annuler[_req] = annuler
-	R().envoyer_evenement(EV_DEMANDE, _req, {"op": op, "id": id, "oid": oid, "k": k, "prix": prix})
+	var d := {"op": op, "id": id, "oid": oid, "k": k, "prix": prix, "jeton": "%d:%d" % [_sel, _req]}
+	_demandes[_req] = d
+	R().envoyer_evenement(EV_DEMANDE, _req, d)
 
 ## Hôte : envoie l'état du marchand `id` (stock, or, période) à tous les invités.
 static func diffuser(id: String) -> void:
@@ -142,7 +188,17 @@ static func _sur_demande(exp: int, req: Variant, d: Variant) -> void:
 	if r == null or not r.est_hote() or not (d is Dictionary):
 		return
 	var id := String(d["id"])
-	var accorde := arbitrer(String(d["op"]), id, String(d["oid"]), int(d["k"]), int(d["prix"]))
+	var jeton := String(d.get("jeton", ""))
+	var accorde := 0
+	if jeton != "" and _journal.has(jeton):
+		accorde = int(_journal[jeton])      # déjà traitée (renvoi après reconnexion) : même réponse, aucun nouvel échange
+	else:
+		accorde = arbitrer(String(d["op"]), id, String(d["oid"]), int(d["k"]), int(d["prix"]))
+		if jeton != "":
+			_journal[jeton] = accorde
+			_journal_ordre.append(jeton)
+			if _journal_ordre.size() > JOURNAL_MAX:
+				_journal.erase(_journal_ordre.pop_front())
 	var rep := _charge(id)
 	rep["k"] = accorde
 	rep["id"] = id
@@ -156,6 +212,7 @@ static func _sur_reponse(exp: int, req: Variant, d: Variant) -> void:
 	var rappel: Variant = _attente.get(req)
 	_attente.erase(req)
 	_annuler.erase(req)
+	_demandes.erase(req)
 	if rappel is Callable and (rappel as Callable).is_valid():
 		# l'état à jour d'abord (sinon la liste affichée garde l'ancien stock), puis le règlement chez l'invité
 		_adopter(String(d.get("id", "")), d)
@@ -186,3 +243,4 @@ static func importer(d: Dictionary) -> void:
 static func vider_rappels() -> void:
 	_attente.clear()
 	_annuler.clear()
+	_demandes.clear()
