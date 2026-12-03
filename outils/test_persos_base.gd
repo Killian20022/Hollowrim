@@ -53,10 +53,10 @@ func _lancer() -> void:
 		ok(sans_mat == 0, "%s : toutes les pieces ont le materiau partage" % nom)
 		m.queue_free()
 	# materiaux partages : 2 par morphologie, pas un par PNJ
-	var avant := Palette.materiaux.size()
+	var avant := Palette.nb_materiaux()
 	for i in 5:
 		root.add_child(Personnage.creer(PersoDefs.villageois("chef")))
-	ok(Palette.materiaux.size() == avant, "5 PNJ de plus : 0 materiau cree (%d -> %d)" % [avant, Palette.materiaux.size()])
+	ok(Palette.nb_materiaux() == avant, "5 PNJ de plus : 0 materiau cree (%d -> %d)" % [avant, Palette.nb_materiaux()])
 	# animations : toutes les pistes d'os existent (hors doigts et orteils retires de RIG18)
 	var m2 := Personnage.creer(PersoDefs.joueur())
 	root.add_child(m2)

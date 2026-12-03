@@ -46,6 +46,12 @@ static func tous_les_joueurs() -> Array[Node]:
 	return res
 ## Journal des réactions et combos (tests, débogage) : [{nom, genre, cible, position}].
 static var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 200
+
+static func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 
 static func table() -> Dictionary:
 	if _table.is_empty():
@@ -107,7 +113,7 @@ static func avant_coup(cible: Node, degats: float, info: Dictionary) -> float:
 				if c.get("consomme", false):
 					st.retirer(nom_statut)
 				info["combo"] = String(c.get("nom", nom_statut))
-				journal.append({"nom": info["combo"], "genre": "combo", "cible": cible, "position": (cible as Node3D).global_position})
+				_noter({"nom": info["combo"], "genre": "combo", "cible": cible, "position": (cible as Node3D).global_position})
 				break
 		# épée juste après un sort sur la même cible (ouverture du guerrier-mage)
 		var m2 := _magie()
@@ -210,7 +216,7 @@ static func declencher(r: Dictionary, cible: Node, lanceur: Node) -> void:
 			if sv != null:
 				sv.appliquer(applique, float(r.get("duree", 2.0)), float(r.get("puissance", 0.5)), lanceur)
 	EffetsMagie.reaction(String(r["nom"]), centre, maxf(rayon, 1.0))
-	journal.append({"nom": String(r["nom"]), "genre": "reaction", "cible": cible, "position": centre})
+	_noter({"nom": String(r["nom"]), "genre": "reaction", "cible": cible, "position": centre})
 
 ## Cibles vivantes (groupes « ennemis » et « cibles_combat ») dont le centre est à moins de `rayon` de `p`, les plus proches d'abord.
 static func cibles_dans(p: Vector3, rayon: float) -> Array:

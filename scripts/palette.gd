@@ -21,10 +21,16 @@ const NEIGE_PIETINEE := ["#6f7c95", "#7f8ca5", "#909db5", "#a3afc5"]
 const AIGUILLES_SOL := ["#78726f", "#898386", "#9a959a", "#aba8b1"]  # neige sale / brun-gris, peu contrastée
 const MOUSSE := ["#1c2a20", "#25372a", "#304433", "#3d5240"]
 
-static var materiaux: Array[ShaderMaterial] = []
-## Verrou de `materiaux` : des fils de construction (préparation des ennemis, donjon, grotte) créent des matériaux pendant que le fil
+## Matériaux inscrits (bascule PS1, neige) en RÉFÉRENCES FAIBLES (audit lot J, HR-053) : le registre ne garde plus en vie les
+## matériaux d'un PNJ / ennemi libéré (une liste forte grossissait à chaque apparition, sans jamais rendre les RID). Chaque inscription
+## porte un rang croissant (`_series`) : materiaux_depuis(rang) rend les inscrits depuis ce rang, même après une purge des morts.
+static var _refs: Array[WeakRef] = []
+static var _series := PackedInt64Array()
+static var _serie_suivante := 0
+static var _seuil_purge := 4096
+## Verrou du registre : des fils de construction (préparation des ennemis, donjon, grotte) créent des matériaux pendant que le fil
 ## principal en crée aussi ou parcourt la liste (bascule PS1, neige) ; un append concurrent réalloue le tableau en pleine lecture (rc=5).
-## Ajouter via suivre(), lire via materiaux_depuis() (copie), jamais en parcourant `materiaux` directement.
+## Ajouter via suivre(), lire via materiaux_depuis() (copie), jamais en parcourant le registre directement.
 static var _mx_mats := Mutex.new()
 static var tex_neige: ImageTexture
 static var _cache := {}
@@ -220,16 +226,56 @@ static func materiau(base: Texture2D, echelle_uv := Vector2.ONE, teinte := Color
 
 ## Inscrit un matériau pour suivre le réglage ps1 (utilisable depuis un fil).
 static func suivre(m: ShaderMaterial) -> void:
+	if m == null:
+		return
 	_mx_mats.lock()
-	materiaux.append(m)
+	_refs.append(weakref(m))
+	_series.append(_serie_suivante)
+	_serie_suivante += 1
+	if _refs.size() >= _seuil_purge:
+		_purger_morts()
+		_seuil_purge = Bornes.seuil_suivant(_refs.size(), 4096)
 	_mx_mats.unlock()
 
-## Copie des matériaux inscrits à partir de l'indice `debut` (sûre à parcourir pendant que des fils en ajoutent).
-static func materiaux_depuis(debut := 0) -> Array:
+## Retire les inscriptions dont le matériau a été libéré (appelant : verrou pris). Garde l'ordre (donc les rangs croissants).
+static func _purger_morts() -> void:
+	var refs: Array[WeakRef] = []
+	var series := PackedInt64Array()
+	for i in _refs.size():
+		if _refs[i].get_ref() != null:
+			refs.append(_refs[i])
+			series.append(_series[i])
+	_refs = refs
+	_series = series
+
+## Rang de la prochaine inscription. Lire rang() AVANT materiaux_depuis() pour ne rien manquer d'un appel au suivant.
+static func rang() -> int:
 	_mx_mats.lock()
-	var r: Array = materiaux.slice(debut)
+	var r := _serie_suivante
 	_mx_mats.unlock()
 	return r
+
+## Copie des matériaux encore vivants inscrits depuis le rang `debut` (0 = tous ; sûre à parcourir pendant que des fils en ajoutent).
+static func materiaux_depuis(debut := 0) -> Array:
+	var r: Array = []
+	_mx_mats.lock()
+	var i := _refs.size() - 1
+	while i >= 0 and _series[i] >= debut:
+		var m: Variant = _refs[i].get_ref()
+		if m != null:
+			r.append(m)
+		i -= 1
+	_mx_mats.unlock()
+	r.reverse()
+	return r
+
+## Nombre de matériaux inscrits encore vivants (purge les morts ; tests, mesures).
+static func nb_materiaux() -> int:
+	_mx_mats.lock()
+	_purger_morts()
+	var n := _refs.size()
+	_mx_mats.unlock()
+	return n
 
 static func _appliquer(m: ShaderMaterial, actif: bool) -> void:
 	m.set_shader_parameter("grille", 135.0 if actif else 0.0)
@@ -290,7 +336,9 @@ static func police() -> FontFile:
 ## seraient sinon libérées après l'arrêt du moteur de rendu (plantage à la fermeture).
 static func vider() -> void:
 	_mx_mats.lock()
-	materiaux.clear()
+	_refs.clear()
+	_series = PackedInt64Array()
+	_seuil_purge = 4096
 	_mx_mats.unlock()
 	_verrou.lock()
 	_cache.clear()

@@ -19,8 +19,15 @@ var cible_joueur: Node3D
 ## Horloge (s) et derniers coups de sort par cible (bonus « épée après sort » du guerrier-mage).
 var horloge := 0.0
 var derniers_coups := {}
+var _seuil_coups := 64
 ## Journal des coups portés (tests) : [{sort, cible, degats, resultat}].
 var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 1000
+
+func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 var _accum := {}
 static var _doubles := {}
 
@@ -177,7 +184,7 @@ func frapper(cible: Node, quantite: float, s: DonneesSort, point: Vector3, direc
 			res = _infliger(cible, quantite, s, point, direction, continu, st)
 			if res in ["touche", "tue"]:
 				Progression.pratiquer_global("destruction", base * 0.06)   # sort du joueur qui porte (lot B)
-	journal.append({"sort": s.id, "cible": cible, "degats": quantite, "resultat": res, "continu": continu})
+	_noter({"sort": s.id, "cible": cible, "degats": quantite, "resultat": res, "continu": continu})
 	return res
 
 ## Dégâts d'un sort sur une cible ennemie (DegatsCombat : statuts, réactions, combos). `quantite` : déjà multipliée par les perks du lanceur.
@@ -189,13 +196,16 @@ func _infliger(cible: Node, quantite: float, s: DonneesSort, point: Vector3, dir
 	var res := DegatsCombat.appliquer(cible, quantite, origine, st >= 24.0, info)
 	if res in ["touche", "tue"]:
 		derniers_coups[cible.get_instance_id()] = horloge
+		if derniers_coups.size() >= _seuil_coups:   # cibles libérées purgées (audit lot J) : le lanceur du joueur vit toute la session
+			Bornes.purger_ids(derniers_coups)
+			_seuil_coups = Bornes.seuil_suivant(derniers_coups.size(), 64)
 	return res
 
 ## Coop, hôte : applique le coup de sort d'un invité (quantité déjà multipliée par SES perks ; lanceur = son avatar).
 func infliger_distant(cible: Node, quantite: float, s: DonneesSort, point: Vector3, direction: Vector3, continu := false, stagger := -1.0) -> String:
 	var st := s.stagger if stagger < 0.0 else stagger
 	var res := _infliger(cible, quantite, s, point, direction, continu, st)
-	journal.append({"sort": s.id, "cible": cible, "degats": quantite, "resultat": res, "continu": continu, "distant": true})
+	_noter({"sort": s.id, "cible": cible, "degats": quantite, "resultat": res, "continu": continu, "distant": true})
 	return res
 
 ## Bonus du coup d'épée qui suit un sort sur la même cible (fenêtre, multiplicateur : regles_mains.json « epee_magie »).

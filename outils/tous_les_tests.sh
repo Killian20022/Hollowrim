@@ -75,6 +75,7 @@ TESTS=(
 	"test_vie|--nouvelle --paisible"   # lot vie_pnj : planning jour/nuit, rentrée, sommeil, fuite, répliques, sauvegarde `vie`
 	"test_metiers_pnj|--nouvelle --paisible"   # lot vie/metiers : gestes de métier au poste (clips existants), causeries entre PNJ (filtres, sous-titres, perf)
 	"test_persos_base|--nouvelle"
+	"test_journaux_bornes|--nouvelle"   # audit lot J : journaux en anneau, registres par id purgés, Palette en références faibles, sacs lâchés vidés hors sauvegarde
 	"test_guerrier|--nouvelle"
 	"test_mage|--nouvelle"
 	"test_capuche_mage|--nouvelle"   # capuche v3 des mages : ajustée au crâne, aucune traversée en animation (persos/capuche_v3)

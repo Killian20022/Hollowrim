@@ -33,6 +33,7 @@ const OS_EXCLUS := ["finger", "thumb", "index", "middle", "ring", "pinky", "toe"
 static var journal := {}
 static var _mats := {}
 static var _os_cache := {}        # id du squelette -> PackedInt32Array des os d'accroche
+static var _seuil_os := 64
 static var _doigts_cache := {}    # id du squelette + côté -> [[os_02, os_03] x 5]
 
 # ====================================================================== bruit fractal cohérent
@@ -469,6 +470,9 @@ static func os_corps(cible: Node3D) -> Array:
 			if ok:
 				l.append(i)
 		_os_cache[cle] = l
+		if _os_cache.size() >= _seuil_os:   # squelettes libérés purgés (audit lot J, HR-101)
+			Bornes.purger_ids(_os_cache)
+			_seuil_os = Bornes.seuil_suivant(_os_cache.size(), 64)
 	return [sq, _os_cache[cle]]
 
 static func pos_os(sq: Skeleton3D, i: int) -> Vector3:

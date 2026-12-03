@@ -29,6 +29,12 @@ var _cible := Vector3.ZERO
 var _v := Vector3.ZERO
 ## Journal (tests) : "tenu", "lance", "choc <dégâts>", "atterri".
 var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 256
+
+func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 var degats_impact_total := 0.0
 
 static func pour(j: CharacterBody3D) -> PvpVictime:
@@ -79,7 +85,7 @@ func tenir(p: Vector3) -> void:
 	if not tenu:
 		_prendre_controle()
 		_v = Vector3.ZERO
-		journal.append("tenu")
+		_noter("tenu")
 		joueur.avis.emit("Un autre joueur vous soulève !")
 	tenu = true
 	en_vol = false
@@ -98,18 +104,18 @@ func lancer(v: Vector3) -> void:
 	if _v.y < 2.0 and v.length() > 3.0:
 		_v.y = 2.0   # il décolle (sinon il touche le sol à l'image suivante)
 	joueur.velocity = Vector3.ZERO
-	journal.append("lance")
+	_noter("lance")
 	if _v.length() > 0.5 or etait_tenu:
 		var rj := RagdollJoueur.pour(joueur)
 		if rj.demarrer(_v):
 			if not rj.fini.is_connected(_ragdoll_fini):
 				rj.fini.connect(_ragdoll_fini)
-			journal.append("ragdoll")
+			_noter("ragdoll")
 			return
 
 ## Debout après le relevé : bref étourdissement, contrôle rendu.
 func _ragdoll_fini() -> void:
-	journal.append("atterri")
+	_noter("atterri")
 	joueur.ralentir(1.2, 0.5)
 	_arreter()
 
@@ -128,7 +134,7 @@ var _brule_tic := 0.0
 func bruler(duree: float, dps: float) -> void:
 	_brule_t = maxf(_brule_t, duree)
 	_brule_dps = maxf(_brule_dps, dps)
-	journal.append("brule")
+	_noter("brule")
 
 func _brulure(dt: float) -> void:
 	_brule_t -= dt
@@ -184,7 +190,7 @@ func _physics_process(dt: float) -> void:
 		joueur.move_and_collide(col2.get_remainder().slide(n))
 	joueur.velocity = _v
 	if (au_sol and _t_vol > 0.15 and _v.length() < VITESSE_MIN_REPOS) or _t_vol > DUREE_VOL_MAX:
-		journal.append("atterri")
+		_noter("atterri")
 		joueur.ralentir(1.2, 0.5)
 		_arreter()
 
@@ -200,4 +206,4 @@ func _choc(vn: float) -> void:
 	joueur.secousse = maxf(joueur.secousse, clampf(vn / 15.0, 0.4, 1.2))
 	joueur.touche.emit(dg)
 	degats_impact_total += dg
-	journal.append("choc %.1f" % dg)
+	_noter("choc %.1f" % dg)

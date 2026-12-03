@@ -307,7 +307,9 @@ static func a_reste(id_contenant: String) -> bool:
 	return restes.has(id_contenant) and not (restes[id_contenant] as Dictionary).is_empty()
 
 static func exporter() -> Dictionary:
-	var p: Array = pilles.keys()
+	# sac lâché (« lache:* », clé unique par lâcher) vidé : rien ne le repose plus (Butin.restaurer ne lit que restes/corps), sa marque
+	# « pillé » ne servait qu'à faire grossir le fichier (audit lot J, E-11). Les autres contenants gardent la leur.
+	var p: Array = pilles.keys().filter(func(k: Variant) -> bool: return not String(k).begins_with("lache:") or a_reste(String(k)))
 	p.sort()
 	var u: Array = uniques_pris.keys()
 	u.sort()

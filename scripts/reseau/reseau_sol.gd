@@ -21,6 +21,12 @@ static var _vus := {}         # identifiant -> vrai (anneau)
 static var _ordre: Array = []
 ## Journal des évènements reçus et appliqués (tests) : [{id, kind, de}].
 static var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 512
+
+static func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 ## Compteurs (tests) : envoyés, appliqués, ignorés (écho / doublon / trop loin).
 static var stats := {"envoyes": 0, "appliques": 0, "ignores": 0}
 
@@ -109,4 +115,4 @@ static func _sur_sol_fx(expediteur: int, id: Variant, d: Variant) -> void:
 		_:
 			return
 	stats["appliques"] = int(stats["appliques"]) + 1
-	journal.append({"id": ident, "kind": String(dd.get("g", "")), "de": int(dd.get("de", 0))})
+	_noter({"id": ident, "kind": String(dd.get("g", "")), "de": int(dd.get("de", 0))})

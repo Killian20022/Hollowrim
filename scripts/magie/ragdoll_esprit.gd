@@ -48,6 +48,12 @@ var es: SortsEsprit
 var corps := {}
 ## Journal (tests) : un Dictionary par relevé {nom, clip, ventre, t_vol, ...} et par fin {nom, fini, t_total}.
 var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 256
+
+func _journaliser(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 ## Profil (--mesure) : étape -> [nombre, total µs, max µs].
 static var profil := {}
 static func _prof(nom: String, t0: int) -> int:
@@ -581,7 +587,7 @@ func relever(fi: Dictionary, impose := {}) -> void:
 	fi["duree"] = a.get_animation(clip).length / VITESSE_RELEVE
 	e.collision_layer = int(fi["couche"])   # on le heurte (et on le frappe) pendant qu'il se relève
 	e.remove_meta("es_centre")
-	journal.append({"nom": String(e.name), "e": e, "clip": clip, "ventre": ventre, "t_vol": float(fi["t_vol"]), "pos": pos,
+	_journaliser({"nom": String(e.name), "e": e, "clip": clip, "ventre": ventre, "t_vol": float(fi["t_vol"]), "pos": pos,
 		"bassin_rd": W[ip].origin, "decale": decale})
 	if not bool(fi["cosmetique"]) and not bool(e.get("marionnette")):
 		_annoncer(e, {"op": "releve", "pos": pos, "lacet": lacet, "clip": clip})
@@ -641,7 +647,7 @@ func _finir(fi: Dictionary) -> void:
 		(pieds as PiedsAuSol)._decal = [0.0, 0.0]   # décalages d'avant le vol (autre sol, soulevé) : périmés
 	e.set_physics_process(true)
 	_prof("finir_ia", tp)
-	journal.append({"nom": String(e.name), "e": e, "fini": true, "t_total": float(fi["t_total"])})
+	_journaliser({"nom": String(e.name), "e": e, "fini": true, "t_total": float(fi["t_total"])})
 	_noter("debout %s (%.2f s en tout)" % [e.name, float(fi["t_total"])])
 
 func _rendre_etat(fi: Dictionary) -> void:
@@ -692,7 +698,7 @@ func _mort(fi: Dictionary) -> void:
 	if e.has_meta("es_centre"):
 		e.remove_meta("es_centre")
 	e.set_physics_process(true)   # cycle du cadavre (draugr : MORT, fouille, disparition)
-	journal.append({"nom": String(e.name), "e": e, "mort": true, "phase": String(fi["phase"])})
+	_journaliser({"nom": String(e.name), "e": e, "mort": true, "phase": String(fi["phase"])})
 	_noter("mort en %s : %s reste en ragdoll (cadavre)" % [String(fi["phase"]), e.name])
 
 ## Un autre sort reprend l'ennemi (lévitation, vortex) : on le lâche tel quel.

@@ -305,15 +305,16 @@ func _camera_interieur() -> bool:
 	return false
 
 ## Matériaux ps1 qui ne reçoivent jamais la neige posée : l'eau (pas d'effet sur l'eau). Passe sur les matériaux créés
-## depuis le dernier appel seulement.
+## depuis le dernier appel seulement (rang d'inscription Palette : le registre purge les matériaux libérés, un indice ne suffit plus).
 var _nb_mat_vus := 0
 
 func _exclure_neige() -> void:
+	var rang := Palette.rang()
 	var nouveaux: Array = Palette.materiaux_depuis(_nb_mat_vus)
+	_nb_mat_vus = rang
 	if nouveaux.is_empty():
 		return
 	var eau = Palette.en_cache("eau")
 	for m: ShaderMaterial in nouveaux:
 		if eau != null and m.get_shader_parameter("tex_base") == eau:
 			m.set_shader_parameter("neige_tient", 0.0)
-	_nb_mat_vus += nouveaux.size()

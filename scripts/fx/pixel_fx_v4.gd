@@ -10,6 +10,21 @@ const COMETES := false   # « pluie de comètes d'ombre » sur la zone de ténè
 
 static var _etat := -1
 static var _dernier := {}      # id de corps -> instant du dernier impact (anti-rafale)
+static var _seuil_dernier := 256
+
+## Anti-rafale (1 impact / RAFALE s par corps) : vrai si le corps vient d'être touché, sinon note l'instant. Les entrées échues ou de
+## corps libérés sont purgées dès que le registre double (audit lot J, HR-101) : il ne grossit plus avec chaque ennemi foudroyé.
+const RAFALE := 0.3
+static func _en_rafale(id: int, t: float) -> bool:
+	if t - float(_dernier.get(id, -10.0)) < RAFALE:
+		return true
+	_dernier[id] = t
+	if _dernier.size() >= _seuil_dernier:
+		for k: Variant in _dernier.keys():
+			if t - float(_dernier[k]) >= RAFALE or not is_instance_id_valid(k):
+				_dernier.erase(k)
+		_seuil_dernier = Bornes.seuil_suivant(_dernier.size())
+	return false
 static var _arrivee_t := -10.0
 static var _mat_flash: ShaderMaterial
 
@@ -100,11 +115,8 @@ static func segments(cible: Node3D) -> Array:
 static func corps_foudre(cible: Node3D, point: Vector3, force: float) -> void:
 	if not is_instance_valid(cible):
 		return
-	var t := Time.get_ticks_msec() / 1000.0
-	var id := cible.get_instance_id()
-	if t - float(_dernier.get(id, -10.0)) < 0.3:
+	if _en_rafale(cible.get_instance_id(), Time.get_ticks_msec() / 1000.0):
 		return
-	_dernier[id] = t
 	var gros := clampf(force, 0.6, 1.5)
 	PixelFx.jouer("foudre_impact", point, {"echelle": 0.6 * gros, "fondu_oeil": false, "reduit_proche": Vector3(1.0, 4.0, 0.45)})
 	var seg := segments(cible)
