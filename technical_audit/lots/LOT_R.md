@@ -165,3 +165,28 @@ le rapport du lot), test_projectiles (réseau), la suite complète `tous_les_tes
 - Diffs localisés : draugr.gd touché aux l.25 et 466-469 seulement (pas de recouvrement avec les lots G / D vers 591-600).
 - Mesures sur machine partagée, une passe : chiffres relatifs, pas absolus.
 
+
+## ÉTAT À LA PAUSE (2026-12-03)
+
+**Fait** — liste ciblée lancée sur b583333d (code corrigé), un Godot à la fois, délai 600 s ; résultats dans
+`technical_audit/mesures_lotR/tests_cibles_apres_resume.txt` (journaux complets : `/tmp/lotR/tests_apres_v2/`).
+- 26 tests passés, dont les 4 de suivi_lancer : OK test_exclusions_rayons, arc_joueur, archer, magie, effets_magie,
+  articulations_magie, gestes_magie, sons_magie, pixel_fx_magie, **impacts_lances, lancer_double**, projectiles_plantes,
+  **releve_sol**, degats_projection, degats_ragdoll, degats_sanctuaire (523 s), ragdoll, ragdoll_esprit, mort_ragdoll,
+  **telekinesie**, sorts_charges, sorts_esprit, draugr. 0 SCRIPT ERROR partout.
+- 2 ÉCHECS, critères d'animation sans erreur de script, **pas encore vérifiés sur la base 77cab59d** :
+  - test_combat_epee : « coup 3 : le tranchant mène (fil moyen 31° ≥ 70) » ;
+  - test_coups_tps : « torche levée pendant les coups (la main gauche ne retombe pas) ».
+- Erreurs moteur hors EOS à comparer à la base : arc_joueur 12 × `!is_inside_tree()` (Transform3D), archer 2,
+  degats_sanctuaire 2, mort_ragdoll 2, telekinesie 2.
+
+**Reste**
+1. Les 10 tests non lancés : test_draugr_zombie (interrompu par la pause), camera_corps, sang_v2, sang_v3, critters, betes_quat,
+   mage_ia, troll_ia, crime, patrouille.
+2. Relancer sur la base 77cab59d test_combat_epee, test_coups_tps et les 5 tests à erreurs moteur (dans ce worktree :
+   `git checkout --detach 77cab59d`, lancer, puis `git checkout audit/lot_R_acteurs`).
+3. Compléter §4 avec les résultats, commiter, rapport au coordinateur.
+
+**Prochaine commande** (depuis `/mnt/c/Users/lopezk19/Jeux/nordique_lotR`, aucun autre Godot de ce lot ne doit tourner) :
+`LISTE="test_draugr_zombie test_camera_corps test_sang_v2 test_sang_v3 test_critters test_betes_quat test_mage_ia test_troll_ia test_crime test_patrouille" DELAI=600 bash technical_audit/mesures_lotR/tests_cibles.sh apres_v3`
+(en cas de dépassement dû à la charge, relancer le test seul avec `DELAI=900`).
