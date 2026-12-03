@@ -673,7 +673,17 @@ static func exporter() -> Dictionary:
 	return d
 
 static func importer(d: Dictionary) -> void:
-	etats = d.duplicate(true)
+	etats = {}
+	for k in d:   # audit E-06 : seuls les états lisibles sont gardés ({"pris": h} | {"casse": …} | {"p": [7 nombres]})
+		var st: Variant = d[k]
+		if not st is Dictionary:
+			continue
+		var p: Variant = (st as Dictionary).get("p")
+		if p != null and not (p is Array and (p as Array).size() == 7 and (p as Array).all(func(x: Variant) -> bool: return Sauvegardes.nombre_fini(x))):
+			continue
+		if (st as Dictionary).has("pris") and not Sauvegardes.nombre_fini(st["pris"]):
+			continue
+		etats[String(k)] = (st as Dictionary).duplicate(true)
 	for o: ObjetVivant in _vivants():
 		_appliquer(o)
 
@@ -715,7 +725,7 @@ static func _vivants() -> Array:
 
 ## Applique l'état connu (pris, déplacé, ou à sa place d'origine) à un objet créé.
 static func _appliquer(o: ObjetVivant) -> void:
-	var st: Dictionary = etats.get(o.ident, {})
+	var st: Dictionary = etats[o.ident] if etats.get(o.ident) is Dictionary else {}
 	if st.has("casse"):
 		if not o.casse:
 			o.casser(false, o.global_position if o.is_inside_tree() else o.position)

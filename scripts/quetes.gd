@@ -458,10 +458,13 @@ func exporter() -> Dictionary:
 
 func importer(d: Dictionary) -> void:
 	etat = {}
-	for id in d.get("etat", {}):
-		etat[id] = int(d["etat"][id])
+	var e: Dictionary = d["etat"] if d.get("etat") is Dictionary else {}   # audit E-06 : types faux = rien de commencé
+	for id in e:
+		if Sauvegardes.nombre_fini(e[id]):
+			etat[id] = int(e[id])
 	vus = {}
-	for evt in d.get("vus", []):
+	var v: Variant = d.get("vus", [])
+	for evt in (v if v is Array or v is Dictionary else []):   # tableau (format actuel) ; dictionnaire toléré
 		vus[evt] = true
 	# anciennes parties : « journal » (liste de textes) n'est plus lu, l'index suffit à le reconstruire ; sans dates, sans échecs
 	dates = {}
@@ -471,7 +474,7 @@ func importer(d: Dictionary) -> void:
 			if dd[k] is Array and (dd[k] as Array).size() == 2:
 				dates[String(k)] = [int(dd[k][0]), float(dd[k][1])]
 	echecs = {}
-	for id in d.get("echecs", []):
+	for id in (d["echecs"] if d.get("echecs") is Array else []):
 		echecs[String(id)] = true
 	_sac = joueur.inventaire.objets.duplicate()
 	joueur.regler_benediction(benediction())  # ancienne sauvegarde : pas de choix → 100 de vie max

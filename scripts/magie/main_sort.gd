@@ -1038,7 +1038,7 @@ func importer(d: Dictionary) -> void:
 		return
 	eq.importer(d)
 	joueur.mana = clampf(float(d.get("mana", joueur.mana_max)), 0.0, joueur.mana_max)
-	var en: Array = d.get("enchantement", [])
+	var en: Array = d["enchantement"] if d.get("enchantement") is Array else []   # audit E-06
 	if en.size() == 2 and eq.sort_par_id(String(en[0])) != null:
 		_enchanter(eq.sort_par_id(String(en[0])))
 		enchantement["reste"] = float(en[1])
