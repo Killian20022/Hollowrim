@@ -1382,6 +1382,7 @@ const DRAUGRS_SURFACE := [
 ]
 
 func _draugrs() -> void:
+	add_child(preload("res://scripts/gel_distance.gd").new(self))   # HR-030 : draugrs de dehors gelés loin de tous les joueurs
 	for i in DRAUGRS_SURFACE.size():
 		var d: Array = DRAUGRS_SURFACE[i]
 		var dr := _draugr(String(d[0]), float(d[1]), float(d[2]), bool(d[3]), float(d[4]))
