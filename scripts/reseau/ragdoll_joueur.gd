@@ -39,6 +39,12 @@ var phase := ""
 var rd: Ragdoll
 ## Journal (tests) : {"op": "vol"|"releve"|"fini"|"abandon", ...}.
 var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 256
+
+func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 var t_fin := -100.0            # heure (s) de la dernière fin de relevé (anti-redémarrage par un drapeau en retard)
 
 var _h: RagdollEsprit          # outils de calcul partagés (centre de masse, tonus, poussée) : jamais dans l'arbre
@@ -172,7 +178,7 @@ func demarrer(v: Vector3, cosm := false, w_impose := Vector3.INF) -> bool:
 	_fi = {"rd": rd, "t": 0.0, "au_sol": false, "pose_ref": _h._pose_relative(rd)}
 	_h._pousser(_fi, v, false, w_impose)
 	_v_prec = v
-	journal.append({"op": "vol", "v": v})
+	_noter({"op": "vol", "v": v})
 	if not cosmetique:
 		_annoncer({"op": "vol", "v": v, "w": _fi.get("w", Vector3.ZERO)})
 	set_physics_process(true)
@@ -369,7 +375,7 @@ func relever(impose := {}) -> void:
 	_clip = clip
 	_duree_releve = a.get_animation(clip).length / RagdollEsprit.VITESSE_RELEVE
 	_t = 0.0
-	journal.append({"op": "releve", "clip": clip, "ventre": ventre, "pos": pos, "lacet": lacet, "t_vol": _t_total})
+	_noter({"op": "releve", "clip": clip, "ventre": ventre, "pos": pos, "lacet": lacet, "t_vol": _t_total})
 	if not cosmetique:
 		_annoncer({"op": "releve", "pos": pos, "lacet": lacet, "clip": clip})
 
@@ -413,7 +419,7 @@ func _finir() -> void:
 	_rendre_corps(corps)
 	if not cosmetique and bool(joueur.get("est_local")):
 		joueur.basculer_vue(_vue_avant)
-	journal.append({"op": "fini", "t_total": _t_total})
+	_noter({"op": "fini", "t_total": _t_total})
 	set_physics_process(false)
 	fini.emit()
 
@@ -459,7 +465,7 @@ func abandonner(mort := false) -> void:
 		_rendre_corps(corps)
 	if not cosmetique and bool(joueur.get("est_local")) and joueur.get("troisieme") != _vue_avant:
 		joueur.basculer_vue(_vue_avant)
-	journal.append({"op": "abandon", "mort": mort})
+	_noter({"op": "abandon", "mort": mort})
 	set_physics_process(false)
 
 # ====================================================================== réseau

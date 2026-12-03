@@ -37,6 +37,12 @@ static var _derniers := {}         # hôte : clé (att*100000+cible) -> ms du de
 static var _agreg := {}            # pair visé -> {deg, orig, opt, t}
 ## Journal des évènements reçus / validés (tests).
 static var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 512
+
+static func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 static var refuses := 0
 
 # ---------------------------------------------------------------------------------------------------- base
@@ -235,7 +241,7 @@ static func _valider_coup(att: int, pair: int, degats: float, origine: Vector3, 
 	var o := CombatCoop._propre(opt)
 	if o.has("recul"):
 		o["recul"] = clampf(float(o["recul"]), 0.0, 9.0)
-	journal.append({"type": EV_COUP, "att": att, "cible": pair, "deg": deg})
+	_noter({"type": EV_COUP, "att": att, "cible": pair, "deg": deg})
 	var res := "touche"
 	if pair == 1:
 		res = String((victime as Node).call("recevoir_coup", deg, origine, o))
@@ -251,7 +257,7 @@ static func _valider_coup(att: int, pair: int, degats: float, origine: Vector3, 
 
 static func _refus(raison: String, att: int, pair: int) -> String:
 	refuses += 1
-	journal.append({"type": EV_COUP, "att": att, "cible": pair, "refuse": raison})
+	_noter({"type": EV_COUP, "att": att, "cible": pair, "refuse": raison})
 	return ""
 
 static func _sur_coup(exp: int, id: Variant, d: Variant) -> void:
@@ -300,7 +306,7 @@ static func _router_op(att: int, pair: int, nom: String, d: Dictionary) -> void:
 		dd["p"] = p
 	dd["op"] = nom
 	dd["de"] = att
-	journal.append({"type": EV_OP, "att": att, "cible": pair, "op": nom})
+	_noter({"type": EV_OP, "att": att, "cible": pair, "op": nom})
 	if pair == 1:
 		_appliquer_op(dd)
 	else:
@@ -322,7 +328,7 @@ static func _appliquer_op(d: Dictionary) -> void:
 	if j == null or not actif():
 		return
 	var v := PvpVictime.pour(j)
-	journal.append({"type": "op_recue", "op": String(d.get("op", ""))})
+	_noter({"type": "op_recue", "op": String(d.get("op", ""))})
 	match String(d.get("op", "")):
 		"tenir":
 			v.tenir(d.get("p", j.global_position))
@@ -346,7 +352,7 @@ static func _sur_reglage(exp: int, _id: Variant, d: Variant) -> void:
 	if exp != 1 or est_hote() or not (d is Dictionary):
 		return
 	pvp = bool((d as Dictionary).get("on", true))
-	journal.append({"type": EV_REGLAGE, "on": pvp})
+	_noter({"type": EV_REGLAGE, "on": pvp})
 
 ## Nœud d'horloge : dégâts continus regroupés, rediffusion périodique du réglage par l'hôte.
 class PvpHorloge extends Node:

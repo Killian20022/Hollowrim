@@ -44,6 +44,7 @@ const PERIODE_PIEGE_SYNC := 2.0
 static var _pret := false
 static var _n := 0
 static var _vivants := {}       # id -> Projectile (copies et originaux de cette machine)
+static var _seuil_vivants := 256   # Bornes.SEUIL_MIN
 static var _copie := false      # vrai pendant la création d'une copie distante (pas de ré-annonce)
 static var _derniers := {}      # hôte : pair -> dernier coup validé (ms)
 static var _lanceurs := {}      # hôte : pair -> LanceurSorts de l'avatar (coups de sort validés)
@@ -54,6 +55,12 @@ static var _t_protec := {}      # pair -> prochain envoi (ms)
 static var _pieges := {}        # ident -> Node (pièges et mécanismes de CETTE machine)
 ## Journal des évènements reçus et validés (tests) : [{type, id, ...}].
 static var journal: Array = []
+## Taille max du journal (audit lot J) : anneau, les plus anciennes entrées sont retirées (seuls les tests et le débogage le lisent).
+const JOURNAL_MAX := 512
+
+static func _noter(entree: Variant) -> void:
+	Bornes.noter(journal, entree, JOURNAL_MAX)
+
 ## Vrai : l'hôte a refusé des coups invalides (compteur, tests).
 static var refuses := 0
 
@@ -247,6 +254,11 @@ static func trouver_cible(id: String, point := Vector3.INF) -> Node:
 # ---------------------------------------------------------------------------------------------------- projectiles
 static func _suivre(id: String, p: Node) -> void:
 	_vivants[id] = p
+	# seule la fin d'une flèche ENNEMIE retire son entrée (_sur_fin) : flèches du joueur, sorts et tirs manqués restaient pour toute la
+	# session (audit lot J). Purge amortie des projectiles libérés ; une flèche plantée (encore dans la scène) est gardée.
+	if _vivants.size() >= _seuil_vivants:
+		Bornes.purger_valeurs(_vivants)
+		_seuil_vivants = Bornes.seuil_suivant(_vivants.size())
 
 ## Flèche du joueur (ArcJoueur) : annonce le tir aux autres (chacun fait voler sa copie).
 static func annoncer_fleche_joueur(p: Projectile, vit: float) -> void:
@@ -296,7 +308,7 @@ static func _sur_spawn(expediteur: int, id: Variant, d: Variant) -> void:
 	p.distant = true
 	p.id_reseau = ident
 	_suivre(ident, p)
-	journal.append({"type": EV_SPAWN, "id": ident, "genre": genre})
+	_noter({"type": EV_SPAWN, "id": ident, "genre": genre})
 
 ## Un projectile a fini sa course chez une victime (flèche ennemie qui a touché) : les copies des autres disparaissent.
 static func fin(id: String, position: Vector3) -> void:
@@ -338,14 +350,14 @@ static func _sur_coup(expediteur: int, id: Variant, d: Variant) -> void:
 		and _cadence_ok(expediteur)
 	if not ok:
 		refuses += 1
-		journal.append({"type": EV_COUP, "id": String(id), "refuse": true, "de": expediteur})
+		_noter({"type": EV_COUP, "id": String(id), "refuse": true, "de": expediteur})
 		return
 	var dir: Vector3 = dd.get("dir", Vector3.FORWARD)
 	var info := {"type": "perforant", "point": point, "direction": dir, "normale": -dir, "zone": DegatsCombat.zone(cible as Node3D, point),
 		"attaque": "legere", "arme": "arc", "stagger": 0.35 * clampf(degats / 36.0, 0.2, 1.0), "collider": cible, "affaibli": false,
 		"charge": 0.0, "instant": 0.0, "lanceur": av}
 	var res := DegatsCombat.appliquer(cible, degats, point - dir * 2.0, false, info)
-	journal.append({"type": EV_COUP, "id": String(id), "cible": id_cible(cible), "degats": degats, "resultat": res, "de": expediteur})
+	_noter({"type": EV_COUP, "id": String(id), "cible": id_cible(cible), "degats": degats, "resultat": res, "de": expediteur})
 
 # ---------------------------------------------------------------------------------------------------- sorts
 static func sort_par_id(id: String) -> DonneesSort:
@@ -412,7 +424,7 @@ static func _sur_sort_spawn(expediteur: int, id: Variant, d: Variant) -> void:
 	if not ennemi:
 		p.add_to_group("projectiles_joueur")
 	_suivre(ident, p)
-	journal.append({"type": EV_SORT_SPAWN, "id": ident, "sort": s.id, "ennemi": ennemi})
+	_noter({"type": EV_SORT_SPAWN, "id": ident, "sort": s.id, "ennemi": ennemi})
 
 ## Effets visuels d'un sort non projectile : « zone » (centre, rayon, durée), « chaine » (points), « decharge », « impact ».
 ## `ennemi` : le sort vient d'un ennemi (l'hôte annonce) -> chaque machine fait résoudre les dégâts par sa victime locale.
@@ -465,7 +477,7 @@ static func _sur_sort_fx(expediteur: int, id: Variant, d: Variant) -> void:
 			if ennemi:
 				_zone_ennemie_locale(s, dd["point"], k, maxf(s.rayon, 1.0) + 0.5)
 	_copie = false
-	journal.append({"type": EV_SORT_FX, "kind": String(dd.get("kind", "")), "sort": s.id})
+	_noter({"type": EV_SORT_FX, "kind": String(dd.get("kind", "")), "sort": s.id})
 
 ## Sort ennemi à zone : la victime LOCALE est touchée si elle est dans le rayon (garde, armure, résistances locales).
 static func _zone_ennemie_locale(s: DonneesSort, centre: Vector3, k: float, rayon_fixe := -1.0) -> void:
@@ -511,10 +523,10 @@ static func _sur_sort_coup(expediteur: int, id: Variant, d: Variant) -> void:
 		and (av == null or av.global_position.distance_to(point) <= PORTEE_MAX) and (bool(dd.get("continu", false)) or _cadence_ok(expediteur))
 	if not ok:
 		refuses += 1
-		journal.append({"type": EV_SORT_COUP, "id": String(id), "refuse": true, "de": expediteur})
+		_noter({"type": EV_SORT_COUP, "id": String(id), "refuse": true, "de": expediteur})
 		return
 	var res := _lanceur_hote(expediteur).infliger_distant(cible, q, s, point, dd.get("dir", Vector3.FORWARD), bool(dd.get("continu", false)), float(dd.get("st", -1.0)))
-	journal.append({"type": EV_SORT_COUP, "id": String(id), "sort": s.id, "degats": q, "resultat": res, "de": expediteur})
+	_noter({"type": EV_SORT_COUP, "id": String(id), "sort": s.id, "degats": q, "resultat": res, "de": expediteur})
 
 # ---------------------------------------------------------------------------------------------------- soins / protections d'allié
 ## Le joueur LOCAL soigne les alliés proches (RAYON_ALLIE) : `quantite` = vie du sort (déjà multipliée par les perks) ; PART_SOIN_ALLIE
@@ -546,7 +558,7 @@ static func _sur_soin(_exp: int, id: Variant, d: Variant) -> void:
 	if loc != null and loc.has_method("soigner"):
 		var q := clampf(float((d as Dictionary).get("q", 0.0)), 0.0, SOIN_MAX_PAR_EVENT)
 		loc.call("soigner", q)
-		journal.append({"type": EV_SOIN, "q": q, "de": int((d as Dictionary).get("de", 0))})
+		_noter({"type": EV_SOIN, "q": q, "de": int((d as Dictionary).get("de", 0))})
 
 ## Protection canalisée : les alliés proches reçoivent une part de la réduction (aura, sans cône ni coût de mana pour eux).
 static func proteger_allies(lanceur: Node3D, s: DonneesSort) -> void:
@@ -568,7 +580,7 @@ static func _sur_protection(_exp: int, id: Variant, d: Variant) -> void:
 	var dd := d as Dictionary
 	_protection = {"fin": Time.get_ticks_msec() + int(clampf(float(dd.get("duree", 0.7)), 0.1, 2.0) * 1000.0),
 		"phys": clampf(float(dd.get("phys", 0.0)), 0.0, 0.6), "mag": clampf(float(dd.get("mag", 0.0)), 0.0, 0.6)}
-	journal.append({"type": EV_PROTECTION})
+	_noter({"type": EV_PROTECTION})
 
 static func protege_par_allie() -> bool:
 	return not _protection.is_empty() and Time.get_ticks_msec() < int(_protection["fin"])
@@ -600,7 +612,7 @@ static func _sur_piege(expediteur: int, id: Variant, d: Variant) -> void:
 	var n: Node = _pieges.get(String(id))
 	if n != null and is_instance_valid(n) and n.has_method("evenement_distant"):
 		n.call("evenement_distant", String((d as Dictionary).get("type", "")), d)
-		journal.append({"type": EV_PIEGE, "id": String(id), "evt": String((d as Dictionary).get("type", ""))})
+		_noter({"type": EV_PIEGE, "id": String(id), "evt": String((d as Dictionary).get("type", ""))})
 
 ## Mécanisme : « ne rien faire maintenant ». Hôte : applique tout de suite et diffuse (retour faux). Invité : demande à l'hôte (retour vrai).
 ## Hors ligne ou application d'un évènement distant (`_distant`) : faux.
@@ -625,7 +637,7 @@ static func _sur_meca_demande(expediteur: int, id: Variant, d: Variant) -> void:
 	if bool(n.call("accepter_demande", String(dd.get("action", "")), dd.get("arg"), expediteur)):
 		n.call("appliquer_distant", String(dd["action"]), dd.get("arg"), expediteur)   # l'hôte applique d'abord (et arbitre les conséquences)
 		reseau().envoyer_evenement(EV_MECA, String(id), {"action": dd["action"], "arg": dd.get("arg"), "qui": expediteur})
-		journal.append({"type": EV_MECA_DEMANDE, "id": String(id), "action": String(dd["action"]), "de": expediteur})
+		_noter({"type": EV_MECA_DEMANDE, "id": String(id), "action": String(dd["action"]), "de": expediteur})
 
 static func _sur_meca(expediteur: int, id: Variant, d: Variant) -> void:
 	if not (d is Dictionary) or not _relais(expediteur, EV_MECA, id, d):
@@ -634,4 +646,4 @@ static func _sur_meca(expediteur: int, id: Variant, d: Variant) -> void:
 	if n != null and is_instance_valid(n) and n.has_method("appliquer_distant"):
 		var dd := d as Dictionary
 		n.call("appliquer_distant", String(dd.get("action", "")), dd.get("arg"), int(dd.get("qui", 1)))
-		journal.append({"type": EV_MECA, "id": String(id), "action": String(dd.get("action", "")), "qui": int(dd.get("qui", 1))})
+		_noter({"type": EV_MECA, "id": String(id), "action": String(dd.get("action", "")), "qui": int(dd.get("qui", 1))})
