@@ -42,3 +42,4 @@ gd 1227 (scripts 452 = 181 425 lignes ; outils 773) ; tscn 51 ; tres 236 ; gdsha
 - 2026-12-03 17:03 : REPRISE. Lots G, D, R, L relancés depuis leur ÉTAT À LA PAUSE. Suite complète relancée après fusion G/D/R (pour ne pas surcharger).
 - 2026-12-03 17:23 : lot R FUSIONNÉ (35 tests ciblés : 33 OK, 2 échecs préexistants identiques sur la base ; erreurs moteur identiques à la base).
 - 2026-12-03 17:48 : lot G FUSIONNÉ — 200 draugrs lointains : scripts_physics plat (pente <2 %), CPU image 62,8→11,4 ms (rép.1) ; villageois LOD2 déjà gelés (audit HR-030 partiellement faux) ; coop 2 instances non testé.
+- 2026-12-03 18:13 : lots G et L FUSIONNÉS. L : monde léger (--monde=leger), _ready 23 s → 3,5 s, 13 tests basculés (−52 % sur eux), empreinte du jeu normal identique (md5 7fdff0c7…). Reste D.
