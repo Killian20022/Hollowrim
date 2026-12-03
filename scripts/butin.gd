@@ -89,8 +89,10 @@ func _exit_tree() -> void:
 
 ## Vrai tant que `b` (bourse laissée sur un cadavre) a encore une invite de fouille : le cadavre ne doit pas disparaître,
 ## sinon le joueur peut fouiller un corps qui n'a plus de modèle.
-static func corps_a_fouiller(b: Node3D) -> bool:
-	return b != null and is_instance_valid(b) and not b.is_queued_for_deletion() and b.a_fouille()
+## `b` non typé (audit lot D) : une bourse vide se libère seule (_peut_partir) ; passer l'instance libérée à un paramètre typé était
+## une SCRIPT ERROR (draugr.gd, minuterie des 30 s) qui interrompait _physics_process : le ragdoll n'était jamais libéré.
+static func corps_a_fouiller(b: Variant) -> bool:
+	return b != null and is_instance_valid(b) and not (b as Node).is_queued_for_deletion() and (b as Node).call("a_fouille")
 
 ## Cadavres d'ennemis non fouillés encore en scène (plafond par zone, voir enregistrer_cadavre) : [{e: ennemi, b: bourse}], du plus ancien au plus récent.
 static var max_cadavres := 10
