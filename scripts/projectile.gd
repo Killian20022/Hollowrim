@@ -11,6 +11,8 @@ extends Node3D
 ## glace lumineux, vol tendu (sans chute) et lent (VITESSE_GIVRE : on l'esquive d'un pas de côté), traînée de givre, petite lueur
 ## bleue ; au joueur : dégâts de glace + ralentissement bref (options de joueur.recevoir_coup) ; il se brise sur le décor.
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 signal touche(resultat: String)
 signal plante(position_: Vector3)
 
@@ -390,9 +392,7 @@ func _physics_process(dt: float) -> void:
 	var q := PhysicsRayQueryParameters3D.create(de, vers + vitesse.normalized() * marge)
 	var ex := _ex.duplicate()
 	if genre != "fleche_joueur":   # les flèches ennemies traversent les autres ennemis ; celles du joueur les touchent
-		for e in get_tree().get_nodes_in_group("ennemis"):
-			if e is CollisionObject3D:
-				ex.append((e as CollisionObject3D).get_rid())
+		ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis")
 	if not (genre == "fleche_joueur" and not distant and PvpCoop.actif()):   # PvP : la flèche du joueur touche les autres joueurs
 		ex.append_array(ReseauProjectiles.exclus_avatars())   # coop : jamais de tir allié, la victime résout chez elle
 	if distant and genre == "fleche_joueur":

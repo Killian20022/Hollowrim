@@ -15,6 +15,8 @@ extends CharacterBody3D
 ## finisher_possible(joueur), subir_finisher(categorie, info), point_impact(), peut_geler()/geler()/degeler() ; signal mort(ident) ;
 ## propriétés lues par le HUD (vie, vie_max, nom_affiche). Création dans le monde : monde.creer_ennemi(script, position, lacet, options).
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 signal mort(ident: String)
 
 const BUTIN := preload("res://scripts/butin.gd")
@@ -303,9 +305,7 @@ func _ligne_de_vue_vers(de: Vector3, vers_p: Vector3) -> bool:
 	var ex: Array[RID] = [get_rid()]
 	if joueur != null:
 		ex.append(joueur.get_rid())
-	for e in get_tree().get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D and e != self:
-			ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis")   # contient aussi get_rid() : sans effet (ensemble)
 	q.exclude = ex
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
@@ -330,9 +330,7 @@ func _libre(d: Vector3, longueur: float, de := Vector3.INF) -> bool:
 	var ex: Array[RID] = [get_rid()]
 	if joueur != null:
 		ex.append(joueur.get_rid())
-	for e in get_tree().get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D and e != self:
-			ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis")   # contient aussi get_rid() : sans effet (ensemble)
 	q.exclude = ex
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 

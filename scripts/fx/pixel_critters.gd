@@ -16,6 +16,8 @@ extends Node
 ##   --sans-critters coupe ; --critters[=corbeau,lievre,rat,phalene,poisson] force (même en mode outil : tests, captures, films) ;
 ##   --critters-graine=N (aléa reproductible), --critters-densite=F (cadence des naissances x F : films / mesures).
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 const MAX_BETES := 10
 const MAX_ESPECE := {"corbeau": 3, "lievre": 2, "rat": 3, "phalene": 3, "poisson": 1}
 const MAX_FX_JEU := 22            # au-delà de ce nombre d'effets PixelFX actifs (combat, sorts), plus de naissance
@@ -237,9 +239,7 @@ func _point(cam: Camera3D, d0: float, d1: float, cone: float, devant_pref := 0.7
 
 func _exclusions() -> Array[RID]:
 	var ex: Array[RID] = [joueur.get_rid()]
-	for e in get_tree().get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D:
-			ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis")
 	return ex
 
 func _eau(x: float, z: float) -> bool:

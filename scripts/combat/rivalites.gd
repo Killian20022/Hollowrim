@@ -9,6 +9,8 @@ class_name Rivalites
 ## Les IA qui s'en servent (BeteQuat, draugr.gd) gardent leur rival dans `rival` et le rafraîchissent PERIODE s ; les chefs, les archers
 ## et les ennemis sans faction n'ont pas de rival.
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 const PERIODE := 0.5
 const ETAGE := 3.0        # écart vertical au-delà duquel un rival n'est pas pris (étages de la crypte, corniches)
 
@@ -43,10 +45,7 @@ static func chercher(soi: Node3D, rayon: float, voir := true) -> Node3D:
 
 static func _en_vue(soi: Node3D, n: Node3D) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(soi.global_position + Vector3(0, 0.8, 0), n.global_position + Vector3(0, 0.8, 0))
-	var ex: Array[RID] = []
-	for e in soi.get_tree().get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D:
-			ex.append((e as CollisionObject3D).get_rid())
+	var ex: Array[RID] = ExclusionsGroupes.rids(soi.get_tree(), "ennemis")
 	var j: Variant = soi.get("joueur")
 	if j is CollisionObject3D and is_instance_valid(j):
 		ex.append((j as CollisionObject3D).get_rid())

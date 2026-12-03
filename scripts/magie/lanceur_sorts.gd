@@ -5,6 +5,8 @@ extends RefCounted
 ## « ennemis ») et le mage ennemi (vise le « joueur »). Les dégâts passent par DegatsCombat.appliquer (statuts, réactions,
 ## combos : Elements) ; ceux qui visent le joueur par joueur.recevoir_coup (garde, parade, protection).
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 ## Pas des dégâts d'un sort canalisé (s) : tics réguliers, indépendants des images par seconde.
 const TIC_CANAL := 0.2
 ## Aide à la visée : une cible à moins de ce demi-angle (°) du réticule est visée en son centre.
@@ -119,10 +121,7 @@ func _exclus_rids() -> Array[RID]:
 	var ex: Array[RID] = []
 	if lanceur is CollisionObject3D:
 		ex.append((lanceur as CollisionObject3D).get_rid())
-	for g in ["ennemis", "cibles_combat"]:
-		for e in lanceur.get_tree().get_nodes_in_group(g):
-			if e is CollisionObject3D:
-				ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, lanceur.get_tree(), "ennemis|cibles_combat")
 	if cible_joueur is CollisionObject3D:
 		ex.append((cible_joueur as CollisionObject3D).get_rid())
 	ex.append_array(ReseauProjectiles.exclus_avatars())   # un avatar ne bloque pas la visée (PvP : il est ciblé par PvpCoop.cibles)

@@ -90,10 +90,7 @@ func _physics_process(dt: float) -> void:
 	# décor
 	var q := PhysicsRayQueryParameters3D.create(de, vers)
 	var ex := _exclus.duplicate()
-	for g in ["ennemis", "cibles_combat"]:
-		for e in get_tree().get_nodes_in_group(g):
-			if e is CollisionObject3D:
-				ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis|cibles_combat")
 	if cible_joueur is CollisionObject3D:
 		ex.append((cible_joueur as CollisionObject3D).get_rid())
 	ex.append_array(ReseauProjectiles.exclus_avatars())   # coop : ni tir allié ni blocage par un avatar
@@ -136,10 +133,7 @@ func _mur_entre(a: Vector3, b: Vector3) -> bool:
 		return false
 	var q := PhysicsRayQueryParameters3D.create(a, b)
 	var ex := _exclus.duplicate()
-	for g in ["ennemis", "cibles_combat"]:
-		for e in get_tree().get_nodes_in_group(g):
-			if e is CollisionObject3D:
-				ex.append((e as CollisionObject3D).get_rid())
+	ExclusionsGroupes.ajouter(ex, get_tree(), "ennemis|cibles_combat")
 	if cible_joueur is CollisionObject3D:
 		ex.append((cible_joueur as CollisionObject3D).get_rid())
 	ex.append_array(ReseauProjectiles.exclus_avatars())

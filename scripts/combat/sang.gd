@@ -15,6 +15,8 @@ class_name Sang
 ## nœud « GestionSang » de la scène : au plus MAX_TRACES (les plus anciennes disparaissent), chacune s'efface après DUREE_TRACE s.
 ## (Pas de Decal pour le sol : le rendu Mobile limite les décals par maillage, or le terrain est un seul grand maillage.)
 
+const ExclusionsGroupes := preload("res://scripts/combat/exclusions_groupes.gd")   # lot R (HR-031) : listes d'exclusion en cache
+
 const MAX_TRACES := 48
 const DUREE_TRACE := 150.0
 const MAX_GOUTTES_JET := 6
@@ -260,11 +262,7 @@ static func _surface(r: Dictionary, props := false) -> bool:
 	return c != null and not (c is CharacterBody3D) and not (c is RigidBody3D) and not (c is PhysicalBone3D)
 
 static func _exclus(arbre: SceneTree) -> Array[RID]:
-	var ex: Array[RID] = []
-	for e in arbre.get_nodes_in_group("ennemis"):
-		if e is CollisionObject3D:
-			ex.append((e as CollisionObject3D).get_rid())
-	return ex
+	return ExclusionsGroupes.rids(arbre, "ennemis")   # copie : l'appelant peut la compléter
 
 ## Sol sous `pos` (rayon vertical) : {position, normal} ou {}.
 static func sol_sous(n: Node3D, pos: Vector3, haut := 0.6, bas := 3.0) -> Dictionary:
