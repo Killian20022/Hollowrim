@@ -1,83 +1,110 @@
-# Lot G — gel par distance (HR-030, feuille de route étape 1)
+# Lot G : gel par distance (HR-030, feuille de route étape 1)
 
 Branche `audit/lot_G_gel` (worktree `nordique_lotG`), partie de `audit/avant_carte_1203` (77cab59d). Pas de fusion, pas de push.
+Travail interrompu par une pause de l'utilisateur, puis repris le même jour. Ce rapport remplace la section « ÉTAT À LA PAUSE » du commit 2fac9aef.
 
-## ÉTAT À LA PAUSE (2026-12-03, pause demandée par l'utilisateur)
+## Constats vérifiés
 
-**Fait (commité)** :
-- `3822ce29` correction : `scripts/gel_distance.gd` (nouveau, créé par `monde._draugrs()`, 1 ligne dans monde.gd). Toutes les 0,25 s, un
-  draugr de dehors (méta `exterieur`) calme — `peut_geler()` (dort / garde / patrouille), pas `en_combat()`, sans `rival`, pas
-  `marionnette`, process en mode hérité — à plus de **120 m de TOUS les joueurs** (`ReseauMondeVivant.distance_joueurs`) est gelé par
-  `draugr.geler()` (le gel de SalleActive : process, physique, animation, squelette coupés, caché, collision gardée) ; dégel sous **110 m**.
-  Sous terre : aucune passe (`_geler_exterieur` garde la main). Coop : seul l'hôte gèle (marionnettes jamais touchées).
-  `--sans-gel-distance` : comportement d'avant (A/B). **draugr.gd, villageois.gd, ennemi_base.gd, `_geler_exterieur` : non modifiés**
-  (aucun conflit avec les lots « dépouilles » et R).
-- `3b1d4e9e` `outils/test_gel_distance.gd` + entrée dans `tous_les_tests.sh` : **30 / 30 OK** ; avec `--sans-gel-distance` **9 ÉCHECS**
-  (le test distingue bien l'ancien comportement).
-- `085d8ebc` sonde : `--extra-dist-min=150 --extra-etendue=115` (extras à ≥ 150 m du témoin) + `extras_geles_fin` dans le JSON.
-- Constat corrigé : les **villageois LOD 2 sont DÉJÀ gelés** (`villageois.gd:1065`, `process_mode = DISABLED` à n == 2, depuis le
-  2026-11-05, comme les gardes). L'audit (HR-030 / D §2.4) a lu `visible = n < 2` sans la ligne suivante ; l'inventaire « 18 villageois
-  actifs » venait du témoin (village à ~40 m : LOD 1). Vérifié par test_gel_distance (18 / 18 gelés au loin, 18 / 18 repris de près).
-  Aucune modification de villageois.gd.
+| Constat (HR-030 / D §2.4) | Vérifié dans le code | Suite donnée |
+|---|---|---|
+| Draugrs de surface jamais gelés | **Vrai.** `draugr.gd:591` tourne à 60 Hz à toute distance. `geler()` (draugr.gd:535) n'est appelé que par SalleActive (crypte, grotte) et `_geler_exterieur` (joueur sous terre). | Corrigé (ci-dessous). |
+| Villageois LOD 2 seulement cachés, IA active | **Faux.** `villageois.gd:1065` met `process_mode = DISABLED` quand n == 2, juste après `visible = n < 2`, depuis le 2026-11-05, exactement comme les gardes (`garde_village.gd:215`). L'audit a lu la ligne `visible` sans la suivante. Les « 18 villageois actifs » de l'inventaire venaient du témoin : à cet endroit, le village est à ~40 m, donc en LOD 1. | Aucune modification. Le comportement est prouvé par le test : 18 / 18 villageois éveillés gelés au loin, 18 / 18 repris de près. |
 
-**Rayon** : `camera.far = 90 m` (joueur.gd:182, camera_tp.gd:37), brouillard fini à 75 m au plus, caméra ≤ 2,6 m derrière la tête :
-rien n'est dessiné au-delà de ~93 m. Dégel à 110 m = ~17 m de marge (> 2 s de course entre deux passes de 0,25 s) ; gel à 120 m = 10 m
-d'hystérésis. Détection 17 m, abandon 45 m, tir 15 m : aucune règle du draugr ne porte à 110 m.
+## Correction
 
-**Mesures partielles** (sonde `sonde_echelle.gd`, ÉDITEUR, `--headless --fixed-fps 60` = un pas de physique par image, `--paisible`,
-extras à ≥ 150 m, 20 s, 1 passage, A/B entrelacés ; machine CHARGÉE : 7 à 10 autres Godot d'autres agents tournaient à chaque lancement ;
-FPS = débit CPU sans rendu, pas des FPS de jeu). JSON : `technical_audit/mesures/lot_G/`.
+`3822ce29` : nouveau script `scripts/gel_distance.gd`, créé par `monde._draugrs()`. C'est la **seule ligne ajoutée** à monde.gd.
+**Non modifiés :** draugr.gd, villageois.gd, ennemi_base.gd, garde_village.gd et `_geler_exterieur`. Aucun conflit possible avec les lots « dépouilles » et R.
 
-| draugrs en plus | config | gelés fin | scripts physique méd ms | p95 | scripts process méd ms | FPS CPU headless |
-|---|---|---|---|---|---|---|
-| 0 | sans gel | 0 | 1,99 | 3,57 | 5,03 | 66,3 |
-| 0 | gel | 0 | 2,03 | 4,01 | 5,23 | 59,6 |
-| 5 | sans gel | 0 | 2,29 | 3,97 | 5,16 | 60,5 |
-| 5 | gel | 5 | 2,45 | 4,09 | 5,95 | 55,0 |
-| 20 | sans gel | 0 | 3,19 | 5,16 | 6,14 | 46,8 |
-| 20 | gel | 20 | 1,71 | 3,00 | 4,52 | 75,6 |
-| 45 | sans gel | 0 | 4,86 | 7,21 | 7,97 | 32,2 |
-| 45 | gel | 45 | 2,60 | 5,41 | 6,70 | 49,2 |
-| 200 | sans gel | — | (en cours à la pause : `d200_sans_r1`) | | | |
-| 200 | gel | — | non lancé | | | |
+Fonctionnement :
+- **Quels draugrs.** Toutes les 0,25 s, le script passe sur les draugrs de dehors (méta `exterieur`, posée par `monde._draugr` et par la sonde). Il ne touche que les draugrs calmes, c'est-à-dire qui remplissent toutes ces conditions :
+  - `peut_geler()` est vrai (le draugr dort, garde ou patrouille) ;
+  - `en_combat()` est faux (la traque, l'attaque, la titubation, etc. excluent le gel) ;
+  - pas de `rival` ;
+  - pas une `marionnette` ;
+  - process en mode hérité. Un draugr déjà désactivé par `--paisible` ou par le gel sous terre n'est jamais touché.
+- **Gel.** Un draugr calme est gelé à plus de **120 m du joueur le plus proche parmi TOUS les joueurs** (`ReseauMondeVivant.distance_joueurs`, la même fonction que les gardes et la Vie).
+- **Mécanisme.** Le gel réutilise `draugr.geler()` / `degeler()`, le mécanisme de SalleActive : process, physique, AnimationPlayer et modificateurs de squelette coupés, corps caché, **collision conservée**, signaux actifs.
+- **Dégel.** Dès qu'un joueur repasse sous **110 m**, le draugr est dégelé. Il reprend avec la même position, la même vitesse et la même pose. Aucun pas de temps n'est rattrapé, donc ni saut ni chute.
+- **Réveils déjà existants.** `alerter()`, un coup reçu et un événement de réveil dégèlent d'eux-mêmes. Le système oublie alors ce draugr, et ne le regèle pas tant qu'il est en combat.
+- **Sous terre.** Aucune passe : `_geler_exterieur` garde la main. Il saute les draugrs déjà gelés par la distance, qui le restent, puis sont dégelés par la distance en mode hérité au retour. C'est vérifié par le test.
+- **Coop.** L'hôte (ou le solo) décide seul. Les marionnettes de l'invité ne sont jamais touchées : elles reçoivent `vis` de l'hôte, et la distance utilisée est celle de tous les joueurs. Une marionnette proche d'un invité n'est donc jamais cachée.
+- **A/B.** `--sans-gel-distance` remet le comportement d'avant (même construction, pour les mesures).
 
-Lecture provisoire : sans gel, la physique des scripts monte de 2,0 à 4,9 ms entre 0 et 45 (≈ 0,064 ms/draugr) ; avec gel elle reste
-entre 1,7 et 2,6 ms (pente ≈ 0,013 ms/draugr, dans le bruit d'une machine chargée). 0 et 5 : différences dans le bruit (aucun extra ou
-5 seulement). Une seule répétition : à confirmer.
+**Pourquoi ces rayons :**
+- `camera.far = 90 m` (joueur.gd:182, camera_tp.gd:37) et le brouillard finit à 75 m au plus ; la caméra est au plus 2,6 m derrière la tête. Rien n'est donc dessiné au-delà de ~93 m.
+- Dégel à 110 m : ~17 m de marge, soit plus de 2 s de course entre deux passes.
+- Gel à 120 m : 10 m d'hystérésis, donc pas d'aller-retour gel / dégel au bord.
+- Aucune règle du draugr ne porte à cette distance (détection 17 m, abandon 45 m, tir 15 m).
+- Aucun draugr visible ne peut donc se figer, et aucune distance de jeu perceptible ne change.
 
-**Tests AVANT (base 77cab59d, `STRICT=1 SUITE=etendue`, machine chargée)** — journaux `/tmp/lotG_out/avant*` :
-- OK : test_villageois, test_draugr, test_draugr_zombie, test_retour_combat, test_faune, test_factions, test_dragon_sous_terre.
-- ÉCHEC STRICT seul (logique OK, `ECHECS : 0` / test OK) : 2 × `ERROR: Parameter "material" is null` (serveur de rendu factice du
-  headless, `material_get_instance_shader_parameters`) : test_gel_exterieur, test_salle_active, test_combat_guide, test_patrouille,
-  test_cadavres_couches (2e essai), test_chargement ×2, test_gardes_village (TEMPS_MAX=600) ; + Jolt / « Disabling a CollisionObject
-  during a physics callback » : test_gardes_maison (31), test_garde_mort_repulsion (210).
-- ÉCHEC réel préexistant : test_gardes_armes (`grand_marteau 1p garde : main gauche … hors cadre`, déjà dans les 8 échecs de LOT_T) ;
-  test_vie : délai de 240 s dépassé, puis avec TEMPS_MAX=600 (501 s) **5 ÉCHECS** de marche (rentrée, réveil à pied, danger passé) sur
-  la base, non liés au lot (machine chargée ; à reconfirmer au calme).
-- test_gel_exterieur, test_salle_active : logique OK sur la base.
+## Mesures (réelles)
 
-**Reste à faire** :
-1. Sondes : `d200_sans_r1` (tournait à la pause, son JSON arrive dans `/tmp/lotG_out/sondes/`), puis `d200_avec_r1` ; 2e répétition de
-   0 / 45 / 200 si le temps le permet.
-2. Tests APRÈS (même sélection, même mode) et comparaison ; test_vie et test_gardes_village avec `TEMPS_MAX=600`.
-3. Compléter ce rapport (chiffres finaux, risques) et commiter.
+Conditions :
+- Sonde `technical_audit/outils/sonde_echelle.gd`, avec deux options ajoutées dans `085d8ebc` : `--extra-dist-min=150 --extra-etendue=115`, soit N draugrs en plus, tous à ≥ 150 m du témoin (moitié endormis, moitié en garde).
+- Lancement : ÉDITEUR (build debug), `--headless --fixed-fps 60` (un pas de physique par image), `--paisible`, 10 s de stabilisation puis 20 s de mesure. A/B entrelacés, 2 répétitions.
+- Unités : « FPS » = débit CPU sans rendu, **pas des FPS de jeu**. `scripts_physics_med` = temps des scripts dans le pas de physique, en ms (médiane par image).
+- Charge de la machine : 7 à 10 autres Godot d'autres agents tournaient pendant r1, 6 à 9 pendant r2. Les valeurs absolues diffèrent du simple au double entre r1 et r2 ; **seules les comparaisons au sein d'une répétition valent.**
+- Données : `technical_audit/mesures/lot_G/` (JSON, `resume.md`, scripts de lancement).
 
-**Prochaines commandes** (worktree `/mnt/c/Users/lopezk19/Jeux/nordique_lotG`, un seul Godot à la fois) :
-```bash
-cp technical_audit/mesures/lot_G/{sondes.sh,resume.py,suite.sh} /tmp/lotG_out/ 2>/dev/null; mkdir -p /tmp/lotG_out
-bash /tmp/lotG_out/sondes.sh /tmp/lotG_out/sondes "200" 1 20        # relance aussi d200_sans si son JSON manque
-python3 /tmp/lotG_out/resume.py /tmp/lotG_out/sondes
-/tmp/lotG_out/suite.sh apres                                         # sélection STRICT=1 SUITE=etendue (~45 min, machine chargée)
-MOTIFS="test_vie test_gardes_village" TEMPS_MAX=600 /tmp/lotG_out/suite.sh apres600
-```
-(Les `.uid` non suivis de `outils/` et `technical_audit/` viennent de `--import` lancé pour rafraîchir le cache de classes — `Bornes`
-manquait dans le `.godot` copié — et appartiennent à d'autres lots : non commités.)
+| draugrs en plus | r1 sans gel | r1 gel | r2 sans gel | r2 gel | extras gelés à la fin (gel) |
+|---|---|---|---|---|---|
+| 0 | 1,99 ms / 66 FPS | 2,03 ms / 60 FPS | 0,90 ms / 152 FPS | 0,93 ms / 147 FPS | 0 / 0 |
+| 5 | 2,29 / 60 | 2,45 / 55 | — | — | 5 / 5 |
+| 20 | 3,19 / 47 | 1,71 / 76 | — | — | 20 / 20 |
+| 45 | 4,86 / 32 | 2,60 / 49 | 1,89 / 74 | 0,96 / 141 | 45 / 45 |
+| 200 | **10,16 / 15** | **1,58 / 76** | **5,36 / 28** | **0,99 / 132** | 200 / 200 |
 
-**Risques connus** :
-- Réapparition après téléportation (voyage rapide, chargement) : un draugr gelé est caché ; il réapparaît à la passe suivante
-  (≤ 0,25 s). Il est alors à plus de ~93 m seulement si le point d'arrivée est loin de lui ; sinon il peut « apparaître » jusqu'à
-  0,25 s après l'arrivée (même comportement que gardes et villageois, réglés à 0,25-0,5 s).
-- La distance « tous les joueurs » repose sur `ReseauMondeVivant.distance_joueurs` (registre réseau, déjà utilisé par les gardes et la
-  Vie) : non testé à plusieurs instances dans ce lot (tests réseau à 2 processus non lancés).
-- Seuls les draugrs de dehors (méta `exterieur`) sont concernés ; troll / mage (EnnemiBase) créés dehors par `creer_ennemi` n'ont pas
-  la méta : aucun aujourd'hui en surface, à brancher si on en pose.
+- **Pente de 0 à 200 draugrs :**
+  - sans gel : +0,041 ms par draugr (r1) et +0,022 ms par draugr (r2) ;
+  - avec gel : −0,002 (r1) et +0,0003 (r2), soit **< 2 % de la pente d'avant**.
+  - Le critère de la feuille de route (« pente < 10 % de l'actuelle ») est atteint.
+- **Image CPU (`dt_med`) à 200 draugrs :** 62,8 → 11,4 ms (r1) et 34,8 → 6,5 ms (r2), soit le niveau de 0 draugr.
+- **Sans effet :** les nœuds (+44 par draugr, 26 809 à 200) et la mémoire, qui restent ceux du streaming (D-02, hors lot).
+- **Coût du système lui-même :** 0 et 5 draugrs restent dans le bruit (± 0,2 ms) ; une passe ne coûte que quelques calculs de distance par draugr, 4 fois par seconde.
+- **Non mesuré :** le rendu GPU (headless) et l'exe (refuse `--script`, cf. D §3).
+
+## Tests
+
+Conditions :
+- `STRICT=1 SUITE=etendue`, même sélection avant (base 77cab59d) et après (3b1d4e9e) ; journaux dans `/tmp/lotG_out/{avant,avant600,apres,apres600}`.
+- Le cache `.godot` copié manquait la classe `Bornes` (lot J) : un `--import` headless a été lancé avant les tests avant. Il a généré des `.uid` non suivis pour des fichiers d'autres lots ; ils ne sont pas commités.
+
+| test | avant | après |
+|---|---|---|
+| test_villageois, test_draugr, test_draugr_zombie, test_retour_combat, test_faune, test_factions, test_dragon_sous_terre | OK | OK |
+| test_gel_distance (nouveau) | — | logique **30 / 30 OK** ; échec STRICT seul (même erreur headless) |
+| test_gel_exterieur, test_salle_active, test_combat_guide, test_patrouille, test_cadavres_couches, test_chargement ×2, test_factions_vivantes, test_gardes_village (TEMPS_MAX=600) | logique OK ; échec STRICT seul | identique |
+| test_gardes_maison (31 ERROR Jolt / matériau), test_garde_mort_repulsion (210 avant, 126 après, « Disabling a CollisionObject during a physics callback ») | logique OK (`ECHECS : 0`) ; échec STRICT seul | identique |
+| test_gardes_armes | ÉCHEC `grand_marteau 1p garde : main gauche … hors cadre` (déjà parmi les échecs de LOT_T) | identique |
+| test_vie (TEMPS_MAX=600 ; 240 s dépassées dans les deux cas) | 5 ÉCHECS de marche (rentrée, réveil à pied, danger passé) | les mêmes 5 ÉCHECS (comptes légèrement différents : 14 → 12, 2 → 4, 7 → 9) |
+
+Lecture :
+- « Échec STRICT seul » : la logique du test est OK, mais STRICT=1 le fait échouer sur 2 × `ERROR: Parameter "material" is null`. Cette erreur vient du serveur de rendu factice du headless (`material_get_instance_shader_parameters`). Elle existe sur la base et n'a aucun lien avec le lot.
+- test_vie tourne avec `--paisible`. Les draugrs de surface y sont déjà désactivés et le gel par distance ne les touche pas (process non hérité). Les écarts viennent du bruit d'une machine chargée et ne sont pas causés par le lot.
+- **Aucune régression constatée.**
+
+`test_gel_distance` (ajouté à `tous_les_tests.sh`, commit `3b1d4e9e`) vérifie :
+- 100 m (visible) : jamais gelé ; 115 m (bande d'hystérésis, éveillé) : pas gelé ;
+- 150 m, en garde ou endormi : gelé (process coupé, caché, collision gardée, ne bouge plus) ;
+- 150 m en combat (traque) : jamais gelé ; marionnette : jamais touchée ;
+- 125 m et 115 m : un draugr déjà gelé le reste ; 95 m : dégelé ;
+- réveil : 0,00 m de déplacement horizontal en 1 s, sur le sol (écart 0,02 m), reprend sa garde ;
+- alerté pendant le gel : dégelé, et la passe suivante ne le regèle pas ;
+- sous terre : rien n'est touché ; au retour, pas de réveil à tort par `_geler_exterieur`, puis dégel en mode hérité ;
+- passe minutée réelle (< 1 s) ;
+- villageois en LOD 2 gelés et repris.
+
+**Contre-épreuve :** avec `--sans-gel-distance`, 9 ÉCHECS. Le test distingue donc bien l'ancien comportement.
+
+## Non exécuté, et pourquoi
+
+- **Tests réseau à 2 instances** (combat_coop, integration…) : non lancés, car la règle est d'un seul Godot à la fois. La distance « tous les joueurs » repose sur `ReseauMondeVivant.distance_joueurs`, déjà utilisé par les gardes et la Vie. Le refus des marionnettes est testé en solo.
+- **FPS de jeu réels (exe, GPU)** : non mesurés. L'exe refuse les sondes, et les fenêtres sont interdites.
+- **STRICT** : n'a pas pu être vert, à cause de l'erreur headless « material is null » qui existait déjà.
+
+## Risques restants
+
+- **Téléportation** (voyage rapide, chargement) près d'un draugr gelé : il est caché jusqu'à la passe suivante, soit ≤ 0,25 s de réapparition possible si on arrive à moins de 93 m de lui. Les gardes et les villageois ont déjà ce comportement, avec leurs passes de 0,25 à 0,5 s.
+- **Ennemis couverts** : seuls les draugrs de dehors (méta `exterieur`) sont concernés. Un troll ou un mage (EnnemiBase) posé dehors par `creer_ennemi` n'aurait pas la méta ; il n'y en a aucun aujourd'hui.
+- **Héritage** : l'unification draugr / EnnemiBase n'est pas faite (hors lot).
+- **Ce qui reste en O(N) :** les balayages O(N) des gelés (groupe « ennemis » : Vie, HUD, listes d'exclusion des rayons — lot R) et leurs nœuds. Le gel retire leur coût par image, pas leur présence dans l'arbre (streaming D-02).
