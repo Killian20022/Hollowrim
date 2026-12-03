@@ -283,10 +283,7 @@ static func _elaguer(dossier: String, prefixe: String, suffixe: String) -> void:
 static func sauvegarde_valide(fichier := "") -> bool:
 	if fichier == "":
 		fichier = load("res://scripts/monde.gd").fichier_sauvegarde()
-	if not FileAccess.file_exists(fichier):
-		return false
-	var j := JSON.new()   # instance : une sauvegarde illisible ne remplit pas la console d'erreurs
-	return j.parse(FileAccess.get_file_as_string(fichier)) == OK and j.data is Dictionary
+	return Sauvegardes.partie_valide(fichier)   # audit lot S : JSON + version + types, réparation depuis un .tmp / .bak
 
 ## Restaure la copie de secours valide la plus récente à la place de la sauvegarde locale ; une sauvegarde locale
 ## illisible est gardée à côté (« .corrompue »), jamais effacée. Renvoie true si une copie a été restaurée.
