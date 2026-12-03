@@ -39,12 +39,14 @@ echo "LT lanceur : durée $DUREE s, graine $GRAINE, fenêtre $FENETRE, config jo
 		echo "$((SECONDS-t0)),$ko" >> "$DOSSIER/ram.csv"; sleep 60
 	done
 ) & PRAM=$!
+# charge de la machine : Godot déjà lancés (les vrais processus Windows, pas les _console.exe) — FPS / images longues ne valent que machine calme
+AUTRES=$(tasklist.exe /FO CSV /NH 2>/dev/null | grep -a '"Godot_v4' | awk -F'","' '{gsub(/[^0-9]/,"",$NF); if ($NF+0 > 100000) n++} END{print n+0}')
 t_debut=$SECONDS
 GODOT_TIMEOUT=$((DUREE + 1200)) bash /tmp/godot_slot.sh "$G" "${MOTEUR[@]}" --script res://outils/session_longue_solo.gd -- "${OPTS[@]}" > "$DOSSIER/session.log" 2>&1
 RC=$?
 kill $PRAM 2>/dev/null; wait $PRAM 2>/dev/null
 {
-	echo "== session_longue_solo : rc=$RC, $((SECONDS-t_debut)) s réels, dossier $DOSSIER"
+	echo "== session_longue_solo : rc=$RC, $((SECONDS-t_debut)) s réels, dossier $DOSSIER, autres Godot lourds au départ : $AUTRES$([[ $AUTRES -gt 0 ]] && echo ' (machine CHARGÉE : FPS et images longues non significatifs)')"
 	grep -a "^LT \(SESSION\|monde\|REFERENCE\|BILAN\|ECHEC\|VERDICT\|ANOMALIE\)" "$DOSSIER/session.log" | head -80
 	grep -a "^LT ERREUR" "$DOSSIER/session.log" | head -25
 	J="$DOSSIER/moteur.log"; [[ -f "$J" ]] || J="$DOSSIER/session.log"

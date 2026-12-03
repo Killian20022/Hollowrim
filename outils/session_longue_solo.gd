@@ -125,7 +125,7 @@ func _go() -> void:
 			_changer_meteo()
 	_fini = true
 	action = "fin"
-	await LT.secondes(self, 5.0)
+	await LT.secondes(self, 10.0)
 	_releve_periodique()
 	_verdict()
 
@@ -375,7 +375,7 @@ func _a_mouvements() -> void:
 
 ## Vague d'ennemis (draugrs de types mêlés, quelquefois un mage ou un troll à IA propre) puis combat au corps à corps et à la magie.
 func _a_combat() -> void:
-	var viv := LT.ennemis(m).x
+	var viv := LT.ennemis(m, "lt_").x   # le monde en a déjà ~20 (crypte, grotte, camps) : on ne borne que ceux du bot
 	var n := clampi(rng.randi_range(3, 8), 0, maxi(0, max_ennemis - viv))
 	_vague += 1
 	_transition = true
@@ -709,7 +709,7 @@ func _changer_meteo() -> void:
 ## Critères (ECHEC si un seul est vrai) :
 ##  - SCRIPT ERROR > 0 pendant la session (les ERROR moteur sont comptées et listées, échec seulement avec --strict) ;
 ##  - une anomalie d'invariant (time_scale, pause, dialogue, mort, bornes, entrée/sortie de lieu) ;
-##  - orphelins > 0 au dernier relevé ;
+##  - orphelins au dernier relevé > référence + max(5, 1 %) (le jeu en garde ~450 hors de l'arbre par conception) ;
 ##  - nœuds en hausse continue : pente de la 2e moitié > 0,5 % de la référence par heure ET dernier relevé > référence + 5 % ;
 ##  - mémoire statique : pente de la 2e moitié > 1 Mo / 10 min (C §5.5), si mesurée (> 0) ;
 ##  - objets moteur (OBJECT_COUNT) : pente de la 2e moitié > 1 % de la référence par heure ;
@@ -733,13 +733,17 @@ func _verdict() -> void:
 		echecs.append("ERROR moteur : %d (--strict)" % err.moteur_err)
 	for a in anomalies:
 		echecs.append("invariant %s ×%d (1re pendant « %s » %s)" % [a, anomalies[a][0], anomalies[a][1], anomalies[a][2]])
-	if not s_orph.is_empty() and int(s_orph[-1]) > 0:
-		echecs.append("orphelins au dernier relevé : %d" % s_orph[-1])
-	if not s_noeuds.is_empty() and pn > ref_n * 0.005 and float(s_noeuds[-1]) > ref_n * 1.05:
+	if not s_orph.is_empty() and not LT.orphelins_ok(int(s_orph[-1]), int(_ref["orphelins"])):
+		echecs.append("orphelins au dernier relevé : %d (référence %d) — liste : lignes après « LT ORPHELINS »" % [s_orph[-1], _ref["orphelins"]])
+		print("LT ORPHELINS (Node.print_orphan_nodes, référence prise après stabilisation = %d) :" % _ref["orphelins"])
+		Node.print_orphan_nodes()
+	if court:
+		print("LT BILAN pentes NON évaluées (moins de 10 relevés : lancer au moins 10 périodes pour juger nœuds / mémoire / objets)")
+	elif not s_noeuds.is_empty() and pn > ref_n * 0.005 and float(s_noeuds[-1]) > ref_n * 1.05:
 		echecs.append("nœuds en hausse : %+.0f /h (réf %d, fin %d)" % [pn, int(ref_n), s_noeuds[-1]])
-	if not s_mem.is_empty() and float(s_mem[-1]) > 0.0 and pm > 1.0:
+	if not court and not s_mem.is_empty() and float(s_mem[-1]) > 0.0 and pm > 1.0:
 		echecs.append("mémoire statique : %+.2f Mo / 10 min" % pm)
-	if po > ref_o * 0.01:
+	if not court and po > ref_o * 0.01:
 		echecs.append("objets moteur en hausse : %+.0f /h (réf %d)" % [po, int(ref_o)])
 	var minutes := maxf(_ecoule() / 60.0, 1.0)
 	if _tot_250 > maxi(1, int(minutes / 10.0)):

@@ -25,7 +25,8 @@ class CompteurErreurs extends Logger:
 	var premiers: Array = []          # les 20 premiers messages distincts (pour le rapport)
 	var _vus := {}
 	var etiquette := ""               # action du bot en cours (posée par l'outil)
-	var ignorer: Array[String] = []   # sous-chaînes ignorées (bruit connu, documenté par l'appelant)
+	# sous-chaînes ignorées (bruit connu, documenté) ; par défaut : l'addon EOS, .gitignore donc absent des worktrees (voir erreurs_moteur_connues.txt)
+	var ignorer: Array[String] = ["epic-online-services-godot"]
 
 	func _log_error(fonction: String, fichier: String, ligne: int, code: String, raison: String, _editeur: bool, type: int, _traces: Array[ScriptBacktrace]) -> void:
 		var txt := "%s (%s:%d %s)" % [raison if raison != "" else code, fichier.get_file(), ligne, fonction]
@@ -149,10 +150,12 @@ static func compter_arbre(racine: Node) -> Dictionary:
 	return c
 
 ## Ennemis vivants / morts encore en scène (registre monde.draugrs).
-static func ennemis(m: Node) -> Vector2i:
+static func ennemis(m: Node, prefixe := "") -> Vector2i:   # prefixe "lt_" = seulement ceux créés par l'outil
 	var viv := 0
 	var morts := 0
 	for id in m.draugrs:
+		if prefixe != "" and not String(id).begins_with(prefixe):
+			continue
 		var e = m.draugrs[id]
 		if not is_instance_valid(e) or not (e is Node) or (e as Node).is_queued_for_deletion():
 			continue
@@ -161,6 +164,11 @@ static func ennemis(m: Node) -> Vector2i:
 		else:
 			morts += 1
 	return Vector2i(viv, morts)
+
+# Orphelins : le jeu en garde HORS de l'arbre par conception (≈ 450 au repos après chargement : pools, paresseux, gabarits).
+# Le critère est donc l'absence de HAUSSE par rapport à une référence prise après stabilisation : n ≤ réf + max(5, 1 %).
+static func orphelins_ok(n: int, ref: int) -> bool:
+	return n <= ref + maxi(5, ref / 100)
 
 const COLONNES := ["t_s", "fps", "process_ms", "physique_ms", "dt_max_ms", "images_250ms", "objets", "noeuds", "orphelins", "ressources",
 	"mem_statique_mo", "mem_statique_max_mo", "video_mo", "texture_mo", "appels", "primitives", "physique_actifs",

@@ -16,7 +16,7 @@ extends SceneTree
 ##   sauvegardé du joueur : leur nombre est documenté, pas une fuite).
 ## sorts : 20 ennemis, tous les sorts (raccourcis 1-9 + touches de l'esprit) dans les deux mains en rafale pendant --mesure-s s.
 ## Pour chaque phase : FPS moyen, 1 % bas, p99 et pire image, ms process / physique, nœuds, orphelins, erreurs.
-## Critères d'échec : SCRIPT ERROR > 0, orphelins > 0 après nettoyage, retours ci-dessus ; en FENÊTRE seulement, perf :
+## Critères d'échec : SCRIPT ERROR > 0, orphelins en hausse après nettoyage (réf. au repos), retours ci-dessus ; en FENÊTRE seulement, perf :
 ## ennemis50 FPS moyen < 30 ou 1 % bas < 15 → « PERF ECHEC » (compté sauf --sans-perf).
 
 const LT := preload("res://outils/lot_t_commun.gd")
@@ -35,6 +35,7 @@ var _proc := 0.0
 var _phys := 0.0
 var _t0 := 0
 var _vague := 0
+var _orph_ref := 0          # orphelins au repos (le jeu en garde hors de l'arbre par conception)
 var fenetre := DisplayServer.get_name() != "headless"
 
 func _init() -> void:
@@ -58,7 +59,8 @@ func _go() -> void:
 	j.global_position = centre
 	j.velocity = Vector3.ZERO
 	await LT.secondes(self, 15.0)
-	_ligne("reference", "repos", await _mesurer(5.0))
+	var r0 := _ligne("reference", "repos", await _mesurer(5.0))
+	_orph_ref = int(r0["orphelins"])
 	for sc in LT.arg("scenarios", "ennemis50,ennemis100,projectiles500,accumulation,sorts").split(",", false):
 		err.etiquette = sc
 		if sc.begins_with("ennemis"):
@@ -240,7 +242,7 @@ func _sc_ennemis(n: int) -> void:
 	var a := float(nettoyes[0]["noeuds"])
 	var b := float(nettoyes[1]["noeuds"])
 	_critere(b <= a * 1.01, sc, "2e nettoyage ≤ 1er + 1 %% de nœuds (%d → %d)" % [int(a), int(b)])
-	_critere(int(nettoyes[1]["orphelins"]) == 0, sc, "orphelins après nettoyage = 0 (%d)" % nettoyes[1]["orphelins"])
+	_critere(LT.orphelins_ok(int(nettoyes[1]["orphelins"]), _orph_ref), sc, "orphelins après nettoyage sans hausse (%d, repos %d)" % [nettoyes[1]["orphelins"], _orph_ref])
 
 var _tires := 0
 var _n_tir := 0
@@ -271,7 +273,7 @@ func _sc_projectiles(n: int) -> void:
 	var p1 := int(apres[0]["projectiles"]) + int(apres[0]["armes_plantees"])
 	var p2 := int(apres[1]["projectiles"]) + int(apres[1]["armes_plantees"])
 	_critere(p2 <= int(p1 * 1.1) + 2, sc, "projectiles + armes plantées bornés (après salve 1 : %d, salve 2 : %d)" % [p1, p2])
-	_critere(int(apres[1]["orphelins"]) == 0, sc, "orphelins = 0 (%d)" % apres[1]["orphelins"])
+	_critere(LT.orphelins_ok(int(apres[1]["orphelins"]), _orph_ref), sc, "orphelins sans hausse (%d, repos %d)" % [apres[1]["orphelins"], _orph_ref])
 
 func _sc_accumulation(n: int) -> void:
 	var sc := "accumulation"
@@ -312,7 +314,7 @@ func _sc_accumulation(n: int) -> void:
 		var b := float(quarts[-1]["noeuds"]) - float(quarts[-1]["corps_butin"]) * 6.0
 		print("LT DOC %s : sacs/corps fouillables %d → %d (sacs lâchés par le joueur : sauvegardés, attendus) ; cadavres suivis %d ; casses faites %d" % [sc, quarts[0]["corps_butin"], quarts[-1]["corps_butin"], quarts[-1]["cadavres_suivis"], casses])
 		_critere(b <= a * 1.02, sc, "nœuds (hors ~6 par sac) : dernier quart ≤ avant-dernier + 2 %% (%d → %d)" % [int(a), int(b)])
-		_critere(int(quarts[-1]["orphelins"]) == 0, sc, "orphelins = 0 (%d)" % quarts[-1]["orphelins"])
+		_critere(LT.orphelins_ok(int(quarts[-1]["orphelins"]), _orph_ref), sc, "orphelins sans hausse (%d, repos %d)" % [quarts[-1]["orphelins"], _orph_ref])
 	else:
 		print("LT CRITERE (non évalué) %s : %d quarts relevés" % [sc, quarts.size()])
 
@@ -349,5 +351,5 @@ func _sc_sorts() -> void:
 	await _tuer(l)
 	await LT.secondes(self, 15.0)
 	var r := _ligne(sc, "nettoye", await _mesurer(3.0))
-	_critere(int(r["orphelins"]) == 0, sc, "orphelins = 0 (%d)" % r["orphelins"])
+	_critere(LT.orphelins_ok(int(r["orphelins"]), _orph_ref), sc, "orphelins sans hausse (%d, repos %d)" % [r["orphelins"], _orph_ref])
 	_critere(Engine.time_scale > 0.99, sc, "time_scale revenu à 1 (%.2f)" % Engine.time_scale)

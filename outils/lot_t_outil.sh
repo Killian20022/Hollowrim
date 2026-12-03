@@ -24,12 +24,14 @@ if [[ $FENETRE = 1 ]]; then MOTEUR+=(--disable-vsync); else MOTEUR=(--headless "
 		echo "$((SECONDS-t0)),$(echo "$l" | awk -F'","' '{print $NF}' | tr -dc '0-9')" >> "$DOSSIER/ram.csv"; sleep 30
 	done
 ) & PRAM=$!
+# charge de la machine : Godot déjà lancés (les vrais processus Windows, pas les _console.exe) — FPS / images longues ne valent que machine calme
+AUTRES=$(tasklist.exe /FO CSV /NH 2>/dev/null | grep -a '"Godot_v4' | awk -F'","' '{gsub(/[^0-9]/,"",$NF); if ($NF+0 > 100000) n++} END{print n+0}')
 t_debut=$SECONDS
 GODOT_TIMEOUT=$DELAI bash /tmp/godot_slot.sh "$G" "${MOTEUR[@]}" --script "res://outils/$OUTIL.gd" -- --nouvelle --test-butin --csv="$W/$OUTIL.csv" --pid="$W/pid.txt" "${OPTS[@]}" > "$DOSSIER/sortie.log" 2>&1
 RC=$?
 kill $PRAM 2>/dev/null; wait $PRAM 2>/dev/null
 {
-	echo "== $OUTIL : rc=$RC, $((SECONDS-t_debut)) s réels, dossier $DOSSIER"
+	echo "== $OUTIL : rc=$RC, $((SECONDS-t_debut)) s réels, dossier $DOSSIER, autres Godot lourds au départ : $AUTRES$([[ $AUTRES -gt 0 ]] && echo ' (machine CHARGÉE : FPS et images longues non significatifs)')"
 	grep -a "^LT " "$DOSSIER/sortie.log" | grep -av "^LT ERREUR_PREMIERE" | tail -120
 	J="$DOSSIER/moteur.log"; [[ -f "$J" ]] || J="$DOSSIER/sortie.log"
 	echo "== journal moteur : SCRIPT ERROR $(grep -ac 'SCRIPT ERROR' "$J")  ERROR: $(grep -ac '^ERROR:' "$J")  WARNING: $(grep -ac '^WARNING:' "$J")  ObjectDB leaked $(grep -ac 'ObjectDB instances leaked' "$J")  RID leaked $(grep -ac 'RID allocations of type' "$J")"

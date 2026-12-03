@@ -12,7 +12,7 @@ extends SceneTree
 ## crypte / grotte (×50) : vrais passages tertre._passer / grotte_acces._passer (fondu compris), --sejour s dedans et dehors.
 ## interieurs (×50) : téléportation dans un bâtiment (construction immédiate) puis à > 60 m (libération étalée attendue).
 ## Critères (C §5.1 / 5.2) affichés « LT CRITERE … OK|ECHEC » puis « LT VERDICT OK|ECHEC » (code 0 / 1 ; 3 = monde non prêt) :
-##   orphelins > 0 en fin de cycle ; nœuds de fin de cycle k > fin du dernier cycle de chauffe + 1 % ; mémoire statique de fin >
+##   orphelins de fin de cycle > ceux d'avant la phase + max(5, 1 %) ; nœuds de fin de cycle k > fin du dernier cycle de chauffe + 1 % ; mémoire statique de fin >
 ##   chauffe + 3 % ou pente > 0,3 %/cycle ; vidéo > +2 % ; Palette.materiaux qui augmente après la chauffe ; particules / sons 3D /
 ##   lumières revenus au niveau d'avant combat (± 2) ; intérieurs : ressources stables ± 0,5 % ; images > 100 ms aux libérations (compte).
 ## Variante B : la pente des nœuds est DOCUMENTÉE (cadavres plafonnés attendus) ; échec seulement si aucune borne n'apparaît
@@ -329,7 +329,7 @@ func _criteres(phase: String, avant: Dictionary, fins: Array[Dictionary], chauff
 	for k in range(chauffe, fins.size()):
 		orph = maxi(orph, int(fins[k]["orphelins"]))
 		n_max = maxf(n_max, float(fins[k]["noeuds"]))
-	_critere(orph == 0, phase, "orphelins en fin de cycle = 0 (max %d)" % orph)
+	_critere(LT.orphelins_ok(orph, int(avant["orphelins"])), phase, "orphelins en fin de cycle sans hausse : max %d, avant la phase %d" % [orph, avant["orphelins"]])
 	var seuil_n := float(ref["noeuds"]) * 1.01
 	if documenter_noeuds:
 		var hausse := fins.size() >= chauffe + 4
