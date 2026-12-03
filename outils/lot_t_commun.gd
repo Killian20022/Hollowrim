@@ -1,0 +1,255 @@
+extends RefCounted
+## LOT T (audit technique 2026-12-03) : briques communes des outils de campagne de la phase 4 (session_longue_solo.gd,
+## audit_memoire_cycles.gd, stress_charge.gd). Aucune dépendance du jeu n'est modifiée : tout est lu (Performance, groupes, arbre).
+## Pas de class_name (pas besoin de --import) : `const LT := preload("res://outils/lot_t_commun.gd")`.
+##
+## - CompteurErreurs (Logger, Godot >= 4.5) : compte DANS le processus les SCRIPT ERROR, ERROR (moteur), WARNING, erreurs de shader,
+##   avec les derniers messages et l'action du bot en cours (étiquette) au moment de l'erreur.
+## - construire_monde() : charge scenes/foret_test.tscn comme l'écran de chargement du jeu (Jeu.chargement_etale = vrai, arbre en pause) :
+##   `monde.pret` n'arrive qu'APRÈS les travaux de fond (crypte, grotte, ennemis, intérieurs, villageois différés) — corrige le biais 1
+##   du banc (brouillons/D_banc_reference.md : mesures prises pendant la construction de la grotte et des ennemis).
+## - releve() : une ligne de grandeurs (Performance + compteurs du monde) ; csv_entete()/csv_ligne().
+## - pente() : régression linéaire (pente par minute) pour les critères.
+
+const SCENE_MONDE := "res://scenes/foret_test.tscn"
+
+## Compteur d'erreurs branché sur le journal du moteur. Appelé depuis N'IMPORTE QUEL fil : tout passe sous verrou, jamais de print ici.
+class CompteurErreurs extends Logger:
+	var verrou := Mutex.new()
+	var script_err := 0
+	var moteur_err := 0
+	var avert := 0
+	var shader_err := 0
+	var derniers: Array = []          # [ms, type, texte, étiquette]
+	var premiers: Array = []          # les 20 premiers messages distincts (pour le rapport)
+	var _vus := {}
+	var etiquette := ""               # action du bot en cours (posée par l'outil)
+	var ignorer: Array[String] = []   # sous-chaînes ignorées (bruit connu, documenté par l'appelant)
+
+	func _log_error(fonction: String, fichier: String, ligne: int, code: String, raison: String, _editeur: bool, type: int, _traces: Array[ScriptBacktrace]) -> void:
+		var txt := "%s (%s:%d %s)" % [raison if raison != "" else code, fichier.get_file(), ligne, fonction]
+		for s in ignorer:
+			if txt.contains(s):
+				return
+		verrou.lock()
+		match type:
+			ERROR_TYPE_SCRIPT: script_err += 1
+			ERROR_TYPE_WARNING: avert += 1
+			ERROR_TYPE_SHADER: shader_err += 1
+			_: moteur_err += 1
+		var nom: String = ["ERROR", "WARNING", "SCRIPT", "SHADER"][clampi(type, 0, 3)]
+		derniers.append([Time.get_ticks_msec(), nom, txt, etiquette])
+		if derniers.size() > 40:
+			derniers.pop_front()
+		var cle := nom + txt
+		if not _vus.has(cle):
+			_vus[cle] = 0
+			if premiers.size() < 30:
+				premiers.append([nom, txt, etiquette])
+		_vus[cle] += 1
+		verrou.unlock()
+
+	func _log_message(_message: String, _erreur: bool) -> void:
+		pass
+
+	func total() -> int:
+		return script_err + moteur_err + shader_err
+
+	func resume() -> String:
+		verrou.lock()
+		var s := "SCRIPT %d  ERROR %d  SHADER %d  WARNING %d" % [script_err, moteur_err, shader_err, avert]
+		verrou.unlock()
+		return s
+
+	## Les messages distincts les plus fréquents (texte, nombre, étiquette de la 1re occurrence).
+	func distincts(n := 15) -> Array:
+		verrou.lock()
+		var l: Array = []
+		for k in _vus:
+			l.append([_vus[k], k])
+		verrou.unlock()
+		l.sort_custom(func(a, b): return a[0] > b[0])
+		return l.slice(0, n)
+
+## Lecture d'un argument utilisateur « --nom=valeur » (« --nom » seul = "1").
+static func arg(nom: String, defaut := "") -> String:
+	for a in OS.get_cmdline_user_args():
+		if a == "--" + nom:
+			return "1"
+		if a.begins_with("--" + nom + "="):
+			return a.substr(nom.length() + 3)
+	return defaut
+
+static func images(arbre: SceneTree, n: int) -> void:
+	for k in n:
+		await arbre.process_frame
+
+static func secondes(arbre: SceneTree, s: float) -> void:
+	var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < int(s * 1000.0):
+		await arbre.process_frame
+
+## Construit le monde comme l'écran de chargement du jeu ; renvoie le monde (ou null après `delai_s`).
+## Attend ensuite les fils de fond qui pourraient rester (grotte_acces.fonds_prets, tertre._donjon_pret, village.prets).
+static func construire_monde(arbre: SceneTree, delai_s := 420.0) -> Node3D:
+	var t0 := Time.get_ticks_msec()
+	Jeu.chargement_etale = true
+	arbre.paused = true
+	var m: Node3D = (load(SCENE_MONDE) as PackedScene).instantiate()
+	arbre.root.add_child(m)
+	arbre.current_scene = m
+	while not m.pret and Time.get_ticks_msec() - t0 < delai_s * 1000.0:
+		await arbre.process_frame
+	arbre.paused = false
+	Jeu.chargement_etale = false
+	if not m.pret:
+		print("LT ECHEC monde non prêt après %.0f s" % delai_s)
+		return null
+	var t1 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < delai_s * 1000.0:
+		var ok := true
+		if m.tertre != null and not m.tertre._donjon_pret():
+			ok = false
+		if m.grotte_acces != null and m.grotte_acces.has_method("fonds_prets") and not m.grotte_acces.fonds_prets():
+			ok = false
+		if m.get("village") != null and m.village.get("prets") != true:
+			ok = false
+		if ok:
+			break
+		await arbre.process_frame
+	print("LT monde prêt en %.1f s (fonds finis +%.1f s)" % [(t1 - t0) / 1000.0, (Time.get_ticks_msec() - t1) / 1000.0])
+	return m
+
+## Nombre de nœuds de l'arbre par catégorie (un seul parcours ; ~20 k nœuds : quelques ms, à n'appeler qu'aux relevés).
+static func compter_arbre(racine: Node) -> Dictionary:
+	var c := {"projectiles": 0, "particules": 0, "sons3d": 0, "lumieres": 0, "rigides": 0, "os_physiques": 0, "decals": 0}
+	var pile: Array[Node] = [racine]
+	while not pile.is_empty():
+		var n: Node = pile.pop_back()
+		if n is GPUParticles3D or n is CPUParticles3D:
+			c["particules"] += 1
+		elif n is AudioStreamPlayer3D:
+			c["sons3d"] += 1
+		elif n is OmniLight3D or n is SpotLight3D:
+			c["lumieres"] += 1
+		elif n is RigidBody3D:
+			c["rigides"] += 1
+		elif n is PhysicalBone3D:
+			c["os_physiques"] += 1
+		elif n is Decal:
+			c["decals"] += 1
+		var sc: Script = n.get_script()
+		if sc != null:
+			var f := sc.resource_path.get_file()
+			if f == "projectile.gd" or f == "projectile_sort.gd":
+				c["projectiles"] += 1
+		for e in n.get_children():
+			pile.append(e)
+	return c
+
+## Ennemis vivants / morts encore en scène (registre monde.draugrs).
+static func ennemis(m: Node) -> Vector2i:
+	var viv := 0
+	var morts := 0
+	for id in m.draugrs:
+		var e = m.draugrs[id]
+		if not is_instance_valid(e) or not (e is Node) or (e as Node).is_queued_for_deletion():
+			continue
+		if e.has_method("vivant") and e.vivant():
+			viv += 1
+		else:
+			morts += 1
+	return Vector2i(viv, morts)
+
+const COLONNES := ["t_s", "fps", "process_ms", "physique_ms", "dt_max_ms", "images_250ms", "objets", "noeuds", "orphelins", "ressources",
+	"mem_statique_mo", "mem_statique_max_mo", "video_mo", "texture_mo", "appels", "primitives", "physique_actifs",
+	"ennemis_vivants", "ennemis_morts", "registre_draugrs", "cadavres_suivis", "corps_butin", "projectiles", "armes_plantees", "flaques",
+	"particules", "sons3d", "lumieres", "rigides", "os_physiques", "decals", "objets_vivants", "materiaux_palette",
+	"err_script", "err_moteur", "err_shader", "avertissements", "time_scale", "pause", "en_dialogue", "mort", "lieu", "action"]
+
+static func csv_entete() -> String:
+	return ",".join(COLONNES)
+
+## Relevé complet. `extra` complète/écrase (fps moyen de la minute, dt max, lieu, action…).
+static func releve(arbre: SceneTree, m: Node, err: CompteurErreurs, extra := {}) -> Dictionary:
+	var P := Performance
+	var r := {}
+	r["fps"] = P.get_monitor(P.TIME_FPS)
+	r["process_ms"] = P.get_monitor(P.TIME_PROCESS) * 1000.0
+	r["physique_ms"] = P.get_monitor(P.TIME_PHYSICS_PROCESS) * 1000.0
+	r["objets"] = int(P.get_monitor(P.OBJECT_COUNT))
+	r["noeuds"] = int(P.get_monitor(P.OBJECT_NODE_COUNT))
+	r["orphelins"] = int(P.get_monitor(P.OBJECT_ORPHAN_NODE_COUNT))
+	r["ressources"] = int(P.get_monitor(P.OBJECT_RESOURCE_COUNT))
+	r["mem_statique_mo"] = P.get_monitor(P.MEMORY_STATIC) / 1048576.0          # 0 dans un exe « release » (constat D-3)
+	r["mem_statique_max_mo"] = P.get_monitor(P.MEMORY_STATIC_MAX) / 1048576.0
+	r["video_mo"] = P.get_monitor(P.RENDER_VIDEO_MEM_USED) / 1048576.0          # 0 en --headless
+	r["texture_mo"] = P.get_monitor(P.RENDER_TEXTURE_MEM_USED) / 1048576.0
+	r["appels"] = int(P.get_monitor(P.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	r["primitives"] = int(P.get_monitor(P.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+	r["physique_actifs"] = int(P.get_monitor(P.PHYSICS_3D_ACTIVE_OBJECTS))
+	if m != null and is_instance_valid(m):
+		var en := ennemis(m)
+		r["ennemis_vivants"] = en.x
+		r["ennemis_morts"] = en.y
+		r["registre_draugrs"] = (m.draugrs as Dictionary).size()
+		r["cadavres_suivis"] = Butin.nb_cadavres_suivis()
+		r["corps_butin"] = arbre.get_nodes_in_group("corps_butin").size()
+		r["armes_plantees"] = arbre.get_nodes_in_group("armes_plantees").size()
+		r["flaques"] = arbre.get_nodes_in_group("flaques").size()
+		r["objets_vivants"] = arbre.get_nodes_in_group("objets_vivants").size()
+		r["materiaux_palette"] = Palette.materiaux.size()
+		r.merge(compter_arbre(arbre.root), true)
+		var j = m.get("joueur")
+		if j != null and is_instance_valid(j):
+			r["en_dialogue"] = int(bool(j.en_dialogue))
+			r["mort"] = int(bool(j.mort))
+	if err != null:
+		err.verrou.lock()
+		r["err_script"] = err.script_err
+		r["err_moteur"] = err.moteur_err
+		r["err_shader"] = err.shader_err
+		r["avertissements"] = err.avert
+		err.verrou.unlock()
+	r["time_scale"] = Engine.time_scale
+	r["pause"] = int(arbre.paused)
+	r.merge(extra, true)
+	return r
+
+static func csv_ligne(r: Dictionary) -> String:
+	var l := PackedStringArray()
+	for c in COLONNES:
+		var v = r.get(c, "")
+		if v is float:
+			l.append("%.2f" % v)
+		else:
+			l.append(str(v).replace(",", ";"))
+	return ",".join(l)
+
+## Pente (unités par minute) de la régression linéaire de ys sur ts (secondes).
+static func pente(ts: Array, ys: Array) -> float:
+	var n := mini(ts.size(), ys.size())
+	if n < 2:
+		return 0.0
+	var mx := 0.0
+	var my := 0.0
+	for i in n:
+		mx += float(ts[i])
+		my += float(ys[i])
+	mx /= n
+	my /= n
+	var num := 0.0
+	var den := 0.0
+	for i in n:
+		num += (float(ts[i]) - mx) * (float(ys[i]) - my)
+		den += (float(ts[i]) - mx) * (float(ts[i]) - mx)
+	return 0.0 if den == 0.0 else num / den * 60.0
+
+## Écrit le PID du processus (le lanceur .sh relève la RAM du processus Windows avec tasklist : MEMORY_STATIC = 0 dans un exe release).
+static func ecrire_pid(chemin: String) -> void:
+	if chemin == "":
+		return
+	var f := FileAccess.open(chemin, FileAccess.WRITE)
+	if f != null:
+		f.store_line(str(OS.get_process_id()))
+		f.close()
