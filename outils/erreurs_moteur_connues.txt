@@ -2,11 +2,27 @@
 # Une expression régulière ÉTENDUE par ligne (grep -E), appliquée à la ligne « ERROR: … » du journal du test.
 # N'y mettre QUE des erreurs expliquées (cause connue, sans effet sur le joueur), avec en commentaire : cause, preuve, lot qui la corrigera.
 # Volontairement VIDE au départ : STRICT=1 échoue sur toute ERROR: tant qu'aucune n'a été justifiée.
-# Candidats relevés par l'audit E (brouillons/E §3.1, suite du 2026-11-23/24), NON justifiés à ce jour :
-#   Parameter "material" is null      (70 journaux)
-#   Parameter "mem" is null           (78 journaux)
+# Candidats relevés par l'audit E (brouillons/E §3.1, suite du 2026-11-23/24) : « material » justifié ci-dessous (lot V) ;
+#   Parameter "mem" is null : absent de la suite du 2026-12-03 (0 journal), rien à justifier.
 #   RID allocations of type .* leaked (94 journaux ; compté à part, STRICT=2)
 # Environnement (justifié, lot T 2026-12-03) : l'addon EOS est .gitignore (addons/epic-online-services-godot/), absent des worktrees,
 # alors que .godot/extension_list.cfg (copié) le référence → ~30 ERROR: au démarrage de CHAQUE processus (extension + autoloads EOS), sans lien avec le jeu testé.
 # Preuve : journal de test_filet (lot T) : ~30 lignes EOS au démarrage, avant tout script du jeu. Rien à corriger dans le jeu.
 epic-online-services-godot/
+#
+# --- Lot V (2026-12-03, technical_audit/lots/LOT_V.md) ---
+# Rendu FACTICE du --headless : les 130 « Parameter "material" is null » de la suite STRICT du 2026-12-03 (59 journaux) viennent TOUS de
+# « at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264) », le serveur de rendu
+# factice (dummy), utilisé seulement sans fenêtre. Preuve : mêmes tests, même code, fenêtre hors écran (godot_slot.sh, Vulkan Forward
+# Mobile, Iris Xe) -> 0 ; --headless -> 2 (test_autosave, à la sortie) et 4 (test_gardes_maison, au free() d'un garde, en plein test).
+# Journaux : /tmp/lotV/test_autosave_fenetre.log, /tmp/lotV/test_gardes_maison_fenetre.log et _headless_*.log. Aucun effet en jeu.
+Parameter "material" is null
+# Jolt : échelle NON UNIFORME voulue des PNJ (garde_maison.gd / gardes_village.gd : scale = (h*l, h, h*l), variété de carrure) ; un os
+# physique de ragdoll (capsule / boîte) n'accepte qu'une échelle uniforme : Jolt prend la moyenne (ex. (1.0302, 1.01, 1.0302) traité
+# comme 1.0235, écart <= 1,4 % sur les formes de collision du cadavre). Même chose fenêtre et headless (test_gardes_maison, 27 lignes,
+# ragdoll.gd:160 _creer_os). Sans effet visible ; corriger demanderait de rendre les gardes uniformes (direction artistique) ou de
+# recalculer les formes dans le repère de l'os (risque sur le réglage des ragdolls) : non fait. Limité aux os physiques.
+Failed to correctly scale body '[A-Za-z0-9_]+:<PhysicalBone3D#[0-9]+>'\. A scale of .* is not supported by Jolt Physics
+# Provoquée EXPRÈS par test_sortie (cas « dossier de secours impossible » : un FICHIER pas_un_dossier pris pour dossier) ; le jeu
+# répond par un avertissement et false (jeu.gd copie_secours). Limité au chemin du test : un vrai dossier inaccessible reste compté.
+Could not create directory: '.*/captures/test_sortie/[^']*/pas_un_dossier/sous'
