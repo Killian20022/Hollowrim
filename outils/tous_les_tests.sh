@@ -23,16 +23,21 @@ ICI="$(cd "$(dirname "$0")/.." && pwd)"
 P="$(wslpath -w "$ICI")"
 LOGS="${JOURNAUX:-$ICI/captures/tests}"; [[ -n "${HORODATE:-}" ]] && LOGS="$LOGS/$(date +%Y%m%d_%H%M%S)"; mkdir -p "$LOGS"
 LISTE_BLANCHE="$ICI/outils/erreurs_moteur_connues.txt"
+# motifs actifs de la liste blanche dans un fichier temporaire (une substitution <(…) dans $(…) se lit parfois VIDE sous WSL)
+LB_MOTIFS="$(mktemp)"; trap 'rm -f "$LB_MOTIFS"' EXIT
+[[ -f "$LISTE_BLANCHE" ]] && grep -vE '^\s*(#|$)' "$LISTE_BLANCHE" > "$LB_MOTIFS"
 CSV="$LOGS/releve_suite.csv"; [[ -f "$CSV" ]] || echo "test,statut,duree_s,script_error,error,warning,objectdb_leaked,rid_leaked,orphan,error_hors_liste" > "$CSV"
 # relevé d'un journal : « se err warn fuite rid orph hors_liste »
 releve_journal() {
 	local f="$1" se err warn fu rid orph hl=0
 	se=$(grep -ac "SCRIPT ERROR" "$f"); err=$(grep -ac "^ERROR:" "$f"); warn=$(grep -ac "^WARNING:" "$f")
-	fu=$(grep -ac "ObjectDB instances leaked" "$f"); rid=$(grep -ac "RID allocations of type" "$f"); orph=$(grep -aci "orphan" "$f")
-	if [[ $err -gt 0 ]]; then
-		if [[ -s "$LISTE_BLANCHE" ]] && grep -qvE '^\s*(#|$)' "$LISTE_BLANCHE"; then
-			hl=$(grep -a "^ERROR:" "$f" | grep -cvEf <(grep -vE '^\s*(#|$)' "$LISTE_BLANCHE"))
-		else hl=$err; fi
+	# fuites À LA SORTIE (STRICT=2) : ObjectDB, « resources still in use at exit », « Pages in use exist at exit » ; RID compté à part
+	fu=$(grep -acE "ObjectDB instances leaked|resources still in use at exit|Pages in use exist at exit" "$f"); rid=$(grep -ac "RID allocations of type" "$f"); orph=$(grep -aci "orphan" "$f")
+	if [[ $err -gt 0 ]]; then   # STRICT=1 : ERROR: hors liste blanche ET hors fuites de sortie (celles-ci relèvent de STRICT=2)
+		local sortie_re='RID allocations of type|resources still in use at exit|Pages in use exist at exit|ObjectDB instances leaked'
+		if [[ -s "$LB_MOTIFS" ]]; then
+			hl=$(grep -a "^ERROR:" "$f" | grep -avE "$sortie_re" | grep -cavEf "$LB_MOTIFS")
+		else hl=$(grep -a "^ERROR:" "$f" | grep -cavE "$sortie_re"); fi
 	fi
 	echo "$se $err $warn $fu $rid $orph $hl"
 }

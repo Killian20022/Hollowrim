@@ -7,6 +7,6 @@
 #   Parameter "mem" is null           (78 journaux)
 #   RID allocations of type .* leaked (94 journaux ; compté à part, STRICT=2)
 # Environnement (justifié, lot T 2026-12-03) : l'addon EOS est .gitignore (addons/epic-online-services-godot/), absent des worktrees,
-# alors que .godot/extension_list.cfg (copié) le référence → 3 ERROR: au démarrage de CHAQUE processus, sans lien avec le jeu testé.
+# alors que .godot/extension_list.cfg (copié) le référence → ~30 ERROR: au démarrage de CHAQUE processus (extension + autoloads EOS), sans lien avec le jeu testé.
 # Preuve : check-only des outils du lot T dans nordique_lotT (3 lignes identiques, avant tout script). Rien à corriger dans le jeu.
-epic-online-services-godot/eosg\.gdextension
+epic-online-services-godot/
