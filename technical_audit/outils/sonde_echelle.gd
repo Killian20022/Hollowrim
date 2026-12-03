@@ -150,11 +150,14 @@ func _ajouter_extras() -> void:
 	var poses := 0
 	var essais := 0
 	var types := ["guerrier", "sbire", "squelette"]
+	# lot G (HR-030) : --extra-dist-min=D (défaut 45 m du témoin) et --extra-etendue=E (défaut ±105 m) ; ≥ 150 m : D=150, E=115
+	var dist_min := float(_arg("extra-dist-min", "45"))
+	var etendue := float(_arg("extra-etendue", "105"))
 	while poses < nd + nb and essais < 20000:
 		essais += 1
-		var x := rng.randf_range(-105.0, 105.0)
-		var z := rng.randf_range(-105.0, 105.0)
-		if Vector2(x, z).distance_to(Vector2(2.5, 16.0)) < 45.0 or Vector2(x, z).distance_to(Vector2(44, 40)) < 30.0:
+		var x := rng.randf_range(-etendue, etendue)
+		var z := rng.randf_range(-etendue, etendue)
+		if Vector2(x, z).distance_to(Vector2(2.5, 16.0)) < dist_min or Vector2(x, z).distance_to(Vector2(44, 40)) < 30.0:
 			continue
 		var p := Vector3(x, m.hauteur(x, z) + 0.05, z)
 		if poses < nd:
@@ -164,6 +167,8 @@ func _ajouter_extras() -> void:
 			m.creer_ennemi(load("res://scripts/bete_quat.gd"), p, rng.randf() * TAU, {"espece": "loup", "ident": "audit_loup_%d" % poses})
 		poses += 1
 	res["extras_poses"] = poses
+	res["extras_dist_min"] = dist_min
+	res["extras_etendue"] = etendue
 
 func _inventaire() -> Dictionary:
 	var par_script := {}
@@ -320,6 +325,12 @@ func _finir() -> void:
 		if d > 33.0:
 			s33 += 1
 	var n := dts.size()
+	var geles := 0
+	for id in m.draugrs:
+		var dd: Node = m.draugrs[id]
+		if String(id).begins_with("audit_extra_") and is_instance_valid(dd) and not dd.can_process():
+			geles += 1
+	res["extras_geles_fin"] = geles   # lot G : extras sans process à la fin de la mesure (gel par distance)
 	res.merge({"extra_draugrs": int(_arg("extra-draugrs", "0")), "extra_betes": int(_arg("extra-betes", "0")), "route": route, "duree": duree, "n": n,
 		"lieu": _arg("lieu", "temoin"), "fps_moy": 1000.0 * n / maxf(tot, 0.001), "fps_1pc_bas": 1000.0 / maxf(_pire(dts, 0.01), 0.001), "dt_max": _pct(dts, 1.0),
 		"pipelines_pendant_mesure": _pipelines() - _pip0, "prims": prims / maxf(1, n), "noeuds": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), "dt_med": _pct(dts, 0.5), "dt_p99": _pct(dts, 0.99), "sup_33": s33,
