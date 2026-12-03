@@ -73,6 +73,7 @@ var _t := 0.0
 
 ## Accroches, paumes et couche des bras sur le squelette du modèle (rappelé à la résurrection : modèle neuf).
 func installer(squelette: Skeleton3D) -> void:
+	var vue_effets_avant := _vue_effets
 	sq = squelette
 	_source_d = null
 	_source_g = null
@@ -94,6 +95,12 @@ func installer(squelette: Skeleton3D) -> void:
 		p.position = _centre_paume(c)
 		a.add_child(p)
 		paume[m] = p
+	# lot V : nouveau modèle (changement d'apparence) en 3e personne : la magie visait encore les paumes de l'ANCIEN corps, retiré
+	# de l'arbre (get_global_transform hors de l'arbre -> ERROR et effets à l'origine jusqu'au prochain avancer) : on la rebranche ici
+	var mg := _magie()
+	if vue_effets_avant == 1 and mg != null:
+		mg.definir_paumes_effets(paume["gauche"], paume["droite"])
+		_vue_effets = 1
 	couche = CoucheBras.new()
 	couche.name = "CoucheBrasTps"
 	sq.add_child(couche)

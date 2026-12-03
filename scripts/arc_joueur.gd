@@ -979,8 +979,13 @@ func _placer_vm() -> void:
 
 # ------------------------------------------------------------------ 3e personne
 
+## Squelette du corps utilisable : valide ET dans l'arbre (lot V : après definir_apparence, l'ancien corps est retiré de l'arbre
+## mais pas encore libéré jusqu'à la fin de l'image ; is_instance_valid seul le croyait bon -> get_global_transform hors de l'arbre).
+func _corps_en_scene() -> bool:
+	return _sq_corps != null and is_instance_valid(_sq_corps) and _sq_corps.is_inside_tree()
+
 func _installer_corps() -> void:
-	if not _ik_corps.is_empty() and is_instance_valid(_sq_corps) and is_instance_valid(_ik_corps[0]):
+	if not _ik_corps.is_empty() and _corps_en_scene() and is_instance_valid(_ik_corps[0]):
 		return
 	_ik_corps.clear()
 	_or_corps.clear()
@@ -1014,7 +1019,7 @@ func _installer_corps() -> void:
 ## Mesuré AVANT de tourner le repère de la prise pour l'image suivante (comme _sur_squelette en 1re personne) : la main contre la
 ## cible que l'IK a réellement visée dans cette image.
 func _sur_squelette_corps() -> void:
-	if _sq_corps == null or not is_instance_valid(_sq_corps):
+	if not _corps_en_scene():
 		return
 	if mesure and _tp.repere_poignee.get_child_count() > 0:
 		var h: Transform3D = _sq_corps.global_transform * _sq_corps.get_bone_global_pose(_sq_corps.find_bone("hand_l"))
@@ -1030,13 +1035,13 @@ func _os_monde(nom: String) -> Vector3:
 ## Troisième personne : l'arc tenu par le corps. En visée : bras gauche tendu vers la cible depuis l'épaule, encoche à la joue droite ;
 ## au repos : arc tenu bas de la main gauche, pointe vers l'avant, la main droite libre (animation).
 func _placer_tp() -> void:
-	if not _ik_corps.is_empty() and not is_instance_valid(_sq_corps):
+	if not _ik_corps.is_empty() and not _corps_en_scene():
 		_installer_corps()   # corps refait (definir_apparence : homme <-> femme) arc en main : IK reposée sur le nouveau squelette
 	var u := tension if etat == BANDE else 0.0
 	var b_j: Basis = joueur.global_transform.basis
 	var cam := _camera_visee()
 	var visee: Vector3 = -cam.global_transform.basis.z.normalized() if cam != null else -b_j.z
-	var ok := _sq_corps != null and is_instance_valid(_sq_corps)
+	var ok := _corps_en_scene()
 	var epaule := joueur.global_position + b_j * Vector3(-0.2, 1.45, 0.0)
 	var tete := joueur.global_position + b_j * Vector3(0.0, 1.6, 0.0)
 	if ok:
