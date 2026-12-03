@@ -238,7 +238,18 @@ func _touche(code: Key, appuye: bool) -> void:
 	e.pressed = appuye
 	Input.parse_input_event(e)
 
+## Boutons qui mettent fin au processus (menu pause : Jeu.relancer / Jeu.quitter) : une touche de validation dessus est remplacée par
+## « haut ». Sans cette garde, l'action « menus » relançait le jeu dans un NOUVEAU processus (mêmes arguments → CSV réécrit, session
+## repartie de zéro, verdict OK sur une session tronquée : incident du 2026-12-03, session 8 h finie en 38 min).
+const BOUTONS_FIN := ["Retour au titre", "Quitter le jeu"]
+var _gardes_menu := 0
+
 func _taper(code: Key, tenue_images := 2) -> void:
+	var f := root.gui_get_focus_owner()
+	if code != KEY_ESCAPE and f is Button and (f as Button).text in BOUTONS_FIN and (f as Button).is_visible_in_tree():
+		_gardes_menu += 1
+		print("LT GARDE_MENU %d : « %s » sous le focus, touche %s remplacée par HAUT" % [_gardes_menu, (f as Button).text, OS.get_keycode_string(code)])
+		code = KEY_UP
 	_touche(code, true)
 	await LT.images(self, tenue_images)
 	_touche(code, false)

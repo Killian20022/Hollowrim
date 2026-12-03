@@ -54,7 +54,16 @@ kill $PRAM 2>/dev/null; wait $PRAM 2>/dev/null
 	if [[ -s "$DOSSIER/ram.csv" ]] && [[ $(wc -l < "$DOSSIER/ram.csv") -gt 3 ]]; then
 		awk -F, 'NR>1{n++; t[n]=$1; y[n]=$2; if($2>mx)mx=$2} END{h=int(n/2)+1; for(i=h;i<=n;i++){k++; sx+=t[i]; sy+=y[i]}; ax=sx/k; ay=sy/k; for(i=h;i<=n;i++){nu+=(t[i]-ax)*(y[i]-ay); de+=(t[i]-ax)^2}; p=(de>0)?nu/de*3600/1024:0; printf "== RAM processus : début %.0f Mo, max %.0f Mo, fin %.0f Mo, pente 2e moitié %+.1f Mo/h (%d relevés ; critère C §5.5 : < 5 Mo/h)\n", y[1]/1024, mx/1024, y[n]/1024, p, n}' "$DOSSIER/ram.csv"
 	fi
-	case $RC in 0) echo "== VERDICT OK";; 1) echo "== VERDICT ÉCHEC (critères ci-dessus)";; 3) echo "== VERDICT ÉCHEC : monde non prêt";;
+	# garde-fous (incident 2026-12-03) : un rc 0 sans « LT VERDICT OK » = processus relancé ou quitté par le jeu (session tronquée) ;
+	# pente RAM du processus au-delà du critère C §5.5 (5 Mo/h) sur au moins 10 relevés = ÉCHEC
+	if [[ $RC = 0 ]] && ! grep -aq "^LT VERDICT OK" "$DOSSIER/session.log"; then
+		echo "== session TRONQUÉE : pas de « LT VERDICT OK » dans le journal (relance ou fermeture par le jeu ?)"; RC=4
+	fi
+	if [[ $RC = 0 ]] && [[ -s "$DOSSIER/ram.csv" ]] && [[ $(wc -l < "$DOSSIER/ram.csv") -gt 10 ]]; then
+		PENTE_OK=$(awk -F, 'NR>1{n++; t[n]=$1; y[n]=$2} END{h=int(n/2)+1; for(i=h;i<=n;i++){k++; sx+=t[i]; sy+=y[i]}; ax=sx/k; ay=sy/k; for(i=h;i<=n;i++){nu+=(t[i]-ax)*(y[i]-ay); de+=(t[i]-ax)^2}; p=(de>0)?nu/de*3600/1024:0; print (p<5)?1:0}' "$DOSSIER/ram.csv")
+		[[ $PENTE_OK = 1 ]] || { echo "== pente RAM au-delà de 5 Mo/h"; RC=5; }
+	fi
+	case $RC in 0) echo "== VERDICT OK";; 4) echo "== VERDICT ÉCHEC : session tronquée";; 5) echo "== VERDICT ÉCHEC : RAM en hausse (critère C §5.5)";; 1) echo "== VERDICT ÉCHEC (critères ci-dessus)";; 3) echo "== VERDICT ÉCHEC : monde non prêt";;
 		124|137) echo "== VERDICT ÉCHEC : délai dépassé (Godot tué par godot_slot)";; *) echo "== VERDICT ÉCHEC : plantage (rc=$RC) ; fin du journal :"; tail -30 "$DOSSIER/session.log";; esac
 } | tee "$DOSSIER/resume.txt"
 exit $RC
