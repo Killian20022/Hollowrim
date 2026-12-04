@@ -5,7 +5,8 @@ extends SceneTree
 ## Hôte en (-100,-100), invité en (100,100) (283 m) ; l'hôte tourne le dos à l'invité (rien du côté de l'invité dans son cadre).
 ##   D1  dépouille à 2 m de l'invité, loin de l'hôte et hors de son cadre : l'hôte ne la retire PAS (même après DEPOUILLE_DELAI_MAX)
 ##   D2  dépouille loin des deux (100,-100) : l'hôte la retire (contre-épreuve) ET elle disparaît chez l'invité (retrait diffusé)
-##   G1  draugr endormi à 5 m de l'invité, à ~276 m de l'hôte : l'hôte ne le gèle PAS (distance mesurée à tous les joueurs)
+##   G1  draugr endormi à 40 m de l'invité (hors détection), à ~256 m de l'hôte : l'hôte ne le gèle PAS (distance à tous les joueurs).
+##       (Premier essai à 5 m : l'invité le réveillait — état REVEIL, non gelable, donc le contrôle ne prouvait rien.)
 ##   G2  draugr endormi loin des deux (-100,100) : gelé (contre-épreuve) ; l'invité s'en approche → dégelé, et le premier est gelé
 ## Imprime « TEST ok / ECHEC … » puis « TEST_GEL_DEPOUILLES_COOP <role> OK|ECHEC ». Ne touche ni au jeu ni à user://sauvegarde.json.
 const SCENE := preload("res://scenes/foret_test.tscn")
@@ -17,7 +18,7 @@ const P_INVITE := Vector2(100, 100)
 const P_INVITE2 := Vector2(-95, 100)       # phase 2 : l'invité va près du draugr « loin »
 const P_DEP_PRES := Vector2(98, 100)       # dépouille à 2 m de l'invité
 const P_DEP_LOIN := Vector2(100, -100)     # dépouille à 200 m des deux
-const P_DR_PRES := Vector2(95, 100)        # draugr à 5 m de l'invité
+const P_DR_PRES := Vector2(100, 60)        # draugr à 40 m de l'invité : hors de sa détection (17 m, il resterait endormi), sous DIST_REVEIL
 const P_DR_LOIN := Vector2(-100, 100)      # draugr à 200 m des deux (phase 1)
 
 var _role := "hote"
@@ -142,7 +143,7 @@ func _lancer() -> void:
 		var av := _avatar_autre()
 		_v(arrive, "hôte : avatar de l'invité arrivé en (100,100) (%.1f m de la cible)" % (av.global_position.distance_to(cible) if av else -1.0))
 		var d_reg := ReseauMondeVivant.distance_joueurs(_sol(P_DR_PRES), m.joueur.global_position)
-		_v(d_reg < 10.0, "hôte : distance_joueurs(draugr près de l'invité) = %.1f m (attendu ~5 : l'invité compte)" % d_reg)
+		_v(d_reg < 45.0, "hôte : distance_joueurs(draugr près de l'invité) = %.1f m (attendu ~40 : l'invité compte)" % d_reg)
 		# l'hôte tourne le dos à l'invité : ni le coin de l'invité ni la dépouille lointaine dans son cadre
 		var cam: Camera3D = m.joueur.camera
 		var trouve := false
@@ -190,7 +191,7 @@ func _lancer() -> void:
 		var calme := GEL._gelable(dr_pres)
 		_v(calme, "G1 : mise en place, le draugr près de l'invité est calme et gelable (état %d, combat %s)" % [int(dr_pres.get("etat")), dr_pres.en_combat()])
 		gel.passe()
-		_v(not dr_pres.est_gele() and dr_pres.can_process(), "G1 : draugr à 5 m de l'invité / %.0f m de l'hôte : PAS gelé" % m.joueur.global_position.distance_to(dr_pres.global_position))
+		_v(not dr_pres.est_gele() and dr_pres.can_process(), "G1 : draugr à 40 m de l'invité / %.0f m de l'hôte : PAS gelé" % m.joueur.global_position.distance_to(dr_pres.global_position))
 		_v(dr_loin.est_gele(), "G2 : draugr à 200 m des deux joueurs : gelé (contre-épreuve)")
 	await _barriere("g_phase1")
 	if _role != "hote":
@@ -201,7 +202,7 @@ func _lancer() -> void:
 		_v(await _attendre(func() -> bool: return _avatar_autre() != null and _avatar_autre().global_position.distance_to(cible2) < 3.0, 30.0), "hôte : avatar de l'invité arrivé en (-95,100)")
 		gel.passe()
 		_v(not dr_loin.est_gele() and dr_loin.can_process(), "G2 : l'invité à 5 m du draugr gelé : dégelé par l'hôte")
-		_v(dr_pres.est_gele() or not GEL._gelable(dr_pres), "G1 : l'invité parti, le draugr laissé (à ~190 m de l'invité, ~276 m de l'hôte) est gelé (gelé %s)" % dr_pres.est_gele())
+		_v(dr_pres.est_gele(), "G1 : l'invité parti, le draugr laissé (à ~205 m de l'invité, ~256 m de l'hôte) est gelé (gelé %s, état %d)" % [dr_pres.est_gele(), int(dr_pres.get("etat"))])
 	await _barriere("g_fin")
 	await create_timer(1.0).timeout
 	_finir()
