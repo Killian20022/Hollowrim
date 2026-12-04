@@ -261,6 +261,7 @@ TESTS_ETENDUS=(
 	"test_articulations_bras|--nouvelle"
 	"test_cadavres_visibles|--nouvelle"
 	"test_casse_realiste|--nouvelle"
+	"test_croissance_e4|--nouvelle --cycles=120"   # lot E4 (audit) : casse ×120 d un cassable déplacé : cache CasseObjets borné, nœuds, orphelins, MEMORY_STATIC
 	"test_compagnon_mort|--nouvelle"
 	"test_controle_modele|--nouvelle"
 	"test_degats_projection|--nouvelle"

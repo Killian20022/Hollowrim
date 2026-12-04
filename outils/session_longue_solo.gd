@@ -6,7 +6,10 @@ extends SceneTree
 ##
 ##   godot --headless --path . --script res://outils/session_longue_solo.gd -- --nouvelle --test-butin --duree=1800 --graine=1
 ##         [--csv=C:/…/session.csv] [--pid=C:/…/pid.txt] [--periode=60] [--rayon=100] [--config-joueur] [--meteo=neige]
-##         [--sans=crypte,grotte,mort,…] [--avec-f9] [--max-ennemis=14]
+##         [--sans=crypte,grotte,mort,…] [--avec-f9] [--max-ennemis=14] [--seules=combat,pnj,…] [--inventaire]
+## --seules : n'ACTIVE que ces actions (le contraire de --sans ; lot E4 : isoler l'action qui fait monter la pente).
+## --inventaire : inventaire des nœuds par classe/script (arbre « A » et orphelins « O ») à la référence, à chaque relevé (écarts
+##   « LT INV » contre la référence, 15 plus forts) et en fin (40 plus forts) — lot E4, outils/lot_t_commun.gd inventaire().
 ## Lanceur : outils/session_longue_solo.sh (journal moteur dédié, RAM du processus Windows, délai, verdict).
 ##
 ## Déroulé : le monde est bâti comme par l'écran de chargement (monde.pret APRÈS les travaux de fond), 20 s de stabilisation, relevé
@@ -71,6 +74,8 @@ var s_fps: Array = []
 var _ref := {}
 var _t_meteo := 0.0
 var _plante := ""
+var _inv := false
+var _inv_ref := {}
 
 const ACTIONS := [
 	["marcher", 22], ["combat", 12], ["sorts", 8], ["armes_rapides", 6], ["equiper_animation", 5], ["menus", 8], ["pnj", 6],
@@ -89,6 +94,12 @@ func _go() -> void:
 	rayon = float(LT.arg("rayon", "100"))
 	max_ennemis = int(LT.arg("max-ennemis", "14"))
 	sans = LT.arg("sans", "").split(",", false)
+	var seules := LT.arg("seules", "").split(",", false)
+	if not seules.is_empty():
+		for a in ACTIONS:
+			if not a[0] in seules:
+				sans.append(a[0])
+	_inv = LT.arg("inventaire") != ""
 	_f9 = LT.arg("avec-f9") != ""
 	var graine := int(LT.arg("graine", "1"))
 	rng.seed = graine
@@ -112,6 +123,8 @@ func _go() -> void:
 	await LT.secondes(self, 20.0)
 	_ref = LT.releve(self, m, err, {"t_s": 0.0, "lieu": lieu, "action": action})
 	_ecrire(_ref)
+	if _inv:
+		_inv_ref = LT.inventaire(self)
 	print("LT REFERENCE noeuds %d  objets %d  ressources %d  orphelins %d  mem %.1f Mo  video %.1f Mo  erreurs %s" % [_ref["noeuds"], _ref["objets"], _ref["ressources"], _ref["orphelins"], _ref["mem_statique_mo"], _ref["video_mo"], err.resume()])
 	_t0_ms = Time.get_ticks_msec()
 	_releves.call_deferred()
@@ -130,6 +143,9 @@ func _go() -> void:
 	action = "fin"
 	await LT.secondes(self, 10.0)
 	_releve_periodique()
+	if _inv:
+		print("LT INVENTAIRE FIN (écarts contre la référence) :")
+		LT.inventaire_ecarts(_inv_ref, LT.inventaire(self), 40)
 	_verdict()
 
 func _ecoule() -> float:
@@ -281,6 +297,8 @@ func _releve_periodique() -> void:
 	var fps := _min_n / maxf(_min_somme / 1000.0, 0.001)
 	var r := LT.releve(self, m, err, {"t_s": _ecoule(), "fps": fps, "dt_max_ms": _min_max, "images_250ms": _min_250, "lieu": lieu, "action": action})
 	_ecrire(r)
+	if _inv:
+		LT.inventaire_ecarts(_inv_ref, LT.inventaire(self), 15, "LT INV t=%.0f" % _ecoule())
 	s_t.append(r["t_s"]); s_noeuds.append(r["noeuds"]); s_orph.append(r["orphelins"]); s_mem.append(r["mem_statique_mo"])
 	s_obj.append(r["objets"]); s_res.append(r["ressources"]); s_video.append(r["video_mo"]); s_fps.append(fps)
 	print("LT MINUTE t=%.0f fps=%.1f dtmax=%.0f noeuds=%d orph=%d obj=%d res=%d mem=%.1f video=%.1f appels=%d ennemis=%d/%d cadavres=%d proj=%d err=%s lieu=%s" % [r["t_s"], fps, _min_max, r["noeuds"], r["orphelins"], r["objets"], r["ressources"], r["mem_statique_mo"], r["video_mo"], r["appels"], r.get("ennemis_vivants", -1), r.get("ennemis_morts", -1), r.get("cadavres_suivis", -1), r.get("projectiles", -1), err.resume(), lieu])
