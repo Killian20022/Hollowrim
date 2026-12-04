@@ -72,6 +72,7 @@ func _tirer_arc(tenue: float) -> void:
 func _equiper_arc() -> void:
 	_j.inventaire.ajouter("arc_chasseur", 1)
 	_j.inventaire.ajouter("fleche", 30)
+	_j.arc.souris_reelle = false # lot N : tir piloté (appuyer/relacher) sans souris capturée ; sinon _lacher_force (audit C3) annule le tir
 	_j.arc.equiper()
 
 func _oeil() -> Vector3:
