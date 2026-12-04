@@ -1166,19 +1166,36 @@ static func ombre_contact(c: Node3D, rd: Ragdoll, sol_y: float) -> void:
 	var px := 0.025
 	var w := ceili((mx.x - mn.x) / px)
 	var h := ceili((mx.y - mn.y) / px)
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)   # créée à zéro : (0, 0, 0, 0) partout
+	# Lot E5 (opti saccades) : chaque segment n'est évalué que dans SA boîte (élargie de r + 0,1 m, au-delà l'alpha est nul) au lieu
+	# de tous les segments sur toute l'image (~15x moins de calcul, ~70 ms -> quelques ms) ; même formule, même minimum (ordre
+	# indifférent), mêmes seuils : image identique au pixel près. Ce calcul tourne dans le pas de physique où le ragdoll se fige.
+	var dm := PackedFloat64Array()
+	dm.resize(w * h)
+	dm.fill(INF)
+	for sg: Array in segs:
+		var a2: Vector2 = sg[0]
+		var b2: Vector2 = sg[1]
+		var ab := b2 - a2
+		var l2 := maxf(ab.length_squared(), 1e-6)
+		var lim := float(sg[2]) + 0.1
+		var x0 := clampi(floori((minf(a2.x, b2.x) - lim - mn.x) / px - 0.5) - 1, 0, w - 1)
+		var x1 := clampi(ceili((maxf(a2.x, b2.x) + lim - mn.x) / px - 0.5) + 1, 0, w - 1)
+		var y0 := clampi(floori((minf(a2.y, b2.y) - lim - mn.y) / px - 0.5) - 1, 0, h - 1)
+		var y1 := clampi(ceili((maxf(a2.y, b2.y) + lim - mn.y) / px - 0.5) + 1, 0, h - 1)
+		for y in range(y0, y1 + 1):
+			for x in range(x0, x1 + 1):
+				var q := mn + Vector2(x + 0.5, y + 0.5) * px
+				var t := clampf((q - a2).dot(ab) / l2, 0.0, 1.0)
+				var dd := (a2 + ab * t).distance_to(q) - float(sg[2])
+				var i := y * w + x
+				if dd < dm[i]:
+					dm[i] = dd
 	for y in h:
 		for x in w:
-			var q := mn + Vector2(x + 0.5, y + 0.5) * px
-			var dmin := INF
-			for sg: Array in segs:
-				var a2: Vector2 = sg[0]
-				var b2: Vector2 = sg[1]
-				var ab := b2 - a2
-				var t := clampf((q - a2).dot(ab) / maxf(ab.length_squared(), 1e-6), 0.0, 1.0)
-				dmin = minf(dmin, (a2 + ab * t).distance_to(q) - float(sg[2]))
-			var al := 0.45 if dmin < 0.0 else (0.28 if dmin < 0.05 else (0.12 if dmin < 0.1 else 0.0))
-			img.set_pixel(x, y, Color(0, 0, 0, al))
+			var dmin := dm[y * w + x]
+			if dmin < 0.1:
+				img.set_pixel(x, y, Color(0, 0, 0, 0.45 if dmin < 0.0 else (0.28 if dmin < 0.05 else 0.12)))
 	var mi := MeshInstance3D.new()
 	mi.name = "OmbreContact"
 	var pm := PlaneMesh.new()

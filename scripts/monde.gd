@@ -274,6 +274,17 @@ func _ready() -> void:
 		SonsMagie._n()   # opti saccades : nœud des sons de magie (20 lecteurs 3D) créé au chargement, pas au 1er sort
 	DiagCharge.etape("Monde : couche de neige")
 	EffetsSol.preparer_couche(self)   # opti saccades : couche de neige (variante de shader, 36 tuiles) sous l'écran de chargement
+	if inventaire_ui != null and not _arguments().has("sans-opti-menu"):
+		DiagCharge.etape("Monde : menu du personnage (carte, livre)")
+		inventaire_ui.preparer_ouverture()   # lot E5 : maquette de la carte et livre bâtis ici, pas à la 1re ouverture (M / Tab) en jeu
+	if not _arguments().has("sans-opti-bouclier"):
+		# lot E5 : textures dessinées du bouclier nordique (3 x 128 px au bruit, cache statique) et du sang séché, faites ici. Sans
+		# cela, le 1er à s'en servir était le corps du compagnon de la crypte (CrypteDonjon._apres_chute, quand son ragdoll se
+		# fige ~10 s après le chargement, même loin de la crypte) : une image de ~0,9-1,9 s en jeu. Mêmes matériaux, même cache.
+		DiagCharge.etape("Monde : matériaux du bouclier et du sang séché")
+		BouclierNordique.materiaux()
+		CrypteDonjon.texture_sang_seche(0)
+		CrypteDonjon.texture_sang_seche(1)
 	# bugs/pnj_popin (2026-11-26) : aucun villageois ne doit rester « à naître » quand le joueur prend la main ; sinon il naissait en jeu
 	# seulement HORS de la vue (_naissances_differees) : rue vide devant soi, puis tout le village présent après un demi-tour.
 	while not _pnj_differes.is_empty():
