@@ -217,9 +217,30 @@ func _tester() -> void:
 	_verif(ligne_danger in danger_chef, "dialogue : réplique propre à Gunnar")
 	# retour une fois le danger passé
 	loup.queue_free()
-	await _attendre(DELAI_RETOUR_S + 4.0)
+	# bugs/pnj_popin (452cebcc, 2026-11-26) : retour d'abri EN FILE, un civil toutes les ECART_SORTIE s au moins (plus d'un écart
+	# aléatoire de 0 à 1,5 s, premier départ 0,5 à 2,5 s après DELAI_RETOUR). Le délai fixe d'avant (DELAI_RETOUR + 4 s) supposait
+	# que tous ressortaient au même tick : on attend désormais la file entière, bornée par son pire cas, et on vérifie l'écart.
+	var n_fuite := _nb(func(c: Dictionary) -> bool: return c["fuit"])
+	var borne := Vie.DELAI_RETOUR + 2.5 + float(n_fuite) * (Vie.ECART_SORTIE + 1.5) + 4.0
+	var sorties: Array = []
+	var encore_fuit := {}
+	for c: Dictionary in vie.civils:
+		if c["fuit"]:
+			encore_fuit[c["id"]] = true
+	var t_f := 0.0
+	while t_f < borne and not encore_fuit.is_empty():
+		await physics_frame
+		t_f += 1.0 / 60.0
+		for c: Dictionary in vie.civils:
+			if encore_fuit.has(c["id"]) and not c["fuit"]:
+				encore_fuit.erase(c["id"])
+				sorties.append(t_f)
 	var encore := _nb(func(c: Dictionary) -> bool: return c["fuit"])
-	_verif(encore == 0, "danger passé : plus personne ne fuit (%d)" % encore)
+	_verif(encore == 0, "danger passé : plus personne ne fuit (%d encore, file de %d sorties en %.1f s, borne %.1f s)" % [encore, sorties.size(), t_f, borne])
+	var ecart_min := INF
+	for i in range(1, sorties.size()):
+		ecart_min = minf(ecart_min, float(sorties[i]) - float(sorties[i - 1]))
+	_verif(sorties.size() < 2 or ecart_min >= Vie.ECART_SORTIE - Vie.PAS - 0.02, "danger passé : sorties d'abri en file, écart minimal %.2f s (≥ %.1f s moins un pas d'horloge de Vie, %.1f s)" % [ecart_min, Vie.ECART_SORTIE, Vie.PAS])
 	await _attendre(50.0)
 	var revenus := _nb(func(c: Dictionary) -> bool: return _a_son_poste(c))
 	for c: Dictionary in vie.civils:
@@ -264,7 +285,6 @@ func _tester() -> void:
 	_verif(sv is Dictionary and (sv as Dictionary).get("vie") is Dictionary and int(sv["vie"].get("v", 0)) == 1, "le fichier de sauvegarde contient « vie » : %s" % str((sv as Dictionary).get("vie")))
 	_fin()
 
-const DELAI_RETOUR_S := 9.0
 
 func _fin() -> void:
 	print("ECHECS : %d" % _echecs)
