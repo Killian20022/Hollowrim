@@ -80,9 +80,30 @@ Les créneaux sont partagés entre agents. Il restait 1,7 à 1,9 Go de RAM libre
   - G2 : draugr loin des deux gelé, puis dégelé quand l'invité s'approche.
   - Lancer : `GODOT_MAX=7 TMPDIR=/tmp/lotN bash outils/test_gel_depouilles_coop.sh`.
 
+## Suite du 2026-12-04 après-midi (points 1, 3, 4, 5)
+- **Point 3, projectiles / integration4 : confirmé à l'exécution.**
+  - `souris_reelle = false` ajouté dans test_projectiles, test_integration4 et test_pvp (même motif), commit 9b28eae1.
+  - Les trois tests passent : /tmp/lotN/n2/{projectiles,integration4,pvp}.out.
+- **Harnais, test_combat_solo : le OK de l'essai 3 était faux.**
+  - `--path` perdait ses barres obliques dans `bash -c`, si bien que Godot ne lançait rien.
+  - Correction dans test_tout_reseau.sh : chemin `wslpath -m`, plus un contrôle « Invalid project path / Could not load ». Commit 9b28eae1.
+- **Point 1, test coop G/D : OK des deux côtés.** Commits f3f2acd3 et d317207d ; journaux dans /tmp/lotN/n3/test_gel_depouilles_coop/.
+  - D1 : la dépouille proche de l'invité est gardée.
+  - D2 : la dépouille loin des deux est retirée par l'hôte, puis disparaît chez l'invité.
+  - G1 : un draugr endormi à 40 m de l'invité et à 256 m de l'hôte n'est pas gelé, puis il est gelé quand l'invité part.
+  - G2 : un draugr loin des deux est gelé, puis dégelé quand l'invité s'approche.
+  - Premier essai invalide : à 5 m, l'invité réveillait le draugr (état REVEIL, non gelable). Le test est désormais strict, sans repli.
+  - Ajouté à test_tout_reseau.sh (PORT_BASE+90).
+- **Point 4, test_sauvegarde_multi : faux positif confirmé.**
+  - Sans `--nouvelle` : ECHECS 0.
+  - Avec `--nouvelle` : 8 ÉCHEC, tous dus au `charger()` sauté.
+  - Journaux : /tmp/lotN/sm/{sans,avec}.log.
+  - Entrée TESTS_ETENDUS changée en `--port=25735` (commit ecf9eb70).
+- **Point 5, tests solo de fin de suite (essai 3) :**
+  - villageois, menu_personnage, crime_sommeil : OK.
+  - combat_solo : faux OK, voir le harnais ci-dessus.
+  - sommeil : ÉCHEC par délai (300 s). Relance seule en cours (délai 900 s, --fixed-fps 60), journal /tmp/lotN/sommeil/sommeil.log ; résultat non relevé au moment du rapport.
+
 ## Reste à faire
-1. Lancer test_gel_depouilles_coop.
-2. Relancer seuls, machine calme : banc_reseau, monde_vivant, integration2, avatars. Les lancer aussi sur nordique_lotN_base (6fe6c391).
-3. Vérifier test_projectiles avec `souris_reelle=false`.
-4. Exécuter test_sauvegarde_multi avec et sans --nouvelle.
-5. Relever les 5 tests solo de fin de suite.
+1. Relever le verdict de test_sommeil (/tmp/lotN/sommeil/sommeil.log, dernière ligne `rc=… duree=…`).
+2. Point 2, plus tard : sur une machine calme, relancer banc_reseau, monde_vivant, integration2 et avatars ici et sur nordique_lotN_base (6fe6c391).
