@@ -269,3 +269,47 @@ static func ecrire_pid(chemin: String) -> void:
 	if f != null:
 		f.store_line(str(OS.get_process_id()))
 		f.close()
+
+# ------------------------------------------------------------------------------------------------ inventaire (lot E4)
+## Clé d'inventaire d'un nœud : « Classe » ou « Classe:script.gd » (le script dit QUI l'a créé, la classe CE qu'il est).
+static func cle_noeud(n: Node) -> String:
+	var sc: Script = n.get_script()
+	if sc != null and sc.resource_path != "":
+		return "%s:%s" % [n.get_class(), sc.resource_path.get_file()]
+	return n.get_class()
+
+## Inventaire des nœuds de l'arbre (préfixe « A ») et des orphelins (préfixe « O », Node.get_orphan_node_ids : nœuds hors de l'arbre
+## encore vivants) par clé ; « O^ » compte les RACINES d'orphelins (un orphelin sans parent : c'est lui que quelqu'un garde).
+static func inventaire(arbre: SceneTree) -> Dictionary:
+	var inv := {}
+	var pile: Array[Node] = [arbre.root]
+	while not pile.is_empty():
+		var n: Node = pile.pop_back()
+		var k := "A " + cle_noeud(n)
+		inv[k] = int(inv.get(k, 0)) + 1
+		for e in n.get_children(true):
+			pile.append(e)
+	for id in Node.get_orphan_node_ids():
+		var o := instance_from_id(id) as Node
+		if o == null:
+			continue
+		var k := "O " + cle_noeud(o)
+		inv[k] = int(inv.get(k, 0)) + 1
+		if o.get_parent() == null:
+			var kr := "O^ %s [%s]" % [cle_noeud(o), String(o.name).left(24)]
+			inv[kr] = int(inv.get(kr, 0)) + 1
+	return inv
+
+## Écarts d'inventaire b - a, les `n` plus forts en valeur absolue (lignes « LT INV <écart> <clé> (a → b) »).
+static func inventaire_ecarts(a: Dictionary, b: Dictionary, n := 40, prefixe := "LT INV") -> Array:
+	var ecarts: Array = []
+	var cles := a.duplicate()
+	cles.merge(b)
+	for k in cles:
+		var d := int(b.get(k, 0)) - int(a.get(k, 0))
+		if d != 0:
+			ecarts.append([d, k])
+	ecarts.sort_custom(func(x, y): return absi(x[0]) > absi(y[0]))
+	for i in mini(n, ecarts.size()):
+		print("%s %+d %s (%d → %d)" % [prefixe, ecarts[i][0], ecarts[i][1], int(a.get(ecarts[i][1], 0)), int(b.get(ecarts[i][1], 0))])
+	return ecarts
