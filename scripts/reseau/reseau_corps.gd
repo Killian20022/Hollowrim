@@ -51,6 +51,11 @@ static func est_hote() -> bool:
 static func est_invite() -> bool:
 	return en_ligne() and not est_hote()
 
+## Audit lot C2 : cette machine arbitre le monde (solo, hôte) ; faux chez l'invité, en ligne ou orphelin (Reseau.autorite_locale).
+static func autorite_locale() -> bool:
+	var r := R()
+	return r == null or not r.has_method("autorite_locale") or bool(r.call("autorite_locale"))
+
 ## Crée le nœud (une fois) sous la racine : abonnements aux évènements, rappels du butin, contributeur « cadavres ».
 static func assurer() -> void:
 	if _noeud != null and is_instance_valid(_noeud):
@@ -278,7 +283,12 @@ static func jouer_impact(e: Node, d: Dictionary) -> void:
 	_en_impact = false
 
 # ---------------------------------------------------------------------------------------------------- butin des corps
+## Audit lot C2 (STABILITE_COOP §6) : un NOUVEAU corps prend une clé déjà servie (identifiant repris : faune repeuplée, gardiens et bandits
+## réapparus) : la fouille et les pièces du corps précédent (prises, ou marquées prises par diffuser_retrait) ne valent pas pour lui.
 static func enregistrer_butin(cle: String, b: Node) -> void:
+	if _butins.get(cle) != b:
+		ReseauLieux.oublier(cle)
+		ReseauLieux.oublier(cle + ":or")
 	_butins[cle] = b
 
 static func retirer_butin(cle: String, b: Node) -> void:

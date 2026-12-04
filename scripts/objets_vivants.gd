@@ -989,8 +989,11 @@ func prendre(o: ObjetVivant) -> bool:
 			if is_instance_valid(o):
 				o.remove_meta("demande_reseau")
 				_pris_ailleurs(o)
+		var annule_ov := func() -> void:      # audit lot C2 : hôte perdu avant la réponse, l'objet redevient prenable
+			if is_instance_valid(o):
+				o.remove_meta("demande_reseau")
 		o.set_meta("demande_reseau", true)
-		ReseauLieux.reclamer(CLE_RESEAU + o.ident, gagne, perdu, "objet")
+		ReseauLieux.reclamer(CLE_RESEAU + o.ident, gagne, perdu, "objet", annule_ov)
 		if not ReseauLieux.reseau().est_en_ligne():
 			o.remove_meta("demande_reseau")      # hôte perdu : rien n'est accordé (B-06), l'objet reste où il est
 			return false

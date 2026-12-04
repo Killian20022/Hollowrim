@@ -1840,11 +1840,12 @@ func sauvegarder_personnage() -> bool:
 	var nom := String(r.get("nom_joueur")) if r != null else "Joueur"
 	var app := get_node_or_null("ApportPersonnage") as ApportPersonnage
 	var permis := app.ecriture_permise(nom) if app != null else not SauvegardeMulti.personnage_existe(nom)
+	var perso := MarchandCoop.avec_reserves(exporter_personnage())   # audit lot C2 : objets réservés par une vente sans réponse encore au sac
 	if not permis:
-		var e2 := SauvegardeMulti.ecrire_personnage(nom, exporter_personnage(), true)
+		var e2 := SauvegardeMulti.ecrire_personnage(nom, perso, true)
 		push_warning("Personnage de %s non confirmé par l'hôte : fichier existant gardé, partie écrite dans %s (%s)" % [nom, SauvegardeMulti.chemin_personnage(nom, true), error_string(e2)])
 		return false
-	var err := SauvegardeMulti.ecrire_personnage(nom, exporter_personnage())
+	var err := SauvegardeMulti.ecrire_personnage(nom, perso)
 	if err != OK:
 		push_warning("Sauvegarde du personnage impossible (%s)" % error_string(err))
 	return err == OK

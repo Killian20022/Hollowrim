@@ -20,6 +20,11 @@ static var _attente := {}      # numéro de demande -> Callable(accorde: int)
 static var _demandes := {}     # invité : numéro -> données envoyées (renvoyées telles quelles après une reconnexion)
 static var _annuler := {}      # invité : numéro -> Callable() : défait une réservation locale si la transaction est abandonnée
 static var _a_renvoyer := false
+## Audit lot C2 (STABILITE_COOP §2) : invité, numéro -> {oid: n} objets RÉSERVÉS (retirés du sac) par une vente en attente. La sauvegarde du
+## personnage les compte encore au sac (avec_reserves) : une partie coupée puis abandonnée ne les perd plus.
+static var _reserves := {}
+## Audit lot C2 : des transactions étaient en cours quand l'hôte a été perdu (l'abandon doit réécrire le personnage, ApportPersonnage).
+static var _coupees := false
 static var _sel := 0
 static var _journal := {}      # hôte : jeton -> quantité accordée
 static var _journal_ordre: Array = []
@@ -60,7 +65,9 @@ static func reinitialiser() -> void:
 	_attente.clear()
 	_demandes.clear()
 	_annuler.clear()
+	_reserves.clear()
 	_a_renvoyer = false
+	_coupees = false
 	_journal.clear()
 	_journal_ordre.clear()
 	_req = 0
@@ -71,14 +78,27 @@ static func _sur_hote_perdu(_raison: String) -> void:
 	if _demandes.is_empty():
 		return
 	_a_renvoyer = true
+	_coupees = true
 	var res := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Resilience")
 	if res != null and res.has_signal("reconnexion_abandonnee") and not res.is_connected("reconnexion_abandonnee", MarchandCoop._sur_abandon):
 		res.connect("reconnexion_abandonnee", MarchandCoop._sur_abandon, CONNECT_ONE_SHOT)
+	if res != null and res.has_signal("reconnexion_reussie") and not res.is_connected("reconnexion_reussie", MarchandCoop._sur_reprise_confirmee):
+		res.connect("reconnexion_reussie", MarchandCoop._sur_reprise_confirmee, CONNECT_ONE_SHOT)
 
+## Audit lot C2 : reconnexion confirmée (pong reçu) : les demandes sont renvoyées sur une liaison sûre, la coupure ne compte plus pour un
+## abandon ultérieur.
+static func _sur_reprise_confirmee(_ancien: int, _nouvel: int) -> void:
+	_coupees = false
+
+## Audit lot C2 (STABILITE_COOP §3) : `connexion_reussie` part à la poignée de main, AVANT la confirmation par ping de Resilience ; un essai
+## qui échoue ensuite repart sans réémettre `hote_perdu`. Le drapeau n'est donc plus baissé ici : chaque nouvelle liaison renvoie les demandes
+## encore sans réponse (l'hôte répond par jeton, un double envoi est sans effet). Baissé quand plus rien n'attend, ou à l'abandon.
 static func _sur_reconnexion() -> void:
 	if not _a_renvoyer or not invite():
 		return
-	_a_renvoyer = false
+	if _demandes.is_empty():
+		_a_renvoyer = false
+		return
 	var r := R()
 	for req in _demandes:
 		r.envoyer_evenement(EV_DEMANDE, req, _demandes[req])
@@ -95,7 +115,31 @@ static func abandonner_en_cours() -> void:
 	_annuler.clear()
 	_attente.clear()
 	_demandes.clear()
+	_reserves.clear()
 	_a_renvoyer = false
+
+## Audit lot C2 : des transactions ont été coupées par la perte de l'hôte (lu, puis oublié, par ApportPersonnage à l'abandon).
+static func transactions_coupees(oublier := false) -> bool:
+	var v := _coupees
+	if oublier:
+		_coupees = false
+	return v
+
+## Audit lot C2 (STABILITE_COOP §2) : copie de `perso` (Monde.exporter_personnage) où les objets réservés par une vente sans réponse sont
+## encore au sac. Rien en attente (solo, hôte, invité sans vente en cours) : `perso` tel quel.
+static func avec_reserves(perso: Dictionary) -> Dictionary:
+	if _reserves.is_empty() or not (perso.get("inventaire") is Dictionary):
+		return perso
+	var p := perso.duplicate()
+	var inv: Dictionary = (perso["inventaire"] as Dictionary).duplicate()
+	var objets: Dictionary = (inv.get("objets", {}) as Dictionary).duplicate()
+	for req in _reserves:
+		var r: Dictionary = _reserves[req]
+		for oid: String in r:
+			objets[oid] = int(objets.get(oid, 0)) + int(r[oid])
+	inv["objets"] = objets
+	p["inventaire"] = inv
+	return p
 
 ## Nombre de transactions en attente de réponse (tests).
 static func en_cours() -> int:
@@ -103,7 +147,8 @@ static func en_cours() -> int:
 
 ## Invité : demande à l'hôte `k` exemplaires de `oid` (op « acheter », « vendre », « rendre_achat » ou « etal ») au prix unitaire `prix`.
 ## `rappel.call(accorde)` à la réponse (0 = refusé). `annuler` (facultatif) : appelé à la place si la transaction est abandonnée.
-static func demander(op: String, id: String, oid: String, k: int, prix: int, rappel: Callable, annuler := Callable()) -> void:
+## `reserve` (facultatif) : {oid: n} retirés du sac pour cette demande, comptés par avec_reserves tant qu'elle attend sa réponse.
+static func demander(op: String, id: String, oid: String, k: int, prix: int, rappel: Callable, annuler := Callable(), reserve := {}) -> void:
 	brancher()
 	if _sel == 0:
 		_sel = randi_range(1, 0x7fffffff)
@@ -111,6 +156,8 @@ static func demander(op: String, id: String, oid: String, k: int, prix: int, rap
 	_attente[_req] = rappel
 	if annuler.is_valid():
 		_annuler[_req] = annuler
+	if not reserve.is_empty():
+		_reserves[_req] = reserve.duplicate()
 	var d := {"op": op, "id": id, "oid": oid, "k": k, "prix": prix, "jeton": "%d:%d" % [_sel, _req]}
 	_demandes[_req] = d
 	R().envoyer_evenement(EV_DEMANDE, _req, d)
@@ -213,6 +260,9 @@ static func _sur_reponse(exp: int, req: Variant, d: Variant) -> void:
 	_attente.erase(req)
 	_annuler.erase(req)
 	_demandes.erase(req)
+	_reserves.erase(req)
+	if _demandes.is_empty():
+		_a_renvoyer = false
 	if rappel is Callable and (rappel as Callable).is_valid():
 		# l'état à jour d'abord (sinon la liste affichée garde l'ancien stock), puis le règlement chez l'invité
 		_adopter(String(d.get("id", "")), d)
@@ -244,3 +294,5 @@ static func vider_rappels() -> void:
 	_attente.clear()
 	_annuler.clear()
 	_demandes.clear()
+	_reserves.clear()
+	_coupees = false
