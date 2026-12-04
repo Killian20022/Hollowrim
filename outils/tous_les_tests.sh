@@ -299,7 +299,12 @@ for t in "${TESTS[@]}"; do
 			timeout "$DELAI" "$G" --headless $RAPIDE --path "$P" --script "res://outils/$nom.gd" -- $etape >> "$sortie" 2>&1
 			r=$?; [[ $r -ne 0 ]] && rc=$r
 		done
-		if [[ $rc -eq 0 ]] && ! grep -qE "SCRIPT ERROR|(^|[^0] )ÉCHEC|ECHEC([^S]|$)|ECHECS *: *[1-9]" "$sortie"; then ok=1; else ok=0; fi
+		# erreurs de script VOLONTAIRES (LOT_S2 : test_sauvegarde_robuste provoque une erreur dans un importeur) : le test annonce
+		# « ERREURS DE SCRIPT ATTENDUES : n » ; tolérées seulement si le journal en compte EXACTEMENT n (une de plus ou de moins = échec)
+		motif_echec="SCRIPT ERROR|(^|[^0] )ÉCHEC|ECHEC([^S]|$)|ECHECS *: *[1-9]"
+		se_attendues=$(grep -aoE "ERREURS DE SCRIPT ATTENDUES : [0-9]+" "$sortie" | grep -oE "[0-9]+$" | awk '{s+=$1} END {print s+0}')
+		[[ $se_attendues -gt 0 && $(grep -ac "SCRIPT ERROR" "$sortie") -eq $se_attendues ]] && motif_echec="(^|[^0] )ÉCHEC|ECHEC([^S]|$)|ECHECS *: *[1-9]"
+		if [[ $rc -eq 0 ]] && ! grep -qE "$motif_echec" "$sortie"; then ok=1; else ok=0; fi
 		read -r r_se r_err r_warn r_fu r_rid r_orph r_hl <<< "$(releve_journal "$sortie")"
 		strict_note=""
 		if [[ $ok -eq 1 && "${STRICT:-0}" -ge 1 && $r_hl -gt 0 ]]; then ok=0; strict_note=", STRICT : $r_hl ERROR: hors liste"; fi

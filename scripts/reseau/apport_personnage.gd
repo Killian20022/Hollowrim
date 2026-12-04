@@ -41,10 +41,16 @@ func _ready() -> void:
 	r.connect("joueur_deconnecte", _sur_deconnecte)
 	if r.has_signal("hote_perdu"):
 		r.connect("hote_perdu", _sur_hote_perdu)   # lot 7 : émis AVANT le retour en solo / au titre : l'état du personnage est intact
+	var res := get_node_or_null("/root/Resilience")
+	if res != null and res.has_signal("reconnexion_abandonnee"):
+		res.connect("reconnexion_abandonnee", _sur_abandon)
 	if bool(r.call("est_en_ligne")) and not bool(r.call("est_hote")):
 		_envoyer.call_deferred()
 
 func _exit_tree() -> void:
+	var res := get_node_or_null("/root/Resilience")
+	if res != null and res.is_connected("reconnexion_abandonnee", _sur_abandon):
+		res.disconnect("reconnexion_abandonnee", _sur_abandon)
 	var r := _R()
 	if r != null:
 		r.call("desabonner", "apport_perso", _sur_apport)
@@ -111,6 +117,17 @@ var hote_perdu_sauvegarde := false   # vrai si la sauvegarde a été faite à l'
 func _sur_hote_perdu(_raison: String) -> void:
 	if monde != null and etat in ["ok", "sans_reponse", "refuse"] and monde.has_method("sauvegarder_personnage"):
 		hote_perdu_sauvegarde = bool(monde.call("sauvegarder_personnage"))
+
+## Audit lot C2 (STABILITE_COOP §2) : reconnexion abandonnée (le jeu relance ensuite le processus SANS sauvegarder). Des ventes étaient en
+## cours à la coupure : leurs objets réservés reviennent au sac (MarchandCoop) et le personnage est réécrit tel qu'il est maintenant (réponse
+## reçue pendant un essai à moitié réussi comprise). Sans vente coupée : rien de changé (pas d'écriture).
+var abandon_sauvegarde := false   # vrai si le personnage a été réécrit à l'abandon (test)
+func _sur_abandon(_texte: String) -> void:
+	if not MarchandCoop.transactions_coupees(true):
+		return
+	MarchandCoop.abandonner_en_cours()
+	if monde != null and etat in ["ok", "sans_reponse", "refuse"] and monde.has_method("sauvegarder_personnage"):
+		abandon_sauvegarde = bool(monde.call("sauvegarder_personnage"))
 
 func _sur_deconnecte(id: int) -> void:
 	# l'hôte est parti : l'invité garde son personnage chez lui

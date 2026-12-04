@@ -45,12 +45,32 @@ static func _init_reseau() -> void:
 	reseau().abonner(EV_PORTE, ReseauLieux._sur_porte_evt)
 	if reseau().has_signal("hote_perdu") and not reseau().is_connected("hote_perdu", ReseauLieux._sur_hote_perdu):
 		reseau().connect("hote_perdu", ReseauLieux._sur_hote_perdu)
+	if reseau().has_signal("connexion_reussie") and not reseau().is_connected("connexion_reussie", ReseauLieux._sur_nouvelle_liaison):
+		reseau().connect("connexion_reussie", ReseauLieux._sur_nouvelle_liaison)
 	_brancher_contributeur()
 
 ## Audit lot C (N3) : l'hôte est perdu, ses réponses aux demandes en cours n'arriveront jamais. Sans cela les clés restaient dans `_attente`
 ## et `reclamer` ignorait toute nouvelle demande de ces coffres / objets après la reconnexion (figés pour toujours).
+## Audit lot C2 (STABILITE_COOP §4) : les appelants qui ont posé un drapeau « demande envoyée » (objet de décor, pièces d'un corps) le
+## lèvent dans leur `si_annule` : sans cela l'objet ou les pièces restaient impossibles à prendre pour toute la session.
 static func _sur_hote_perdu(_raison: String) -> void:
+	_annuler_attente()
+
+## Audit lot C2 : invité, nouvelle liaison avec l'hôte (reconnexion). Ce qui attend encore a été demandé sur une liaison morte : un essai de
+## reconnexion raté APRÈS la poignée de main (pas de pong, Resilience) repart sans réémettre `hote_perdu`, et ses demandes restaient dans
+## `_attente` (reclamer ignorait ensuite toute nouvelle demande de ces clés). Rien n'attend à la première connexion.
+static func _sur_nouvelle_liaison() -> void:
+	_annuler_attente()
+
+static func _annuler_attente() -> void:
+	var annules: Array = []
+	for c in _attente:
+		var a: Variant = (_attente[c] as Dictionary).get("annule")
+		if a is Callable and (a as Callable).is_valid():
+			annules.append(a)
 	_attente.clear()
+	for a: Callable in annules:
+		a.call()
 
 ## Audit lot C (B-06) : invité qui a perdu l'hôte (reconnexion en cours) : rien ne s'obtient localement.
 static func _orphelin() -> bool:
@@ -155,10 +175,15 @@ static func oublier(cle: String) -> void:
 	_attribue.erase(cle)
 
 # ---------------------------------------------------------------------------------------------------- premier arrivé
-static func reclamer(cle: String, si_gagne: Callable, si_perdu := Callable(), type := "coffre") -> void:
+## `si_annule` (facultatif, audit lot C2) : la demande n'aura jamais de réponse (hôte perdu avant la réponse, ou invité qui a perdu l'hôte) ;
+## l'appelant y défait ce qu'il a marqué en attendant, pour pouvoir redemander plus tard.
+static func reclamer(cle: String, si_gagne: Callable, si_perdu := Callable(), type := "coffre", si_annule := Callable()) -> void:
 	if not _en_ligne():
 		if _orphelin():
-			return      # audit lot C (B-06) : hôte perdu, monde miroir : l'hôte pillera peut-être la même chose (rien d'accordé, rien de marqué)
+			# audit lot C (B-06) : hôte perdu, monde miroir : l'hôte pillera peut-être la même chose (rien d'accordé, rien de marqué)
+			if si_annule.is_valid():
+				si_annule.call()
+			return
 		si_gagne.call()
 		return
 	_init_reseau()
@@ -173,7 +198,7 @@ static func reclamer(cle: String, si_gagne: Callable, si_perdu := Callable(), ty
 	else:
 		if _attente.has(cle):
 			return
-		_attente[cle] = {"gagne": si_gagne, "perdu": si_perdu}
+		_attente[cle] = {"gagne": si_gagne, "perdu": si_perdu, "annule": si_annule}
 		reseau().envoyer_evenement(EV_DEMANDE, cle, {"type": type}, 1)
 
 static func _sur_demande(expediteur: int, cle: Variant, d: Variant) -> void:
