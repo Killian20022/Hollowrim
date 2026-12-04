@@ -114,6 +114,11 @@ func _reset() -> void:
 	mains.defense = DefenseJoueur.new()
 	_vus.clear()
 	_pointe.clear()
+	# Lot E6 : l'accroche neck_01 doit exister AVANT la mesure du repos. Créée à la volée par _cou_local(), elle rend à sa
+	# première lecture une position périmée (pas encore mise à jour par le squelette) : sur le corps JoueurBase (9039de69,
+	# sans accroche neck_01 à lui), cou lu à 1,25 m au repos puis 1,40 m l'image suivante, bassin et main immobiles ->
+	# « main gauche +0,05 m au repos » au lieu de -0,11 m, et faux échec « torche levée ». L'ancien héros avait déjà l'accroche.
+	_cou_local()
 	await _avancer(0.6)
 	_vus.clear()
 	_pointe.clear()
