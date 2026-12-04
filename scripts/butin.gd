@@ -242,7 +242,8 @@ static func entretenir_depouilles(noeud: Node, joueur_: Node3D, dt: float, immed
 			return
 		dt = _t_entretien
 		_t_entretien = 0.0
-	if ReseauCorps.est_invite() or (ReseauLieux.coop_actif() and not ReseauCorps.est_hote()) or joueur_ == null or not is_instance_valid(joueur_) or not joueur_.is_inside_tree():
+	# audit lot C2 (STABILITE_COOP §7) : autorite_locale() est faux aussi chez l'invité orphelin (est_hote() redevient vrai à la coupure)
+	if ReseauCorps.est_invite() or not ReseauCorps.autorite_locale() or joueur_ == null or not is_instance_valid(joueur_) or not joueur_.is_inside_tree():
 		return
 	var cam := joueur_.get("camera") as Camera3D
 	if cam == null or not cam.is_inside_tree():
@@ -398,6 +399,11 @@ func perdre_fouille(_qui := 0) -> void:
 	if hud != null and is_instance_valid(hud) and hud.has_method("avis"):
 		hud.avis("Ce corps a déjà été fouillé.")
 	_apres_fouille()
+
+## Audit lot C2 (STABILITE_COOP §4) : la demande des pièces n'aura pas de réponse (hôte perdu) : elle sera refaite à la prochaine approche.
+func _or_annule() -> void:
+	if not _verse:
+		or_demande = false
 
 ## Coop : un autre joueur a ramassé les pièces de ce corps.
 func perdre_or() -> void:
@@ -596,7 +602,7 @@ func _process(dt: float) -> void:
 		if cle_reseau != "" and not deja_verse and ReseauLieux.coop_actif():
 			if not or_demande:
 				or_demande = true      # coop : les pièces d'un corps ne sont versées qu'à UN joueur (premier arrivé)
-				ReseauLieux.reclamer(cle_reseau + ":or", Callable(self, "_verser"), Callable(self, "perdre_or"), "corps")
+				ReseauLieux.reclamer(cle_reseau + ":or", Callable(self, "_verser"), Callable(self, "perdre_or"), "corps", Callable(self, "_or_annule"))
 		else:
 			_verser()
 	var i := 0

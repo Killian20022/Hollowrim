@@ -329,7 +329,7 @@ static func vendre_coop(id: String, inv: Inventaire, oid: String, n: int, quetes
 		else:
 			_oter_voles(oid, 0, mini(marques, inv.nombre(oid)), inv)
 		inv.ajouter("pieces", a * prix)
-		rappel.call(""), rendre.bind(k))
+		rappel.call(""), rendre.bind(k), {oid: k})
 
 ## Vend `n` objets du sac (ou moins si la bourse du marchand manque). Ce qui est vendu rejoint son stock jusqu'au réassort.
 static func vendre(id: String, inv: Inventaire, oid: String, n := 1, quetes: Node = null) -> String:
