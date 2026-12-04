@@ -235,7 +235,7 @@ TESTS_ETENDUS=(
 	"test_relief|--nouvelle"   # relief de la neige (profondeurs, grille)
 	"test_meteo|--pixelfx"   # météo : états, fondus, particules
 	"test_eau|--nouvelle"   # eau : préréglages, glace, profondeur, cascade, shaders
-	"test_sauvegarde_multi|--nouvelle"   # sauvegarde coop en solo : v1 -> v2 dans le vrai monde, personnage invité
+	"test_sauvegarde_multi|--port=25735"   # sauvegarde coop en solo : v1 -> v2 dans le vrai monde, personnage invité. SANS --nouvelle (LOT_N) : monde.gd saute charger() avec « nouvelle » -> 8 faux échecs
 	"test_ecran_multi|--port=25734"   # panneau Multijoueur piloté par script (port local, pas de 2e instance)
 	"test_transport_choix|--nouvelle"   # sélecteur de transport, repli sans plugin EOS
 	"test_eos_plugin|--nouvelle"   # plugin EOSG sans compte Epic — EXIGE l'addon EOS (.gitignore) : échoue dans un worktree sans lui (lot T 2026-12-03)
