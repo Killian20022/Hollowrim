@@ -64,13 +64,28 @@ Non-régression avec le correctif : `test_cassables`, `test_cassables_partout`, 
   est hors Godot (allocateur système, bibliothèques).
 - En jeu fenêtré, la part « pilote » ne peut pas être mesurée ici (headless) ; elle n'entre pas dans les 10,9 Mo/h mesurés.
 
-## 6. Ce qui reste
+## 6. Sessions ciblées C et D (lieux ; sauvegarde, mort, menus)
 
-- Les marches de mémoire statique de la session de 8 h (+15 à +35 Mo, 5 fois) ne se reproduisent pas dans les scénarios pnj/TK et
-  combat de 25 min (plateaux). Les actions absentes de A et B — grotte (103), crypte (117), intérieur (142), sauvegarde (83), mort (53),
-  menus (216), ramasser_jeter (133) — sont les candidates ; aucune corrélation nette action ↔ marche n'apparaît dans le journal de 8 h.
-  Prochaine étape : mêmes sessions de 25 min avec `--seules=interieur,crypte,grotte,marcher --inventaire` puis
-  `--seules=sauvegarde,mort,menus,marcher --inventaire`.
+Mêmes réglages que A et B (1 500 s, graine 4, `--config-joueur`, `--inventaire`). Sorties : `audit_sessions/e4/C_lieux`, `audit_sessions/e4/D_sauv_mort`.
+
+| Session | Actions | Mém. statique | Orphelins | Lecture |
+|---|---|---|---|---|
+| C | crypte 5, grotte 11, intérieur 10, marcher | 1 243 → 1 272 (1re crypte, t≈60) → 1 330 (**1re grotte, t=196 : +53 Mo, +355 orphelins, +167 matériaux**) puis **plate 1 333–1 342 Mo de t=240 à t=1 512** | 1 086 de base, oscille 1 032 ↔ 1 293 / 1 347 | coût de première visite, une fois par lieu. Les 10 grottes, 4 cryptes et 10 intérieurs suivants (tour, grange_a, halle, grange_b, h1…) n'ajoutent rien. Les oscillations d'orphelins (~260 nœuds) = contenu de lieu retiré de l'arbre puis remis, et gabarits d'ennemis (`O^ TripoDraugr` 2 → 25, une racine par variante rencontrée) : bornés par le nombre de lieux et de variantes. |
+| D | sauvegarde 20, mort 9, menus 31, marcher | 1 247 → 1 297 sur les 9 premières minutes, puis **plate 1 293–1 300 Mo** pendant 16 min (14 sauvegardes, 5 morts, 20 menus) | 447 → 789 (marche unique), puis stable | coûts de premier usage (menus, aperçu d'objet, premier respawn) ; ni sauvegarde ni mort ne fait croître la mémoire à état de partie constant. |
+
+Croisement avec la session de 8 h (écarts de plus de 8 Mo entre deux relevés) :
+- La plupart des marches sont des allers-retours de ±9–12 Mo qui suivent les nœuds (vagues d'ennemis : +1 000 nœuds puis −1 000).
+- Marches sans retour : t=60–180 (premiers lieux, forge, grotte : les coûts de première visite de C et D), t=420/480 (+22/+14), t=10 510 (+20,2 Mo, nœuds −170, orphelins, matériaux et ressources inchangés ; crypte à 10 517) et t=12 672 (+35,3 Mo, nœuds +430, seulement −10 au relevé suivant ; sauvegarde à 12 602 au milieu de combats).
+- Aucune de ces deux marches tardives ne s'accompagne d'une hausse de nœuds, d'orphelins, de matériaux `Palette` ou de ressources : la mémoire prise n'est PAS un objet du jeu qu'on retrouverait dans l'inventaire. Les actions qui les précèdent (crypte, sauvegarde) ne reproduisent pas de croissance en C et D quand elles sont répétées.
+
+**Aucun nouveau coupable côté jeu.** L'explication restante, compatible avec toutes les mesures mais non prouvée : niveaux hauts conservés par l'allocateur (pools de Variant `BucketMedium` signalés à la sortie, blocs de RID_Owner, tampons de Jolt) après un pic combiné (vague d'ennemis + sauvegarde d'un état devenu plus gros au fil des heures : sacs lâchés, registres). Le prouver demanderait un profil natif (allocations par site), hors de portée des outils GDScript.
+
+## 7. Ce qui reste
+
+- Les deux marches tardives de la session de 8 h (t=10 510 : +20 Mo ; t=12 672 : +35 Mo) restent sans coupable identifié (§6) ;
+  aucun des quatre scénarios ciblés (pnj/TK, combat, lieux, sauvegarde/mort/menus) ne les reproduit. Piste suivante : profil natif
+  des allocations, ou session de 2 h combinant combat et sauvegarde avec relevé de la taille du fichier de sauvegarde ;
+  `ramasser_jeter` (133 dans les 8 h) n'a pas été isolé.
 - La part de la mémoire statique due aux casses dans les 8 h n'est pas chiffrable (nombre de casses non journalisé) : le correctif
   supprime une fuite certaine, sans prétendre expliquer les 100 Mo.
 - Hypothèse non prouvée : seuils hauts conservés par les blocs de RID_Owner / de l'allocateur après les pics d'ennemis.
