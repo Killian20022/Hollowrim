@@ -127,6 +127,18 @@ func ouvrir() -> void:
 	_quete_idx = -1
 	queue_redraw()
 
+## Lot E5 (opti saccades, 2026-12-04) : bâtit la maquette AVANT la 1re ouverture (MenuPersonnage.preparer_ouverture, appelé par le monde
+## sous l'écran de chargement). Sans elle, la 1re ouverture de la carte (M, ou Tab sur l'onglet) bâtissait la maquette dans _process :
+## une image de ~0,3-0,6 s en jeu. Même maquette et même SubViewport (_construire, à l'identique) ; la vue rend UNE image sous l'écran de
+## chargement (UPDATE_ONCE : ses pipelines y sont compilés), puis plus rien jusqu'à ouvrir() (UPDATE_ALWAYS, comme avant).
+func preparer() -> void:
+	_trouver_monde()
+	if carte != null or _indispo != "":
+		return
+	_construire()
+	if vue != null:
+		vue.render_target_update_mode = SubViewport.UPDATE_ONCE
+
 func fermer() -> void:
 	_glisse = false
 	if vue != null:

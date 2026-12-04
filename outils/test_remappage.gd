@@ -87,7 +87,9 @@ func _tester() -> void:
 	var mtime2 := FileAccess.get_modified_time(Jeu.FICHIER_OPTIONS) if FileAccess.file_exists(Jeu.FICHIER_OPTIONS) else -1
 	ok(Jeu.mode_outil() and mtime2 == mtime_options, "mode outil : le remappage n'écrit pas options.cfg")
 	# --- options graphiques ---
-	ok(Jeu.option("affichage", "vsync") == true and int(Jeu.option("affichage", "ombres")) == 2 and int(Jeu.option("affichage", "limite_ips")) == 0 and int(Jeu.option("affichage", "resolution")) == 0, "options graphiques par défaut : vsync, ombres normales, i/s illimitées, taille automatique")
+	# les DÉFAUTS du jeu, pas options.cfg du joueur (lu par Jeu.option : un joueur qui a coupé la vsync faisait échouer le test)
+	var defaut: Dictionary = Jeu.OPTIONS_DEFAUT["affichage"]
+	ok(defaut["vsync"] == true and int(defaut["ombres"]) == 2 and int(defaut["limite_ips"]) == 0 and int(defaut["resolution"]) == 0, "options graphiques par défaut : vsync, ombres normales, i/s illimitées, taille automatique")
 	var l := DirectionalLight3D.new()
 	l.shadow_enabled = true
 	l.directional_shadow_max_distance = 62.0

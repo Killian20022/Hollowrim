@@ -211,9 +211,11 @@ TESTS=(
 	"test_rythme_joueur|--nouvelle"   # retours exe 5 (2026-11-05) : coups du joueur plus lourds (JOUEUR_LENTEUR), combo strict gardé
 	"test_factions|--nouvelle --test"   # retours exe 5 : table data/factions.json, aucun repaire hostile à < 15 m, bandit contre araignée, draugr et araignée neutres
 	"test_cassables_partout|--nouvelle"   # cassables partout (2026-11-23) : mobilier léger physique, telekinesable, casse par choc (seuils par matière), éclats gelés, sauvegarde, sommeil
+	"test_erreurs_moteur_e2|--nouvelle"   # lot E2 : erreurs moteur de la session de 8 h (axe de quaternion des ailes de chauve, looking_at vertical, casse d'un objet de décor dans son rappel de contact)
 	"test_liquides|--nouvelle"   # liquides réalistes (2026-11-23) : rien en l'air, flaques à plat seulement, étagère -> sol, neige, séchage, pools, API sang (docs/LIQUIDES.md)
 	"test_objets_vivants|--nouvelle"   # retours exe 5 : décor physique (chute, sommeil, lame, sort), prendre / voler, saisir / lancer, sauvegarde, réassort
 	"test_crime|--nouvelle"   # retours exe 5 : témoins, prime, propriétaire, garde solidaire, amende / geôle / résistance, sauvegarde
+	"test_erreurs_scripts_e1|--nouvelle --paisible"   # lot E1 (audit 2026-12-04) : SCRIPT ERROR de la session 8 h (brûlure sur villageois, goutte sur Cassable, registre draugrs modifié)
 	"test_critters|--critters=corbeau,lievre,rat,phalene --critters-graine=7 --critters-densite=30"   # petites bêtes (corbeau, phalène ; rat en opt-in) : apparition, fuite, plafonds
 	"test_crochetage|--nouvelle --demo-crime"   # retours exe 5 : mini-jeu de crochetage, crochets, verrous 1-4, intrusion vue
 	"test_sommeil|--nouvelle --paisible"   # retours exe 5 : lits, PNJ qui se couchent et se lèvent, joueur qui dort / attend, intrusion vue
@@ -235,7 +237,7 @@ TESTS_ETENDUS=(
 	"test_relief|--nouvelle"   # relief de la neige (profondeurs, grille)
 	"test_meteo|--pixelfx"   # météo : états, fondus, particules
 	"test_eau|--nouvelle"   # eau : préréglages, glace, profondeur, cascade, shaders
-	"test_sauvegarde_multi|--nouvelle"   # sauvegarde coop en solo : v1 -> v2 dans le vrai monde, personnage invité
+	"test_sauvegarde_multi|--port=25735"   # sauvegarde coop en solo : v1 -> v2 dans le vrai monde, personnage invité. SANS --nouvelle (LOT_N) : monde.gd saute charger() avec « nouvelle » -> 8 faux échecs
 	"test_ecran_multi|--port=25734"   # panneau Multijoueur piloté par script (port local, pas de 2e instance)
 	"test_transport_choix|--nouvelle"   # sélecteur de transport, repli sans plugin EOS
 	"test_eos_plugin|--nouvelle"   # plugin EOSG sans compte Epic — EXIGE l'addon EOS (.gitignore) : échoue dans un worktree sans lui (lot T 2026-12-03)
@@ -259,6 +261,7 @@ TESTS_ETENDUS=(
 	"test_articulations_bras|--nouvelle"
 	"test_cadavres_visibles|--nouvelle"
 	"test_casse_realiste|--nouvelle"
+	"test_croissance_e4|--nouvelle --cycles=120"   # lot E4 (audit) : casse ×120 d un cassable déplacé : cache CasseObjets borné, nœuds, orphelins, MEMORY_STATIC
 	"test_compagnon_mort|--nouvelle"
 	"test_controle_modele|--nouvelle"
 	"test_degats_projection|--nouvelle"

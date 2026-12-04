@@ -97,6 +97,12 @@ static var _decoupes := {}     ## "<id maillage>|<matière>" -> [{"m": ArrayMesh
 static var _donnees := {}      ## même clé -> découpe en données pures (préparée dans un fil de fond) : [{"s": [[V, N, UV, C, Material]], "c", "t", "part"}]
 static var _verrou := Mutex.new()
 static var _taches := {}       ## clé -> id de tâche WorkerThreadPool en cours
+## Audit lot E4 : la clé est l'id d'instance du maillage SOURCE. Un Cassable brisé après avoir bougé (télékinésie, choc) passe son
+## maillage PROPRE (Cassable._maillage_entier, un par objet) : son entrée n'était plus jamais relue une fois l'objet libéré (un id
+## d'objet n'est pas réutilisé) mais restait pour toujours, ses ArrayMesh de morceaux compris (session de 8 h : croissance mémoire).
+## On garde une référence FAIBLE au maillage source de chaque entrée ; les entrées dont la source est libérée sont retirées à chaque
+## nouvelle découpe (quelques dizaines d'entrées vivantes au plus : un modèle partagé par apparence, ou un objet en scène).
+static var _sources := {}      ## clé -> WeakRef du maillage source
 
 ## Prépare la découpe d'un modèle dans un FIL DE FOND (données seules : aucun appel au moteur de rendu), dès la pose du mobilier :
 ## à la première casse il ne reste qu'à créer les maillages des morceaux. `morceaux_` = [[arrays, Material]] (repère du prop).
@@ -112,6 +118,7 @@ static func preparer(mesh: Mesh, morceaux_: Array, matiere: String) -> void:
 	_verrou.unlock()
 	if deja:
 		return
+	_noter_source(cle, mesh)
 	var copie := morceaux_.duplicate()
 	var id := WorkerThreadPool.add_task(func() -> void:
 		var d := _decouper_donnees(copie, matiere)
@@ -180,8 +187,26 @@ static func morceaux(mesh: Mesh, matiere: String) -> Array:
 			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 			am.surface_set_material(am.get_surface_count() - 1, e[4])
 		res.append({"m": am, "c": m["c"], "t": m["t"], "part": m["part"]})
+	_noter_source(cle, mesh)
 	_decoupes[cle] = res
 	return res
+
+## Audit lot E4 : inscrit la source de `cle` et retire les découpes (maillages et données) dont la source a été libérée.
+## Fil principal (preparer, morceaux). Une tâche de fond encore en cours garde son entrée (rangée par _ranger_taches).
+static func _noter_source(cle: String, mesh: Mesh) -> void:
+	var mortes: Array = []
+	for k: String in _sources:
+		if (_sources[k] as WeakRef).get_ref() == null:
+			mortes.append(k)
+	_verrou.lock()
+	for k: String in mortes:
+		if _taches.has(k):
+			continue
+		_sources.erase(k)
+		_decoupes.erase(k)
+		_donnees.erase(k)
+	_sources[cle] = weakref(mesh)
+	_verrou.unlock()
 
 ## Découpe en DONNÉES (sûr dans un fil de fond) : `src` = [[arrays, Material]] ; renvoie [{"s": [[V, N, UV, C, Material]], "c", "t", "part"}].
 static func _decouper_donnees(src: Array, matiere: String) -> Array:

@@ -22,7 +22,12 @@ Parameter "material" is null
 # comme 1.0235, écart <= 1,4 % sur les formes de collision du cadavre). Même chose fenêtre et headless (test_gardes_maison, 27 lignes,
 # ragdoll.gd:160 _creer_os). Sans effet visible ; corriger demanderait de rendre les gardes uniformes (direction artistique) ou de
 # recalculer les formes dans le repère de l'os (risque sur le réglage des ragdolls) : non fait. Limité aux os physiques.
-Failed to correctly scale body '[A-Za-z0-9_]+:<PhysicalBone3D#[0-9]+>'\. A scale of .* is not supported by Jolt Physics
+Failed to correctly scale body '[A-Za-z0-9_]+:<PhysicalBone3D#[0-9]+>'\. A scale of \((0\.9[5-9]|1\.0[0-4])[0-9]*, (0\.9[5-9]|1\.0[0-4])[0-9]*, (0\.9[5-9]|1\.0[0-4])[0-9]*\) is not supported by Jolt Physics
+# Audit E2 (2026-12-04) : le motif acceptait TOUTE échelle (« A scale of .* ») ; resserré aux gardes ci-dessus (composantes 0,95-1,05) et
+# au cas ci-dessous : le JOUEUR (ou son avatar coop) tué pendant la transition accroupi -> debout (joueur.gd:298 corps.scale.y =
+# lerp(1, 0.78, k) ; avatar_distant.gd:293) : x et z = 1, y entre 0,78 et 1. Ragdoll construit pendant l'écrasement, retour à 1 en ~0,1 s.
+# Corriger changerait l'image de la mort accroupie (arbitrage : pas de changement visuel). Toute autre échelle reste comptée.
+Failed to correctly scale body '[A-Za-z0-9_]+:<PhysicalBone3D#[0-9]+>'\. A scale of \((0\.999|1\.000)[0-9]*, (0\.7[89]|0\.[89][0-9]|1\.000)[0-9]*, (0\.999|1\.000)[0-9]*\) is not supported by Jolt Physics
 # Provoquée EXPRÈS par test_sortie (cas « dossier de secours impossible » : un FICHIER pas_un_dossier pris pour dossier) ; le jeu
 # répond par un avertissement et false (jeu.gd copie_secours). Limité au chemin du test : un vrai dossier inaccessible reste compté.
 Could not create directory: '.*/captures/test_sortie/[^']*/pas_un_dossier/sous'

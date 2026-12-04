@@ -29,16 +29,28 @@ var recharge_reaction := 0.0
 ## Dégâts infligés par les statuts (tests, débogage).
 var total_inflige := 0.0
 
+## Lot E1 (audit 2026-12-04) : un PNJ du village (villageois, garde_village) n'a pas de points de vie (la propriété `vie` du
+## villageois est le nœud Vie, horloge du village) ; ses dégâts passent par Crime : aucun (avertissement, « encaisse sans mal ») ou
+## ceux du PnjCombat qui a pris son corps (`remplace`). Ses statuts vont donc à ce combattant ; sans combattant, aucun statut.
+## Avant : statut posé sur le villageois, puis infliger() faisait float(<nœud Vie>) à chaque tic de brûlure (SCRIPT ERROR
+## « Nonexistent 'float' constructor », session 8 h 521dc198).
 static func de(c: Node, creer := true) -> Statuts:
 	if c == null or not is_instance_valid(c):
 		return null
+	var r: Variant = c.get("remplace")
+	if r is Node and is_instance_valid(r):
+		return de(r as Node, creer)
 	var s := c.get_node_or_null(NOM) as Statuts
-	if s == null and creer and c is Node3D:
+	if s == null and creer and c is Node3D and porte_des_points_de_vie(c):
 		s = Statuts.new()
 		s.name = NOM
 		s.cible = c
 		c.add_child(s)
 	return s
+
+## Cible dont infliger() sait retirer les dégâts : `vie` numérique (ennemis, joueur, dragon) ou `total` (mannequin).
+static func porte_des_points_de_vie(c: Node) -> bool:
+	return c.get("total") != null or typeof(c.get("vie")) in [TYPE_FLOAT, TYPE_INT]
 
 static func a(c: Node, nom: String) -> bool:
 	var s := de(c, false)

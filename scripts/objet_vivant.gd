@@ -149,7 +149,10 @@ func endormir() -> void:
 	if freeze:
 		return
 	freeze = true
-	contact_monitor = false
+	# Hors du rappel de contact (lot E2) : endormir() part aussi de _contact -> recevoir_choc -> casser (et de la télékinésie, rappel
+	# body_entered du corps lancé) ; couper la surveillance des contacts PENDANT ce rappel est refusé par le moteur (ERROR). Différé, et
+	# seulement si l'objet dort encore à ce moment (un réveil dans la même image la garde allumée).
+	_couper_contacts.call_deferred()
 	elan = Vector3.ZERO
 	couple = Vector3.ZERO
 	linear_velocity = Vector3.ZERO
@@ -158,6 +161,17 @@ func endormir() -> void:
 		var p := (get_parent() as Node3D).global_transform.affine_inverse() * global_transform
 		deplace = p.origin.distance_to(depart.origin) > 0.01 or not p.basis.is_equal_approx(depart.basis)
 	actualiser_visuel()
+
+func _couper_contacts() -> void:
+	if freeze:
+		contact_monitor = false
+
+## Objet brisé : sorti de la simulation (process_mode DISABLED retire le corps de l'espace physique). Différé depuis casser() : désactiver
+## un CollisionObject pendant SON rappel de physique (body_entered : chute, objet lancé par la télékinésie) est refusé par le moteur
+## (lot E2). Calques et masque sont déjà à 0 : rien ne le touche dans l'intervalle (jusqu'au vidage des appels différés de l'image).
+func _sortir_si_casse() -> void:
+	if casse:
+		process_mode = Node.PROCESS_MODE_DISABLED
 
 ## Instance du MultiMesh à la place du corps (repère du MultiMeshInstance3D, frère du corps).
 func actualiser_visuel() -> void:
@@ -316,7 +330,7 @@ func casser(avec_effets: bool, point: Vector3, vitesse := Vector3.ZERO, distant 
 		reveiller_voisins()      # ce qui reposait dessus retombe
 	collision_layer = 0
 	collision_mask = 0
-	process_mode = Node.PROCESS_MODE_DISABLED
+	_sortir_si_casse.call_deferred()
 	visible = false
 	if mm != null and idx >= 0:
 		mm.set_instance_transform(idx, Transform3D(Basis.from_scale(Vector3.ZERO), transform.origin))

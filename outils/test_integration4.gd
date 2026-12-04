@@ -193,6 +193,7 @@ func _lancer() -> void:
 	if _role == "invite":
 		_j.inventaire.ajouter("arc_chasseur", 1)
 		_j.inventaire.ajouter("fleche", 30)
+		_j.arc.souris_reelle = false # lot N : tir piloté (appuyer/relacher) sans souris capturée ; sinon _lacher_force (audit C3) annule le tir
 		_j.arc.equiper()
 		_j.arc.appuyer()
 		await _pause(1.4)

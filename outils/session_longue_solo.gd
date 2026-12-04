@@ -6,7 +6,10 @@ extends SceneTree
 ##
 ##   godot --headless --path . --script res://outils/session_longue_solo.gd -- --nouvelle --test-butin --duree=1800 --graine=1
 ##         [--csv=C:/…/session.csv] [--pid=C:/…/pid.txt] [--periode=60] [--rayon=100] [--config-joueur] [--meteo=neige]
-##         [--sans=crypte,grotte,mort,…] [--avec-f9] [--max-ennemis=14]
+##         [--sans=crypte,grotte,mort,…] [--avec-f9] [--max-ennemis=14] [--seules=combat,pnj,…] [--inventaire]
+## --seules : n'ACTIVE que ces actions (le contraire de --sans ; lot E4 : isoler l'action qui fait monter la pente).
+## --inventaire : inventaire des nœuds par classe/script (arbre « A » et orphelins « O ») à la référence, à chaque relevé (écarts
+##   « LT INV » contre la référence, 15 plus forts) et en fin (40 plus forts) — lot E4, outils/lot_t_commun.gd inventaire().
 ## Lanceur : outils/session_longue_solo.sh (journal moteur dédié, RAM du processus Windows, délai, verdict).
 ##
 ## Déroulé : le monde est bâti comme par l'écran de chargement (monde.pret APRÈS les travaux de fond), 20 s de stabilisation, relevé
@@ -38,6 +41,7 @@ var _t0_ms := 0
 var _fini := false
 var _menu_autorise := false      # l'action « menus » tolère la pause
 var _transition := false         # entrée/sortie de lieu, vague d'ennemis : images longues comptées à part
+var _bascule_outil := false      # entrée / sortie de lieu faite par l'outil (_donjon, _sortir_lieu, _rentrer) : voir _sur_bascule
 # image par image
 var _prec_us := 0
 var _min_n := 0
@@ -70,6 +74,8 @@ var s_fps: Array = []
 var _ref := {}
 var _t_meteo := 0.0
 var _plante := ""
+var _inv := false
+var _inv_ref := {}
 
 const ACTIONS := [
 	["marcher", 22], ["combat", 12], ["sorts", 8], ["armes_rapides", 6], ["equiper_animation", 5], ["menus", 8], ["pnj", 6],
@@ -88,6 +94,12 @@ func _go() -> void:
 	rayon = float(LT.arg("rayon", "100"))
 	max_ennemis = int(LT.arg("max-ennemis", "14"))
 	sans = LT.arg("sans", "").split(",", false)
+	var seules := LT.arg("seules", "").split(",", false)
+	if not seules.is_empty():
+		for a in ACTIONS:
+			if not a[0] in seules:
+				sans.append(a[0])
+	_inv = LT.arg("inventaire") != ""
 	_f9 = LT.arg("avec-f9") != ""
 	var graine := int(LT.arg("graine", "1"))
 	rng.seed = graine
@@ -105,11 +117,14 @@ func _go() -> void:
 		quit(3)
 		return
 	j = m.joueur
+	_brancher_lieux()
 	process_frame.connect(_image)
 	action = "stabilisation"
 	await LT.secondes(self, 20.0)
 	_ref = LT.releve(self, m, err, {"t_s": 0.0, "lieu": lieu, "action": action})
 	_ecrire(_ref)
+	if _inv:
+		_inv_ref = LT.inventaire(self)
 	print("LT REFERENCE noeuds %d  objets %d  ressources %d  orphelins %d  mem %.1f Mo  video %.1f Mo  erreurs %s" % [_ref["noeuds"], _ref["objets"], _ref["ressources"], _ref["orphelins"], _ref["mem_statique_mo"], _ref["video_mo"], err.resume()])
 	_t0_ms = Time.get_ticks_msec()
 	_releves.call_deferred()
@@ -128,6 +143,9 @@ func _go() -> void:
 	action = "fin"
 	await LT.secondes(self, 10.0)
 	_releve_periodique()
+	if _inv:
+		print("LT INVENTAIRE FIN (écarts contre la référence) :")
+		LT.inventaire_ecarts(_inv_ref, LT.inventaire(self), 40)
 	_verdict()
 
 func _ecoule() -> float:
@@ -194,7 +212,10 @@ func _suivre(cond: bool, debut: int, now: int, seuil: int, nom: String) -> int:
 	if debut < 0:
 		return now
 	if debut > 0 and now - debut > seuil:
-		_anomalie(nom, "depuis %.0f s" % ((now - debut) / 1000.0))
+		var detail := "depuis %.0f s" % ((now - debut) / 1000.0)
+		if nom == "pause_bloquee":
+			detail += " fenetres=%s" % _fenetres_ouvertes()   # lot E3 : quelle fenêtre tient la pause (le journal ne le disait pas)
+		_anomalie(nom, detail)
 		if nom == "pause_bloquee":
 			paused = false                     # sinon toute la suite de la session est perdue (noté)
 		if nom == "time_scale_bloque":
@@ -208,6 +229,62 @@ func _anomalie(nom: String, detail: String) -> void:
 	anomalies[nom][0] += 1
 	print("LT ANOMALIE %s action=%s lieu=%s t=%.0f s %s" % [nom, action, lieu, _ecoule(), detail])
 
+## Fenêtres du jeu ouvertes (propriété `ouvert` des fenêtres qui passent par PauseCoop : butin, coffre, marchand, crochetage, menu
+## pause, menu du personnage, forge ; `_ouvert` du dialogue). Parcours complet du monde : appelé seulement au signalement.
+func _fenetres_ouvertes() -> String:
+	var l: PackedStringArray = []
+	if m == null or not is_instance_valid(m):
+		return "?"
+	for n in m.find_children("*", "", true, false):
+		var o: Variant = n.get("ouvert")      # certains nœuds ont un SIGNAL « ouvert » : seul un booléen compte
+		if typeof(o) == TYPE_BOOL and o and (n is CanvasItem or n is CanvasLayer):
+			var s: Script = n.get_script()
+			l.append(s.resource_path.get_file() if s != null else String(n.name))
+	var dlg = m.get("dialogue")
+	if dlg != null and is_instance_valid(dlg) and typeof(dlg.get("_ouvert")) == TYPE_BOOL and dlg.get("_ouvert"):
+		l.append("dialogue.gd")
+	return "[" + ", ".join(l) + "]"
+
+## Bascule dehors / dedans de la crypte ou de la grotte (signal `entree` du jeu). L'outil tient `lieu` à jour lui-même dans _donjon et
+## _sortir_lieu ; une bascule faite AILLEURS laissait `lieu` faux. Constaté : session 8 h, la crypte s'est rallumée pendant l'action
+## « menus » (t = 2743 s, nuée posée à y = -137) alors que lieu = dehors, et l'action « interieur » suivante a signalé « sortie_lieu_ratee »
+## (lot E3) ; reproduit par test_lot_e3_outil.gd (E à portée de la porte hors de l'action crypte). Aussi : mort sous terre (réapparition
+## dehors). La bascule est notée (LIEU_HORS_OUTIL) et `lieu` suit.
+func _brancher_lieux() -> void:
+	if m.tertre != null:
+		m.tertre.entree.connect(_sur_bascule.bind("crypte"))
+	if m.grotte_acces != null:
+		m.grotte_acces.entree.connect(_sur_bascule.bind("grotte"))
+
+func _sur_bascule(dedans: bool, nom: String) -> void:
+	if _bascule_outil:
+		return
+	compte_actions["lieu_hors_outil"] = int(compte_actions.get("lieu_hors_outil", 0)) + 1
+	print("LT LIEU_HORS_OUTIL %s %s pendant « %s » (lieu de l'outil : %s) t=%.0f s mort=%s" % [nom, "entrée" if dedans else "sortie", action, lieu, _ecoule(), j.mort if is_instance_valid(j) else "?"])
+	if dedans:
+		lieu = nom
+	elif lieu == nom:
+		lieu = "dehors"
+
+## Touche E hors de l'action « menus » : si elle a ouvert une fenêtre (E prend l'objet interactif le PLUS PROCHE, Dialogue._plus_proche :
+## butin d'un corps ou d'un sac, coffre…), le bot la referme par Échap comme le ferait un joueur, au lieu de continuer son action sous un
+## arbre en pause. Lot E3 : les 5 « pause_bloquee » de la session 8 h sont tombées pendant l'attente de l'entrée qui suit l'E de la porte
+## (lieu = dehors) ; le journal ne dit pas quelle fenêtre était ouverte. Mécanisme reproduit (test_lot_e3_outil.gd) : un sac posé devant
+## la porte ouvre la fenêtre de butin et fige le fondu de _passer (tween de l'arbre). Rien n'est forcé : si Échap ne ferme pas la
+## fenêtre, la pause dure et l'invariant pause_bloquee la signale comme avant (avec la liste des fenêtres ouvertes).
+func _taper_e_hors_menu(ou: String) -> void:
+	await _taper(KEY_E)
+	await LT.images(self, 3)
+	if not paused:
+		return
+	compte_actions["e_fenetre_" + ou] = int(compte_actions.get("e_fenetre_" + ou, 0)) + 1
+	print("LT E_FENETRE %s : E a ouvert %s pendant « %s » t=%.0f s, refermée par Échap" % [ou, _fenetres_ouvertes(), action, _ecoule()])
+	for k in 4:
+		if not paused:
+			break
+		await _taper(KEY_ESCAPE)
+		await LT.images(self, 6)
+
 func _releves() -> void:
 	while not _fini:
 		var t := Time.get_ticks_msec()
@@ -220,6 +297,8 @@ func _releve_periodique() -> void:
 	var fps := _min_n / maxf(_min_somme / 1000.0, 0.001)
 	var r := LT.releve(self, m, err, {"t_s": _ecoule(), "fps": fps, "dt_max_ms": _min_max, "images_250ms": _min_250, "lieu": lieu, "action": action})
 	_ecrire(r)
+	if _inv:
+		LT.inventaire_ecarts(_inv_ref, LT.inventaire(self), 15, "LT INV t=%.0f" % _ecoule())
 	s_t.append(r["t_s"]); s_noeuds.append(r["noeuds"]); s_orph.append(r["orphelins"]); s_mem.append(r["mem_statique_mo"])
 	s_obj.append(r["objets"]); s_res.append(r["ressources"]); s_video.append(r["video_mo"]); s_fps.append(fps)
 	print("LT MINUTE t=%.0f fps=%.1f dtmax=%.0f noeuds=%d orph=%d obj=%d res=%d mem=%.1f video=%.1f appels=%d ennemis=%d/%d cadavres=%d proj=%d err=%s lieu=%s" % [r["t_s"], fps, _min_max, r["noeuds"], r["orphelins"], r["objets"], r["ressources"], r["mem_statique_mo"], r["video_mo"], r["appels"], r.get("ennemis_vivants", -1), r.get("ennemis_morts", -1), r.get("cadavres_suivis", -1), r.get("projectiles", -1), err.resume(), lieu])
@@ -315,11 +394,13 @@ func _sol(x: float, z: float) -> Vector3:
 	return Vector3(x, m.hauteur(x, z) + 0.15, z)
 
 func _rentrer() -> void:
+	_bascule_outil = true
 	if m.tertre != null and m.tertre.dedans:
 		m.tertre._basculer(false)
 	if m.grotte_acces != null and m.grotte_acces.dedans:
 		m.grotte_acces.montrer(false)
 		m._sous_terre(false)
+	_bascule_outil = false
 	j.global_position = m.depart_joueur
 	j.velocity = Vector3.ZERO
 	lieu = "dehors"
@@ -417,11 +498,7 @@ func _a_combat() -> void:
 	_transition = false
 	await _combattre(rng.randf_range(15.0, 35.0))
 	# les survivants de la vague sont achevés (la population reste bornée ; la mort passe par le vrai chemin du coup)
-	for id in m.draugrs.keys():
-		var e = m.draugrs[id]
-		if String(id).begins_with("lt_") and is_instance_valid(e) and e.has_method("vivant") and e.vivant() and e.has_method("recevoir_coup"):
-			e.recevoir_coup(99999.0, j.global_position, true, {})
-			await LT.images(self, 2)
+	await LT.achever_ennemis(self, m, j, "lt_", 2, 1)   # lot E1 : le registre change pendant les attentes
 
 func _combattre(secondes: float) -> void:
 	var t := Time.get_ticks_msec()
@@ -562,7 +639,7 @@ func _a_interieur() -> void:
 		_action_ev("avant", rng.randf() < 0.6)
 		await LT.images(self, rng.randi_range(10, 40))
 		if rng.randf() < 0.3:
-			await _taper(KEY_E)
+			await _taper_e_hors_menu("interieur")
 		_action_ev("avant", false)
 	await _sortir_lieu()
 
@@ -583,7 +660,8 @@ func _donjon(acces: Node3D, nom: String) -> void:
 	j.velocity = Vector3.ZERO
 	await LT.images(self, 5)
 	_transition = true
-	await _taper(KEY_E)
+	_bascule_outil = true
+	await _taper_e_hors_menu("porte")
 	var t := Time.get_ticks_msec()
 	while not acces.dedans and Time.get_ticks_msec() - t < 10000:   # 1re entrée : la grotte s'intègre d'un coup (image de ~1,6 s)
 		await process_frame
@@ -593,6 +671,7 @@ func _donjon(acces: Node3D, nom: String) -> void:
 		t = Time.get_ticks_msec()
 		while not acces.dedans and Time.get_ticks_msec() - t < 30000:
 			await process_frame
+	_bascule_outil = false
 	if not acces.dedans:
 		_anomalie(nom + "_entree_impossible", "dedans=%s pos=%s pause=%s" % [acces.dedans, j.global_position, paused])
 		_transition = false
@@ -613,11 +692,12 @@ func _donjon(acces: Node3D, nom: String) -> void:
 			await LT.images(self, rng.randi_range(30, 120))
 			_relacher_tout()
 		if rng.randf() < 0.1:
-			await _taper(KEY_E)
+			await _taper_e_hors_menu("donjon")
 	await _sortir_lieu()
 
 func _sortir_lieu() -> void:
 	_transition = true
+	_bascule_outil = true
 	if lieu == "crypte" and m.tertre.dedans:
 		m.tertre._passer(false)
 		var t := Time.get_ticks_msec()
@@ -634,10 +714,11 @@ func _sortir_lieu() -> void:
 		j.velocity = Vector3.ZERO
 	await LT.secondes(self, 1.2)
 	if (m.tertre != null and m.tertre.dedans) or (m.grotte_acces != null and m.grotte_acces.dedans):
-		_anomalie("sortie_lieu_ratee", lieu)
+		_anomalie("sortie_lieu_ratee", "%s (crypte.dedans=%s grotte.dedans=%s pos=%s)" % [lieu, m.tertre != null and m.tertre.dedans, m.grotte_acces != null and m.grotte_acces.dedans, j.global_position])
 		_rentrer()
 	lieu = "dehors"
 	_transition = false
+	_bascule_outil = false
 
 func _a_ramasser_jeter() -> void:
 	var inv = j.inventaire

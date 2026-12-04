@@ -203,6 +203,21 @@ func dire(texte: String, refus := false) -> String:
 		_vue.queue_redraw()
 	return message if refus else ""
 
+## Lot E5 (opti saccades, 2026-12-04) : ce que la 1re ouverture du menu bâtissait en jeu, fait d'avance sous l'écran de chargement
+## (monde.gd, après la couche de neige ; `--sans-opti-menu` : comme avant, pour A/B). Mesuré en headless sur machine chargée
+## (sonde_saccades.gd, médianes de 3, technical_audit/lots/LOT_E5.md) : 1re ouverture du menu (texture du livre) 938 -> 23 ms dans
+## l'appel ; 1re ouverture de la carte (maquette CarteMonde, ~72 % pour sa carte de couleurs) 610 -> 30 ms d'image. Rien ne change à
+## l'écran : mêmes objets, bâtis plus tôt.
+func preparer_ouverture() -> void:
+	if _vue == null:
+		return
+	EchelleUi.appliquer(_vue)       # taille du livre telle qu'à l'ouverture (ouvrir() la recalcule de toute façon)
+	_preparer_livre()
+	var c := onglet("carte")
+	if c != null and c.has_method("preparer"):
+		c.joueur = joueur
+		c.call("preparer")
+
 func _preparer_livre() -> void:
 	if _livre != null and _taille_livre == _vue.size:
 		return

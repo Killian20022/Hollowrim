@@ -148,14 +148,7 @@ func _phase_combat() -> void:
 				await process_frame
 		var pic := _releve("plein")
 		await _combat(combat_s)
-		var tues := 0
-		for id in m.draugrs.keys():
-			var e = m.draugrs[id]
-			if String(id).begins_with("lt_c%d_" % _cycle) and is_instance_valid(e) and e.has_method("vivant") and e.vivant():
-				e.recevoir_coup(99999.0, j.global_position, true, {})
-				tues += 1
-				if tues % 5 == 0:
-					await process_frame
+		await LT.achever_ennemis(self, m, j, "lt_c%d_" % _cycle, 1, 5)   # lot E1 : même course que session_longue_solo (registre modifié pendant l'attente)
 		await LT.secondes(self, 2.0)
 		if variante == "A":
 			await _fouiller_tout()

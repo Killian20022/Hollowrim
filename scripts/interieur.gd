@@ -193,7 +193,7 @@ func activer(joueur: CharacterBody3D, dialogue: Control) -> void:
 	it.verbe = "Fermer la porte" if ouverte else "Ouvrir la porte"
 	it.rayon = 2.4
 	it.action = func() -> Array:
-		if not ouverte and verrou_actuel() > 0:
+		if not ouverte and verrou_actuel() > 0 and not _joueur_dedans():   # la serrure ne retient que ceux du dehors (lot E3)
 			var c := get_tree().get_first_node_in_group("crime")
 			if c != null and c.has_method("demander_crochetage"):
 				if c.has_signal("crochetage_fini") and not c.is_connected("crochetage_fini", _sur_crochetage):
@@ -263,7 +263,13 @@ func _maj_verrou() -> void:
 		interactif.set_meta("verrou", vv)
 		interactif.set_meta("proprietaire", proprietaire)
 		if not ouverte:
-			interactif.verbe = ("Crocheter la porte (%s)" % Crochetage.NOMS[clampi(vv, 1, 4)]) if vv > 0 else "Ouvrir la porte"
+			interactif.verbe = ("Crocheter la porte (%s)" % Crochetage.NOMS[clampi(vv, 1, 4)]) if vv > 0 and not _joueur_dedans() else "Ouvrir la porte"
+
+## Vrai si le joueur de cette porte est dans l'emprise de la maison : de l'intérieur, on tire le verrou à la main (lot E3 : la nuit,
+## foyer rentré, la porte refermée derrière le joueur exigeait un crochet pour SORTIR et comptait comme une intrusion).
+func _joueur_dedans() -> bool:
+	var jj: Node3D = interactif.get("joueur") if interactif != null else null
+	return jj != null and is_instance_valid(jj) and dedans(to_local(jj.global_position))
 
 # ------------------------------------------------------------------------------------------------ chargement à la demande
 

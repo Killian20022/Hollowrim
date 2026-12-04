@@ -86,6 +86,22 @@ static func images(arbre: SceneTree, n: int) -> void:
 	for k in n:
 		await arbre.process_frame
 
+## Achève (coup de 99999, vrai chemin de la mort) les ennemis vivants du registre `m.draugrs` dont l'identifiant commence par
+## `prefixe` ; `images_n` images d'attente toutes les `tous_les` morts. Renvoie le nombre de tués.
+## Lot E1 (audit 2026-12-04) : le registre CHANGE pendant les attentes (lot D : un ennemi libéré — plafond de ragdolls de Butin,
+## cadavre retiré — en sort ; la faune retire ses entrées) : l'identifiant d'une liste prise avant n'y est plus forcément.
+## Avant : `m.draugrs[id]` → SCRIPT ERROR « Invalid access to property or key 'lt_v127_2' » (session_longue_solo.gd:421, 8 h 521dc198).
+static func achever_ennemis(arbre: SceneTree, m: Node, j: Node3D, prefixe: String, images_n := 2, tous_les := 1) -> int:
+	var tues := 0
+	for id in m.draugrs.keys():
+		var e = m.draugrs.get(id)     # null : sorti du registre pendant une attente précédente (libéré), plus rien à achever
+		if String(id).begins_with(prefixe) and is_instance_valid(e) and e.has_method("vivant") and e.vivant() and e.has_method("recevoir_coup"):
+			e.recevoir_coup(99999.0, j.global_position, true, {})
+			tues += 1
+			if tues % tous_les == 0:
+				await images(arbre, images_n)
+	return tues
+
 static func secondes(arbre: SceneTree, s: float) -> void:
 	var t := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t < int(s * 1000.0):
@@ -269,3 +285,47 @@ static func ecrire_pid(chemin: String) -> void:
 	if f != null:
 		f.store_line(str(OS.get_process_id()))
 		f.close()
+
+# ------------------------------------------------------------------------------------------------ inventaire (lot E4)
+## Clé d'inventaire d'un nœud : « Classe » ou « Classe:script.gd » (le script dit QUI l'a créé, la classe CE qu'il est).
+static func cle_noeud(n: Node) -> String:
+	var sc: Script = n.get_script()
+	if sc != null and sc.resource_path != "":
+		return "%s:%s" % [n.get_class(), sc.resource_path.get_file()]
+	return n.get_class()
+
+## Inventaire des nœuds de l'arbre (préfixe « A ») et des orphelins (préfixe « O », Node.get_orphan_node_ids : nœuds hors de l'arbre
+## encore vivants) par clé ; « O^ » compte les RACINES d'orphelins (un orphelin sans parent : c'est lui que quelqu'un garde).
+static func inventaire(arbre: SceneTree) -> Dictionary:
+	var inv := {}
+	var pile: Array[Node] = [arbre.root]
+	while not pile.is_empty():
+		var n: Node = pile.pop_back()
+		var k := "A " + cle_noeud(n)
+		inv[k] = int(inv.get(k, 0)) + 1
+		for e in n.get_children(true):
+			pile.append(e)
+	for id in Node.get_orphan_node_ids():
+		var o := instance_from_id(id) as Node
+		if o == null:
+			continue
+		var k := "O " + cle_noeud(o)
+		inv[k] = int(inv.get(k, 0)) + 1
+		if o.get_parent() == null:
+			var kr := "O^ %s [%s]" % [cle_noeud(o), String(o.name).left(24)]
+			inv[kr] = int(inv.get(kr, 0)) + 1
+	return inv
+
+## Écarts d'inventaire b - a, les `n` plus forts en valeur absolue (lignes « LT INV <écart> <clé> (a → b) »).
+static func inventaire_ecarts(a: Dictionary, b: Dictionary, n := 40, prefixe := "LT INV") -> Array:
+	var ecarts: Array = []
+	var cles := a.duplicate()
+	cles.merge(b)
+	for k in cles:
+		var d := int(b.get(k, 0)) - int(a.get(k, 0))
+		if d != 0:
+			ecarts.append([d, k])
+	ecarts.sort_custom(func(x, y): return absi(x[0]) > absi(y[0]))
+	for i in mini(n, ecarts.size()):
+		print("%s %+d %s (%d → %d)" % [prefixe, ecarts[i][0], ecarts[i][1], int(a.get(ecarts[i][1], 0)), int(b.get(ecarts[i][1], 0))])
+	return ecarts
