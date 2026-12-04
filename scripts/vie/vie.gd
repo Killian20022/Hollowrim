@@ -446,9 +446,51 @@ func _sortie(c: Dictionary, n: Node3D, but: Vector3) -> Array:
 	var r: Array = [sm.porte_interieure(maison), porte]
 	n.traverser(village.interieur(maison), sm.centre_porte(maison))
 	var hub: Vector3 = village.lieux.get("place", Vector3.ZERO)
-	if not n.chemin_libre(porte, but) and hub != Vector3.ZERO:
-		r.append(hub)
+	if not n.chemin_libre(porte, but):
+		var haut := _route_haute_rue(n, porte, but)
+		if not haut.is_empty():
+			r.append_array(haut)
+		elif hub != Vector3.ZERO:
+			r.append(hub)
 	return r
+
+## audit E7 (test_vie) : la haute rue (maisons sur les paliers au nord de la rivière) n'est joignable que par le pont puis le couloir
+## d'escalier (RuesVillage.RUES[1], COULOIR, PALIERS). Avant, `_via` rendait la ligne droite (rivière, murs de soutènement) : le civil
+## butait, et le replacement direct au point visé (saut de ~30 m) le tirait d'affaire ; depuis 621eb725 ce saut est réservé au hors-vue,
+## et sous les yeux du joueur il restait coincé pour toujours. Chaîne fixe : (place si besoin) → pont sud → pont nord → bas de
+## l'escalier → palier le plus proche du but haut → sur le palier en face du but ; dans l'autre sens pour descendre. [] si sans objet.
+func _route_haute_rue(n: Node3D, a: Vector3, but: Vector3) -> Array:
+	var a_haut := _en_haute_rue(a)
+	if a_haut == _en_haute_rue(but):
+		return []
+	var h := a if a_haut else but
+	var bas: Vector3 = but if a_haut else a
+	var pont: Array = RuesVillage.RUES[1][0]
+	var cx: float = RuesVillage.COULOIR.get_center().x
+	var palier: Rect2 = RuesVillage.PALIERS[0]
+	var dmin := INF
+	for r: Rect2 in RuesVillage.PALIERS:
+		var q := Vector2(clampf(h.x, r.position.x, r.end.x), clampf(h.z, r.position.y, r.end.y))
+		var d := q.distance_to(Vector2(h.x, h.z))
+		if d < dmin:
+			dmin = d
+			palier = r
+	var rz := clampf(h.z, palier.position.y + 0.6, palier.end.y - 0.6)
+	var pts2: Array = [pont[0], pont[1], Vector2(cx, RuesVillage.COULOIR.position.y), Vector2(cx, rz),
+		Vector2(clampf(h.x, palier.position.x + 0.6, palier.end.x - 0.6), rz)]
+	var chaine: Array = []
+	for v: Vector2 in pts2:
+		chaine.append(Vector3(v.x, float(monde.hauteur(v.x, v.y)), v.y))
+	var hub: Vector3 = village.lieux.get("place", Vector3.ZERO)
+	if hub != Vector3.ZERO and not n.chemin_libre(bas, chaine[0]) and n.chemin_libre(bas, hub):
+		chaine.push_front(hub)
+	if a_haut:
+		chaine.reverse()
+	return chaine
+
+## Point au nord de la rivière, dans l'enceinte : la haute rue (paliers et couloir d'escalier compris).
+static func _en_haute_rue(p: Vector3) -> bool:
+	return p.z > RuesVillage.COULOIR.position.y - 2.0 and p.x > 30.0 and p.x < 58.0
 
 ## Mode courant (poste, soir, maison, abri) d'un civil : les dormeurs réveillés se recouchent tant que c'est « maison ».
 func mode_de(n: Node) -> String:
@@ -501,6 +543,9 @@ func _via(n: Node3D, but: Vector3) -> Array:
 	var a := n.global_position
 	if n.chemin_libre(a, but):
 		return []
+	var haut := _route_haute_rue(n, a, but)
+	if not haut.is_empty():
+		return haut
 	var hub: Vector3 = village.lieux.get("place", Vector3.ZERO)
 	if hub != Vector3.ZERO and n.chemin_libre(a, hub):
 		return [hub]
