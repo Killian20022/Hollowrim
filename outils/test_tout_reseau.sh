@@ -7,6 +7,7 @@ set -u
 G="${GODOT:-/mnt/c/Users/lopezk19/Outils/godot/Godot_v4.7.2-stable_win64_console.exe}"
 ICI="$(cd "$(dirname "$0")/.." && pwd)"
 P="$(wslpath -w "$ICI")"
+PM="$(wslpath -m "$ICI")"   # lot N : pour les commandes passées à bash -c (les antislashs de $P y sont mangés : « Invalid project path »)
 LOGS="${JOURNAUX:-/tmp/tout_reseau}"; mkdir -p "$LOGS"
 MOTIF="${1:-}"
 PORT_BASE="${PORT_BASE:-25300}"   # base des ports : chaque test prend 4 ports (base+4i+2 ...) ; plage par défaut 25301-25399
@@ -36,7 +37,7 @@ TESTS=(
 	"test_menu_personnage|SOLO --nouvelle"
 	"test_sommeil|SOLO --nouvelle --paisible"
 	"test_crime_sommeil|SOLO --nouvelle --paisible"
-	"test_combat_solo|timeout 120 $G --headless --path $P res://scenes/test_combat.tscn -- --sans-zone --sans-aide --quitter-apres=5"
+	"test_combat_solo|timeout 120 $G --headless --path $PM res://scenes/test_combat.tscn -- --sans-zone --sans-aide --quitter-apres=5"
 )
 cd "$ICI" || exit 1
 nok=0; nko=0; RES=()
@@ -55,6 +56,7 @@ for t in "${TESTS[@]}"; do
 	elif [[ $rc -ne 0 ]]; then ok=0; fi
 	grep -qaE "SCRIPT ERROR|Parse Error|Identifier not found|^ÉCHEC|[1-9] ÉCHEC|ECHEC *:|TEST ECHEC" "$sortie" && ok=0
 	[[ "$nom" == "test_combat_solo" ]] && ! grep -qa "SCRIPT ERROR" "$sortie" && ok=1
+	grep -qaE "Invalid project path|^Error: Could not load" "$sortie" && ok=0   # lot N : Godot n'a pas démarré (combat_solo passait OK en 1 s sans rien lancer)
 	if [[ $ok -eq 1 ]]; then s="OK    "; nok=$((nok+1)); else s="ECHEC "; nko=$((nko+1)); fi
 	RES+=("$s $nom ($((SECONDS-d0)) s)")
 	echo "$s $nom"
