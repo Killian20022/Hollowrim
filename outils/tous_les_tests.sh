@@ -211,6 +211,7 @@ TESTS=(
 	"test_rythme_joueur|--nouvelle"   # retours exe 5 (2026-11-05) : coups du joueur plus lourds (JOUEUR_LENTEUR), combo strict gardé
 	"test_factions|--nouvelle --test"   # retours exe 5 : table data/factions.json, aucun repaire hostile à < 15 m, bandit contre araignée, draugr et araignée neutres
 	"test_cassables_partout|--nouvelle"   # cassables partout (2026-11-23) : mobilier léger physique, telekinesable, casse par choc (seuils par matière), éclats gelés, sauvegarde, sommeil
+	"test_erreurs_moteur_e2|--nouvelle"   # lot E2 : erreurs moteur de la session de 8 h (axe de quaternion des ailes de chauve, looking_at vertical, casse d'un objet de décor dans son rappel de contact)
 	"test_liquides|--nouvelle"   # liquides réalistes (2026-11-23) : rien en l'air, flaques à plat seulement, étagère -> sol, neige, séchage, pools, API sang (docs/LIQUIDES.md)
 	"test_objets_vivants|--nouvelle"   # retours exe 5 : décor physique (chute, sommeil, lame, sort), prendre / voler, saisir / lancer, sauvegarde, réassort
 	"test_crime|--nouvelle"   # retours exe 5 : témoins, prime, propriétaire, garde solidaire, amende / geôle / résistance, sauvegarde

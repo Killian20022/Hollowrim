@@ -105,13 +105,30 @@ func _amplifier_battement() -> void:
 				var qm := Quaternion(moy.x, moy.y, moy.z, moy.w).normalized()
 				for k in n:
 					var q := a.track_get_key_value(t, k) as Quaternion
-					var d := qm.inverse() * q
-					if d.w < 0.0:
-						d = -d
-					var ang := d.get_angle()
-					var axe := d.get_axis() if ang > 0.0001 else Vector3.UP
-					a.track_set_key_value(t, k, qm * Quaternion(axe, ang * AMPLEUR_BATTEMENT))
+					a.track_set_key_value(t, k, qm * amplifier_rotation(qm.inverse() * q, AMPLEUR_BATTEMENT))
 	inst.free()
+
+## Rotation `d` (écart à la pose moyenne) dont l'angle est multiplié par `facteur`, même axe. L'axe est NORMALISÉ ici : get_axis() rend
+## (x, y, z) brut quand |w| ~ 1 (petits angles) et un quaternion de clé pas tout à fait unitaire gonfle l'axe ; Quaternion(axe, angle)
+## refuse alors l'axe (ERROR « must be normalized », lot E2) et la clé retombait sur la pose moyenne dans les versions de débogage.
+static func amplifier_rotation(d: Quaternion, facteur: float) -> Quaternion:
+	d = d.normalized()
+	if d.w < 0.0:
+		d = -d
+	var ang := d.get_angle()
+	var v := Vector3(d.x, d.y, d.z)
+	var axe := v.normalized() if ang > 0.0001 and v.length_squared() > 1e-12 else Vector3.UP
+	return Quaternion(axe, ang * facteur)
+
+## Base « regarde vers `dir` » (haut = Vector3.UP), comme Basis.looking_at. Direction verticale (le haut est colinéaire) : même repli
+## que le moteur (axe X = Vector3.UP.get_any_perpendicular() = (0, 0, -1), core/math/vector3.cpp ; non exposé à GDScript), mais sans
+## l'avertissement « Target and up vectors are colinear » (lot E2 : 610 avertissements sur 8 h, chauves qui montent ou descendent à la
+## verticale vers un plafond). Base identique à celle du moteur (outils/test_erreurs_moteur_e2.gd la compare à Basis.looking_at).
+static func base_regard(dir: Vector3) -> Basis:
+	var dn := dir.normalized()
+	if Vector3.UP.cross(-dn).is_zero_approx():
+		return Basis.looking_at(dn, (-dn).cross(Vector3.FORWARD))
+	return Basis.looking_at(dn, Vector3.UP)
 
 func _chauve(idx: int) -> Node3D:
 	var n := _ps.instantiate() as Node3D
@@ -447,7 +464,7 @@ func _animer(dt: float, p: Vector3, cp: Vector3) -> void:
 		n.global_position = pos
 		var cible_acc := 1.0 - smoothstep(0.88, 1.0, k)
 		if dir.length() > 0.001:
-			var base := Basis.looking_at(dir.normalized(), Vector3.UP) * Basis(Vector3.UP, PI) * Basis(Vector3(0, 0, 1), float(b["roulis"]) + sin(_temps * 2.0 + ph) * 0.35)
+			var base := base_regard(dir) * Basis(Vector3.UP, PI) * Basis(Vector3(0, 0, 1), float(b["roulis"]) + sin(_temps * 2.0 + ph) * 0.35)
 			var q_vol := Quaternion(base)
 			var q_perch := Quaternion(Basis(Vector3.UP, float(b["yaw"])) * Basis(Vector3.RIGHT, PI))
 			n.quaternion = q_perch.slerp(q_vol, minf(cible_acc, smoothstep(0.0, 0.1, k) * 1.0 + 0.0))
