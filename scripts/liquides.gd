@@ -193,7 +193,9 @@ static func surface(r: Dictionary) -> String:
 	if nrm.y > 0.6 and EffetsSol.est_neige(p.x, p.z):
 		return "neige"
 	if c is RigidBody3D:
-		var m := String((c as Object).get("matiere")) if (c as Object).get("matiere") != null else "bois"
+		# Lot E1 (audit 2026-12-04) : ObjetVivant porte la propriété `matiere`, Cassable la MÉTHODE matiere() (son get("matiere")
+		# rendait un Callable : String(Callable) → SCRIPT ERROR « Nonexistent 'String' constructor », sang sur une urne ou un tonneau).
+		var m := String(c.call("matiere")) if c.has_method("matiere") else (String(c.get("matiere")) if c.get("matiere") != null else "bois")
 		return "metal" if m == "fer" else ("pierre" if m in ["poterie", "verre", "pierre"] else "bois")
 	if p.y < -8.0:
 		return "pierre"

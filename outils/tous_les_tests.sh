@@ -214,6 +214,7 @@ TESTS=(
 	"test_liquides|--nouvelle"   # liquides réalistes (2026-11-23) : rien en l'air, flaques à plat seulement, étagère -> sol, neige, séchage, pools, API sang (docs/LIQUIDES.md)
 	"test_objets_vivants|--nouvelle"   # retours exe 5 : décor physique (chute, sommeil, lame, sort), prendre / voler, saisir / lancer, sauvegarde, réassort
 	"test_crime|--nouvelle"   # retours exe 5 : témoins, prime, propriétaire, garde solidaire, amende / geôle / résistance, sauvegarde
+	"test_erreurs_scripts_e1|--nouvelle --paisible"   # lot E1 (audit 2026-12-04) : SCRIPT ERROR de la session 8 h (brûlure sur villageois, goutte sur Cassable, registre draugrs modifié)
 	"test_critters|--critters=corbeau,lievre,rat,phalene --critters-graine=7 --critters-densite=30"   # petites bêtes (corbeau, phalène ; rat en opt-in) : apparition, fuite, plafonds
 	"test_crochetage|--nouvelle --demo-crime"   # retours exe 5 : mini-jeu de crochetage, crochets, verrous 1-4, intrusion vue
 	"test_sommeil|--nouvelle --paisible"   # retours exe 5 : lits, PNJ qui se couchent et se lèvent, joueur qui dort / attend, intrusion vue

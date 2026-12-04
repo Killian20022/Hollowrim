@@ -86,6 +86,22 @@ static func images(arbre: SceneTree, n: int) -> void:
 	for k in n:
 		await arbre.process_frame
 
+## Achève (coup de 99999, vrai chemin de la mort) les ennemis vivants du registre `m.draugrs` dont l'identifiant commence par
+## `prefixe` ; `images_n` images d'attente toutes les `tous_les` morts. Renvoie le nombre de tués.
+## Lot E1 (audit 2026-12-04) : le registre CHANGE pendant les attentes (lot D : un ennemi libéré — plafond de ragdolls de Butin,
+## cadavre retiré — en sort ; la faune retire ses entrées) : l'identifiant d'une liste prise avant n'y est plus forcément.
+## Avant : `m.draugrs[id]` → SCRIPT ERROR « Invalid access to property or key 'lt_v127_2' » (session_longue_solo.gd:421, 8 h 521dc198).
+static func achever_ennemis(arbre: SceneTree, m: Node, j: Node3D, prefixe: String, images_n := 2, tous_les := 1) -> int:
+	var tues := 0
+	for id in m.draugrs.keys():
+		var e = m.draugrs.get(id)     # null : sorti du registre pendant une attente précédente (libéré), plus rien à achever
+		if String(id).begins_with(prefixe) and is_instance_valid(e) and e.has_method("vivant") and e.vivant() and e.has_method("recevoir_coup"):
+			e.recevoir_coup(99999.0, j.global_position, true, {})
+			tues += 1
+			if tues % tous_les == 0:
+				await images(arbre, images_n)
+	return tues
+
 static func secondes(arbre: SceneTree, s: float) -> void:
 	var t := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t < int(s * 1000.0):

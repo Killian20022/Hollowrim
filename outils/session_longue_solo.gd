@@ -417,11 +417,7 @@ func _a_combat() -> void:
 	_transition = false
 	await _combattre(rng.randf_range(15.0, 35.0))
 	# les survivants de la vague sont achevés (la population reste bornée ; la mort passe par le vrai chemin du coup)
-	for id in m.draugrs.keys():
-		var e = m.draugrs[id]
-		if String(id).begins_with("lt_") and is_instance_valid(e) and e.has_method("vivant") and e.vivant() and e.has_method("recevoir_coup"):
-			e.recevoir_coup(99999.0, j.global_position, true, {})
-			await LT.images(self, 2)
+	await LT.achever_ennemis(self, m, j, "lt_", 2, 1)   # lot E1 : le registre change pendant les attentes
 
 func _combattre(secondes: float) -> void:
 	var t := Time.get_ticks_msec()
