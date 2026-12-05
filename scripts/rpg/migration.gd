@@ -8,6 +8,9 @@ extends RefCounted
 ##   quêtes déjà terminées), points d'arbre et choix d'attribut À DÉPENSER (rien d'attribué d'office) ;
 ##   inventaire.objets : alias d'identifiants (Inventaire.ALIAS) ; equipement_corps vide ; stockage vide.
 ##   Toutes les autres clés sont gardées telles quelles.
+## Toute version (v1, v2), étape 2 de l'agrandissement : « draugrs_morts » est l'ensemble EXPLICITE des ennemis morts, par
+##   identifiant de donnée (normaliser_morts : alias IdsMonde.ALIAS_ENNEMIS, doublons retirés, ordre gardé). Même clé, mêmes
+##   identifiants qu'avant : pas de changement de version (un ancien exe relit toujours le fichier).
 
 const VERSION := 2
 const FICHIER_QUETES := "res://data/quetes.json"
@@ -26,7 +29,35 @@ static func migrer(d: Dictionary, quetes := {}) -> Dictionary:
 		return r
 	if v < 2:
 		r = vers_v2(r, quetes)
+	r = normaliser_morts(r)
 	return r
+
+## Étape 2 (agrandissement) : « draugrs_morts » d'une sauvegarde (déjà copiée) ramené à l'ensemble explicite des morts : chaque
+## identifiant texte passe par la table d'alias (IdsMonde.alias), les doublons sont retirés, l'ordre est gardé. Une valeur qui
+## n'est pas un tableau, ou un élément qui n'est pas du texte, est laissé tel quel (Sauvegardes.valider_partie en juge).
+## Rien n'est réécrit si rien ne change (la liste reste octet pour octet celle du fichier). Les sauvegardes d'avant l'étape 2
+## (règle « libéré = mort ») ont pu y mettre un ennemi libéré vivant : indiscernable d'un mort, il reste mort.
+static func normaliser_morts(d: Dictionary, alias: Dictionary = IdsMonde.ALIAS_ENNEMIS) -> Dictionary:
+	var v: Variant = d.get("draugrs_morts")
+	if not (v is Array):
+		return d
+	var vus := {}
+	var r: Array = []
+	var change := false
+	for id: Variant in (v as Array):
+		var x: Variant = id
+		if id is String or id is StringName:
+			x = IdsMonde.alias(String(id), alias)
+			change = change or x != id
+		if (x is String or x is StringName) and vus.has(String(x)):
+			change = true
+			continue
+		if x is String or x is StringName:
+			vus[String(x)] = true
+		r.append(x)
+	if change:
+		d["draugrs_morts"] = r
+	return d
 
 static func vers_v2(d: Dictionary, quetes := {}) -> Dictionary:
 	var r := d.duplicate(true)

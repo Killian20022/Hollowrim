@@ -186,6 +186,9 @@ TESTS=(
 	"test_butin_l2|--nouvelle"   # lot L2 : pièces qui jaillissent (au sol, versées une fois à 1,5 m, aspirées, sans double), pièces du coffre versées à l'ouverture, or_tas v3
 	"test_butin_corps|--nouvelle --monde=leger"   # butin des corps sauvegardé (ButinTables.corps / restes, Butin.restaurer, ancienne sauvegarde)
 	"test_depouilles|--nouvelle"    # lot D : dépouilles non fouillées retirées loin/hors champ (boss et quête garantis), registre draugrs borné, gel extérieur robuste
+	"test_contrat_coordonnees|--nouvelle"   # étape 1 agrandissement : EtendueMonde source unique, littéraux de bornes retirés, grille des morceaux sans borne (sans monde)
+	"test_ids_migration|--nouvelle"   # étape 2 agrandissement : identifiants de données (IdsMonde), migration de draugrs_morts (sans monde)
+	"test_morts_explicites|--nouvelle"   # étape 2 agrandissement : ensemble explicite des morts (vivant libéré ≠ mort), ids des draugrs du cercle, aller-retour
 	"test_mode_butin|--nouvelle --test-butin --monde=leger"   # mode --test-butin (exe de test) : sac plein (armures + tomes lus dans data/), 5000 pièces, sorts appris, pas de doublon au rechargement
 	"test_fenetre_butin|--nouvelle"   # lot L3 : fenêtre de butin (tri par rareté, E / R / Échap / Tab, pause, unique → pièces, objets laissés sauvegardés, corps « Fouiller », coffre « Fouiller le coffre »)
 	"test_marchands|--nouvelle"   # lot L8 : marchands (achat, vente, objets de quête, stock vide, réassort 2 jours, sauvegarde, boutique en pause, dialogue « Commercer »)

@@ -1024,7 +1024,7 @@ func reinitialiser(morts: Variant = null) -> void:
 	if donjon != null:
 		for g in donjon.gardiens:
 			var id: String = g["ident"]
-			monde.morts_purges.erase(id)      # audit lot D : un gardien tué depuis la sauvegarde revient, même si son corps est déjà libéré
+			monde.oublier_mort(id)      # étape 2 (ensemble explicite) : un gardien tué depuis la sauvegarde revient, même si son corps est déjà libéré
 			if monde.draugrs.has(id):
 				if is_instance_valid(monde.draugrs[id]):
 					monde.draugrs[id].queue_free()
