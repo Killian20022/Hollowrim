@@ -81,6 +81,8 @@ var _inv_ref := {}
 var _cont := false
 var _cont_ref := {}
 var _cont_liste: Array = []
+var _cont_mi := {}               # (lot M2) conteneurs au premier relevé après la mi-durée : écarts de la 2e moitié en fin
+var _inv_mi := {}
 var _image_sonde := false       # l'image qui a porté la sonde --inventaire / --conteneurs (1 à 3 s) : ni FPS ni image longue
 
 const ACTIONS := [
@@ -155,7 +157,15 @@ func _go() -> void:
 	_releve_periodique()
 	if _inv:
 		print("LT INVENTAIRE FIN (écarts contre la référence) :")
-		LT.inventaire_ecarts(_inv_ref, LT.inventaire(self), 40)
+		var inv_fin := LT.inventaire(self)
+		LT.inventaire_ecarts(_inv_ref, inv_fin, 40)
+		if not _inv_mi.is_empty():
+			LT.inventaire_ecarts(_inv_mi, inv_fin, 40, "LT INV_2E")   # (lot M2) 2e moitié seule : la chauffe n'y est plus
+	if _cont:
+		var c_fin := LT.conteneurs(self, _cont_liste)
+		LT.inventaire_ecarts(_cont_ref, c_fin, 60, "LT CONT_FIN")
+		if not _cont_mi.is_empty():
+			LT.inventaire_ecarts(_cont_mi, c_fin, 60, "LT CONT_2E")
 	_verdict()
 
 func _ecoule() -> float:
@@ -311,12 +321,17 @@ func _releve_periodique() -> void:
 	var r := LT.releve(self, m, err, {"t_s": _ecoule(), "fps": fps, "dt_max_ms": _min_max, "images_250ms": _min_250, "lieu": lieu, "action": action})
 	_ecrire(r)
 	if _inv:
-		LT.inventaire_ecarts(_inv_ref, LT.inventaire(self), 15, "LT INV t=%.0f" % _ecoule())
+		var inv := LT.inventaire(self)
+		LT.inventaire_ecarts(_inv_ref, inv, 15, "LT INV t=%.0f" % _ecoule())
+		if _inv_mi.is_empty() and _ecoule() >= duree * 0.5:
+			_inv_mi = inv
 		_image_sonde = true
 	if _cont:
 		var us := Time.get_ticks_usec()
 		var c := LT.conteneurs(self, _cont_liste)
 		LT.inventaire_ecarts(_cont_ref, c, 15, "LT CONT t=%.0f" % _ecoule())
+		if _cont_mi.is_empty() and _ecoule() >= duree * 0.5:
+			_cont_mi = c
 		print("LT CONT_SONDE t=%.0f %d clés en %.0f ms" % [_ecoule(), c.size(), (Time.get_ticks_usec() - us) / 1000.0])
 		_image_sonde = true
 	s_t.append(r["t_s"]); s_noeuds.append(r["noeuds"]); s_orph.append(r["orphelins"]); s_mem.append(r["mem_statique_mo"])
