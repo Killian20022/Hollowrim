@@ -80,6 +80,29 @@ func _tester() -> void:
 					if not n._libre(q):
 						pts_bloques.append("%s %s" % [c["id"], q])
 	_verif(g_ok and sans_route.is_empty() and pts_bloques.is_empty(), "graphe du village : %s nœuds, routes porte <-> poste (sans route : %s ; points bloqués : %s)" % [vie.graphe.taille() if g_ok else 0, sans_route, pts_bloques])
+	# lot V2 : trajet de fuite de chaque civil, de son poste à la porte de l'abri le plus proche (comme Vie._fuir) : au plus 1,8 fois
+	# la ligne droite + 2 m. Avant, un poste collé à un étal barrait toutes les lignes droites de la sonde et le graphe partait à
+	# l'opposé de la porte (hab_paysan_3 : 18,2 m pour 7,7 ; hab_paysanne_2 : 25,4 m pour 12,4 ; hab_paysan_2 : 23,6 m pour 8,8).
+	var fuites_longues: Array = []
+	var l_max := 0.0
+	if g_ok:
+		for c: Dictionary in vie.civils:
+			var n: Node3D = c["n"]
+			var a0: Vector3 = n.points[0]
+			var po: Vector3 = vie._porte_de(vie._abri_proche(a0), String(c["id"]))
+			if po == Vector3.ZERO:
+				continue
+			var rr: Array = [] if vie.graphe.libre(n, a0, po) else vie._detour(n, a0, po)
+			var lg := 0.0
+			var pr := a0
+			for q: Vector3 in rr + [po]:
+				lg += Vector2(q.x - pr.x, q.z - pr.z).length()
+				pr = q
+			var dr := Vector2(po.x - a0.x, po.z - a0.z).length()
+			l_max = maxf(l_max, lg / maxf(dr, 0.1))
+			if lg > 1.8 * dr + 2.0:
+				fuites_longues.append("%s %.1f m pour %.1f" % [c["id"], lg, dr])
+	_verif(g_ok and fuites_longues.is_empty(), "trajets de fuite poste -> abri le plus proche au plus 1,8 x la ligne droite + 2 m (rapport max %.2f) %s" % [l_max, fuites_longues])
 	var j: CharacterBody3D = m.joueur
 	j.global_position = Vector3(44.0, m.hauteur(44.0, 40.0) + 0.2, 40.0)
 	j.velocity = Vector3.ZERO
@@ -227,9 +250,41 @@ func _tester() -> void:
 		if g.etat == 3:
 			alerte += 1
 	_verif(alerte >= 1, "les gardes sont alertés par le bus : %d en alerte" % alerte)
-	await _attendre(12.0)
+	# lot V2 : pendant la fuite, relevé toutes les 0,1 s du plus grand saut d'un fuyard visible (pas de téléportation sous les yeux du
+	# joueur : arrivé à la porte de l'abri le plus proche, il était transporté en 0,35 s jusqu'à son lit, parfois dans une autre maison)
+	var saut_max := 0.0
+	var saut_qui := ""
+	var prec := {}
+	for k in 120:
+		await _attendre(0.1)
+		for c: Dictionary in vie.civils:
+			var nv: Node3D = c["n"]
+			if not c["fuit"] or not nv.visible:
+				prec.erase(c["id"])
+				continue
+			var pv := nv.global_position
+			if prec.has(c["id"]):
+				var dd := Vector2(pv.x - prec[c["id"]].x, pv.z - prec[c["id"]].z).length()
+				if dd > saut_max and (EvitementActeur.vu(nv, pv) or EvitementActeur.vu(nv, prec[c["id"]])):   # hors de vue : le saut est permis
+					saut_max = dd
+					saut_qui = String(c["id"])
+			prec[c["id"]] = pv
 	var abris := _nb(func(c: Dictionary) -> bool: return c["fuit"] and c["n"].est_endormi())
-	_verif(abris >= fuient, "les fuyards sont à l'abri (%d / %d)" % [abris, fuient])
+	var dehors: Array = []
+	for c: Dictionary in vie.civils:
+		var nd: Node3D = c["n"]
+		if c["fuit"] and not nd.est_endormi():
+			dehors.append("%s (état %d, %.1f m de la porte, route %d)" % [c["id"], nd.etat, Vector2(c["porte"].x - nd.global_position.x, c["porte"].z - nd.global_position.z).length(), nd._route.size()])
+	_verif(abris >= fuient, "les fuyards sont à l'abri (%d / %d) %s" % [abris, fuient, dehors])
+	var loin_porte: Array = []
+	for c: Dictionary in vie.civils:
+		var na: Node3D = c["n"]
+		if c["fuit"] and na.est_endormi():
+			var dp := Vector2(c["porte"].x - na.global_position.x, c["porte"].z - na.global_position.z).length()
+			if dp > 2.0 or na.au_lit():
+				loin_porte.append("%s à %.1f m%s" % [c["id"], dp, " (au lit)" if na.au_lit() else ""])
+	_verif(loin_porte.is_empty(), "les fuyards s'abritent derrière la porte de leur abri, pas dans leur lit d'une autre maison : %s" % [loin_porte])
+	_verif(saut_max < 1.5, "fuite sans téléportation : plus grand déplacement d'un fuyard visible en 0,1 s = %.2f m (%s)" % [saut_max, saut_qui])
 	_verif(vie.alarmes >= fuient, "compteur d'alarmes : %d" % vie.alarmes)
 	var ligne_danger: String = vie.replique_contextuelle(chef)
 	_verif(ligne_danger != "" and vie.contexte_de(chef) == "danger", "dialogue : contexte « danger » (« %s »)" % ligne_danger)
