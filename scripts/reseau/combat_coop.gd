@@ -514,9 +514,14 @@ func _process(dt: float) -> void:
 	if _t < 0.4:
 		return
 	_t = 0.0
+	var rep_purge := _rep()
 	for id in _reg.keys():
 		if ennemi(id) == null:
 			_reg.erase(id)
+			# lot CORR M (NEW-M1) : le Replicateur ne purge ses entrées mortes que dans sa boucle d'envoi d'HÔTE en ligne ; en solo,
+			# chaque ennemi libéré y laissait une entrée à vie (noeud + deux Callable liés), +1 par ennemi créé (≈ 1 800 sur 8 h de bot)
+			if rep_purge != null:
+				rep_purge.retirer(id)
 	if en_ligne and hote:
 		for id: int in r.registre.ids():
 			if id != r.mon_id():
