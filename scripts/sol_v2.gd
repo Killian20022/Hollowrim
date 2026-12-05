@@ -8,7 +8,7 @@ class_name SolV2
 ## Rectangle témoin (x0, z0, x1, z1) autour du chemin feu → cercle.
 const RECT := Vector4(-22.0, -22.0, -8.0, -8.0)
 ## C1 : le sol v2 (shader) couvre toute la carte ; RECT ne sert plus qu'à la zone témoin (touffes/rochers d'origine).
-const MONDE := Vector4(-119.5, -119.5, 119.5, 119.5)
+const MONDE := Vector4(EtendueMonde.ORIGINE + 0.5, EtendueMonde.ORIGINE + 0.5, EtendueMonde.DEMI - 0.5, EtendueMonde.DEMI - 0.5)   # ±119,5 m
 const DAT_ROCHES := "res://assets/modeles/roches_sol_v2.dat"
 const PORTEE := 45.0
 
@@ -288,7 +288,7 @@ static func dans_region(_x: float, _z: float) -> bool:
 static func _libre_ailleurs(monde: Node, x: float, z: float, marge_chemin: float) -> bool:
 	if not dans_region(x, z) or dans_rect(x, z, -0.6):
 		return false
-	if Vector2(x, z).length() > 100.0:
+	if Vector2(x, z).length() > EtendueMonde.RAYON_POURTOUR:
 		return false   # pente du pourtour : pas de rochers posés dans les collines
 	if Vector2(x - monde.VILLAGE.x, z - monde.VILLAGE.z).length() < 46.0:
 		return false
@@ -352,10 +352,10 @@ static func _poser_ailleurs(monde: Node, rochers_temoin: Array) -> void:
 	var parts := {}
 	var pas_r := 5.5
 	var nb_gros := 0
-	var gx := -118.0
-	while gx < 118.0:
-		var gz := -118.0
-		while gz < 118.0:
+	var gx := -EtendueMonde.BORD_GROS_ROCHERS
+	while gx < EtendueMonde.BORD_GROS_ROCHERS:
+		var gz := -EtendueMonde.BORD_GROS_ROCHERS
+		while gz < EtendueMonde.BORD_GROS_ROCHERS:
 			var x := gx + ZoneBiome.alea_pos(gx, gz, 31) * pas_r
 			var z := gz + ZoneBiome.alea_pos(gx, gz, 32) * pas_r
 			gz += pas_r
@@ -410,10 +410,10 @@ static func _poser_ailleurs(monde: Node, rochers_temoin: Array) -> void:
 	var mesh := mesh_touffe(mat)
 	var xfs: Array = []
 	var pas := 1.7
-	var x0 := -118.0
-	while x0 < 118.0:
-		var z0 := -118.0
-		while z0 < 118.0:
+	var x0 := -EtendueMonde.BORD_GROS_ROCHERS
+	while x0 < EtendueMonde.BORD_GROS_ROCHERS:
+		var z0 := -EtendueMonde.BORD_GROS_ROCHERS
+		while z0 < EtendueMonde.BORD_GROS_ROCHERS:
 			var jx := x0 + (ZoneBiome.alea_pos(x0, z0, 41) - 0.5) * pas * 0.9
 			var jz := z0 + (ZoneBiome.alea_pos(x0, z0, 42) - 0.5) * pas * 0.9
 			z0 += pas

@@ -4,7 +4,7 @@ class_name AbordsTumulus
 ## RNG propre `ZoneBiome.graine("composition")` + 2 ; aucun tirage sur `monde.rng`.
 ## Les disques occupés (borne, arbres) sont déclarés dans `ZoneBiome.OCCUPATIONS`.
 
-const BUTTE := Vector2(-38.0, -54.5)         # centre de la butte (rayon visible ≈ 7,4 m)
+const BUTTE := EtendueMonde.TUMULUS_DISQUE    # centre de la butte (rayon visible ≈ 7,4 m)
 const BORNE := Vector2(-32.2, -42.6)         # à l'est du sentier, à la sortie nord du cercle
 const ARBRES := [Vector2(-45.5, -58.5), Vector2(-30.5, -58.5)]
 const ROCHERS := [[9.0, 0.1], [9.0, 2.9], [9.0, 4.3], [9.0, 5.0]]  # [rayon, angle] autour de BUTTE

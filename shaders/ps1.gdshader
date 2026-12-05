@@ -387,7 +387,8 @@ global uniform sampler2D relief_masque : filter_nearest;
 global uniform vec4 relief_zone;   // x0, z0 (m), côté (m), actif
 global uniform vec4 relief_boite;  // boîte englobante du relief écrit (m) : x0, z0, x1, z1
 #ifdef RELIEF
-uniform sampler2D relief_hauteurs : filter_nearest, repeat_disable;   // 121² nœuds du maillage du terrain (R32F)
+uniform sampler2D relief_hauteurs : filter_nearest, repeat_disable;   // nœuds du maillage du terrain (EtendueMonde.NOEUDS², R32F)
+uniform vec3 relief_grille = vec3(0.0, 0.0, 1.0);   // x0, z0 (coin du maillage, m), 1 / pas : posé par CoucheNeige depuis EtendueMonde
 
 float relief_texel(ivec2 q) {
 	int n = int(effets_rect.z);
@@ -422,15 +423,15 @@ vec3 relief_champ(vec2 p) {
 #endif
 #ifdef RELIEF_COUCHE
 float rel_h(ivec2 i) {
-	return texelFetch(relief_hauteurs, clamp(i, ivec2(0), ivec2(120)), 0).r;
+	return texelFetch(relief_hauteurs, clamp(i, ivec2(0), textureSize(relief_hauteurs, 0) - ivec2(1)), 0).r;
 }
 vec3 rel_n(ivec2 i) {   // normale lissée du nœud (comme monde.gd : différences centrées, 2 × pas = 4 m)
-	return normalize(vec3(rel_h(i - ivec2(1, 0)) - rel_h(i + ivec2(1, 0)), 4.0, rel_h(i - ivec2(0, 1)) - rel_h(i + ivec2(0, 1))));
+	return normalize(vec3(rel_h(i - ivec2(1, 0)) - rel_h(i + ivec2(1, 0)), 2.0 / relief_grille.z, rel_h(i - ivec2(0, 1)) - rel_h(i + ivec2(0, 1))));
 }
 // hauteur et normale EXACTES du maillage du terrain (cases de 2 m, triangles a-b-c / b-d-c) au point p
 void rel_maillage(vec2 p, out float h, out vec3 nrm) {
-	vec2 u = (p + 120.0) * 0.5;
-	ivec2 i = clamp(ivec2(floor(u)), ivec2(0), ivec2(119));
+	vec2 u = (p - relief_grille.xy) * relief_grille.z;
+	ivec2 i = clamp(ivec2(floor(u)), ivec2(0), textureSize(relief_hauteurs, 0) - ivec2(2));
 	vec2 f = u - vec2(i);
 	float a = rel_h(i);
 	float b = rel_h(i + ivec2(1, 0));
@@ -573,7 +574,7 @@ void fragment() {
 	// dérivées calculées hors de toute branche (textureGrad plus bas)
 	vec2 ddx_sol = dFdx(pos_monde);
 	vec2 ddy_sol = dFdy(pos_monde);
-	vec2 zone_min = carte_rect.xy;   // C1 : la carte de sol couvre toute la carte (240 m)
+	vec2 zone_min = carte_rect.xy;   // C1 : la carte de sol couvre tout le terrain (EtendueMonde)
 	vec2 zone_max = carte_rect.xy + 1.0 / carte_rect.z;
 	// sol v2 : dans le rectangle activé et assez près (texel < 0,10 m d'empreinte), fondu en bruit vers l'ancien rendu
 	bool v2 = false;

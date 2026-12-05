@@ -8,12 +8,14 @@ extends Node3D
 ##   LOT : godot --path . --disable-vsync -- --captures=poses.txt --sortie=dossier [--paisible --sans-particules --sans-mains --attente=200]
 ##   (plusieurs vues en un lancement ; format du fichier : voir _lot_captures plus bas ; sauvegarde de test : voir fichier_sauvegarde)
 
-const TAILLE := 240.0           # côté du terrain (m)
-const CASES := 120              # cases par côté
-const MORCEAU := 30             # cases par morceau de terrain (4x4 morceaux)
+# Étendue, grille et lieux : source unique EtendueMonde (scripts/etendue_monde.gd, étape 1 de l'agrandissement). Les noms restent
+# ici pour les lectures existantes (monde.TAILLE, monde.CERCLE…) ; valeurs inchangées.
+const TAILLE := EtendueMonde.TAILLE      # côté du terrain (m)
+const CASES := EtendueMonde.CASES        # cases par côté
+const MORCEAU := EtendueMonde.MORCEAU    # cases par morceau de terrain (4x4 morceaux)
 const RAYON_CLAIRIERE := 9.0
-const CERCLE := Vector3(-38.0, 0.0, -34.0)  # cercle de pierres runiques
-const VILLAGE := Vector3(44.0, 0.0, 40.0)   # Skarnholt
+const CERCLE := EtendueMonde.CERCLE      # cercle de pierres runiques
+const VILLAGE := EtendueMonde.VILLAGE    # Skarnholt
 
 const CIEL := preload("res://shaders/ciel_nuit.gdshader")
 const POST := preload("res://shaders/ps1_post.gdshader")
@@ -29,7 +31,7 @@ const TERTRE := preload("res://scripts/tertre.gd")
 const GROTTE_ACCES := preload("res://scripts/grotte_acces.gd")
 const DRAGON := preload("res://scripts/dragon.gd")
 const MONDE_LEGER := preload("res://scripts/monde_leger.gd")   # lot L : --monde=leger (tests) ; sans argument, tout est bâti
-const TUMULUS := Vector3(-38.0, 0.0, -48.0)  # façade du tertre, au nord du cercle
+const TUMULUS := EtendueMonde.TUMULUS  # façade du tertre, au nord du cercle
 
 var bruit := FastNoiseLite.new()
 var bruit_detail := FastNoiseLite.new()
@@ -38,7 +40,9 @@ var rng := RandomNumberGenerator.new()
 var h_centre := 0.0
 var h_cercle := 0.0
 var h_tumulus := 0.0  # hauteur au pied de la façade du tertre (lot C)
-const TUMULUS_DISQUE := Vector2(-38.0, -54.5)  # centre du disque aplani derrière la façade
+const TUMULUS_DISQUE := EtendueMonde.TUMULUS_DISQUE  # centre du disque aplani derrière la façade
+const CUVETTE := EtendueMonde.CUVETTE   # collines du pourtour (relief en cuvette, étape 3)
+const CUVETTE_HAUTEUR := EtendueMonde.CUVETTE_HAUTEUR
 var h_village := 0.0
 var h_grotte := 0.0  # niveau de la terrasse devant la bouche de la grotte (relief d'avant l'aplanissement)
 var grotte_acces: Node3D
@@ -537,7 +541,7 @@ func _prechauffer_rendu() -> void:
 func _hauteur_brute(x: float, z: float) -> float:
 	var h := bruit.get_noise_2d(x, z) * 14.0 + bruit_detail.get_noise_2d(x, z) * 1.0
 	# collines sur le pourtour : une cuvette boisée
-	h += smoothstep(70.0, 118.0, Vector2(x, z).length()) * 24.0
+	h += smoothstep(CUVETTE.x, CUVETTE.y, Vector2(x, z).length()) * CUVETTE_HAUTEUR
 	return h
 
 ## Vrai si (x, z) est à moins de `marge` m du sentier qui relie le feu à la porte du village.

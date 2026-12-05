@@ -8,8 +8,8 @@ class_name Rochers
 const NB_ROCHERS := 160
 const COLLISION_MIN := 0.6      # en dessous de cette échelle : pas de collision (rochers enfouis)
 const R_CERCLE := 11.0          # zone : pas de rocher à moins de 11 m du centre du cercle
-const CENTRE_CERCLE := Vector2(-38.0, -34.0)
-const ELLIPSE_TUMULUS := Vector2(-38.0, -54.5)  # centre ; rayons 10 (x) × 12 (z)
+const CENTRE_CERCLE := EtendueMonde.CERCLE_XZ
+const ELLIPSE_TUMULUS := EtendueMonde.TUMULUS_DISQUE  # centre ; rayons 10 (x) × 12 (z)
 const RAYON_ELLIPSE := Vector2(10.0, 12.0)
 const MARGE_CHEMIN := 2.5
 
@@ -45,8 +45,8 @@ static func creer(monde: Node) -> void:
 	var pluie_hy := PackedFloat32Array()
 	for i in NB_ROCHERS:
 		if souffle and i % 32 == 31: await monde._souffle()   # avant les tirages du rocher : suite de `rng` inchangée
-		var x := rng.randf_range(-112.0, 112.0)
-		var z := rng.randf_range(-112.0, 112.0)
+		var x := rng.randf_range(-EtendueMonde.BORD_DECOR, EtendueMonde.BORD_DECOR)
+		var z := rng.randf_range(-EtendueMonde.BORD_DECOR, EtendueMonde.BORD_DECOR)
 		if Vector2(x, z).length() < clairiere or Vector2(x - village.x, z - village.z).length() < 28.0 or monde._pres_du_chemin(x, z, 2.0):
 			continue
 		var s := rng.randf_range(0.4, 2.2) * (2.0 if rng.randf() < 0.12 else 1.0)
