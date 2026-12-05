@@ -1816,7 +1816,7 @@ func exporter_personnage() -> Dictionary:
 	for v in _tous_les_villageois():
 		if v.get("deja_parle"):
 			parles.append(v.donnees.get("id", ""))
-	return {
+	var p := {
 		"joueur": {
 			"position": [joueur.position.x, joueur.position.y, joueur.position.z],   # position de retour
 			"lacet": joueur.rotation.y, "vie": joueur.vie, "vigueur": joueur.vigueur,
@@ -1835,6 +1835,10 @@ func exporter_personnage() -> Dictionary:
 		"lieux_vus": hud.lieux_vus.keys(),   # lot L7 : lieux déjà annoncés (« Lieu découvert »)
 		"menu": inventaire_ui.exporter_menu() if inventaire_ui != null else {},   # favoris du Sac (menu du personnage)
 	}
+	var avancees: Array = quetes.exporter_avancees() if quetes != null else []
+	if not avancees.is_empty():
+		p["quetes_avancees"] = avancees   # lot Q (COOP #5) : récompenses de quête créditées pendant une coupure (clé absente si vide)
+	return p
 
 ## Coop : pose le gestionnaire d'avatars (état des joueurs à 20 Hz, équipement, nom). Même parent et même nom sur toutes les machines (RPC par chemin).
 ## Inerte en solo (hors ligne).
@@ -2049,6 +2053,8 @@ func _importer_personnage_social(d: Dictionary) -> bool:
 	for v in _tous_les_villageois():
 		if v.donnees.get("id", "") in parles:
 			v.deja_parle = true
+	if quetes != null:
+		quetes.importer_avancees(d.get("quetes_avancees"))   # lot Q : absente (anciennes sauvegardes, hôte) = vide
 	return true
 
 ## Lot 2a (réseau) : contributeur d'instantané « monde » (heure, jour, butin/graine, morts). Inerte hors ligne.

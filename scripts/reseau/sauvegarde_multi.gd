@@ -15,7 +15,7 @@ extends RefCounted
 const VERSION_PERSONNAGE := 1
 ## Clés du dictionnaire de sauvegarde qui appartiennent au personnage ; toutes les autres sont le monde.
 const CLES_PERSONNAGE := ["joueur", "progression", "equipement_corps", "inventaire", "magie", "stockage", "aides_vues", "menu",
-	"lieux_vus", "test_butin_fait", "crime", "rangs", "villageois_parles"]
+	"lieux_vus", "test_butin_fait", "crime", "rangs", "villageois_parles", "quetes_avancees"]
 
 ## Plafonds de validation d'un personnage apporté par un invité (cohérents avec le jeu, larges pour ne pas gêner un vrai joueur).
 const PIECES_MAX := 1_000_000
