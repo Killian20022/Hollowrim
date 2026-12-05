@@ -257,6 +257,8 @@ func _evaluer(c: Dictionary, heure: float, menaces: Array, saut: bool, proches_:
 			dernier_danger_pos = e.global_position
 			if not c["fuit"]:
 				_fuir(c, e, saut)
+			elif not n.est_endormi() and n.has_method("en_route") and not n.en_route():
+				_relancer_fuite(c, saut)   # lot V2 : « fuit » mais arrêté dehors (réveillé, dérangé) : il repart vers son abri
 			return
 	if c["fuit"]:
 		_fin_abri(c, menaces, saut)
@@ -280,6 +282,18 @@ func _fuir(c: Dictionary, e: Node3D, instant: bool) -> void:
 	emettre("alarme", n.global_position, R_DANGER, e)
 	var loin: bool = instant or n.lod == 2
 	if loin:
+		n.installer(porte, true)
+	else:
+		n.rentrer(porte, true, _via(n, porte), true)
+
+## Lot V2 : un fuyard arrêté dehors alors que le danger est encore là (réveillé en sursaut, trajet interrompu) repart vers la porte
+## de son abri. Avant, `_fuir` ne servait qu'une fois : il restait planté dehors, « fuit », jusqu'à la fin du danger.
+func _relancer_fuite(c: Dictionary, instant: bool) -> void:
+	var n: Node3D = c["n"]
+	var porte: Vector3 = c["porte"]
+	if porte == Vector3.ZERO:
+		return
+	if instant or n.lod == 2:
 		n.installer(porte, true)
 	else:
 		n.rentrer(porte, true, _via(n, porte), true)
@@ -472,6 +486,21 @@ func _detour(n: Node3D, a: Vector3, but: Vector3) -> Array:
 func chemin(n: Node3D, a: Vector3, but: Vector3) -> Array:
 	return graphe.detour(n, a, but) if graphe != null else []
 
+## Lot V2 : replanification d'un civil coincé (villageois._vers_but) d'après sa route restante. Le détour vise le premier point
+## de la route qui n'est pas un nœud du graphe (porte, poste, lit), en évitant le nœud qui l'a coincé : avant, il visait ce nœud
+## lui-même, puis reprenait la route d'origine (hab_paysan_3 en fuite : place_ne, retour à place_n, puis de nouveau place_ne).
+## [] = rien de mieux (il réessaie comme avant).
+func replanifier(n: Node3D, a: Vector3, route: Array) -> Array:
+	if graphe == null or route.is_empty():
+		return []
+	var j := 0
+	while j < route.size() - 1 and graphe.est_noeud(route[j]):
+		j += 1
+	var r: Array = graphe.detour(n, a, route[j], route[0])
+	if r.is_empty():
+		return []
+	return r + route.slice(j)
+
 ## Mode courant (poste, soir, maison, abri) d'un civil : les dormeurs réveillés se recouchent tant que c'est « maison ».
 func mode_de(n: Node) -> String:
 	for c: Dictionary in civils:
@@ -521,7 +550,7 @@ func _spot_soir(lieu: String, id: String) -> Dictionary:
 ## Points intermédiaires si la ligne droite est barrée (graphe du village, sinon la place).
 func _via(n: Node3D, but: Vector3) -> Array:
 	var a := n.global_position
-	if n.chemin_libre(a, but):
+	if (graphe.libre(n, a, but) if graphe != null else n.chemin_libre(a, but)):   # lot V2 : sonde à 0,5 m du départ (graphe.libre)
 		return []
 	return _detour(n, a, but)
 
