@@ -48,6 +48,8 @@ var _menaces_prec := {}              # instance_id -> true : danger déjà annon
 var _annonce_t := {}
 var tick_ms := 0.0                   # dernière durée d'un tick (perf)
 var conversations: ConversationsVie  # lot vie/metiers : causeries entre deux PNJ proches (data/vie/conversations.json)
+const _Graphe := preload("res://scripts/vie/graphe_village.gd")
+var graphe: RefCounted                # lot corr V (NEW-V1) : points de passage du village (data/vie/graphe_village.json), null = ancien passage par la place
 
 static func peupler(monde_: Node3D) -> Vie:
 	if monde_.get("village") == null or OS.get_cmdline_user_args().has("--sans-vie"):
@@ -87,6 +89,8 @@ func _enregistrer() -> void:
 		if j is Dictionary:
 			_repliques = j
 	conversations = ConversationsVie.new(self)
+	var g: RefCounted = _Graphe.new()
+	graphe = g if g.charger(monde) else null
 	print("Vie : %d civils, %d portes" % [civils.size(), _portes.size()])
 
 ## Inscrit un civil (appelé aussi par monde._naissances_differees pour les villageois nés après le chargement).
@@ -445,52 +449,28 @@ func _sortie(c: Dictionary, n: Node3D, but: Vector3) -> Array:
 	var porte := _porte_de(maison, String(c["id"]))
 	var r: Array = [sm.porte_interieure(maison), porte]
 	n.traverser(village.interieur(maison), sm.centre_porte(maison))
-	var hub: Vector3 = village.lieux.get("place", Vector3.ZERO)
 	if not n.chemin_libre(porte, but):
-		var haut := _route_haute_rue(n, porte, but)
-		if not haut.is_empty():
-			r.append_array(haut)
-		elif hub != Vector3.ZERO:
-			r.append(hub)
+		r.append_array(_detour(n, porte, but))
 	return r
 
-## audit E7 (test_vie) : la haute rue (maisons sur les paliers au nord de la rivière) n'est joignable que par le pont puis le couloir
-## d'escalier (RuesVillage.RUES[1], COULOIR, PALIERS). Avant, `_via` rendait la ligne droite (rivière, murs de soutènement) : le civil
-## butait, et le replacement direct au point visé (saut de ~30 m) le tirait d'affaire ; depuis 621eb725 ce saut est réservé au hors-vue,
-## et sous les yeux du joueur il restait coincé pour toujours. Chaîne fixe : (place si besoin) → pont sud → pont nord → bas de
-## l'escalier → palier le plus proche du but haut → sur le palier en face du but ; dans l'autre sens pour descendre. [] si sans objet.
-func _route_haute_rue(n: Node3D, a: Vector3, but: Vector3) -> Array:
-	var a_haut := _en_haute_rue(a)
-	if a_haut == _en_haute_rue(but):
-		return []
-	var h := a if a_haut else but
-	var bas: Vector3 = but if a_haut else a
-	var pont: Array = RuesVillage.RUES[1][0]
-	var cx: float = RuesVillage.COULOIR.get_center().x
-	var palier: Rect2 = RuesVillage.PALIERS[0]
-	var dmin := INF
-	for r: Rect2 in RuesVillage.PALIERS:
-		var q := Vector2(clampf(h.x, r.position.x, r.end.x), clampf(h.z, r.position.y, r.end.y))
-		var d := q.distance_to(Vector2(h.x, h.z))
-		if d < dmin:
-			dmin = d
-			palier = r
-	var rz := clampf(h.z, palier.position.y + 0.6, palier.end.y - 0.6)
-	var pts2: Array = [pont[0], pont[1], Vector2(cx, RuesVillage.COULOIR.position.y), Vector2(cx, rz),
-		Vector2(clampf(h.x, palier.position.x + 0.6, palier.end.x - 0.6), rz)]
-	var chaine: Array = []
-	for v: Vector2 in pts2:
-		chaine.append(Vector3(v.x, float(monde.hauteur(v.x, v.y)), v.y))
+## Points de passage de a vers but quand la ligne droite est barrée. Lot corr V (NEW-V1) : par le graphe du village (pont, couloir
+## d'escalier, tour des étals de la place, terrasse de la haute rue ; data/vie/graphe_village.json) ; sans graphe (ou hors du village),
+## par la place si elle est joignable, comme avant. Remplace la chaîne fixe pont → escalier d'E7 (f12de1b3), dont le dernier point
+## tombait dans la maison h5, et ses bornes en dur (x 30..58).
+func _detour(n: Node3D, a: Vector3, but: Vector3) -> Array:
+	if graphe != null:
+		var r: Array = graphe.route(n, a, but)
+		if not r.is_empty():
+			return r
 	var hub: Vector3 = village.lieux.get("place", Vector3.ZERO)
-	if hub != Vector3.ZERO and not n.chemin_libre(bas, chaine[0]) and n.chemin_libre(bas, hub):
-		chaine.push_front(hub)
-	if a_haut:
-		chaine.reverse()
-	return chaine
+	if hub != Vector3.ZERO and n.chemin_libre(a, hub):
+		return [hub]
+	return []
 
-## Point au nord de la rivière, dans l'enceinte : la haute rue (paliers et couloir d'escalier compris).
-static func _en_haute_rue(p: Vector3) -> bool:
-	return p.z > RuesVillage.COULOIR.position.y - 2.0 and p.x > 30.0 and p.x < 58.0
+## Replanification demandée par un civil coincé sous les yeux du joueur (villageois._vers_but) : détour depuis sa position vers le
+## point où il butait, par le graphe ([] = rien de mieux, il réessaie comme avant).
+func chemin(n: Node3D, a: Vector3, but: Vector3) -> Array:
+	return graphe.detour(n, a, but) if graphe != null else []
 
 ## Mode courant (poste, soir, maison, abri) d'un civil : les dormeurs réveillés se recouchent tant que c'est « maison ».
 func mode_de(n: Node) -> String:
@@ -538,18 +518,12 @@ func _spot_soir(lieu: String, id: String) -> Dictionary:
 	pos.y = float(monde.hauteur(pos.x, pos.z))
 	return {"pos": pos, "cap": atan2(-off.x, -off.z)}
 
-## Points intermédiaires si la ligne droite est barrée (passe par la place, plateau dégagé du village).
+## Points intermédiaires si la ligne droite est barrée (graphe du village, sinon la place).
 func _via(n: Node3D, but: Vector3) -> Array:
 	var a := n.global_position
 	if n.chemin_libre(a, but):
 		return []
-	var haut := _route_haute_rue(n, a, but)
-	if not haut.is_empty():
-		return haut
-	var hub: Vector3 = village.lieux.get("place", Vector3.ZERO)
-	if hub != Vector3.ZERO and n.chemin_libre(a, hub):
-		return [hub]
-	return []
+	return _detour(n, a, but)
 
 # ======================================================================================================== porte (la nuit)
 func _frapper(_heure_: float) -> void:
