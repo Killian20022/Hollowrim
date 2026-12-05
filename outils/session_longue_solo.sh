@@ -58,9 +58,12 @@ kill $PRAM 2>/dev/null; wait $PRAM 2>/dev/null
 	J="$DOSSIER/moteur.log"; [[ -f "$J" ]] || J="$DOSSIER/session.log"
 	echo "== journal moteur ($J) : SCRIPT ERROR $(grep -ac 'SCRIPT ERROR' "$J")  ERROR: $(grep -ac '^ERROR:' "$J")  WARNING: $(grep -ac '^WARNING:' "$J")  ObjectDB leaked $(grep -ac 'ObjectDB instances leaked' "$J")  RID leaked $(grep -ac 'RID allocations of type' "$J")  orphelins (sortie) $(grep -aci 'orphan' "$J")"
 	# pente 2e moitié (Mo/h) de la colonne $1 de ram.csv (2 = working set, 3 = octets privés), régression linéaire
-	pente_ram() { awk -F, -v c="$1" 'NR>1 && $c!=""{n++; t[n]=$1; y[n]=$c} END{if(n<2){print 0; exit}; h=int(n/2)+1; for(i=h;i<=n;i++){k++; sx+=t[i]; sy+=y[i]}; ax=sx/k; ay=sy/k; for(i=h;i<=n;i++){nu+=(t[i]-ax)*(y[i]-ay); de+=(t[i]-ax)^2}; printf "%.2f", (de>0)?nu/de*3600/1024:0}' "$DOSSIER/ram.csv"; }
+	# (lot M2) relevés de ram.csv SANS ceux de la sortie du processus : le dernier appel PowerShell tombe parfois pendant quit() (monde
+	# libéré : 1 727 → 559 Mo, « pente −344 Mo/h » sur la mesure finale du lot M2) ; on retire les relevés de queue sous 70 % du maximum.
+	ram_lu() { awk -F, 'NR==1{print; next} {n++; l[n]=$0; v[n]=$3; if($3>mx)mx=$3} END{while(n>1 && v[n]<0.7*mx) n--; for(i=1;i<=n;i++) print l[i]}' "$DOSSIER/ram.csv"; }
+	pente_ram() { ram_lu | awk -F, -v c="$1" 'NR>1 && $c!=""{n++; t[n]=$1; y[n]=$c} END{if(n<2){print 0; exit}; h=int(n/2)+1; for(i=h;i<=n;i++){k++; sx+=t[i]; sy+=y[i]}; ax=sx/k; ay=sy/k; for(i=h;i<=n;i++){nu+=(t[i]-ax)*(y[i]-ay); de+=(t[i]-ax)^2}; printf "%.2f", (de>0)?nu/de*3600/1024:0}'; }
 	if [[ -s "$DOSSIER/ram.csv" ]] && [[ $(wc -l < "$DOSSIER/ram.csv") -gt 3 ]]; then
-		awk -F, -v pp="$(pente_ram 3)" -v pw="$(pente_ram 2)" 'NR>1{n++; w[n]=$2; v[n]=$3; if($3>mx)mx=$3} END{printf "== RAM processus (octets privés engagés) : début %.0f Mo, max %.0f Mo, fin %.0f Mo, pente 2e moitié %+.1f Mo/h (%d relevés ; critère C §5.5 : < 5 Mo/h)\n== working set (info, non jugé : pages retirées par Windows) : début %.0f Mo, fin %.0f Mo, pente 2e moitié %+.1f Mo/h\n", v[1]/1024, mx/1024, v[n]/1024, pp, n, w[1]/1024, w[n]/1024, pw}' "$DOSSIER/ram.csv"
+		awk -F, -v pp="$(pente_ram 3)" -v pw="$(pente_ram 2)" 'NR>1{n++; w[n]=$2; v[n]=$3; if($3>mx)mx=$3} END{printf "== RAM processus (octets privés engagés) : début %.0f Mo, max %.0f Mo, fin %.0f Mo, pente 2e moitié %+.1f Mo/h (%d relevés ; critère C §5.5 : < 5 Mo/h)\n== working set (info, non jugé : pages retirées par Windows) : début %.0f Mo, fin %.0f Mo, pente 2e moitié %+.1f Mo/h\n", v[1]/1024, mx/1024, v[n]/1024, pp, n, w[1]/1024, w[n]/1024, pw}' <(ram_lu)
 	fi
 	# garde-fous (incident 2026-12-03) : un rc 0 sans « LT VERDICT OK » = processus relancé ou quitté par le jeu (session tronquée) ;
 	# pente des octets privés au-delà du critère C §5.5 (5 Mo/h) sur au moins 10 relevés = ÉCHEC
