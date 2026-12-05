@@ -985,11 +985,11 @@ func _vers_but(dt: float) -> Vector3:
 			# vu par un joueur : jamais de saut à travers le décor ; repos 1,5 s puis nouvel essai de l'autre côté
 			# lot corr V (NEW-V1) : aux REPLANS_MAX premiers blocages du trajet, Vie replanifie un détour par le graphe du village
 			# depuis ici (nœud joignable le plus proche, puis d'arête en arête, sans retenter la ligne droite)
-			if _replanifie < REPLANS_MAX and vie != null and vie.has_method("chemin"):
+			if _replanifie < REPLANS_MAX and vie != null and vie.has_method("replanifier"):
 				_replanifie += 1
-				var detour: Array = vie.chemin(self, global_position, p)
+				var detour: Array = vie.replanifier(self, global_position, _route)    # lot V2 : d'après la route restante
 				if not detour.is_empty():
-					_route = detour + _route
+					_route = detour
 					_t = minf(_t, 90.0)
 					return Vector3.ZERO
 			_pilote.changer_cote()
@@ -1013,7 +1013,11 @@ func _arrive() -> void:
 		var pp: Vector3 = points[0]      # poste de métier fixe (enclume, étal, banc) : il se recale exactement dessus (au plus 20 cm)
 		global_position = Vector3(pp.x, global_position.y, pp.z)
 	if _entre:
-		if lit != null and is_instance_valid(lit):
+		# lot V2 : il ne se couche dans son lit que s'il est arrivé au bord du lit (trajet de _vers_le_lit). Un fuyard arrive à la
+		# porte de l'abri le plus proche : coucher_au_lit le transportait en 0,35 s jusqu'à son lit, souvent dans une autre maison
+		# (jusqu'à 30 m, sous les yeux du joueur), d'où le loup tout proche le réveillait : debout dehors, « fuit », plus jamais à
+		# l'abri (test_vie « les fuyards sont à l'abri », « danger passé : 18 de retour »). Il s'abrite désormais derrière la porte.
+		if lit != null and is_instance_valid(lit) and _au_bord_du_lit():
 			coucher_au_lit(_instant)
 		else:
 			coucher()
@@ -1025,6 +1029,15 @@ func _arrive() -> void:
 		rotation.y = _cap_arrivee
 	_jouer("Idle", 0.0)
 	_activite()
+
+## Arrivé au bord de son lit (à D_ABORD_LIT près dans le plan) : le but de son trajet était bien son lit, pas une porte.
+func _au_bord_du_lit() -> bool:
+	var ab := abord_lit()
+	return Vector2(ab.x - global_position.x, ab.z - global_position.z).length() < D_ABORD_LIT
+
+## Vie (lot V2) : il est en route vers un but (RENTRE).
+func en_route() -> bool:
+	return etat == RENTRE
 
 ## Entre dans le bâtiment : caché, sans collision, process coupé (Vie le réveille).
 func coucher() -> void:
@@ -1144,6 +1157,7 @@ const EVEIL_PARLER := 7.0        # s debout après une conversation de nuit, ava
 const EVEIL_SURSAUT := 35.0      # s debout après un bruit, un combat
 const BASSIN_DEBOUT := Vector3(0.0, 0.88, -0.09)  # bassin du clip Idle (repère du modèle ; mesuré sur le rig UAL), avant toute mesure
 const BASSIN_ASSIS := Vector3(0.0, 0.54, -0.33)   # bassin du clip Sitting_Idle : siège à ~0,44 m
+const D_ABORD_LIT := 1.5         # m : arrivé à moins de ça du bord de son lit, il s'y couche (sinon il entre, caché : abri, lot V2)
 const DY_ASSIS := 0.06           # la paillasse est à 0,50 m : le modèle assis est rehaussé d'autant
 
 var lit: Lit = null              # lit attribué (Sommeil) ; null : il dort caché dans le bâtiment (sans lit)

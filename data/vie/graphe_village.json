@@ -1,5 +1,5 @@
 {
- "note": "Graphe de points de passage du village (scripts/vie/graphe_village.gd, lot corr V / NEW-V1). noeuds : nom -> [x, z] (la hauteur vient du relief). aretes : vérifiées par la sonde de capsule des villageois (chemin_libre, 0,35 x 1,8 m) sur la carte du 2026-12-05 ; pas d'arête place_c - place_n : elle passe entre le puits et un étal, où des civils se tiennent (corps non vus par la sonde). sans_sonde : pont et couloir d'escalier, où la sonde voit le tablier et les rampes comme des obstacles (trajet validé par test_vie). Modifier le village = refaire passer la sonde sur les arêtes.",
+ "note": "Graphe de points de passage du village (scripts/vie/graphe_village.gd, lot corr V / NEW-V1). noeuds : nom -> [x, z] (la hauteur vient du relief). aretes : vérifiées par la sonde de capsule des villageois (chemin_libre, 0,35 x 1,8 m) sur la carte du 2026-12-05 ; pas d'arête place_c - place_n : elle passe entre le puits et un étal, où des civils se tiennent (corps non vus par la sonde). sans_sonde : pont et couloir d'escalier, où la sonde voit le tablier et les rampes comme des obstacles (trajet validé par test_vie). Modifier le village = refaire passer la sonde sur les arêtes. Lot V2 (2026-12-05) : place_e_s et place_rue_e ajoutés (arêtes sondées) ; ils raccourcissent les trajets est de la place (volva 47 -> 26 m, hab_paysan_2 vers h2 24 -> 16 m).",
  "noeuds": {
   "place_c": [44.0, 41.5],
   "place_o": [35.0, 41.5],
@@ -18,7 +18,9 @@
   "haut_coin": [40.5, 82.3],
   "haut_o": [39.0, 80.6],
   "haut_terrasse": [36.5, 80.4],
-  "haut_e": [50.0, 84.0]
+  "haut_e": [50.0, 84.0],
+  "place_e_s": [57.5, 36.5],
+  "place_rue_e": [49.0, 44.0]
  },
  "aretes": [
   ["place_c", "place_o"], ["place_c", "place_se"], ["place_c", "pont_s"], ["place_c", "pont_n"],
@@ -26,7 +28,9 @@
   ["place_n", "place_ne"], ["place_n", "place_se"], ["place_ne", "place_e"], ["place_se", "pont_s"],
   ["pont_s", "rue_pont_e"], ["pont_s", "pont_n"],
   ["rue_quai", "pont_s"], ["rue_quai", "place_c"],
-  ["esc_haut", "haut_coin"], ["esc_haut", "haut_e"], ["haut_coin", "haut_o"], ["haut_o", "haut_terrasse"]
+  ["esc_haut", "haut_coin"], ["esc_haut", "haut_e"], ["haut_coin", "haut_o"], ["haut_o", "haut_terrasse"],
+  ["place_e_s", "place_ne"], ["place_e_s", "place_e"], ["place_e_s", "place_se"],
+  ["place_rue_e", "place_c"], ["place_rue_e", "place_se"], ["place_rue_e", "pont_s"], ["place_rue_e", "rue_pont_e"]
  ],
  "sans_sonde": [
   ["pont_n", "esc_p1"], ["esc_p1", "esc_p2"], ["esc_p2", "esc_haut"]
