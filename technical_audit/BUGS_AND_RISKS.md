@@ -1,243 +1,205 @@
-# BUGS_AND_RISKS — registre consolidé (phase 2, 2026-12-03)
+# BUGS_AND_RISKS — Hollowrim, registre final des problèmes (2026-12-05)
 
-Worktree `nordique_audit`, branche `audit/avant_carte_1203`, base 6fe6c391. Consolidation des brouillons `brouillons/00, A, B, C, D (banc + CPU partiel), E`.
-Aucun fichier du jeu modifié, Godot non lancé pour cette phase. Les mesures d'échelle de l'agent D (chaîne C : sondes `--extra-draugrs`, A/B
-`--render-thread separate`, config joueur, chargement) étaient **en cours** au moment de la consolidation : les constats marqués « à mesurer » attendent ces chiffres.
+Branche `audit/avant_carte_1203`, tête `f12de1b3`, base de l'audit `6fe6c391`.
+Ce fichier remplace la version de phase 2 (commit 065fddad : 114 problèmes, P0 8 / P1 31 / P2 50 / P3 25), toujours lisible par
+`git show 065fddad:technical_audit/BUGS_AND_RISKS.md`. Il la met à jour avec les lots S, F, J, C, T, R, G, D, L, V, S2, C2, E1-E7,
+N, les contre-audits `technical_audit/contradictoire/*.md` et les deux sessions 8 h (s8h_521dc198, s8h_f12de1b3).
+Brouillon intermédiaire : `technical_audit/brouillons/rapports/BUGS_AND_RISKS.md`.
 
-## Légende
+Conventions. **CORRIGÉ (commit)** = correctif dans la branche d'audit, avec un test qui échoue sans et passe avec, sauf mention.
+**PARTIEL** = une partie seulement. **OUVERT** = aucun correctif. Aucun correctif n'a été validé sur 2 PC réels, aucun en suite
+`STRICT=2`, aucun banc de performance exe n'a été refait. S2 (16ef8d6b) et C2 (747eb3bd), non fusionnés au brouillon, sont
+**fusionnés** depuis (audit/integ_nuit → 7c09a96f).
 
-- **Criticité** (CONSIGNE §13) : **P0** crash, corruption, perte ou duplication de données ; **P1** risque majeur de stabilité ou bloquant pour
-  l'agrandissement (1 km², cible moteur 5 km², coop 4) ; **P2** performance, architecture, maintenabilité ; **P3** secondaire.
-- **Ids d'origine** : `A-xx` architecture, `B-xx` / `W` (monde) / `N` (réseau) stabilité, `B·Cn` = constats **combat** de B (préfixés pour ne pas les
-  confondre avec `C-xx` = mémoire/GPU), `C-xx` mémoire/GPU, `D` banc/CPU (D n'a pas numéroté ses constats ; `D-01..03` = numérotation du JOURNAL), `E-xx` sauvegardes/génération/tests, `00` = rapports préalables.
-- **Statut** : « en cours lot S » (sauvegardes), « en cours lot F » (fils + états du joueur), « en cours lot C » (coop / duplication),
-  « en cours lot T » (outillage de tests), sinon « ouvert ».
-- **Preuve** : **certain** (chemin d'exécution lu dans le code, souvent revérifié pendant la consolidation), **probable** (dépend d'un minutage /
-  d'un enchaînement non démontré), **à mesurer** (hypothèse chiffrée à confirmer en phase 4).
+## 0. Fiche §16
 
-## Totaux
+| rubrique | contenu |
+|---|---|
+| fichiers analysés | 742 entrées de registre (444 scripts du jeu, 92 outils, shaders, ressources, scènes, autoloads) ; corps lu pour ~80 fichiers |
+| problèmes par criticité | P0 9 ; P1 38 ; P2/P3 suivis 65 (+ 63 de phase 2 non traités) — §1 |
+| corrigés | P0 9 ; P1 23 ; P2/P3 31 |
+| non résolus | P1 11 ouverts + 4 partiels ; P2/P3 31 ouverts + 3 partiels ; 63 P2/P3 de phase 2 non traités |
+| fichiers modifiés | voir FIXES_CHANGELOG.md (76 fichiers de `scripts/`, 49 de `outils/`) |
+| tests exécutés / non exécutés | colonne « preuve » ci-dessous ; détail TEST_COVERAGE.md |
+| performances avant / après | PERFORMANCE_BENCHMARKS.md (aucun « après » exe) |
+| limites, risques, recommandations | §6, §7, §8 |
 
-| Criticité | Nombre | dont en cours (S/F/C/T) | ouverts |
-|---|---|---|---|
-| P0 | 8 | 8 (S 2, C 4, F 2) | 0 |
-| P1 | 31 | 15 (S 4, F 7, C 3, T 1) | 16 |
-| P2 | 50 | 5 (S 3, T 2) | 45 |
-| P3 | 25 | 0 | 25 |
-| **Total** | **114** (dédoublonnés depuis ~180 constats bruts) | 28 | 86 |
+## 1. Bilan chiffré
 
-## Contradictions entre auditeurs — tranchées par le code
-
-| Sujet | Avis divergents | Tranché | Lecture du code |
-|---|---|---|---|
-| `thread_model=1` | 00 : « régression à vérifier » ; A, D : choix volontaire | **volontaire**, arbitrage stabilité/perf non re-mesuré → HR-061 (décision) | project.godot:69 = 1 ; 61befdde « chargement sûr » ; fil_verrou.gd:1-14 (course de RID) |
-| Ids d'ennemis d'ordre | B-11 : P2 ; A-04, E-07 : P1 | **P1** (HR-028) | monde.gd:1323/1343 `"%s_%d" % [type, draugrs.size()]` ; faune.gd:38 retire des bêtes de `monde.draugrs` → `size()` peut baisser → id redonné |
-| Renommage non atomique | B-12 : P3 ; E-03 : P1 | **P1** (HR-010) | sauvegardes.gd:94-97 `remove_absolute` puis `rename_absolute` ; en plus `Jeu.quitter()` (jeu.gd:372-379, `OS.kill`) n'attend pas une autosauvegarde en fil → la fenêtre n'est pas que théorique |
-| Exclusions de rayons | A-10 : P2 ; D-01 : P1 | **P1** (HR-031), coût quadratique à confirmer par les sondes D | ennemis vivants sur le calque 1 (seul `collision_layer = 0` à la mort : draugr.gd:1483, ennemi_base.gd:580) ; liste reconstruite par rayon (projectile.gd:390-395) |
-| Plafond de cadavres | B : « vérifié sain » ; C-02 : dépouilles illimitées | **C a raison** : le plafond (10/zone) porte sur les ragdolls ; la dépouille statique qui les remplace n'est jamais retirée → HR-032 | draugr.gd:594-596 : « un cadavre encore fouillable ne disparaît pas » |
-| Textures monde entier (C-07) | C : P2 | **P1** : le calcul de C lui-même la dit rédhibitoire à 1 km² (empreintes 32 000² = 1 Go) | sol.gd:10-11, ps1.gdshader:425-432 |
-| Temps de chargement | 00 : ~10-13 s ; D : 18,3-30,4 s (exe, mode outil) | pas contradictoire : 00 = mesure éditeur ancienne ; D = exe du 2026-12-03, fonds encore 10-15 s après. Retenir D | mesures/banc_exe11 |
-| Tests orphelins | A-21 : 44 ; E : 73 | compatibles : 73 hors `tous_les_tests.sh`, dont 29 lancés par des `.sh` réseau → 44 lancés par aucun runner | — |
-
----
-
-## P0 — crash, corruption, perte, duplication (8)
-
-| id | crit. | titre | fichier:ligne | cause | reproduction | conséquence | correction proposée | statut | preuve |
-|---|---|---|---|---|---|---|---|---|---|
-| **HR-001** (B-01 = E-01) | P0 | Fermer la fenêtre pendant le chargement écrase la partie par un monde neuf | monde.gd:1571-1573 → 1656-1657 ; monde.gd:229-251 ; jeu.gd:372-379 | `_notification(WM_CLOSE_REQUEST)` → `sauvegarder()` sans garde `pret` ni « partie relue » (seul `joueur.mort` testé) ; entre `_grotte_acces()` et `charger()` le monde est complet mais neuf (statiques réinitialisés l.246-249) et des `await _souffle()` laissent passer l'évènement | Titre → Continuer → Alt+F4 vers la fin de l'écran de chargement | emplacement actif remplacé par une partie neuve ; secours externe désactivé par défaut → **perte totale** | `if joueur == null or joueur.mort or not pret or not _partie_relue: return false` en tête de `sauvegarder()` ; test T1 / T-S7 (fermeture simulée à chaque `_souffle`, hachage du fichier inchangé) | en cours lot S | certain (code revérifié) ; minutage probable |
-| **HR-002** (B-02 = E-02) | P0 | Personnage de l'invité écrasé par un personnage niveau 1 | reseau/apport_personnage.gd:62-73, 97-105 ; monde.gd:1751-1760 | sans réponse de l'hôte en 12 s (l'hôte bloque ~13 s pendant sa construction) ou refus → personnage neuf ; `_sur_hote_perdu`/`_sur_deconnecte` et toute sauvegarde écrivent quand `etat` ∈ {ok, sans_reponse, refuse} ; `sauvegarder_personnage` ignore `etat` | Salon : l'invité charge avant l'hôte (évènement `apport_perso` perdu) puis quitte | `user://personnages/<nom>.json` remplacé ; aucune copie de secours des personnages | n'écrire que si `etat == "ok"` ou fichier absent, sinon `<nom>.nouveau.json` ; `.bak` du précédent ; renvoyer `apport_perso` tant que pas de réponse ; test T-S9 | en cours lot S | certain (code revérifié) ; scénario probable |
-| **HR-003** (B-03) | P0 | Duplication des restes d'un coffre ouvert (coop) | butin_tables.gd:309-325 ; tertre.gd:415-416, 572 ; fenetre_butin.gd:50-72 | l'instantané d'arrivée exporte `restes` ; chez l'invité la clé est dans `vus` → `FenetreButin.fouiller` local sans `reclamer` | l'hôte laisse une épée dans un coffre ; un invité rejoint ; les deux la prennent | **duplication** d'objets | retrait des restes via `ReseauLieux.reclamer(cle+":reste")` ; T17 | en cours lot C | certain |
-| **HR-004** (B-04) | P0 | Objets de décor pris en local, sans arbitrage (coop) | objets_vivants.gd:941-965 | `prendre()` met au sac et note `etats[ident]` localement, aucun évènement réseau (seule la casse est diffusée) | 2 joueurs prennent le même objet ; invité prend une pièce d'étal | **duplication** ; stock d'étal incohérent hôte/invité | `ReseauLieux.reclamer("ov:"+ident)` ; étal : demande à l'hôte ; T17 | en cours lot C | certain (revérifié par B) |
-| **HR-005** (B-05) | P0 | Double vente d'un même objet (coop) | marchand.gd:307-319 ; reseau/marchand_coop.gd:98-104 | `vendre_coop` ne retire pas l'objet avant la confirmation de l'hôte | 2 clics rapides sur « vendre » chez l'invité | objet fantôme chez le marchand, or versé deux fois | réserver/retirer avant `demander`, rendre l'excédent ; T17 | en cours lot C | certain |
-| **HR-006** (B-06) | P0 | Pendant une reconnexion l'invité se croit hôte : duplication et écrasement de sa partie solo | reseau/reseau.gd:211 ; resilience.gd:405-437 ; reseau_lieux.gd:118 ; monde.gd:1762 | `deconnecter()` rend `est_hote()` vrai chez l'invité jusqu'à ~30 s | coupure réseau de l'invité puis pillage / F5 / fermeture | `reclamer` accordé localement (duplication) ; `_invite_coop()` faux → monde miroir écrit dans l'**emplacement solo** de l'invité | drapeau `Resilience.reconnexion_en_cours` qui bloque `reclamer`, commerce et `sauvegarder()` ; T17 | en cours lot C | probable |
-| **HR-007** (W1) | P0 | Collisions d'intérieur écrites par deux fils sans verrou | village.gd:69, 225-235, 255-262, 461 | `_coll_fil` partagé entre `_fil_paresseux` et `construire_interieur_maintenant` (fil principal), seul `ip == _ip_p` est testé | intérieur A en construction ; entrer aussitôt dans B (ou charger une partie sauvée dans B) | collisions de A posées dans B, murs traversables, ou **plantage** (course sur un Array) | liste séparée pour le fil (schéma `_lots`) ou `FilVerrou.attendre(_fil_p)` avant la construction immédiate ; T4, T5 | en cours lot F | certain (code) ; plantage probable |
-| **HR-008** (W2) | P0 | Dictionnaire statique écrit par deux fils (diagnostic neige de la grotte) | grotte_decor.gd:477-504, 580 | `refus_neige` écrit par `congere()/plan_neige()` depuis le fil de l'extérieur de la grotte et la grotte pré-lancée ; chevauchement au chargement étalé normal | chargement normal (fenêtre de course) | corruption du Dictionary, **plantage** dans un fil du pool (cohérent avec les minidumps cités par fil_verrou.gd) | écritures derrière un drapeau de diagnostic ou sous Mutex ; T4 + T20 | en cours lot F | probable (écritures sans verrou certaines) |
-
-## P1 — stabilité majeure / bloquant pour l'agrandissement (31)
-
-| id | crit. | titre | fichier:ligne | cause | reproduction | conséquence | correction proposée | statut | preuve |
-|---|---|---|---|---|---|---|---|---|---|
-| **HR-009** (B-07 = E-06) | P1 | Chargement non transactionnel puis réécriture d'un état à moitié relu | monde.gd:1797-1881 ; faune.gd:470 ; marchand.gd:361 ; progression.gd:458-470 ; objets_vivants.gd:718 ; menu_pause.gd:180-184 | ~25 importeurs sans schéma ; affectations typées (`var j: Dictionary = d.get("joueur", {})`) qui lèvent une erreur sur `null`/mauvais type → `charger` s'arrête, `_ready` continue | sauvegarde avec `"joueur": null` ou `"faune": {"tues": []}` | partie à moitié chargée puis **écrasée** par l'autosauvegarde / la sortie (corruption durable) | valider le dictionnaire migré avant tout import (réutiliser les validateurs des invités) ; échec → rien importer, `.corrompue`, proposer `.bak`, interdire l'écriture ; T3 / T-S3 | en cours lot S | certain (code) |
-| **HR-010** (E-03 + B-12) | P1 | Remplacement de sauvegarde non atomique sous Windows, `.tmp` orphelin jamais récupéré | sauvegardes.gd:94-97 ; jeu.gd:372-379 | repli `remove` puis `rename` (et rename moteur Windows = suppression + MoveFileW, à confirmer en 4.7.2) ; `OS.kill` à la sortie peut couper une autosauvegarde en fil | tuer le processus entre suppression et renommage (ou quitter pendant une autosauvegarde en fil) | emplacement « vide » ; la partie neuve suivante prend l'emplacement et écrase le `.tmp` | rotation `cible→.bak`, `.tmp→cible`, puis suppression `.bak` ; au titre/chargement promouvoir `.tmp`/`.bak` valides ; T-S1 | en cours lot S | certain (code) ; comportement moteur à mesurer |
-| **HR-011** (E-04) | P1 | Pas de vidage disque (fsync) | sauvegardes.gd:79-84 ; jeu.gd:251-258 | `FileAccess.close()` sans FlushFileBuffers ; métadonnées du renommage durables avant les données | coupure de courant juste après une sauvegarde | fichier de bonne taille rempli de zéros → illisible | couvert par la rotation `.bak` (HR-010/012) ; risque résiduel documenté | en cours lot S | certain (API) ; non reproductible en test |
-| **HR-012** (E-05) | P1 | Aucune génération de secours locale par défaut | jeu.gd:78 ; monde.gd:1667-1669 | secours seulement si dossier externe choisi (défaut `""`), seulement après sauvegarde manuelle | config par défaut | un seul exemplaire de la progression sur disque | garder 2-3 générations locales (`.bak1/.bak2`) dans `user://` | en cours lot S | certain |
-| **HR-013** (B-08 = C-01 ; + W10 lié ; + D : rc=116, 119 « not a valid texture » à la sortie) | P1 | Plantage moteur à la sortie et à la recréation du monde, masqué (OS.kill + relance du processus) | jeu.gd:341-379 ; monde.gd:1547-1566 ; palette.gd:288-290 ; menu_pause.gd:186 | ~150 caches `static var` gardent des ressources de rendu ; `_exit_tree` n'en vide que 5 ; tâches de fils non attendues (W10) ; recréer le monde « fait planter Godot » | quitter l'exe release normalement (0xC0000374/0xC0000005 documentés le 2026-10-26) ; D : rc=116 + 119 erreurs de texture après le JSON du banc | contraire à §14 (erreur masquée) ; **aucun déchargement/rechargement possible dans le même processus** → bloque tout streaming ; chaque partie = relance 18-30 s | registre `CachesStatiques.vider_tout()` appelé dans `_exit_tree` et à la fermeture ; attendre les fils ; build debug : « ObjectDB leaked » = 0 puis réactiver la sortie normale ; T20 (`repro_rechargement` ×3) | ouvert (lot X proposé) | certain (contournement) ; cause statique à mesurer (C §5.4) |
-| **HR-014** (B·C1) | P1 | Sorts tenus / télékinésie continuent après la mort, en dialogue, en pause | magie/main_sort.gd:504, 597 ; telekinesie.gd:1040 ; sorts_esprit.gd:856 | `tout_lacher()` n'est appelé nulle part (revérifié : 0 appelant) ; avancée tant que `tenu` | mourir ou parler en canalisant | dégâts posthumes, PNJ brûlé = crime, objet TK suit le joueur au point de réapparition | garde dans `MainSort.avancer` + appel dans `ressusciter` ; T7, T8 | en cours lot F | certain |
-| **HR-015** (B·C2) | P1 | L'attaque lourde chargée part quand on ne peut plus agir | mains.gd:1109, 1169, 1502 | `not _peut_agir()` force `attaque_tenue = false` = déclenchement ; `_resoudre_impact` sans garde `mort` | charger un coup près d'un PNJ puis E (dialogue), ou mourir | coup posthume, PNJ frappé (crime) | annuler (`combat.forcer(REPOS)`) ; `if joueur.mort: return` ; T8 | en cours lot F | certain |
-| **HR-016** (B·C3) | P1 | L'arc tire quand on ouvre un dialogue / meurt | arc_joueur.gd:571, 653 | `_tenu()` faux → `_tirer()` | arc bandé puis E | flèche dans le PNJ (crime), tir posthume | `_annuler()` dans ces cas ; T8 | en cours lot F | certain |
-| **HR-017** (B·C4) | P1 | Arrêt du temps : ennemis figés pour toujours si une entité est libérée pendant le sort | magie/arret_temps.gd:457, 472 | `var n: Node = e["n"]` avant `is_instance_valid` → erreur, boucle interrompue | arrêt du temps ; une bête de faune libérée pendant les 5 s | ennemis restants `PROCESS_MODE_DISABLED`, collisions coupées : **état irréversible** | lire sans typer / `continue` si invalide ; T10 | en cours lot F | certain (revérifié par B) |
-| **HR-018** (W3) | P1 | Partie sauvée dans la grotte : double construction et tâche jamais attendue | monde.gd:251, 279 ; grotte_acces.gd:568-590, 712-746, 815-818 | `charger()` avant `_terminer_fonds()` ; `restaurer` → `obtenir` reconstruit sur le fil principal, `_pre_tache` jamais récupérée | charger une sauvegarde faite dans la grotte | gel de plusieurs s, 2 constructions parallèles (aggrave HR-008), ~1 500 nœuds orphelins, tâche non attendue à la sortie | dans `obtenir()` reprendre `_pre_tache` ; attendre et libérer dans `_exit_tree` ; T4 | en cours lot F | probable |
-| **HR-019** (W5) | P1 | Dragon : boucle infinie si le joueur fuit sous terre, autosauvegarde bloquée | dragon.gd:597-613, 681, 352 | distance au joueur horizontale seulement | fuir dans la crypte (y = −140) en plein piqué | boucle PIQUE→ATTERRIT→DECOLLE, `en_combat()` vrai → plus d'autosauvegarde ; dragon jamais gelé | écart vertical > 40 m = joueur perdu ; T19 | en cours lot F | probable |
-| **HR-020** (W6) | P1 | Cible d'ennemi = avatar coop libéré à la déconnexion | combat_coop.gd:277-286 ; avatar_distant.gd:112-117 ; draugr.gd:604-612 | aucune revalidation de la cible avant le test `en_ligne()` | déconnexion d'un invité en plein aggro | erreurs à chaque image ; IA cassée définitivement | cible invalide → joueur local ; T18 | en cours lot F | probable |
-| **HR-021** (N1) | P1 | Instantané demandé avant que le monde de l'hôte existe : récompenses de quêtes doublées | reseau/rejoindre.gd:13, 37-39 ; quetes_coop.gd:70, 93 ; quetes.gd:513-527 | demande à la connexion depuis le salon, jamais redemandée | lancement depuis le salon | monde par défaut chez l'invité ; récompenses de TOUTES les quêtes finies chez l'hôte (doublons) | `Rejoindre.demander()` quand le monde de l'invité est prêt ; T17 | en cours lot C | probable fort |
-| **HR-022** (N2) | P1 | Objets de quête retirés du sac de tous les joueurs | quetes.gd:240-243 | retrait global | rendre une quête en coop | perte d'objets chez les autres | ne retirer que chez le joueur qui rend ; T17 | en cours lot C | certain |
-| **HR-023** (N3) | P1 | Reconnexion : restes de coffres effacés, coffres plus réclamables | rejoindre ; butin_tables `importer()` → `reinitialiser()` ; reseau_lieux.gd:131 | instantané réappliqué ; `_attente` jamais vidé | reconnexion après pillage | perte d'objets, coffres bloqués | vider `_attente` à `hote_perdu` ; fusionner les restes ; T17 | en cours lot C | certain |
-| **HR-024** (W4 = A-06 ; 00 §C) | P1 | Hypothèse « un seul joueur » : l'hôte sous terre gèle la surface pour tous | monde.gd:1208-1227, 1263-1306 ; combat/elements.gd:33 (`static var joueur`) ; 84 `.joueur =` ; 7 `get_first_node_in_group("joueur_local")` | jeu solo étendu en coop par rustines ; gel, météo, LOD calculés pour l'hôte/joueur local | coop : hôte entre dans la crypte, invité en surface attaqué | ennemis/PNJ/cycle figés chez l'invité ; incompatible avec une carte où les joueurs se séparent | « joueurs proches » (Elements.tous_les_joueurs existe) ; gel par zone occupée par aucun joueur ; T18 | ouvert | certain (code) ; effet probable |
-| **HR-025** (A-01 ; 00 §A) | P1 | Taille du monde écrite en dur dans ≥ 25 endroits dont 3 shaders | monde.gd:11-13 ; joueur.gd:22, 592-593 ; vegetation.gd:56, 95 ; rochers.gd:48 ; ps1.gdshader:29, 425, 432 ; carte_terrain.gdshader:11, 17 ; couche_neige.gd:27 ; sol_v2.gd:291, 356 ; camera.far 90 ×3 ; CERCLE écrit 4× | aucune source de vérité « étendue » ni table de lieux | modifier TAILLE seule | bord invisible, sol/neige décalés, carte fausse, joueur bloqué à 108 m | `Monde.etendue` (Rect2) + table de lieux, lues par les shaders (uniform global) ; remplacement mécanique à valeurs identiques, preuve par captures identiques | ouvert (lot W proposé) | certain |
-| **HR-026** (A-02 = D-02 = C-18) | P1 | Monde entier construit au démarrage, rien ne se décharge | monde.gd:104-292 ; monde.gd:668-736 (terrain 16 morceaux + 16 trimesh) ; instanciation.gd | un `_ready` séquentiel (~40 étapes) bâtit terrain, végétation, village, PNJ, crypte, grotte ; aucun LOD terrain ; ArrayMesh de code sans LOD | mesuré D : chargement exe 18,3-30,4 s + fonds 10-15 s ; RAM processus 4,3 Go ; 18-19 k nœuds | 1 km² ≈ ×17 en surface brute (280 morceaux, ~26 000 arbres résidents), 5 km² ×87 : RAM, nœuds et chargement hors budget | producteurs par zone puis gestionnaire de morceaux 80 m à 2 LOD (feuille de route étapes 5-7) | ouvert | certain (code) ; extrapolation à mesurer |
-| **HR-027** (A-03 ; E §2.1) | P1 | RNG global `monde.rng` (graine 1234) à ordre imposé + échantillonnage par rejet | monde.gd:116, 133-139 ; vegetation.gd:45-104 ; rochers.gd:31 ; cercle_runique.gd:66 | génération séquentielle globale ; le nombre de tirages dépend des exclusions (chemins, maisons) | déplacer un chemin ou ajouter un tirage | toute la forêt et les rochers se re-mélangent ; génération par morceau impossible ; coop : un tirage ajouté = mondes divergents | graine par (système, cellule) via `ZoneBiome.graine`/`alea_pos` ; N candidats fixes par cellule ; figer la forêt actuelle par précalcul si l'identique est exigé ; test de déterminisme 2 processus | ouvert (lot D proposé, décision visuelle) | certain |
-| **HR-028** (A-04 = B-11 = E-07) | P1 | Identifiants persistés dépendant de l'ordre de création | monde.gd:1323, 1343 ; objets_vivants.gd:540 ; faune.gd:296, 466 ; quetes.gd (index d'étape) ; crypte_decor.gd:608 | `"%s_%d" % [type, draugrs.size()]` (size peut baisser : faune.gd:38) ; rang parmi les objets du lieu ; index d'étape | ajouter un draugr en tête de DRAUGRS_SURFACE / un objet de décor, puis charger | morts ressuscités ou mauvais ennemi tué, objets pris qui réapparaissent ; avec des morceaux chargés dans un ordre variable, ids différents à chaque session et entre machines | ids dérivés de données stables (`lieu:id`), assert si `ident` absent hors tests, table d'alias dans Migration | ouvert (lot I proposé) | certain |
-| **HR-029** (A-05 + A-29) | P1 | monde.gd = registre de services non typé (659 accès externes, 78 attributs) | monde.gd (pas de `class_name`) ; 262 `has_method`, 198 `.call("…")` | pas de couche services ; duck typing | renommer un attribut de monde | erreurs seulement à l'exécution ; bloque l'extraction des producteurs par zone et les tests unitaires | `class_name Monde` + services minces (Relief, Lieux, Population, Sauvegarde) sans déplacer le code d'abord | ouvert | certain (comptes grep) |
-| **HR-030** (A-07 = D-03 ; D §2.4) | P1 | Entités lointaines jamais gelées (draugrs de surface ; villageois > 90 m seulement cachés) | draugr.gd:591-600 ; monde.gd:1365-1381 ; villageois.gd:1052-1064 | draugr ne dérive pas d'EnnemiBase (43 blocs dupliqués), aucun gel de distance ; villageois LOD 2 : `visible=false` mais IA physique active (les gardes, eux, sont gelés) | 5 draugrs + 18 villageois actifs quelle que soit la distance | coût CPU linéaire en population totale du monde, pas en population proche → rédhibitoire à 1 km² peuplé | brancher le gel d'EnnemiBase sur draugr (petit) ; villageois LOD 2 gelés comme les gardes ; unifier l'héritage plus tard | ouvert (lot G proposé) | certain (code) ; coût à mesurer (sondes D) |
-| **HR-031** (A-10 = D-01 ; D §2.2-2.3) | P1 | Chaque rayon reconstruit une liste d'exclusion de TOUS les ennemis du monde | projectile.gd:390-396 ; magie/projectile_sort.gd:91-95 ; draugr.gd:462-471 ; combat/ennemi_base.gd:306-341 ; combat/sang.gd:264-268 ; camera_tp.gd:63-66 ; fx/pixel_critters.gd:240 ; combat/suivi_lancer.gd:46-68 | ennemis vivants sur le calque 1 comme le décor ; exclusion par RID ; suivi_lancer : `find_children` + `PhysicsShapeQueryParameters3D.new()` par pas | pluie de flèches / 45-200 draugrs (sonde `--extra-draugrs`) | O(rayons × ennemis du monde) = quadratique avec le contenu | calque « acteurs » + `collision_mask` ; à défaut cache invalidé à l'ajout/retrait | ouvert (lot R proposé) | certain (code) ; pente à mesurer |
-| **HR-032** (C-02) | P1 | Dépouilles non fouillées jamais retirées et sauvegardées | butin.gd:96-97, 164-189 ; butin_tables.gd:318-346 ; draugr.gd:594-596 | au-delà de 10 ragdolls/zone, dépouille statique permanente, écrite dans `ButinTables.corps` | 10 cycles de 50 ennemis sans fouiller (C §5.1 variante B) | nœuds, maillages skinnés, appels et ombres sans borne ; sauvegarde qui grossit | plafond global (ex. 30) ; au-delà sac « Dépouille » 1 maillage même contenu, ou disparition après N jours hors champ | ouvert (**décision utilisateur** : change le gameplay) | certain (code) ; pente à mesurer |
-| **HR-033** (C-07) | P1 | Textures « monde entier » à résolution fixe | sol.gd:10-11, 61-64, 127-140 ; ps1.gdshader:27-35, 389-432 ; couche_neige.gd:27-28 | carte de sol 960² (0,25 m), empreintes 32 texels/m, relief 121² figé | calcul à 1 km² | carte 4 000² = 64 Mo, empreintes 32 000² = 1 Go (impossible) ; 5 km² : 320 Mo de carte de sol | tuiles 256² autour du joueur ; empreintes en anneau glissant | ouvert | certain (calcul) |
-| **HR-034** (C-13) | P1 | Ombres du soleil ≈ 60 % du GPU de la place | monde.gd:646-649 ; docs/OPTI_2026-11-20_gpu_rendu.md | 649 projeteurs, 644 k tris d'ombre ; chaque pièce d'armure projette | place 12 h (banc D : GPU 15,8-16,3 ms) | contenu ×2 au village → GPU > 16,7 ms sur Iris Xe | une ombre par perso, accessoires sans ombre, `shadow_mesh` des fusionnés, portée d'ombre des PNJ > 30 m ; planche ×2 | ouvert (lot V2, validation visuelle) | certain (mesures 11-20 + D) |
-| **HR-035** (C-14) | P1 | Personnages ≈ 45 % des appels, LOD d'armure neutralisé | rpg/armure_visible.gd:568-570 (`lod_bias = 64`) | garde 40-48 GI, villageois 8-9 | place : 1 076-1 235 appels (D) | coût linéaire en persos visibles ; 50 ennemis = 400-2 400 GI + ombres | fusion des pièces d'armure par matière à l'équipement ; LOD par distance | ouvert (lot V2) | certain (mesures) ; ×5 à mesurer |
-| **HR-036** (C-15) | P1 | Limite de 8 lumières par objet (rendu Mobile) déjà atteinte la nuit au village | monde.gd:668-736 (morceaux 60 m) ; maillages fusionnés ≤ 145 m ; projectile.gd:202-207 | gros maillages recevant toutes les lumières ; lumières d'intérieur sans masque ; givre non plafonné | place 21 h = 9 lumières dans le champ | lumières qui disparaissent/clignotent dès qu'on ajoute torches/villages (déjà vu avec Terrain3D) | découper les fusionnés par quartiers ≤ 32 m ; `light_cull_mask` intérieur ; 4 lumières de projectiles max ; outil de comptage | ouvert | certain (doc + code) ; comptage à faire |
-| **HR-037** (C-12 ; D biais 1-3) | P1 (méthode) | Les mesures ne représentent pas le jeu joué | jeu.gd:30-37 (`mode_outil`) ; env/env_maison.gd:64-71 ; meteo/meteo.gd:104 ; banc_fps.gd:86-101 ; ecran_titre.gd:85 | tout argument utilisateur = mode outil → EnvMaison, météo, critters, vsync coupés ; le banc mesure pendant la construction de la grotte et des 14 modèles d'ennemis (gels 4,2-5 s, 1 % bas ~1 FPS à la place) | banc_fps_exe.sh actuel | aucun chiffre existant ne vaut pour la config joueur ; décisions perf faussées (§12) | série config joueur (`--env-maison --critters --meteo=…`) ; banc qui attend `monde.pret` + fonds ; MEMORY_STATIC=0 en release → RAM processus | ouvert (agent D : config joueur + sonde propre en cours) | certain |
-| **HR-038** (E §3.1) | P1 | Le verdict de la suite ignore les erreurs moteur ; journaux écrasés | outils/tous_les_tests.sh:205 | seuls rc, `SCRIPT ERROR`, `ECHEC` comptent | dernière suite conservée (11-23/24) : 119/157 journaux avec `ERROR:`, 130 avec fuites à la sortie, déclarés OK | erreurs silencieuses masquées (§14) ; aucune suite complète conservée depuis 10 jours | compter `ERROR:` avec liste blanche justifiée ; `--log-file` par test ; dossier horodaté | en cours lot T | certain |
-| **HR-039** (00 §C ; reseau.gd:131 revérifié) | P1 | Réseau non prêt pour 1 km² coop 4 | reseau/reseau.gd:127-133 ; reseau/replicateur.gd:58-62, 68 ; reseau/rejoindre.gd | évènement fiable diffusé à TOUS sans pertinence ; instantané d'arrivée = monde entier ; chaque invité génère tout ; Replicateur O(entités × pairs) ; marionnettes hors pertinence figées visibles | coop 4 sur grande carte (non testable avant les morceaux) | bande passante et CPU hôte linéaires en monde entier ; invités qui voient des PNJ figés | pertinence par zone pour les évènements ; instantané par morceau ; marionnettes cachées hors pertinence | ouvert | certain (diffusion) ; coût à mesurer (session_longue) |
-
-## P2 — performance, architecture, maintenabilité (50)
-
-| id | crit. | titre | fichier:ligne | cause | reproduction | conséquence | correction proposée | statut | preuve |
-|---|---|---|---|---|---|---|---|---|---|
-| HR-040 (B-09 = E-08) | P2 | Deux écritures du même `_auto.json.tmp` | monde.gd:1617-1622, 1552, 1571-1573 ; menu_pause.gd:182-189 | `sauvegarder()` synchrone ne regarde pas `_sauv_fil` ; `Jeu.quitter` (OS.kill) n'attend pas l'autosauvegarde | Continuer sur l'automatique puis quitter pendant une autosauvegarde | « Sauvegarde impossible », dernières minutes perdues (pas de corruption grâce à la relecture) | `_suivre_autosauvegarde(true)` en tête ; `.tmp` à nom unique ; T-S6 | en cours lot S | certain (code), rare |
-| HR-041 (E-10) | P2 | Version future rétrogradée, fichier personnage jamais migré | jeu.gd:283-289 ; migration.gd:24-26 ; sauvegarde_multi.gd:15 | validation = « parse en Dictionary » ; version > VERSION lue au mieux puis réécrite en v2 | ancien exe sur une sauvegarde récente | clés inconnues perdues | refuser l'écrasement d'une version supérieure ; migrer le personnage ; T-S10 | en cours lot S | certain |
-| HR-042 (E-13) | P2 | Une valeur NaN/INF bloque toutes les sauvegardes de la session | monde.gd (export) ; sauvegardes.gd:89 | `JSON.stringify(NAN)` non-JSON → relecture refusée | position NaN après un bug physique | plus aucune sauvegarde jusqu'à la fin de session | assainir les flottants (`is_finite`) ; T-S8 | en cours lot S | à mesurer |
-| HR-043 (E-09) | P2 | L'export de sauvegarde fige les objets en vol | objets_vivants.gd:665-668 ; objet_vivant.gd:148-160 | `exporter()` appelle `endormir()` | lancer un objet puis autosauvegarde | objet figé en l'air ; aller-retour non pur | exporter le transform sans endormir ; T-S5 | ouvert | certain |
-| HR-044 (E-11) | P2 | Fichier de sauvegarde qui grossit sans purge | objets_vivants.gd:662 ; quetes.gd:187 ; butin_tables (`pilles`, `corps`, `restes`) ; lacher.gd:44 ; crime | états d'ids orphelins conservés, tous les évènements vus, contenants ouverts | longue partie / 1 km² | 100 Ko-1 Mo estimé, `stringify` indenté + relecture sur le fil principal | purge des ids inconnus, persistance par morceau, sortie sans indentation ; T-S11 | ouvert | certain (code) ; taille à mesurer |
-| HR-045 (A-14) | P2 | Sauvegarde relue en direct depuis le disque par 6 fichiers | tertre.gd:1052-1058 ; grotte_acces.gd:806-812 ; menu_pause.gd:277 ; ecran_titre.gd:973, 999, 1164 ; jeu.gd:176-317 | pas de modèle en mémoire ; `_morts_sauvegardes` copié 2× | lire pendant une écriture / invité sans fichier | états divergents | `Sauvegardes.lire_courante()` avec cache invalidé à l'écriture | ouvert | certain |
-| HR-046 (A-20) | P2 | 859 `static var` d'état de partie remis à zéro à la main | monde.gd:243-246 ; Marchand, ButinTables, Stockage, ObjetsVivants, ZoneBiome.actif, Elements.joueur, PixelFx._en_cours… | pattern « classe statique = service » | oubli d'un `reinitialiser()` | fuite d'une partie sur l'autre (masquée par la relance, HR-013) ; prérequis du déchargement | registre d'états avec `reinitialiser()` en un point + test d'état vierge | ouvert (lot X) | certain |
-| HR-047 (A-19) | P2 | 162 `_process`/`_physics_process`, 259 `connect` / 11 `disconnect` | scripts/ | conçu pour un monde jamais déchargé | libération d'un morceau | connexions pendantes vers autoloads/statiques | désactivation par zone dans le gestionnaire de morceaux | ouvert | certain (comptes) |
-| HR-048 (A-08) | P2 | Arrêt du temps : 5 parcours de l'arbre entier | magie/arret_temps.gd:248-258 | `find_children("*", …, true)` | lancer le sort | pic ∝ nœuds du monde | registres/groupes tenus à jour | ouvert (après lot F, même fichier) | certain |
-| HR-049 (A-09 ; D §2.2) | P2 | Entrée sous terre : `find_children` sur tout le monde (~18-19 k nœuds) | monde.gd:1263-1292 | balayage par type | entrer/sortir crypte ou grotte | pic à chaque transition, croît avec le monde | groupe « interactif_surface » rempli à la création | ouvert | certain |
-| HR-050 (D §2.1-2.2) | P2 | Horloges globales et AnimLod en O(population du monde) | vie.gd:139 ; hud_combat.gd:166 ; musique.gd:70 ; hud.gd:547, 603 ; crime.gd:1128 ; effets_sol.gd:118 ; anim_lod.gd | balayages des groupes « ennemis »/« villageois » à 2-10 Hz ; AnimLod parcourt tous les PNJ inscrits chaque image | sonde d'échelle | coût linéaire en contenu total | requêtes spatiales / listes par zone active | ouvert | certain (code) ; à mesurer |
-| HR-051 (D §2.1) | P2 | `_process` permanent par cassable | cassable.gd | accumulateur de veille par objet et par image | N cassables au repos | un appel GDScript par objet et par image | réveil par évènement / minuterie partagée | ouvert | certain ; à mesurer |
-| HR-052 (D-09) | P2 | Audio procédural (vent, feu) échantillon par échantillon en GDScript | monde.gd:2034-2077 | 22 050 échantillons/s avec `randf`/clamps | toujours | coût CPU constant sur le fil principal | flux pré-généré en boucle ou générateur natif | ouvert | certain ; coût à mesurer |
-| HR-053 (C-03) | P2 | `Palette.materiaux` garde une référence forte à chaque matériau | palette.gd:24, 221-224 (45 appelants) | jamais retiré hors fermeture | apparitions/disparitions de PNJ (streaming, réapparition) | fuite linéaire de RID matériaux | `Array[WeakRef]` ou réglage en `global uniform` | ouvert | certain (code) ; [H] croissance |
-| HR-054 (C-04) | P2 | `Elements.journal` jamais vidé, garde des nœuds | combat/elements.gd:48, 110, 213 | append à chaque réaction | 8 h de combat magique | fuite lente, références pendantes | anneau de 200 / mode outil seulement | ouvert | certain |
-| HR-055 (C-05) | P2 | Journaux réseau de diagnostic jamais vidés | reseau/reseau_sol.gd:23, 112 ; combat_coop.gd:32 ; reseau_projectiles.gd:56 ; pvp_coop.gd:39 | `reinitialiser()` appelé par aucun script du jeu | coop 3 invités 8 h | ~170 000 dictionnaires (~50 Mo [H]) par machine | anneau 512 / mode outil ; reset en début de session | ouvert | certain ; taille à mesurer |
-| HR-056 (C-06) | P2 | Crypte, donjon, grotte résidents toute la partie | tertre.gd:216-240 ; grotte_acces.gd:112-135, 700-728 | construits une fois, téléportation | ajouter des donjons | RAM/VRAM/collisions ×N donjons même à 1 km | modèle `Interieur.paresseux` appliqué aux donjons | ouvert | certain ; part à mesurer |
-| HR-057 (C-08) | P2 | Effets au sol : ~48 Mo/s d'allocations et téléversements complets | effets_sol.gd:16, 131-132, 214-218 | `to_byte_array()` 1,6 + 0,8 Mo jusqu'à 20×/s | combat de feu/glace | saccades possibles | buffers persistants, mise à jour d'un rectangle, RGBAH | ouvert | certain ; saccades [H] |
-| HR-058 (C-11 ; A-28 lié) | P2 | Textures 2048² non compressées non lues par le shader PS1 | assets/modeles/humains/*.png.import ; comete_ombre.png | 396/488 sans compression ; Normal/Roughness importées | — | somme théorique 1,45 Go ; VRAM mesurée ~1 Go (D) sur iGPU partagé | `size_limit=512`, ne pas importer les cartes non lues ; jugé sur planche | ouvert (**validation visuelle utilisateur**) | certain (fichiers) ; part chargée à mesurer |
-| HR-059 (C-16) | P2 | Jusqu'à 3 systèmes de neige simultanés | env/env_maison.gd:19, 76-99, 173-174 ; fx/pixel_fx_neige.gd:11-21 ; neige.gd:9 ; monde.gd:1461-1469 | ancienne neige seulement `emitting=false` ; `amount` alloué au maximum | dehors, config joueur | 11-14 k particules permanentes, jamais mesurées | libérer l'ancienne neige ; `amount` selon la qualité | ouvert | certain ; coût [H] |
-| HR-060 (C-17) | P2 | Arrière-plan centré sur (0,0), jamais coupé | arriere_plan.gd:36-37, 162, 169 | `custom_aabb` géante, R_MIN 150 m | carte 1 km² | l'anneau traverse la zone jouable | recentrage par paliers sur le joueur, secteurs | ouvert | certain |
-| HR-061 (00 §B ; A §1 ; D) | P2 | `thread_model=1` : gain de rendu en fil séparé abandonné sans re-mesure | project.godot:69 ; fil_verrou.gd:1-14 ; docs/COMPAT_GPU.md §10 | choix volontaire (61befdde, minidumps Intel) | A/B `--render-thread separate` (chaîne D en cours) | exe 25,6 → 42,1 FPS perdus selon OPTI 11-20 | mesurer l'A/B ; corriger la course de RID avant de repasser à 2 | ouvert (**décision utilisateur**) | à mesurer |
-| HR-062 (A-11) | P2 | `PERIODE_TEST_EQUIPEMENT := true` dans l'exe | jeu.gd:45-50 ; monde.gd:1772-1795 ; joueur.gd:328 | drapeau de période de test laissé actif | toute nouvelle partie de l'exe | tout l'équipement, +5000 pièces, sac sans limite : gameplay et tests faussés | repasser à false (1 ligne) | ouvert (**décision utilisateur**) | certain (revérifié) |
-| HR-063 (A-12) | P2 | ~496 options d'essai et ~500 lignes d'outillage dans le code de jeu | 137 fichiers / 233 `get_cmdline_user_args()` ; monde.gd:2165-2660 | outillage greffé dans le runtime | — | chemins rarement exercés ; comportement selon les arguments | lecteur d'options unique ; nœud « Outillage » seulement en mode outil | ouvert | certain |
-| HR-064 (A-13) | P2 | 48 JSON de données sans validation de schéma | faune.gd:60, crime.gd:240… | seul `is Dictionary` vérifié | clé manquante dans un JSON | erreur en pleine partie | validateur par fichier lancé par un test | ouvert | certain |
-| HR-065 (A-15) | P2 | 14 scripts > 1 500 lignes, 28 fonctions > 150 lignes | gestion_magie 4 010, crypte_decor 3 006, monde 2 696… ; sol.gd:193 (389 l.), draugr `_physics_process` (354 l.) | accrétion | — | régressions croisées, revue difficile | découper seulement ce que l'agrandissement touche (monde, draugr, village) | ouvert | certain |
-| HR-066 (A-16) | P2 | Versions successives toutes actives (sang + sang_v3, sol + sol_v2, 5 fichiers de donjon…) | combat/sang.gd, sang_v3.gd ; sol/sol_v2 ; village_bati/_q ; crypte_* ; grotte_* | remplacement par ajout | — | double coût, comportement selon la branche | trace de chargement puis retrait lot par lot | ouvert (accord utilisateur avant retrait) | certain |
-| HR-067 (A-17) | P2 | 195 blocs de 10 lignes dupliqués entre fichiers | textures procédurales ; draugr_nordique↔guerrier_nordique ; garde_village↔villageois | copier-coller | — | correctifs à faire N fois | factoriser les briques communes | ouvert | certain |
-| HR-068 (A-18) | P2 | Filtre d'export maintenu à la main, scènes de test exportées | export_presets.cfg:11 | pas de dossier « dev » | — | exe plus gros, risque d'exclure un fichier utilisé | dossiers `_dev/` exclus par motif | ouvert | certain |
-| HR-069 (A-21 ; E §2.2, §3.1) | P2 | 73 tests hors suite (44 sans aucun runner), dont déterminisme, relief, météo, eau ; réseau jamais dans la suite | outils/tous_les_tests.sh ; outils/test_determinisme_monde.gd | ajoutés hors liste ; déterminisme 2 systèmes sur ~20, un seul processus | — | le déterminisme (prérequis morceaux + coop) n'est jamais vérifié | inscrire/supprimer ; déterminisme v2 en 2 processus (E §4.2) ; `test_tout_reseau.sh` au passage de fusion | en cours lot T | certain |
-| HR-070 (E §3.2 ; 00 §B) | P2 | 5 échecs connus + 2 intermittents non analysés | test_arme_deux_mains, test_coups_tps, test_combat_epee, test_vie, test_shaders_sans_discard ; test_escaliers_village, test_cassables_partout | attentes périmées / gestes modifiés / temps réel | relancer la suite | la suite ne peut pas servir de non-régression | analyser chaque échec (code ou test) | en cours lot T | probable (journaux absents) |
-| HR-071 (B-10) | P2 | Pause solo sans compte des sources | reseau/pause_coop.gd:33-58 | `liberer` relance le monde même si une autre fenêtre reste ouverte | masqué par l'exclusivité des fenêtres | monde actif avec une fenêtre ouverte | compter les sources en solo ; T14 | ouvert | probable |
-| HR-072 (B·C5) | P2 | Relâchement du clic perdu pendant la pause | mains.gd:770-791 | — | relâcher en pause | charge / sort bloqué à la reprise | resynchroniser avec `Input.is_mouse_button_pressed` | ouvert | certain |
-| HR-073 (B·C6) | P2 | Changer d'arme en plein coup | mains.gd:493 | nouvelle arme sur le geste de l'ancienne | touches 1-0 pendant une attaque | portée/dégâts incohérents | refuser ou `forcer(EQUIPER)` ; T9 | ouvert | certain |
-| HR-074 (B·C7) | P2 | Finisher terminé par un mort | mains.gd:1852 | pas de garde `mort` | mourir pendant un finisher | dégâts posthumes | garde `mort` | ouvert | probable |
-| HR-075 (B·C8) | P2 | Résurrection sans remise à zéro des états | joueur.gd:485 | magie, combat, entrées, lenteur, accroupi, esquive gardés | mourir accroupi/en charge | reprise ralentie/en charge | remise à zéro complète ; T7 | ouvert | certain |
-| HR-076 (B·C9) | P2 | Fenêtres coop non fermées à la mort | crochetage.gd, marchand.gd, fenetre_butin.gd | — | mourir avec la fenêtre ouverte | `en_dialogue` bloqué | fermer à la mort | ouvert (après lot C : fichiers communs) | certain |
-| HR-077 (W7) | P2 | Squelettes invoqués survivent à la mort du joueur | draugr.gd:1041-1047 ; tertre.gd:1015-1047 | reset du tertre incomplet | mourir contre Svanhild | squelettes restants | les retirer au reset | ouvert | certain |
-| HR-078 (W8) | P2 | Entrée en attente qui survit à la mort | tertre.gd:1082-1096, 122-124 | `_entree_en_attente` non annulée | mourir pendant l'entrée | ressuscité téléporté dans la crypte | annuler à la mort | ouvert | probable |
-| HR-079 (W9) | P2 | `_passer` relançable pendant son fondu | grotte_acces.gd:763-783 ; tertre.gd:1082 | pas de booléen | E répété pendant le fondu | double entrée, 2 autosauvegardes, `_sous_terre` doublé | `_en_passage` ; T5 | ouvert | certain |
-| HR-080 (W10 ; lié HR-013) | P2 | Tâches `_peindre` de la crypte non attendues à la sortie | tertre.gd:86-100, 216-238 | `_exit_tree` incomplet | fermer pendant le chargement | plantage possible à l'arrêt | attendre les tâches ; T20 | ouvert (lot X) | probable |
-| HR-081 (W11) | P2 | Id de bête réutilisé alors que l'ancien cadavre existe | faune.gd:296-297, 316 | — | coop, bête tuée puis réapparition | réplicateur écrasé, corps désynchronisé | id unique tant que le corps existe | ouvert | probable |
-| HR-082 (N4) | P2 | `rendre_achat`, `prix`, `k` de l'invité non bornés | reseau/marchand_coop.gd:105-116 | confiance au client | invité modifié | stock fabriqué, bourse vidée | bornes côté hôte | ouvert | certain |
-| HR-083 (N5) | P2 | Arrestation : choix acceptés sans arrestation, jet fourni par l'invité | crime_coop.gd:191-204 | idem | — | triche | valider côté hôte | ouvert | certain |
-| HR-084 (N6) | P2 | Rappel « gagné » sans `is_valid()` | reseau_lieux.gd:158-159 | — | cible libérée entre-temps | butin perdu | tester `is_valid()` | ouvert (après lot C) | probable |
-| HR-085 (N7) | P2 | Déconnexion pendant un échange : objet perdu | marchand_coop | encaissement avant livraison | — | perte | transaction en 2 temps | ouvert (après lot C) | certain |
-| HR-086 (N8) | P2 | Objet lâché par un invité purement local | lacher.gd:24-48 | — | invité lâche puis part | objet perdu | diffusion/arbitrage hôte | ouvert | certain |
-| HR-087 (N9) | P2 | `_attente` de Rejoindre jamais vidé | reseau/rejoindre.gd:8, 50 | — | déconnexion | faible tant que la relance de processus existe | vider à la déconnexion | ouvert (après lot C) | probable |
-| HR-088 (D biais 4) | P2 | L'exe seul ne trouve pas `eosg.gdextension` (10 erreurs de script EOS au lancement) | addons EOS ; export | — | lancer Hollowrim.exe du Bureau | erreurs au démarrage ; coop EOS à vérifier dans l'exe | vérifier l'export de la gdextension | ouvert | probable (journal D) |
-| HR-089 (B contrôles) | P2 | Aucun plafond pour les flèches et armes plantées | combat/impacts_lances.gd:303, 716 (groupe `armes_plantees`) | pas de `MAX_*` contrairement au sang/éclats | 500 flèches (T12) | nœuds qui s'accumulent | plafond + recyclage du plus ancien | ouvert | à mesurer |
-
-## P3 — secondaire (25)
-
-| id | crit. | titre | fichier:ligne | cause | reproduction | conséquence | correction proposée | statut | preuve |
-|---|---|---|---|---|---|---|---|---|---|
-| HR-090 (B·C10) | P3 | Variable typée affectée avant le test de validité | telekinesie.gd:431 | motif de HR-017 | objet TK libéré | erreur ponctuelle | même correction | ouvert | certain |
-| HR-091 (B·C11) | P3 | Lambdas de minuterie sans `weakref` | combat/sang_v3.gd:247 ; combat/mannequin.gd:193, 196 | — | nœud libéré avant la minuterie | erreur ponctuelle | `weakref` | ouvert | certain |
-| HR-092 (B·C12) | P3 | Ralenti qui revient après la mort | combat/retour_impact.gd:30 | — | — | cosmétique | garde `mort` | ouvert | probable |
-| HR-093 (B·C13) | P3 | Vie lue avant progression/équipement au chargement | monde.gd:1853 | ordre d'import | charger | quelques PV perdus | réordonner | ouvert | certain |
-| HR-094 (B·C14) | P3 | `attaquer()` : `await` sans contrôle | mains.gd:793 | — | tests seulement | — | contrôle après await | ouvert | certain |
-| HR-095 (W12) | P3 | `node_added` jamais déconnecté | village.gd:506-509 | — | — | coût CPU | déconnecter | ouvert | certain |
-| HR-096 (W13) | P3 | Villageois nés sous terre jamais gelés | monde.gd:912-928 | `--sans-fonds` seulement | — | — | — | ouvert | certain |
-| HR-097 (N10) | P3 | Gestionnaires RPC sans `has`/`get` | marchand_coop.gd:115 ; crime_coop ; quetes_coop.gd:82-87 ; rejoindre.gd:63 ; reseau_corps | — | message malformé | erreur de script | accès défensifs | ouvert | certain |
-| HR-098 (N11) | P3 | Contributeurs de Rejoindre jamais retirés | crime, quetes, faune | — | — | — | retrait en `_exit_tree` | ouvert | certain |
-| HR-099 (N12) | P3 | Double écriture du personnage à la perte de l'hôte | apport_personnage.gd | — | — | inoffensif | une seule écriture | ouvert (S le touchera) | certain |
-| HR-100 (N13) | P3 | `ReseauCorps.importer` sans `joueur_local` ne fait rien | reseau_corps | — | — | corps de l'hôte jamais reposés chez l'invité | attendre le joueur local | ouvert | certain |
-| HR-101 (C-09) | P3 | Dictionnaires statiques par id d'instance jamais purgés | fx/pixel_fx_v4.gd:107 ; magie/foudre_v2.gd:471 ; surface_corps.gd:170-172 | — | 8 h ×20 | faible fuite | purge `is_instance_id_valid` | ouvert | certain |
-| HR-102 (C-10) | P3 | Un AudioStreamPlayer par son, pas de pool | sons.gd:54-86 ; retour_impact.gd:280-295 | — | ×20 ennemis | rotation de nœuds | pool 16-32 | ouvert | certain |
-| HR-103 (C-19) | P3 | Petits surcoûts d'appels/matériaux uniques | magie/runes_orbite.gd ; objet_monde.gd:375-395 | — | — | < 0,1 ms | MultiMesh / cache | ouvert | certain |
-| HR-104 (C-20) | P3 | Shader du sol lourd (voronoï 3×3, 15-20 lectures) | shaders/ps1.gdshader:170-195, 560-760 | — | — | GPU pas goulot dehors | rien sans mesure | ouvert | certain |
-| HR-105 (A-22) | P3 | 23 scripts non atteignables (4 456 l.), 9 scènes de test, 2 shaders et 2 JSON orphelins | voir registre A | code d'essai dans scripts/ | — | bruit, exporté | déplacer/supprimer après accord | ouvert (accord utilisateur) | certain |
-| HR-106 (A-23) | P3 | 62 fonctions candidates mortes | A_fonctions_mortes_candidates.txt | — | — | bruit | vérifier appels dynamiques puis supprimer | ouvert | probable |
-| HR-107 (A-24) | P3 | 19 `const X_ACTIF := false` gardées compilées | pixel_fx_monde.gd:12-15… | — | — | code qui vieillit sans test | retirer ou documenter | ouvert | certain |
-| HR-108 (A-25) | P3 | L'écran titre charge monde.gd (14 preload) pour un nom de fichier | jeu.gd:176, 285, 305, 317 ; ecran_titre.gd:973, 999, 1164 ; menu_options.gd:456 | — | — | chargement inutile | `Sauvegardes.fichier()` direct | ouvert | certain |
-| HR-109 (A-26) | P3 | Arborescence plate (229 fichiers à la racine de scripts/) | scripts/ | croissance organique | — | lisibilité | ranger après stabilisation | ouvert | certain |
-| HR-110 (A-27) | P3 | 10 autoloads EOS chargés hors ligne | project.godot | config du plugin | — | coût de démarrage à mesurer | garder si négligeable | ouvert | à mesurer |
-| HR-111 (A-28) | P3 | `T_Hair_2_Normal.png` dupliquée 3× (4,5 Mo) | assets/modeles/humains, cheveux | imports successifs | — | +9 Mo | dédupliquer (avec HR-058) | ouvert | certain |
-| HR-112 (E-12) | P3 | Mort = progression depuis la dernière sauvegarde perdue (y compris fermeture pendant l'écran de mort) | monde.gd:1653-1655 | choix de design | — | à documenter | documenter | ouvert (comportement voulu à confirmer) | certain |
-| HR-113 (E-14) | P3 | Persistance absente par conception (ennemis vivants, cadavres, météo) | — | — | — | à l'échelle : persistance par morceau nécessaire | voir feuille de route étape 7 | ouvert | certain |
-| HR-114 (E-15) | P3 | `user://` encombré par l'outillage (276 sauvegardes de test…) | %APPDATA%/Hollowrim | jamais nettoyé | — | aucun effet joueur | nettoyage outillage | ouvert (lot T) | certain |
-
----
-
-## Bloquants pour l'agrandissement — feuille de route ordonnée
-
-Base : l'ordre de A_architecture.md §5, confronté à B (B-08 : streaming impossible tant que la recréation plante), C (C-01, C-07, C-17, C-06),
-D (gel et exclusions mesurables tout de suite avec `--extra-draugrs`) et E (déterminisme et ids indissociables de la sauvegarde).
-Deux changements d'ordre par rapport à A : (1) **le déchargement propre (A §5.9) passe avant le gestionnaire de morceaux** — on ne peut pas
-streamer ce qu'on ne sait pas libérer sans planter ; (2) **le gel par distance et les couches de collision (A §5.7-5.8) remontent tôt** : ils sont
-indépendants, petits, mesurables aujourd'hui et réduisent le coût du contenu même sans carte plus grande.
-Estimations en jours-agent réalistes (une session agent ≈ ½ j), hors temps de validation par l'utilisateur.
-
-| # | Étape | HR couverts | Dépend de | Risque | Critère de validation mesurable | Estimation |
-|---|---|---|---|---|---|---|
-| 0 | **Socle stable et mesurable** : lots S, F, C, T terminés ; banc config joueur sans biais (HR-037) | P0 tous, HR-009..023, HR-037, HR-038 | — | faible (petits correctifs) | T1, T3, T5, T17, T20 passés ; suite avec compteur `ERROR:` ; banc config joueur reproductible (dispersion < 5 % sur 2 répétitions) | en cours (≈ 3-4 j cumulés) |
-| 1 | **Gel par distance** des draugrs de surface et des villageois LOD 2 | HR-030 | lot F fusionné (draugr.gd) | moyen : IA qui ne se réveille pas | sonde `--extra-draugrs=0/5/20/45/200` à 150 m : `scripts_physics_med` quasi plat (pente < 10 % de l'actuelle) ; test_villageois, test_vie, test_gel_exterieur verts | 1-1,5 j |
-| 2 | **Couches de collision « acteurs »** au lieu des listes d'exclusion ; registres au lieu de balayages | HR-031, HR-048, HR-049, HR-050 | étape 1 (draugr.gd) | moyen : flèches qui traversent / se bloquent | sonde 200 draugrs + salve de 100 flèches : temps physique ÷ ≥ 2 ; test_archer, test_projectiles, tests combat verts ; pic d'entrée crypte < 50 ms | 1,5-2 j |
-| 3 | **Déchargement propre** : caches statiques vidés, état de partie réinitialisable, fils attendus | HR-013, HR-046, HR-080 | lot S fusionné (monde.gd, jeu.gd) | **élevé** : cause du plantage non prouvée (C §5.4) | build debug : 0 « ObjectDB leaked » / 0 RID fuité à la sortie ; T20 : monde construit/libéré/reconstruit ×3 sans rc ≠ 0 ; exe release : 50 sorties normales sans plantage, puis retrait de `sortie_directe()` | 2-4 j |
-| 4 | **Source unique de l'étendue et des lieux** | HR-025, HR-060 (préparation) | lot S/F fusionnés (monde.gd) | faible si valeurs identiques | captures des 6 lieux du banc identiques pixel à pixel avant/après ; `grep` des littéraux 240/120/121/108/112/116 = 0 hors constante | 1-1,5 j |
-| 5 | **Graines par (système, cellule)** + test de déterminisme v2 (2 processus) dans la suite | HR-027, HR-069 (partie) | étape 4 ; lot T | moyen : forêt différente (décision) | empreinte identique sur 2 processus avec `randf()` parasite ; variante « cellules en ordre inverse » identique | 2-3 j |
-| 6 | **Identifiants stables** + table d'alias dans Migration | HR-028 | lots S et C fusionnés (migration, objets_vivants, quetes) | moyen : vieilles sauvegardes | T-S4 aller-retour octet pour octet sur 3 processus ; anciennes sauvegardes v1/v2 de référence rechargées avec les mêmes morts/objets | 1-1,5 j |
-| 7 | **Relief pur et sans état** (`HauteurMonde.hauteur`) + index spatial des aplanissements | HR-029 (partie) | étape 4 | faible | grille 1 m de `hauteur()` identique (somme de contrôle) ; appel depuis un fil sans erreur ; coût par appel mesuré | 1-2 j |
-| 8 | **Interface typée de monde** (`class_name Monde` + services) et outillage sorti du runtime | HR-029, HR-063 | étapes 4, 7 | faible-moyen | suite complète verte ; `has_method`/`.call` sur monde divisés par ≥ 2 | 2-3 j |
-| 9 | **Producteurs par zone** : chaque étape de placement de `_ready` → fonction (zone, graine) → données, instanciation séparée | HR-026 | 5, 7, 8 | moyen | monde reconstruit par producteurs = empreinte identique à l'étape 5 ; chargement non plus lent (± 5 %) | 4-6 j |
-| 10 | **Gestionnaire de morceaux 80 m à 2 LOD** : terrain, collision locale, végétation ; sol en tuiles ; empreintes en anneau ; donjons paresseux ; arrière-plan recentré ; persistance par morceau | HR-026, HR-033, HR-056, HR-060, HR-044, HR-113, HR-047 | 3, 6, 9 | **élevé** (cœur de l'agrandissement) | scène de test isolée 1 km² simulée (sans agrandir la carte du jeu) : RAM et nœuds bornés en marchant 2 km (pente ≈ 0 après 5 min), aucun pic > 100 ms au franchissement d'un morceau, sauvegarde/rechargement par morceau identique | 6-10 j |
-| 11 | **Gel par zone occupée par N joueurs** (fin du gel « hôte sous terre ») + réseau par pertinence de zone | HR-024, HR-039 | 10 | moyen | T18 : invité en surface non gelé ; session_longue 3 invités : octets/s et CPU hôte indépendants de la taille du monde | 2-3 j |
-| ∥ | **Budget GPU du contenu dense** (parallèle, indépendant de la surface) : ombres, persos, lumières | HR-034, HR-035, HR-036, HR-058, HR-059 | étape 0 (banc fiable) | moyen : DA PS1 (planches obligatoires) | place ×2 contenu (scène de test) : GPU ≤ 16,7 ms sur Iris Xe ; aucun GI > 8 lumières ; planche zoom ×2 jugée identique | 3-5 j |
-
-Total réaliste du chemin critique (étapes 3 → 10) : **≈ 19-31 jours-agent**, plus 1-2 semaines de validations utilisateur. Le passage à 1 km² n'est
-pas envisageable avant l'étape 10 validée ; 5 km² demande en plus HR-039 et une mesure à 5× de l'étape 10.
-
----
-
-## Lots de correction suivants proposés (en plus de S, F, C, T)
-
-Règle : un lot = une branche, des fichiers qui ne recouvrent ni un lot en cours ni un autre lot proposé en parallèle ; sinon il est **séquencé**.
-Fichiers déjà pris : S (monde.gd sauvegarde/chargement, sauvegardes.gd, jeu.gd, migration.gd, apport_personnage.gd), F (village.gd, grotte_decor.gd,
-grotte_acces.gd, main_sort.gd, telekinesie.gd, sorts_esprit.gd, mains.gd, arc_joueur.gd, arret_temps.gd, dragon.gd, combat_coop.gd, avatar_distant.gd,
-draugr.gd), C (butin_tables.gd, tertre.gd, fenetre_butin.gd, objets_vivants.gd, marchand.gd, marchand_coop.gd, reseau.gd, resilience.gd, reseau_lieux.gd,
-rejoindre.gd, quetes.gd, quetes_coop.gd), T (outils/tous_les_tests.sh et nouveaux tests).
-
-| Lot | Contenu (HR) | Fichiers | Quand | Tests de validation |
+| criticité | recensés | corrigés | partiels | ouverts |
 |---|---|---|---|---|
-| **M — mesure fiable** | HR-037 | banc_fps.gd (attendre `monde.pret` + fin des fonds), outils/banc_fps_exe.sh, outils/compare_fps.sh | **maintenant** (aucun conflit) | 2 répétitions config outil + config joueur, dispersion < 5 % ; plus aucun gel > 1 s pendant la mesure |
-| **J — journaux et registres qui fuient** | HR-053, HR-054, HR-055 (sauf combat_coop), HR-101 | palette.gd, combat/elements.gd, reseau/reseau_sol.gd, reseau_projectiles.gd, pvp_coop.gd, fx/pixel_fx_v4.gd, magie/foudre_v2.gd, surface_corps.gd | **maintenant** ; combat_coop.gd:32 après F | cycle C §5.1 ×12 : tailles des journaux bornées ; session_longue 1 h : pente MEMORY_STATIC < 5 Mo/h ; test_magie, test_tout_reseau verts |
-| **V1 — VRAM sans perte** | HR-058, HR-111, HR-059 (partie env_maison/pixel_fx_neige) | `*.png.import` des personnages, env/env_maison.gd, fx/pixel_fx_neige.gd | maintenant (monde.gd:1461 exclu) | VRAM (RENDERING_INFO) avant/après ; planches zoom ×2 des persos et de la neige **validées par l'utilisateur** |
-| **G — gel par distance** | HR-030 (étape 1) | draugr.gd, villageois.gd, garde_village.gd (lecture) | après F | sondes `--extra-draugrs` ; test_villageois, test_vie, test_draugr*, test_gel_exterieur |
-| **R — couches de collision et registres** | HR-031, HR-048, HR-049 (registre seulement), HR-050, HR-051, HR-089 | projectile.gd, magie/projectile_sort.gd, combat/ennemi_base.gd, combat/sang.gd, camera_tp.gd, fx/pixel_critters.gd, combat/suivi_lancer.gd, combat/impacts_lances.gd, vie.gd, hud.gd, hud_combat.gd, musique.gd, crime.gd, cassable.gd, anim_lod.gd ; arret_temps.gd + draugr.gd:462 | après F et G | T11 (200 ennemis), T12 (500 projectiles) : temps physique et nœuds ; test_archer, test_projectiles, test_arret_temps, tests combat |
-| **X — sortie propre / rechargement** | HR-013, HR-046, HR-080 | nouveau caches_statiques.gd + `vider()` des ~38 classes à cache, monde.gd (`_exit_tree`), jeu.gd (`sortie_directe`), tertre.gd (`_exit_tree`) | après S et C | T20 ×3 ; build debug 0 fuite ; 50 sorties release sans plantage ; chargement ×20 (C §5.4) |
-| **P — états du joueur (P2)** | HR-072..HR-079, HR-090..HR-094 | mains.gd, joueur.gd, crochetage.gd, marchand.gd, fenetre_butin.gd, tertre.gd, grotte_acces.gd, retour_impact.gd, sang_v3.gd | après F, C, X | T7, T8, T9, T5 (robustesse mort/dialogue/mains/passages) |
-| **N — réseau P2/P3** | HR-071, HR-081..HR-087, HR-097..HR-100 | pause_coop.gd, faune.gd, marchand_coop.gd, crime_coop.gd, reseau_lieux.gd, lacher.gd, rejoindre.gd, reseau_corps.gd | après C | T14, T17, test_tout_reseau.sh (2 instances) |
-| **SV2 — sauvegarde, suite** | HR-043, HR-044, HR-045, HR-108 | objets_vivants.gd (export), quetes.gd (vus), tertre.gd/grotte_acces.gd (lecture), ecran_titre.gd, menu_pause.gd, sauvegardes.gd | après S, C, P | T-S4 (aller-retour), T-S5, T-S11 (taille/temps) |
-| **W, D, I, H, A, K — agrandissement** | étapes 4-10 de la feuille de route | monde.gd et générateurs | séquentiels après X | critères de la feuille de route |
-| **V2 — budget GPU du contenu dense** | HR-034, HR-035, HR-036 | rpg/armure_visible.gd, persos, interieurs.gd (lumières), projectile.gd (après R) | après M | banc place jour/nuit config joueur ; planches validées par l'utilisateur |
+| P0 | 9 (8 phase 2 + 1 contre-audit) | 9 | 0 | 0 |
+| P1 | 38 (31 phase 2 + 5 contre-audits + 2 sessions 8 h) | 23 | 4 | 11 |
+| P2/P3 suivis | 65 | 31 | 3 | 31 |
+| P2/P3 de phase 2 non suivis | 63 | — | — | 63 (non traités) |
 
-### Décisions demandées à l'utilisateur (rien n'est changé sans accord)
+## 2. P0 — tous corrigés, aucun validé sur 2 PC
 
-1. **`PERIODE_TEST_EQUIPEMENT := true`** (jeu.gd:45, HR-062) : la période de test d'équipement est-elle finie ? Tant qu'elle est vraie, les tests de
-   stabilité et d'équilibre de l'exe ne représentent pas une vraie partie.
-2. **`thread_model` 1 ou 2** (HR-061) : rester à 1 (stabilité, minidumps Intel) ou viser 2 (≈ +60 % de FPS mesuré dans l'exe le 2026-11-20) après
-   correction de la course de RID — à trancher sur l'A/B de l'agent D.
-3. **Plafond des dépouilles** (HR-032) : changer le comportement des corps non fouillés (sac « Dépouille » au-delà de 30, ou disparition après N
-   jours hors champ) modifie le gameplay.
-4. **Forêt et rochers** (HR-027) : accepter une disposition nouvelle (graines par cellule) ou exiger l'identique (précalcul figé, plus lourd).
-5. **Réduction des textures 2048² et allègement des ombres/persos** (HR-058, HR-034, HR-035) : à valider sur planches (DA PS1).
-6. **Suppression de code** (HR-066 versions _v2/_v3, HR-105, HR-106) : seulement après accord.
-7. **Comportements de conception à confirmer** : pas de sauvegarde à la mort (HR-112), persistance absente des ennemis vivants/météo (HR-113),
-   dossier de secours externe toujours optionnel (HR-012 propose des `.bak` locaux, sans changer l'option).
+| id | problème | statut | preuve |
+|---|---|---|---|
+| HR-001 | fermeture pendant chargement → sauvegarde corrompue | CORRIGÉ lot S (03d0fb5b, 1f94f214…) | test_sauvegarde_robuste 68/68, puis 0/82 échecs avec S2 |
+| HR-002 | personnage invité écrasé | CORRIGÉ lot S | idem ; `test_sauvegarde_multi_reseau` sur 2 PC jamais joué |
+| HR-003 | restes de coffre dupliqués (coop) | CORRIGÉ lot C | test_duplication_coop OK, 2 instances locales (lots C, C2, N) |
+| HR-004 | décor local non répliqué | CORRIGÉ lot C | idem |
+| HR-005 | double vente | CORRIGÉ lot C | idem |
+| HR-006 | invité se croit hôte | CORRIGÉ lot C | idem |
+| HR-007 | W1 `_coll_fil` (fil de construction) | CORRIGÉ lot F 2a6ccaec | test_fils_construction |
+| HR-008 | W2 `refus_neige` | CORRIGÉ lot F 28d093a3 | idem |
+| CA-S1 | sacs lâchés par le joueur purgés comme dépouilles après rechargement | CORRIGÉ 33e2a3cf | échoue sans / passe avec |
+
+Risque résiduel : les correctifs coop ne sont prouvés qu'en instances locales ; un vrai réseau (latence, pertes, ordre, NAT, EOS)
+n'est pas couvert. Les fils de construction sont sérialisés en headless (fil_verrou.gd:24) : HR-007/008 ne sont prouvés que par
+lecture, tests headless et une passe « vrais fils » à fenêtre (12 tours, 415 s).
+
+## 3. P1
+
+### Corrigés (23)
+| id | problème | commit / lot | preuve |
+|---|---|---|---|
+| HR-009 | import non transactionnel | S | test_sauvegarde_robuste |
+| HR-010 | renommage non atomique | S | idem |
+| HR-012 | secours local | S | idem |
+| HR-014..017 | états joueur / arrêt du temps incohérents | F (dc0a953f, 4a0784d2) | test_etats_joueur 43 |
+| HR-018 | W3 grotte | F 3c915224 | test_fils_construction |
+| HR-019 | dragon sous terre | F | test_dragon_sous_terre 8/8 (4/8 avant) |
+| HR-020 | W6 cible libérée | F 0fead67a | |
+| HR-021..023 | N1-N3 coop | C | test_duplication_coop |
+| HR-030 | entités lointaines jamais gelées | G 3822ce29 | test_gel_distance 30/30 (9 échecs sans) ; coop : test_gel_depouilles_coop OK (N, d317207d) |
+| HR-031 | exclusions de rayons O(N monde) | R 0798b385 | équivalence 75/75 ; reste O(N_monde) à la reconstruction (exclusions_groupes.gd:84) |
+| HR-032 | dépouilles accumulées | D d1eaa3d7 | corps_butin 238 → 109 ; test cadré sur la bourse, pas sur le ragdoll (butin.gd:256-262, 314-316) |
+| HR-038 | verdict de session ignorant les ERROR | T + e43e3b5a | sessions longues valides depuis |
+| CA-C1 | marionnette d'invité gelée par le gel par distance | 33e2a3cf | échoue sans / passe avec |
+| CA-S2..S5 | lecture sans réparation à l'écran titre ; avis de récupération ; « Continuer » sur la date du fichier chargé ; tmp plus récent adopté / import refusé si erreur de script | S2 16ef8d6b, fusionné 7c09a96f | test_sauvegarde_robuste 11/82 échecs sans → 0/82 ; test_menu_titre ÉCHEC sans → OK |
+| NEW-E1 | `Statuts.infliger` sur un villageois (`vie` = nœud Vie) : 18 SCRIPT ERROR par brûlure ; brûlure perdue pour le PnjCombat | E1 58eac289 | test_erreurs_scripts_e1 : 14 SE sans → 0 ; session finale 0 SE |
+
+### Partiels (4)
+| id | problème | ce qui reste |
+|---|---|---|
+| HR-011 | fsync absent | tmp + rotation faits ; durabilité sur coupure d'alimentation non prouvée |
+| HR-028 | ids = rang d'ordre de création | compteur `_n_idents` monotone (D) ; l'id reste un rang, cassera avec des morceaux chargés dans un ordre variable |
+| HR-033 | textures dimensionnées au monde | « empreintes 1 Go » FAUX (ARCHI_GENERATION) ; la carte de sol 960² reste dimensionnée au monde |
+| HR-037 | mesures non représentatives | protocole écrit (PERF_MEMOIRE.md), jamais appliqué |
+
+### Ouverts (11)
+| id | problème | conséquence |
+|---|---|---|
+| HR-013 | plantage à la sortie masqué par `OS.kill` (rc=116 + 119 erreurs de texture à la sortie de l'exe) | bloque le déchargement complet |
+| HR-024 | « joueur unique » implicite ; hôte sous terre gèle la surface pour les invités | bloque l'activation par joueurs (étape 7) |
+| HR-025 | bornes 240 m en dur (≥ 25 endroits, dont shaders, carte_monde.gd:42, tertre.gd:1009) | bloque l'étape 1 |
+| HR-026 | monde monolithique (monde.gd:104-289 bâtit tout) | bloque tout streaming |
+| HR-027 | RNG global graine 1234 à ordre imposé | bloque la génération par morceau |
+| HR-029 | monde.gd dieu-objet : 2 696 → 2 876 lignes pendant l'audit | aggravé par l'audit lui-même |
+| HR-034 | ombres ≈ 60 % du GPU (649 projeteurs, 644 k tris) | goulot réel du jeu ; non traité |
+| HR-035 | personnages ≈ 45 % des appels de rendu | non traité |
+| HR-036 | limite de 8 lumières | non traité |
+| HR-039 | réseau non prêt pour le passage à l'échelle (pas de pertinence) | 4 tests réseau non tranchés, pas de 2 PC |
+| **NEW-M1** | **mémoire statique Godot +2,07 Mo / 10 min en 2e moitié de la session finale (≈ 12 Mo/h ; 1 383 Mo à 40 min → 1 473 Mo à 8 h), plus qu'en s8h_521dc198 (+1,52 Mo / 10 min)** | seul critère en ÉCHEC de la session finale ; cause inconnue (piste : `corps_butin` 29 → 70, ≈ +5 /h, mode `--test-butin`) ; la RAM du processus baisse en même temps (working set retiré par Windows, §6.3) ; fuite non démontrée, absence de fuite non démontrée |
+
+## 4. P2 / P3 suivis (65)
+
+### Corrigés (31)
+| id | problème | lot / commit |
+|---|---|---|
+| HR-040..042 | sauvegarde (P2) | S |
+| HR-053..055, HR-101 | journaux non bornés | J — test_journaux_bornes 41/41 |
+| HR-062 | PERIODE_TEST_EQUIPEMENT actif | 0585852e (décision utilisateur) |
+| SAUV #6 | coupure entre deux renommages : `.bak` non consulté | S2 |
+| SAUV #11 | `test_sauvegarde_multi --nouvelle` : faux positif (charger() sauté) | N ecf9eb70 (8 ÉCHEC avec, 0 sans) |
+| COOP #2, #3, #4, #6, #7 | vente coop perdue ; renvoi marchand perdu ; demandes bloquées à vie après coupure ; `corps:<id>` pris à vie ; garde butin de l'orphelin | C2 747eb3bd — test_duplication_coop 14 ÉCHEC sans → OK |
+| NEW-E1b | `liquides.gd:196` : `Cassable.matiere()` lue comme propriété (11 SE) | E1 |
+| NEW-E2a | `ObjetVivant` cassé dans son propre rappel de contact (6 + 6 ERROR) | E2 1402d1a1 |
+| NEW-E2b (P3) | `env_nuee.gd:113` axe de quaternion non normalisé (11 ERROR) | E2 2730ffb1 |
+| NEW-E2c (P3) | `env_nuee.gd:450` `looking_at` colinéaire (610 WARNING) | E2 2730ffb1 (base identique à 2·10⁻⁷) |
+| NEW-E4 | fuite `CasseObjets._decoupes` / `_donnees` (~58 Ko de mémoire statique par casse d'un objet déplacé) | E4 1ca8e361 — test_croissance_e4 +7,0 Mo sans → +0,1 Mo |
+| NEW-E5a | saccade ~10 s après le chargement (gel du ragdoll du compagnon : matériaux du bouclier + ombre de contact) | E5 31cb1fed — 698 → 59 ms, image identique au pixel |
+| NEW-E5b | 1re ouverture du menu (938 → 23 ms) et de la carte (610 → 30 ms) | E5 31cb1fed (+~1,8 s de chargement) |
+| NEW-E3 | la nuit, porte de maison refermée = crochet exigé pour SORTIR (joueur enfermé, intrusion comptée) | E3 f42a05b4 (DÉCISION : ouverture de l'intérieur) |
+| NEW-T1 | tests d'arc (projectiles, integration4, pvp) cassés par la garde C3 du lot F | N 9b28eae1 |
+| NEW-T2 | `test_tout_reseau.sh` : faux OK de test_combat_solo (`--path` mal passé) | N 9b28eae1 |
+| NEW-T3 | test_remappage comparait les défauts au vrai `options.cfg` du joueur | bed9e94f |
+| NEW-T4 | test_shaders_sans_discard : liste de référence en retard (4 shaders transparents) | E6 b0981e76 |
+| NEW-T5 | test_coups_tps : accroche du cou lue avant mise à jour (faux échec) | E6 6a1241b1 |
+| NEW-T6 | test_vie : contrôle « danger passé » ignorait la file de sortie d'abri (452cebcc) | E7 5f8857ab (plus strict : écart entre sorties) |
+| NEW-T7 | outil de session : `pause_bloquee` (fenêtre de butin ouverte par E devant la porte) et `sortie_lieu_ratee` (crypte rallumée pendant « menus ») | E3 f42a05b4 — 0 cas dans la session finale |
+| NEW-T8 | outil de session : course sur `m.draugrs` pendant une attente | E1 (`LT.achever_ennemis`) |
+
+### Partiels (3)
+| id | problème | ce qui reste |
+|---|---|---|
+| HR-069 / HR-070 | outillage (lot T) | partiels |
+| NEW-V1 | `Vie._via` rend la ligne droite (rivière, murs) vers la haute rue ; depuis 621eb725 un villageois vu par le joueur n'est plus téléporté, il réessaie sans fin | E7 f12de1b3 : route pont → escalier, 15/18 civils à leur poste au réveil (13 avant). Restent 2 paysans bloqués à 1,9 m de leur porte (rampe de collision probable) et les chasseurs coincés vers (52,8 ; 32,1) : **test_vie ÉCHEC sur 3 contrôles**. Piste : navmesh / AStar du village, ou limite d'essais avant replanification |
+
+### Ouverts (31)
+| id | problème |
+|---|---|
+| COUP-1 | épée, coup 3 : le plat mène (fil 31° pour un seuil de 70°), depuis 3e41dee9 / d0fb4f9a — test_combat_epee ÉCHEC |
+| COUP-2 | claymore c2_a : la lame reste dans la moitié gauche de l'écran, ne touche plus en face, depuis c6361fec — test_arme_deux_mains ÉCHEC |
+| COUP-3 | Cœur de braise sprint_2m : poings imbriqués (4,4 cm pour 5 cm mini), cause non trouvée |
+| ISO-1 | test_sortie : course sur `sauvegarde_test_<hash>` partagé par toutes les instances d'un même dossier de projet (intermittent) |
+| ISO-2 | test_retour_combat écrit le vrai `options.cfg` du joueur puis le restaure octet par octet |
+| RES-1 | banc_reseau, monde_vivant, integration2, avatars : ÉCHEC sur machine saturée, non tranchés (à rejouer au calme contre 6fe6c391) |
+| SAC-C | 1re création d'un mage / troll d'un ident neuf : 425-1 057 ms en headless (préchauffage en fil coupé en headless) |
+| SAC-D | téléportations du bot dans un intérieur : 380-570 ms (artefact du bot ; intérieur bâti en synchrone) |
+| SAC-E | combat 532 ms et PNJ 253 ms (session 521dc198), non reproduits |
+| CRY-1 | test_crypte_combat : contrôle en temps réel (40 ms) qui échoue sous charge (47,4 ms) |
+| STR-1 | ennemis50 : +9,6 % (seuil non tenu) |
+| COOP #5 | double récompense de quête en coop pendant une reconnexion (documenté, non corrigé) |
+| COOP #8 | dégel par distance pendant l'arrêt du temps |
+| COOP #9 | monde.gd:1300 sans garde en monde léger (tertre absent) |
+| COOP #10 | menu coop lâche la télékinésie (à valider par l'utilisateur) |
+| COOP #11 | `Interieurs._modules` lu hors verrou |
+| SAUV #7-#10, #12-#15 | valider_partie avant rotation ; premier_libre ; échecs d'autosauvegarde silencieux ; `.nouveau.json` jamais relu ; liste blanche EOS trop large ; tests de sauvegarde/butin en monde léger ; outils jamais compilés par la suite (`--check-only`) ; la session longue ne relit pas ses sauvegardes (8 constats) |
+| HR-088 | EOS / exe |
+| HR-089 | flèches plantées sans plafond |
+| PERF-1 | O(N_monde) par rayon à la reconstruction ; evitement_acteur, camera_tp, AnimLod O(PNJ) ; `_sur_noeud` ~36 k appels au chargement |
+| T-1 | ~450 orphelins de référence au démarrage (1 128 en plateau en session) — expliqués par des caches (E4), non bornés par un test |
+| T-2 | garde_mort_repulsion modifie la physique dans un rappel |
+| T-3 | 1re entrée de grotte : 1,6-2,6 s (lot T, machine chargée) ; 348 ms dans la session finale (headless calme) |
+| NEW-W1 (P3) | WARNING « Filet anti-chute : joueur ramené » pendant « marcher » (session finale) : le joueur est passé sous le sol, rattrapé ; cause non cherchée |
+
+## 5. Décisions (auditeur et utilisateur)
+
+Décisions de l'auditeur (à valider par l'utilisateur) :
+1. brûlure appliquée au PnjCombat qui a pris le corps d'un villageois (NEW-E1) ;
+2. porte de maison ouverte de l'intérieur la nuit (NEW-E3) ;
+3. liste blanche Jolt resserrée (gardes 0,95-1,05 ; joueur tué accroupi y 0,78-1 ; 8560b614) au lieu de modifier le visuel de la mort
+   accroupie : la session finale en produit 137 ERROR (y 0,868-0,879, x et z ≈ 0,9998), toutes dans ce motif. Le défaut (formes de
+   collision du cadavre ~4 % trop petites pendant l'écrasement) reste présent ;
+4. ouverture du menu et de la carte préparée pendant l'écran de chargement (≈ +1,8 s, machine chargée).
+
+Décisions utilisateur : PERIODE_TEST_EQUIPEMENT = false ; dépouilles non fouillées retirées (boss, quêtes garantis) ; pas de
+sauvegarde à la mort ; nouvelle disposition de forêt acceptée ; ménage du code mort si prouvé ; échelle des gardes en liste blanche ;
+monde continu 1 km² extensible, sans borne en dur.
+
+## 6. Risques nouveaux apparus pendant l'audit
+
+1. **Outillage de session peu fiable jusqu'à e43e3b5a** : deux sessions 8 h perdues (s8h_4e2f7283 morte au démarrage, s8h_9d994dc5
+   relancée par le menu, « VERDICT OK » sur 2 301 s). Corrigé ; les sessions longues antérieures sont à requalifier.
+2. **État global** : 889 → 898 lignes `static var` dans `scripts/` ; incompatible avec plusieurs mondes ou morceaux.
+3. **Mesure RAM du processus inutilisable** : dans `s8h_f12de1b3/ram.csv`, le working set chute de 1 738 à 817 Mo à t = 12 241 s et de
+   853 à 747 Mo à t = 22 732 s sans baisse de la mémoire statique Godot (1 415 Mo à 12 010 s, 1 444 Mo à 21 618 s). Le working set
+   final (780 Mo) est **inférieur** à la mémoire statique Godot (1 473 Mo) : des pages ont quitté le working set. Le critère
+   « pente RAM < 5 Mo/h » est donc rempli par ces chutes, pas par une libération. Entre les chutes, la pente est positive
+   (+2,3 Mo/h de 12 600 à 23 300 s ; +27,9 Mo/h de 23 500 à 28 900 s, 90 relevés). Hypothèse (mise en veille / compression Windows)
+   non vérifiée.
+4. **Trois mécanismes de gel concurrents** (SalleActive, `_geler_exterieur`, gel_distance lié à l'hôte).
+5. **Invariant « libéré = mort »** (lot D, monde.gd:1380-1393, 1749-1756) incompatible avec un déchargement de morceaux.
+6. **Empreinte md5 globale** (lot L) : cassera à la première graine par morceau.
+7. **Isolation des tests** : instances parallèles qui se partagent un fichier de sauvegarde ; un test qui écrit dans les options réelles.
+8. **Liste blanche** : 137 ERROR ragdoll tolérées par session ; une régression de même message mais d'autre cause dans les mêmes bornes
+   passerait inaperçue.
+9. **Chargement plus long** (+~1,8 s, E5) : coût déplacé, assumé.
+
+## 7. Ce qui n'a pas pu être vérifié
+
+Test 2 PC réel ; tests réseau au calme ; `test_tout_reseau.sh` sur la tête ; suite complète sur la tête ; suite `STRICT=2` ;
+suites à fenêtre et session 4 h `--fenetre` ; banc exe après correction ; 2e session 8 h ; origine de la mémoire statique
+(profil natif) ; concurrence réelle des fils (sérialisés en headless).
+
+## 8. Recommandations
+
+1. NEW-M1 d'abord (AUDIT_REPORT §12.1) ; remplacer le critère working set par une mesure de la mémoire privée engagée (commit) du
+   processus, insensible aux mises en veille.
+2. ISO-1, ISO-2, puis suite complète ; RES-1 au calme ; test 2 PC.
+3. NEW-V1 (test_vie) ; COUP-1..3 par la chaîne de capture, montrés avant fusion ; COOP #5.
+4. Lot P (GPU) après un banc exe opposable.
