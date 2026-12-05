@@ -76,7 +76,7 @@ if [[ -z "${SANS_TESTS:-}" ]]; then
 		test_crypte onglet_carte determinisme_monde mage_ia troll_ia ennemis_nordiques vegetation_biome chemin_biome collisions_biome
 		terrain_sans_discard shaders_sans_discard)
 	for mo in "${MOTIFS[@]}"; do
-		GODOT="$ENVELOPPE" JOURNAUX="$OUT/tests" TEMPS_MAX=600 bash "$ICI/outils/tous_les_tests.sh" "$mo" > "$OUT/suite_$mo.txt" 2>&1
+		SUITE=etendue GODOT="$ENVELOPPE" JOURNAUX="$OUT/tests" TEMPS_MAX=600 bash "$ICI/outils/tous_les_tests.sh" "$mo" > "$OUT/suite_$mo.txt" 2>&1
 		rc=$?
 		n_lances=$(grep -acE "^(OK|ÉCHEC) +test_" "$OUT/suite_$mo.txt")
 		[[ $n_lances -eq 0 ]] && rc=1   # motif sans test : à signaler, pas un succès

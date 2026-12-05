@@ -128,9 +128,20 @@ func _tester() -> void:
 		b.queue_free()
 
 	# --- 7. résurrection (mort du joueur sous terre)
+	# Cas réel (tertre.gd, grotte_jeu.gd) : un ennemi tué DEPUIS la dernière sauvegarde revient. Un mort relu de la sauvegarde
+	# (id_tue après l'étape 5) reste mort : il est dans morts_charges du donjon et de la grotte, et oublier_mort n'y touche pas.
 	if api:
-		m.oublier_mort(id_tue)
-		_verif(not m.est_mort(id_tue) and not _morts_sauves().has(id_tue), "oublier_mort : le tué revient (plus dans la sauvegarde)")
+		var id_resu := "essai:morceau_a:2"
+		var r: CharacterBody3D = m.creer_draugr("sbire", _point(43.0, -1.0), 0.0, false, {"ident": id_resu})
+		await _images(2)
+		await _tuer(r)
+		var mort_avant: bool = m.est_mort(id_resu) and _morts_sauves().has(id_resu)
+		if is_instance_valid(r):
+			r.queue_free()
+		await _images(2)
+		m.oublier_mort(id_resu)
+		_verif(mort_avant and not m.est_mort(id_resu) and not _morts_sauves().has(id_resu), "oublier_mort : le tué depuis la sauvegarde revient (plus dans la sauvegarde)")
+		_verif(_morts_sauves().has(id_tue), "oublier_mort ne touche pas un mort relu de la sauvegarde (filet morts_charges)")
 	else:
 		_verif(false, "oublier_mort indisponible (base d'avant l'étape 2)")
 
