@@ -126,10 +126,16 @@ func _lancer() -> void:
 	if _role == "hote":
 		_verif(_res.heberger(_port) == OK, "heberger() OK")
 		print("HOTE_PRET")
-		await _attendre(func() -> bool: return _res.joueurs().size() > 1, 240.0)
+		await _attendre(func() -> bool: return _res.joueurs().size() > 1, 540.0)   # l invité peut attendre une place du slot
 	else:
-		_verif(_res.rejoindre("127.0.0.1", _port) == OK, "rejoindre() OK")
-		await _attendre(func() -> bool: return _res.joueurs().size() > 1 and _res.mon_id() > 1, 90.0)
+		# les deux instances partent ensemble (le .sh prend deux places du slot) : l'hôte peut ne pas écouter encore, on réessaie
+		var t0 := Time.get_ticks_msec()
+		while Time.get_ticks_msec() - t0 < 300000:
+			if _res.rejoindre("127.0.0.1", _port) == OK and await _attendre(func() -> bool: return _res.joueurs().size() > 1 and _res.mon_id() > 1, 6.0):
+				break
+			_res.deconnecter()
+			await get_tree().create_timer(1.0).timeout
+		_verif(_res.est_en_ligne(), "rejoindre() OK")
 	_verif(_res.joueurs().size() == 2, "2 joueurs en ligne")
 	await _barriere("connectes")
 	await get_tree().create_timer(1.0).timeout      # instantané de connexion appliqué
@@ -169,9 +175,15 @@ func _scenario(nom: String, qid: String, remis: String, reprise_perdue: bool) ->
 		_q.signaler(et[n - 1])
 		_verif(_q.fini(qid), "%s : orphelin, quête finie localement" % nom)
 		_verif(_inv().pieces == pieces0 + gain, "%s : orphelin, récompense créditée une fois (+%d)" % [nom, _inv().pieces - pieces0])
+		var coop: Node = _q.get_node("QuetesCoop")
+		print("TEST info  [invite] %s : opérations gardées pour la reprise : %s" % [nom, str(coop.get("_file"))])
 		_verif(await _attendre(func() -> bool: return _res.est_en_ligne() and not bool(_res.get("monde_miroir_orphelin")) and _res.joueurs().size() > 1, 45.0),
 			"%s : reconnexion confirmée" % nom)
 		await get_tree().create_timer(2.0).timeout   # instantané + éventuelle reprise + état de l'hôte
+		if not reprise_perdue:
+			# ce qui a été fait pendant la coupure est renvoyé à l'hôte, qui l'arbitre : la quête est finie SANS rien refaire
+			_verif(await _attendre(func() -> bool: return _q.fini(qid), 5.0), "%s : reprise : l'hôte a arbitré la fin faite pendant la coupure (index %d / %d)" % [nom, _q.index(qid), n])
+		print("TEST info  [invite] %s : après la reprise, file %s, index %d" % [nom, str(_q.get_node("QuetesCoop").get("_file")), _q.index(qid)])
 		if reprise_perdue:
 			# registre de l'invité : sauvegarde du personnage puis rechargement (le personnage est écrit après la reprise)
 			var a: Array = _q.call("exporter_avancees") if _q.has_method("exporter_avancees") else []
@@ -190,7 +202,7 @@ func _scenario(nom: String, qid: String, remis: String, reprise_perdue: bool) ->
 		await _barriere("%s_retour" % nom)
 		if reprise_perdue:
 			_jeter_ops(false)
-			print("TEST info  [hote] %s : %d opération(s) de reprise jetée(s)" % [nom, _ops_jetees])
+			_verif(_ops_jetees > 0, "%s : hôte : la reprise de l'invité est arrivée et a été jetée (%d opération(s))" % [nom, _ops_jetees])
 	await _barriere("%s_reprise" % nom)              # l'hôte traite de nouveau les opérations avant que l'invité refasse l'étape
 	# le joueur refait la dernière étape (chez lui la quête est revenue à l'état de l'hôte, ou déjà finie : sans effet)
 	if _role != "hote":

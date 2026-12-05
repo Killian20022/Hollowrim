@@ -10,17 +10,25 @@ SLOT=/tmp/godot_slot.sh
 [[ -f "$SLOT" ]] || cp "$ICI/../godot_slot.sh" "$SLOT" 2>/dev/null
 LOG="${TMPDIR:-/tmp}/test_quete_coop"; mkdir -p "$LOG"
 lance() {  # role
-	GODOT_MAX="${GODOT_MAX:-3}" GODOT_TIMEOUT=400 bash "$SLOT" "$G" --headless --path "$P" res://outils/test_quete_coop.tscn -- --role="$1" --port="$PORT" > "$LOG/$1.log" 2>&1
+	GODOT_MAX="${GODOT_MAX:-3}" GODOT_TIMEOUT=660 bash "$SLOT" "$G" --headless --path "$P" res://outils/test_quete_coop.tscn -- --role="$1" --port="$PORT" > "$LOG/$1.log" 2>&1
 }
 rm -f "$LOG"/*.log
-# deux instances qui s'attendent : ne partir que si DEUX places du slot sont libres (sinon l'hôte occupe une place et attend un invité
-# bloqué derrière les Godot des autres ; place libre = verrou non pris, test sans le garder)
-libres() { local n=0; for i in $(seq 1 "${GODOT_MAX:-3}"); do flock -n "/tmp/godot_slot_$i.lock" true 2>/dev/null && n=$((n+1)); done; echo $n; }
-for _ in $(seq 1 600); do [[ $(libres) -ge 2 ]] && break; sleep 2; done
-lance hote & H=$!
-for _ in $(seq 1 60); do grep -aq HOTE_PRET "$LOG/hote.log" 2>/dev/null && break; sleep 1; done
-sleep 1
-lance invite & I=$!
+# deux instances qui s'attendent : on PREND d'abord deux places du slot (verrous tenus par ce script), puis on les rend et on lance
+# aussitôt les deux Godot par le slot (l'invité réessaie de rejoindre tant que l'hôte n'écoute pas). Sans cela l'hôte occupait une
+# place et attendait un invité bloqué derrière les Godot des autres agents.
+pris=()
+while [[ ${#pris[@]} -lt 2 ]]; do
+	for i in $(seq 1 "${GODOT_MAX:-3}"); do
+		[[ ${#pris[@]} -ge 2 ]] && break
+		[[ " ${pris[*]} " == *" $i "* ]] && continue
+		exec {fd}>"/tmp/godot_slot_$i.lock"
+		if flock -n "$fd"; then pris+=("$i"); eval "fd_$i=$fd"; else exec {fd}>&-; fi
+	done
+	[[ ${#pris[@]} -lt 2 ]] && sleep 1
+done
+rendre() { local v="fd_$1"; flock -u "${!v}"; eval "exec ${!v}>&-"; }
+rendre "${pris[0]}"; lance hote & H=$!
+rendre "${pris[1]}"; lance invite & I=$!
 wait "$I"; ri=$?; wait "$H"; rh=$?
 echo "--- hôte (rc=$rh) ---"; grep -a "TEST\|ERROR\|SCRIPT" "$LOG/hote.log"
 echo "--- invité (rc=$ri) ---"; grep -a "TEST\|ERROR\|SCRIPT" "$LOG/invite.log"

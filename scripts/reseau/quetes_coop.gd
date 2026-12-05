@@ -55,10 +55,6 @@ func _ready() -> void:
 	var rj := get_node_or_null("/root/Rejoindre")
 	if rj != null:
 		rj.contributeur("quetes", Callable(quetes, "exporter_partage"), Callable(self, "_importer_instantane"))
-	var res := get_node_or_null("/root/Resilience")
-	if res != null and res.has_signal("reconnexion_reussie"):
-		res.connect("reconnexion_reussie", _sur_reprise)
-		res.connect("reconnexion_abandonnee", _sur_abandon)
 
 func _exit_tree() -> void:
 	var r := _r()
@@ -79,9 +75,17 @@ func router(op: String, args: Array) -> bool:
 	var inv: Dictionary = quetes.joueur.inventaire.objets.duplicate() if quetes.joueur != null else {}
 	if orph:
 		_file.append({"op": op, "args": args.duplicate(), "inv": inv})
+		_brancher_resilience()
 		return false
 	_r().envoyer_evenement("quete_op", 0, {"op": op, "args": args, "inv": inv})
 	return true
+
+## Lot Q : Resilience n'existe qu'après la première connexion (Resilience.preparer) : branchée à la première opération gardée.
+func _brancher_resilience() -> void:
+	var res := get_node_or_null("/root/Resilience")
+	if res != null and res.has_signal("reconnexion_reussie") and not res.is_connected("reconnexion_reussie", _sur_reprise):
+		res.connect("reconnexion_reussie", _sur_reprise)
+		res.connect("reconnexion_abandonnee", _sur_abandon)
 
 ## Lot Q : reconnexion confirmée : l'hôte rejoue les opérations faites pendant la coupure (avec le sac de l'invité À CE MOMENT-LÀ, pour les
 ## conditions « objet:… » : les objets remis ont pu quitter le sac depuis). Les récompenses déjà créditées ne le sont pas une seconde fois.
