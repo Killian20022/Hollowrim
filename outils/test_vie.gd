@@ -59,6 +59,27 @@ func _tester() -> void:
 		_fin()
 		return
 	_verif(vie.civils.size() == 18, "18 civils enregistrés (7 nommés dont Bersi le receleur + 10 habitants + Mage Eirwen, lot 2) : %d" % vie.civils.size())
+	# --- lot corr V (NEW-V1) : graphe de points de passage du village (data/vie/graphe_village.json). Pour chaque civil qui a une maison,
+	# porte -> poste et poste -> porte quand la ligne droite est barrée : chaque point de la route est libre (aucun point dans une maison :
+	# la chaîne fixe d'E7 finissait dans la maison h5, et deux habitants butaient sur sa façade) ; les quatre civils coincés à l'audit
+	# (h5 en haute rue, h1 vers l'étal des chasseurs) ont une route dans les deux sens. Ailleurs, [] = ancien passage par la place.
+	var doivent := ["hab_paysan_1", "hab_paysanne_1", "hab_chasseur_1", "hab_chasseresse_1"]
+	var g_ok: bool = vie.get("graphe") != null
+	var sans_route: Array = []
+	var pts_bloques: Array = []
+	if g_ok:
+		for c: Dictionary in vie.civils:
+			var n: Node3D = c["n"]
+			var porte: Vector3 = vie._porte_de(String(c["f"].get("maison", "")), String(c["id"]))
+			if porte == Vector3.ZERO or n.chemin_libre(porte, n.points[0]):
+				continue
+			for r: Array in [vie.graphe.route(n, porte, n.points[0]), vie.graphe.route(n, n.points[0], porte)]:
+				if r.is_empty() and c["id"] in doivent:
+					sans_route.append(c["id"])
+				for q: Vector3 in r:
+					if not n._libre(q):
+						pts_bloques.append("%s %s" % [c["id"], q])
+	_verif(g_ok and sans_route.is_empty() and pts_bloques.is_empty(), "graphe du village : %s nœuds, routes porte <-> poste (sans route : %s ; points bloqués : %s)" % [vie.graphe.taille() if g_ok else 0, sans_route, pts_bloques])
 	var j: CharacterBody3D = m.joueur
 	j.global_position = Vector3(44.0, m.hauteur(44.0, 40.0) + 0.2, 40.0)
 	j.velocity = Vector3.ZERO

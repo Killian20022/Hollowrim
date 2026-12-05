@@ -31,6 +31,10 @@ var _objets_test: Dictionary = {}     # inventaire de l'invité dont l'hôte tra
 ## Audit lot C (N2) : les objets REMIS au donneur ne sortent que du sac de celui qui a rendu la quête (avant : du sac de TOUS les joueurs).
 var _op_de := 0                       # hôte : pair dont l'hôte traite l'opération (0 = l'hôte lui-même) ; posé par QuetesCoop._sur_op
 var _remettants := {}                 # hôte : quête -> pair qui l'a rendue (diffusé dans l'état partagé) ; invité : dernier reçu
+## Lot Q (COOP #5) : invité, récompenses de fin de quête CRÉDITÉES PENDANT UNE COUPURE (hôte perdu, état non arbitré) : id -> true.
+## Quand l'état de l'hôte finit ensuite cette quête, la récompense n'est pas recréditée (et l'entrée est effacée). Suit le PERSONNAGE
+## (clé de sauvegarde « quetes_avancees », SauvegardeMulti.CLES_PERSONNAGE ; absente = vide : anciennes sauvegardes inchangées).
+var recompenses_avancees := {}
 
 var donnees := {}
 ## JOURNAL À INDEX ENTIER (idée OpenMW) : `etat[quête]` EST l'index de la quête = nombre d'étapes faites. 0 / absent = pas commencée,
@@ -241,6 +245,12 @@ func _completer(q: Dictionary, i: int) -> void:
 ## Récompense de fin de quête DANS LE SAC LOCAL : objets remis au donneur, XP, pièces, objets, réputation de faction. En coop chaque joueur
 ## la reçoit chez lui (l'hôte à la fin de la quête, les invités quand l'état partagé leur arrive : QuetesCoop).
 func _donner_recompense(q: Dictionary) -> void:
+	var qid := String(q["id"])
+	if _coop != null and _coop.orphelin():
+		recompenses_avancees[qid] = true      # lot Q : créditée sans l'hôte (voir recompenses_avancees)
+	elif recompenses_avancees.has(qid):
+		recompenses_avancees.erase(qid)       # lot Q : déjà créditée pendant la coupure (objets remis compris) : pas une deuxième fois
+		return
 	var remis: Dictionary = REMIS.get(q["id"], q.get("remis", {}))
 	var invite := _coop != null and _coop.invite()
 	var remettant := 0      # pair qui a rendu la quête (0 = moi, toujours en solo)
@@ -500,6 +510,16 @@ func importer(d: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------------------------------- coop (lot 5a) : état partagé
+## Lot Q : registre des récompenses avancées, pour la sauvegarde du personnage (Monde.exporter_personnage / importer_personnage).
+func exporter_avancees() -> Array:
+	return recompenses_avancees.keys()
+
+func importer_avancees(a: Variant) -> void:
+	recompenses_avancees = {}
+	for id in (a if a is Array else []):
+		if id is String or id is StringName:
+			recompenses_avancees[String(id)] = true
+
 ## Partie PARTAGÉE de l'état (envoyée par l'hôte à chaque changement) : index, événements vus, dates, échecs.
 func exporter_partage() -> Dictionary:
 	var d := exporter()
@@ -529,6 +549,10 @@ func appliquer_partage(d: Dictionary, notifier: bool) -> void:
 		echecs[String(id)] = true
 	if not notifier:
 		_sac = joueur.inventaire.objets.duplicate()
+		# lot Q : l'hôte a fini de son côté une quête dont la récompense a été avancée pendant la coupure : celle-ci compte, rien à refaire
+		for id: String in recompenses_avancees.keys():
+			if fini(id):
+				recompenses_avancees.erase(id)
 	for id: String in etat:
 		var q := _quete(id)
 		if q.is_empty():
@@ -549,10 +573,11 @@ func _notifier_distant(q: Dictionary, i: int) -> void:
 		if etapes.size() > 1:
 			Sons.interface(self, ["ui_quete_debut"], -7.0)
 	if i + 1 >= etapes.size():
-		if not q.get("discrete", false):
+		var deja := recompenses_avancees.has(String(q["id"]))   # lot Q : déjà annoncée et récompensée pendant la coupure
+		if not q.get("discrete", false) and not deja:
 			hud.avis("Quête terminée : " + q["titre"])
 		_donner_recompense(q)
-		if not q.get("discrete", false):
+		if not q.get("discrete", false) and not deja:
 			Sons.interface(self, ["ui_quete_fin"], -6.0)
 		quete_terminee.emit(String(q["id"]))
 	elif hud.has_method("objectif_change"):

@@ -119,6 +119,8 @@ var _pilote := EvitementActeur.Pilote.new()
 var _v_reel := 0.0
 var _sur_place := 0.0
 var _attente := 0.0
+var _replanifie := 0       # lot corr V : détours par le graphe du village déjà demandés pendant ce trajet (remis à 0 par rentrer)
+const REPLANS_MAX := 3     # au-delà, il attend et réessaie comme avant (pas de boucle de détours sans fin)
 var _avance := false
 var _tete: SuiviTete
 var _delai_variete := 12.0
@@ -921,6 +923,7 @@ func rentrer(but: Vector3, entre: bool, via: Array = [], vite := false, poste_jo
 		_eveil_t = 0.0
 	_route = via.duplicate()
 	_route.append(but)
+	_replanifie = 0
 	_entre = entre
 	_vite = vite
 	_poste_vie = null if poste_jour else but
@@ -980,6 +983,15 @@ func _vers_but(dt: float) -> Vector3:
 		_prog_d = INF
 		if coince and (EvitementActeur.vu(self, global_position) or EvitementActeur.vu(self, p)):
 			# vu par un joueur : jamais de saut à travers le décor ; repos 1,5 s puis nouvel essai de l'autre côté
+			# lot corr V (NEW-V1) : aux REPLANS_MAX premiers blocages du trajet, Vie replanifie un détour par le graphe du village
+			# depuis ici (nœud joignable le plus proche, puis d'arête en arête, sans retenter la ligne droite)
+			if _replanifie < REPLANS_MAX and vie != null and vie.has_method("chemin"):
+				_replanifie += 1
+				var detour: Array = vie.chemin(self, global_position, p)
+				if not detour.is_empty():
+					_route = detour + _route
+					_t = minf(_t, 90.0)
+					return Vector3.ZERO
 			_pilote.changer_cote()
 			_attente = 1.5
 			_t = minf(_t, 90.0)
