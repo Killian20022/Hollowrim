@@ -15,10 +15,16 @@ const NB_MANUELS := 3
 const SAUVEGARDE_REELLE := "user://sauvegarde.json"
 
 static var actif := 1
+## Suffixe du fichier de TEST (ISO-1). Vide : nom partagé par les lancements d'un même dossier de projet (certains tests se
+## passent la partie d'un processus à l'autre). Un test qui écrit/corrompt la sauvegarde sans partage y met `suffixe_processus()`.
+static var suffixe_test := ""
+
+static func suffixe_processus() -> String:
+	return "_p%d" % OS.get_process_id()
 
 ## Fichier de TEST de cette copie du projet : un par worktree, pour que deux tests lancés ensemble ne s'écrasent pas.
 static func fichier_test() -> String:
-	return "user://sauvegarde_test_%08x.json" % (hash(ProjectSettings.globalize_path("res://")) & 0xffffffff)
+	return "user://sauvegarde_test_%08x%s.json" % [hash(ProjectSettings.globalize_path("res://")) & 0xffffffff, suffixe_test]
 
 ## Fichier de l'emplacement 1 (celui d'avant les emplacements).
 static func fichier_base() -> String:

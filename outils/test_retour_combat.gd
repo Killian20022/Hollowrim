@@ -120,8 +120,10 @@ func _tester() -> void:
 
 	# --- 3. option chiffres de dégâts
 	_verif(Jeu.OPTIONS_DEFAUT["combat"].has("chiffres_degats") and Jeu.OPTIONS_DEFAUT["combat"]["chiffres_degats"] == false, "option « chiffres_degats » : désactivée par défaut")
-	var sauve := FileAccess.get_file_as_bytes(Jeu.FICHIER_OPTIONS) if FileAccess.file_exists(Jeu.FICHIER_OPTIONS) else PackedByteArray()
-	var existait := FileAccess.file_exists(Jeu.FICHIER_OPTIONS)
+	# ISO-2 : tout se passe dans un options.cfg DE TEST propre à ce processus ; le vrai fichier du joueur n'est jamais ouvert en écriture
+	var vrai_options_avant := FileAccess.get_sha256(Jeu.FICHIER_OPTIONS) if FileAccess.file_exists(Jeu.FICHIER_OPTIONS) else ""
+	var options_test := Jeu.utiliser_options_de_test()
+	_verif(options_test != Jeu.FICHIER_OPTIONS and options_test.contains("options_test_"), "options : fichier de test dédié (%s)" % options_test)
 	Jeu.regler("combat", "chiffres_degats", false)
 	ChiffresDegats.force_actif = -1
 	ChiffresDegats.vider()
@@ -140,14 +142,11 @@ func _tester() -> void:
 		ChiffresDegats.ajouter(g, g.global_position, 2.0, ChiffresDegats.FEU, true)
 	_verif(ChiffresDegats.ajouts == a1 + 1, "tics canalisés : additionnés dans un seul chiffre")
 	_verif(ChiffresDegats.sorte_de({"critique": true, "info": {}}) == ChiffresDegats.CRITIQUE and ChiffresDegats.sorte_de({"critique": false, "info": {"ecole": "glace"}}) == ChiffresDegats.GLACE, "couleur : critique / école de magie")
-	# remise en l'état du fichier d'options du joueur
-	if existait:
-		var f := FileAccess.open(Jeu.FICHIER_OPTIONS, FileAccess.WRITE)
-		f.store_buffer(sauve)
-		f.close()
-	else:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(Jeu.FICHIER_OPTIONS))
-	Jeu.options = {}
+	# fin : le fichier de test disparaît, le vrai options.cfg est resté intact (même empreinte, ou toujours absent)
+	Jeu.fin_options_de_test()
+	var vrai_options_apres := FileAccess.get_sha256(Jeu.FICHIER_OPTIONS) if FileAccess.file_exists(Jeu.FICHIER_OPTIONS) else ""
+	_verif(vrai_options_apres == vrai_options_avant, "le vrai options.cfg du joueur n'a pas changé (sha256 %s)" % (vrai_options_avant if vrai_options_avant != "" else "absent"))
+	_verif(not FileAccess.file_exists(options_test), "le fichier d'options de test est supprimé")
 	Jeu.charger_options()
 	ChiffresDegats.force_actif = 1
 

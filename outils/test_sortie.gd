@@ -16,6 +16,9 @@ func ok(c: bool, texte: String) -> void:
 		echecs += 1
 
 func _init() -> void:
+	# ISO-1 : ce test corrompt puis restaure « la sauvegarde locale » ; un fichier de test propre à ce processus, sinon deux
+	# lancements du même dossier de projet (ou un autre test) se l'écrasent mutuellement.
+	Sauvegardes.suffixe_test = Sauvegardes.suffixe_processus()
 	var racine := ProjectSettings.globalize_path("res://captures/test_sortie").path_join(Time.get_datetime_string_from_system().replace(":", "-"))
 	var ancien := racine.path_join("ancien")
 	var neuf := racine.path_join("neuf")
@@ -70,6 +73,7 @@ func _init() -> void:
 	ok(Jeu.option("sauvegarde", "dossier_secours") is String and Jeu.option("commandes", "sensibilite") is float, "options : types attendus")
 	ok(Jeu.mode_outil(), "mode outil reconnu en --script (titre sauté, options non appliquées)")
 	ok(Jeu.dossier_secours() == "", "pas de copie de secours en mode outil")
+	_nettoyer_fichier_test()
 	print("TEST SORTIE : ", "OK" if echecs == 0 else "ÉCHECS : %d" % echecs)
 	quit(0 if echecs == 0 else 1)
 
@@ -78,3 +82,9 @@ func _ecrire(chemin: String, texte: String) -> void:
 	var f := FileAccess.open(chemin, FileAccess.WRITE)
 	f.store_string(texte)
 	f.close()
+
+## Supprime le fichier de test de ce processus (partie, temporaires, .corrompue, .avant_restauration, .bak).
+func _nettoyer_fichier_test() -> void:
+	var f := ProjectSettings.globalize_path(Sauvegardes.fichier_test())
+	for ext in ["", ".tmp", ".corrompue", ".avant_restauration", ".bak", ".bak2"]:
+		DirAccess.remove_absolute(f + ext)

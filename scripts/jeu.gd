@@ -10,6 +10,9 @@ class_name Jeu
 
 const NOM_PAR_DEFAUT := "Hollowrim"
 const FICHIER_OPTIONS := "user://options.cfg"
+## Fichier d'options réellement lu/écrit. Un test qui règle des options le redirige (`utiliser_options_de_test`) vers un fichier
+## propre à son processus : le vrai options.cfg du joueur n'est alors jamais touché, même si le test plante.
+static var fichier_options := FICHIER_OPTIONS
 const SCENE_JEU := "res://scenes/foret_test.tscn"
 const SCENE_TITRE := "res://scenes/ecran_titre.tscn"
 ## Dossier des sauvegardes avant le renommage (application/config/name = « Nordique (nom provisoire) », sans dossier perso).
@@ -93,12 +96,26 @@ static var sensibilite := 1.0
 static var inverser_y := false
 static var champ_vision := 72.0
 
+## Redirige les options vers `user://options_test_<pid>.cfg` (ISO-2) ; renvoie son chemin. Les options en mémoire repartent des défauts.
+static func utiliser_options_de_test() -> String:
+	fichier_options = "user://options_test_%d.cfg" % OS.get_process_id()
+	options = {}
+	return fichier_options
+
+## Efface le fichier d'options de test et revient au vrai chemin (sans toucher au vrai fichier).
+static func fin_options_de_test() -> void:
+	if fichier_options != FICHIER_OPTIONS:
+		for ext in ["", ".tmp"]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(fichier_options + ext))
+	fichier_options = FICHIER_OPTIONS
+	options = {}
+
 static func charger_options() -> void:
 	options = OPTIONS_DEFAUT.duplicate(true)
 	options["touches"] = Touches.options_defaut()
 	options["manette"] = Manette.options_defaut()
 	var cfg := ConfigFile.new()
-	if cfg.load(FICHIER_OPTIONS) == OK:
+	if cfg.load(fichier_options) == OK:
 		for section: String in options:
 			for cle: String in options[section]:
 				var v: Variant = cfg.get_value(section, cle, options[section][cle])
@@ -126,17 +143,17 @@ static func regler(section: String, cle: String, valeur: Variant, ecrire := true
 ## Écrit options.cfg (fichier temporaire puis renommage : jamais d'options à moitié écrites).
 static func ecrire_options() -> void:
 	var cfg := ConfigFile.new()
-	cfg.load(FICHIER_OPTIONS)   # garde les clés inconnues (versions futures)
+	cfg.load(fichier_options)   # garde les clés inconnues (versions futures)
 	for s: String in options:
 		for c: String in options[s]:
 			cfg.set_value(s, c, options[s][c])
-	var tmp := FICHIER_OPTIONS + ".tmp"
+	var tmp := fichier_options + ".tmp"
 	if cfg.save(tmp) == OK:
-		if DirAccess.rename_absolute(tmp, FICHIER_OPTIONS) != OK:
-			DirAccess.remove_absolute(FICHIER_OPTIONS)
-			DirAccess.rename_absolute(tmp, FICHIER_OPTIONS)
+		if DirAccess.rename_absolute(tmp, fichier_options) != OK:
+			DirAccess.remove_absolute(fichier_options)
+			DirAccess.rename_absolute(tmp, fichier_options)
 	else:
-		cfg.save(FICHIER_OPTIONS)
+		cfg.save(fichier_options)
 
 static func _copier_dans_statiques() -> void:
 	sensibilite = clampf(float(options["commandes"]["sensibilite"]), 0.2, 3.0)
@@ -230,8 +247,8 @@ static func copie_secours(fichier: String, dossier := "") -> bool:
 	var err := _copier_atomique(ProjectSettings.globalize_path(fichier), dossier.path_join("%s%s.json" % [_prefixe_secours(), horodatage]))
 	if err != OK:
 		return _echec_secours("copie impossible (%s) vers %s" % [error_string(err), dossier])
-	if FileAccess.file_exists(FICHIER_OPTIONS):
-		_copier_atomique(ProjectSettings.globalize_path(FICHIER_OPTIONS), dossier.path_join("%soptions_%s.cfg" % [nom() + "_", horodatage]))
+	if FileAccess.file_exists(fichier_options):
+		_copier_atomique(ProjectSettings.globalize_path(fichier_options), dossier.path_join("%soptions_%s.cfg" % [nom() + "_", horodatage]))
 	_elaguer(dossier, _prefixe_secours(), ".json")
 	_elaguer(dossier, nom() + "_options_", ".cfg")
 	return true
