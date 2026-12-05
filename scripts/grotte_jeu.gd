@@ -731,7 +731,7 @@ func reinitialiser(sauves: Array) -> void:
 		if is_instance_valid(ennemis[id]):
 			ennemis[id].queue_free()
 		monde.draugrs.erase(id)
-		monde.morts_purges.erase(id)      # audit lot D : tué depuis la sauvegarde et déjà libéré : revient quand même
+		monde.oublier_mort(id)      # étape 2 (ensemble explicite) : tué depuis la sauvegarde et déjà libéré : revient quand même
 	ennemis.clear()
 	_file.clear()
 	for a: Dictionary in g.accroches:

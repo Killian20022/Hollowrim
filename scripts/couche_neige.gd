@@ -24,8 +24,8 @@ static func creer(monde: Node) -> CoucheNeige:
 	if not (mat is ShaderMaterial) or not (hs is PackedFloat64Array) or (hs as PackedFloat64Array).is_empty():
 		return null
 	var n := int(sqrt(float((hs as PackedFloat64Array).size())))
-	if n != 121:
-		return null   # le shader suppose 120 cases de 2 m
+	if n != EtendueMonde.NOEUDS:
+		return null   # maillage du terrain inattendu (le shader lit la grille d'après relief_grille et la taille de la texture)
 	if _tex_hauteurs == null:
 		var f := PackedFloat32Array()
 		f.resize(n * n)
@@ -37,6 +37,7 @@ static func creer(monde: Node) -> CoucheNeige:
 	var m: ShaderMaterial = (mat as ShaderMaterial).duplicate()
 	m.shader = Palette.shader_couche()
 	m.set_shader_parameter("relief_hauteurs", _tex_hauteurs)
+	m.set_shader_parameter("relief_grille", Vector3(EtendueMonde.ORIGINE, EtendueMonde.ORIGINE, 1.0 / EtendueMonde.PAS))   # coin (m), 1 / pas
 	m.set_shader_parameter("grille", 0.0)   # pas d'accroche d'écran : des cases de 6 cm n'y survivraient pas
 	var nt := COTE / TUILE
 	for j in nt:

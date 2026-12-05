@@ -39,9 +39,9 @@ const PIERRE := Color("#8a8f99")
 const TERRE_TERTRE := Color("#cfd5d6")
 
 var monde: Node
-var demi := 120.0
+var demi := EtendueMonde.DEMI
 var pas := 2.0
-var n := 121
+var n := EtendueMonde.NOEUDS
 var hs := PackedFloat32Array()        # hauteurs de l'aire de jeu (n × n, pas `pas`)
 var h_min := 0.0
 var h_max := 0.0
@@ -477,7 +477,7 @@ func _batiments() -> void:
 		var tr := Transform3D(Basis(Vector3.UP, ang), Vector3(m.x, minf(hauteur(a.x, a.y), hauteur(b.x, b.y)) - 0.3, m.y))
 		_maison(st, tr, Vector2(0.35, l * 0.5), 3.0, 0.0, Color("#4a3220"))
 	# pierres du cercle (8 menhirs + stèle)
-	var c := Vector2(-38.0, -34.0)
+	var c := EtendueMonde.CERCLE_XZ
 	if monde.get("CERCLE") is Vector3:
 		c = Vector2(monde.CERCLE.x, monde.CERCLE.z)
 	for s in 8:
@@ -500,7 +500,7 @@ func _batiments() -> void:
 func _reperes() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var td := Vector2(-38.0, -54.5)
+	var td := EtendueMonde.TUMULUS_DISQUE
 	if monde.get("TUMULUS_DISQUE") is Vector2:
 		td = monde.TUMULUS_DISQUE
 	var base := hauteur(td.x, td.y) - 0.5
@@ -521,7 +521,7 @@ func _reperes() -> void:
 			var p11: Vector3 = f.call(t1, a1)
 			_quad(st, Transform3D(Basis(), Vector3(td.x, base, td.y)), p00, p01, p11, p10, TERRE_TERTRE)
 	# façade de pierre du tertre (côté sud, vers le cercle)
-	var fa := Vector2(-38.0, -48.0)
+	var fa := EtendueMonde.TUMULUS_XZ
 	if monde.get("TUMULUS") is Vector3:
 		fa = Vector2(monde.TUMULUS.x, monde.TUMULUS.z)
 	_maison(st, Transform3D(Basis(), Vector3(fa.x, hauteur(fa.x, fa.y) - 0.3, fa.y - 1.2)), Vector2(2.4, 0.7), 3.2, 0.0, Color("#5c5f66"))

@@ -46,7 +46,7 @@ var corps: StaticBody3D
 var _hgrille := PackedFloat32Array()
 var _n := 0
 var _pas := 2.0
-var _demi := 120.0
+var _demi := EtendueMonde.DEMI
 var _lac_masque := PackedByteArray()
 var _lac_hm := PackedFloat32Array()   # hauteur du maillage au centre de chaque case de la carte du lac
 var _lac_res := 2.0

@@ -53,8 +53,8 @@ static func placer_foret(monde: Node) -> Dictionary:
 	var essais := 0
 	while positions.size() < NB_SAPINS and essais < NB_SAPINS * 20:
 		essais += 1
-		var x := rng.randf_range(-116.0, 116.0)
-		var z := rng.randf_range(-116.0, 116.0)
+		var x := rng.randf_range(-EtendueMonde.BORD_SAPINS, EtendueMonde.BORD_SAPINS)
+		var z := rng.randf_range(-EtendueMonde.BORD_SAPINS, EtendueMonde.BORD_SAPINS)
 		var d := Vector2(x, z).length()
 		if d < clairiere + 2.5 or Vector2(x - cercle.x, z - cercle.z).length() < 11.0 or Vector2(x - village.x, z - village.z).length() < 31.0 or monde._pres_du_chemin(x, z, 3.0) or Vector2(x - tumulus.x, z - (tumulus.z - 6.0)).length() < 11.0:
 			continue
@@ -92,8 +92,8 @@ static func placer_couvre_sol(monde: Node) -> Array[Transform3D]:
 	var essais := 0
 	while xfs.size() < NB_BUISSONS and essais < 20000:
 		essais += 1
-		var x := rng.randf_range(-112.0, 112.0)
-		var z := rng.randf_range(-112.0, 112.0)
+		var x := rng.randf_range(-EtendueMonde.BORD_DECOR, EtendueMonde.BORD_DECOR)
+		var z := rng.randf_range(-EtendueMonde.BORD_DECOR, EtendueMonde.BORD_DECOR)
 		if Vector2(x, z).length() < clairiere + 1.0 or Vector2(x - village.x, z - village.z).length() < 26.0 or monde._pres_du_chemin(x, z, 1.8) or Vector2(x - cercle.x, z - cercle.z).length() < 8.0:
 			continue
 		# plus dense là où la forêt l'est
@@ -196,7 +196,7 @@ const DIST_MIN_SERRE := 2.2       # idem quand D = 1
 const R_FEU := 11.5               # exclusion autour du feu (0, 0)
 const CERCLE_RAYON := 12.0        # cercle irrégulier 12 ± 3 (borné 10-15)
 const CERCLE_VARIATION := 3.0
-const ELLIPSE_CENTRE := Vector2(-38.0, -54.5)  # tumulus
+const ELLIPSE_CENTRE := EtendueMonde.TUMULUS_DISQUE  # tumulus
 const ELLIPSE_RAYONS := Vector2(10.0, 12.0)
 const MARGE_CHEMIN_ARBRE := 2.5
 const ESSAIS_ZONE := 20000        # plafond d'essais (on s'arrête dès que la cible est atteinte)
@@ -226,7 +226,7 @@ static func rayon_cercle(angle: float) -> float:
 static func exclu_decor(x: float, z: float) -> bool:
 	if x * x + z * z < R_FEU * R_FEU:
 		return true
-	var c := Vector2(x + 38.0, z + 34.0)
+	var c := Vector2(x - EtendueMonde.CERCLE.x, z - EtendueMonde.CERCLE.z)   # x - (-38) == x + 38 au bit près
 	if c.length() < rayon_cercle(atan2(c.y, c.x)):
 		return true
 	var e := Vector2((x - ELLIPSE_CENTRE.x) / ELLIPSE_RAYONS.x, (z - ELLIPSE_CENTRE.y) / ELLIPSE_RAYONS.y)
@@ -247,7 +247,7 @@ static func bord_de_decor(x: float, z: float) -> bool:
 
 ## Distance aux ruines (cercle de pierres ou tumulus).
 static func distance_ruines(x: float, z: float) -> float:
-	return minf(Vector2(x + 38.0, z + 34.0).length(), Vector2(x, z).distance_to(ELLIPSE_CENTRE))
+	return minf(Vector2(x - EtendueMonde.CERCLE.x, z - EtendueMonde.CERCLE.z).length(), Vector2(x, z).distance_to(ELLIPSE_CENTRE))   # x - (-38) == x + 38 au bit près
 
 ## Hauteur moyenne sur un anneau de rayon 12 m (pour juger hauteur/creux).
 static func hauteur_moyenne_r12(monde: Node, x: float, z: float) -> float:

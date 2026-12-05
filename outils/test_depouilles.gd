@@ -4,7 +4,8 @@ extends SceneTree
 ##   - la même SOUS LES YEUX du joueur (dans le cadre) : jamais retirée, quel que soit le délai ;
 ##   - dépouille de boss (modele_spec.boss) ou contenant un objet de quête : jamais retirée ; vidée de l'objet de quête : retirée ;
 ##   - plafond global Butin.MAX_DEPOUILLES : au-delà, les plus anciennes hors champ partent d'abord ;
-##   - un ennemi libéré quitte `monde.draugrs` (sa mort reste sauvegardée : draugrs_morts) ; registre borné après des combats ;
+##   - un ennemi libéré quitte `monde.draugrs` ; registre borné après des combats ; étape 2 de l'agrandissement : un ennemi VIVANT
+##     libéré n'est PAS compté mort (ensemble explicite des morts, plus « libéré = mort » ; voir outils/test_morts_explicites.gd) ;
 ##   - aucune SCRIPT ERROR à l'entrée sous terre après un combat (cadavres libérés par le plafond de ragdolls), et le dehors est gelé ;
 ##   - ancienne sauvegarde (corps sans boss, sans clé nouvelle) relue sans erreur.
 ##   godot --headless --path . --script res://outils/test_depouilles.gd -- --nouvelle
@@ -135,7 +136,7 @@ func _tester() -> void:
 			BUTIN.retirer_depouille(b)
 	await _images(2)
 
-	# --- 3. registre monde.draugrs : un ennemi libéré en sort, sa mort reste sauvegardée
+	# --- 3. registre monde.draugrs : un ennemi libéré en sort ; vivant, il n'est pas mort (étape 2)
 	var d0: int = m.draugrs.size()
 	var e: Node3D = m.creer_draugr("guerrier", _point(30.0, false), 0.0, false, {"ident": "lotd_essai"})
 	await _images(2)
@@ -143,7 +144,7 @@ func _tester() -> void:
 	e.queue_free()
 	await _images(2)
 	_verif(not m.draugrs.has("lotd_essai") and m.draugrs.size() == d0, "ennemi libéré : retiré du registre (%d → %d)" % [d0, m.draugrs.size()])
-	_verif((m.exporter_monde()["draugrs_morts"] as Array).has("lotd_essai"), "ennemi libéré : toujours compté mort dans la sauvegarde")
+	_verif(not (m.exporter_monde()["draugrs_morts"] as Array).has("lotd_essai"), "ennemi VIVANT libéré : pas compté mort dans la sauvegarde (étape 2)")
 	var auto1: CharacterBody3D = m.creer_draugr("sbire", _point(30.0, false), 0.0, false)
 	var auto2: CharacterBody3D = m.creer_draugr("sbire", _point(31.0, false), 0.0, false)
 	_verif(auto1.ident != auto2.ident and m.draugrs.get(auto1.ident) == auto1 and m.draugrs.get(auto2.ident) == auto2, "identifiants automatiques distincts après une purge (%s, %s)" % [auto1.ident, auto2.ident])

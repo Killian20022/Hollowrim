@@ -7,10 +7,10 @@ class_name Sol
 ## en amas irréguliers, une lèvre/ombre entre matières, les empreintes et les détails épars.
 ## Hors zone, ou avec --biome=ancien, B vaut 0 partout : le terrain rend exactement comme avant.
 
-const TAILLE := 960           # texels par côté
-const TEXEL := 0.25           # m par texel (le shader lit toujours la même carte, 240 m)
+const TAILLE := EtendueMonde.CASES * 8   # texels par côté (8 par case de 2 m : 960)
+const TEXEL := 0.25           # m par texel (le shader lit toujours la même carte : tout le terrain, EtendueMonde.TAILLE)
 const NOEUD := 4              # texels entre deux nœuds de la grille de hauteurs (1 m)
-const ORIGINE := -120.0       # coin de la carte (m)
+const ORIGINE := EtendueMonde.ORIGINE   # coin de la carte (m)
 const NEIGE := 0              # matières (valeur de R / 16) : mêmes numéros que SolTuiles.M_*
 const PIETINEE := 1
 const TERRE := 2

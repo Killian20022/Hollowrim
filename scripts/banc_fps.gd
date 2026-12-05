@@ -178,7 +178,7 @@ func _vers_foret() -> void:
 		var z := -100.0
 		while z <= 100.0:
 			var c := Vector2(x, z)
-			if c.distance_to(Vector2(44, 40)) > 40.0 and c.distance_to(Vector2.ZERO) > 20.0 and c.distance_to(Vector2(-38, -34)) > 20.0:
+			if c.distance_to(EtendueMonde.VILLAGE_XZ) > 40.0 and c.distance_to(Vector2.ZERO) > 20.0 and c.distance_to(EtendueMonde.CERCLE_XZ) > 20.0:
 				var k := 0
 				for p: Vector2 in pts:
 					if p.distance_squared_to(c) < 196.0:
