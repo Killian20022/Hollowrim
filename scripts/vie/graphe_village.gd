@@ -11,7 +11,7 @@ extends RefCounted
 ## Monde extensible : un autre village = un autre fichier de nœuds ; aucune coordonnée dans le code.
 
 const DONNEES := "res://data/vie/graphe_village.json"
-const N_ACCES := 5          # nœuds les plus proches essayés pour entrer dans le graphe / en sortir (une sonde de capsule chacun)
+const N_ACCES := 8          # nœuds les plus proches essayés pour entrer dans le graphe / en sortir (une sonde de capsule chacun)
 const R_ACCES := 22.0       # m : au-delà, un nœud n'est pas candidat
 const R_PROCHE := 6.0       # m : nœud le plus proche accepté même sans ligne droite libre
 const DY_ACCES := 2.5       # m : écart de hauteur maximal entre un point et un nœud d'accès (pas d'accès d'un palier à l'autre)
@@ -61,8 +61,10 @@ func detour(n: Node, a: Vector3, b: Vector3) -> Array:
 	return _route(n, a, b, false, false)
 
 func _route(n: Node, a: Vector3, b: Vector3, borne: bool, raccourcis: bool) -> Array:
-	var ia := _acces(n, a)
 	var ib := _acces(n, b)
+	# détour : si le point qui l'a coincé est lui-même un nœud, il n'est pas repris comme entrée (même ligne droite, même blocage)
+	var exclu := ib if not raccourcis and ib >= 0 and Vector2(_pos[ib].x - b.x, _pos[ib].z - b.z).length() < 0.5 else -1
+	var ia := _acces(n, a, exclu)
 	if ia < 0 or ib < 0:
 		return []
 	var r: Array = []
@@ -89,9 +91,11 @@ func _route(n: Node, a: Vector3, b: Vector3, borne: bool, raccourcis: bool) -> A
 ## Nœud d'accès de p : le plus proche (plan horizontal, même étage à DY_ACCES près) joignable en ligne droite parmi les N_ACCES
 ## plus proches ; à défaut le plus proche s'il est à moins de R_PROCHE (poste collé à un étal : le pilote fait les derniers mètres) ;
 ## -1 sinon (Vie garde alors l'ancien comportement : la place si elle est joignable, sinon la ligne droite).
-func _acces(n: Node, p: Vector3) -> int:
+func _acces(n: Node, p: Vector3, exclu := -1) -> int:
 	var cands: Array = []
 	for i in _pos.size():
+		if i == exclu:
+			continue
 		var q := _pos[i]
 		var d := Vector2(q.x - p.x, q.z - p.z).length()
 		if d < R_ACCES and absf(q.y - p.y) < DY_ACCES:
