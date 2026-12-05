@@ -53,6 +53,9 @@ func _go() -> void:
 	if sc == "ennemis":
 		await _ennemis(n, seuil_ko)
 		return
+	if sc == "jours":
+		await _jours(n, seuil_ko)
+		return
 	var p0 := j.global_position
 	# chauffe : 5 sacs (premier usage : invite, lueur, shaders, sons), hors mesure
 	for k in 5:
@@ -116,6 +119,7 @@ func _sauvegardes(n: int, seuil_ko: float) -> void:
 	quit(0 if ok else 1)
 
 var _nb_ennemis := 0
+var _sans_mort := false       # --sans-mort (lot M2) : ennemis libérés vivants (bisection création / mort)
 
 func _un_cycle_ennemis(c: int) -> void:
 	var p0 := j.global_position
@@ -128,7 +132,15 @@ func _un_cycle_ennemis(c: int) -> void:
 		await process_frame
 	await LT.secondes(self, 2.0)
 	j.vie = j.vie_max
-	await LT.achever_ennemis(self, m, j, "lm_", 2, 1)
+	if _sans_mort:
+		# (lot M2, bisection) libérés VIVANTS par le chemin de despawn du monde (ni mort, ni ragdoll, ni dépouille)
+		for id in m.draugrs.keys():
+			var e = m.draugrs.get(id)
+			if String(id).begins_with("lm_") and is_instance_valid(e):
+				e.queue_free()
+		await LT.images(self, 2)
+	else:
+		await LT.achever_ennemis(self, m, j, "lm_", 2, 1)
 	await LT.secondes(self, 3.0)
 	for b in get_nodes_in_group("depouille_butin"):
 		LT.BUTIN.retirer_depouille(b)
@@ -141,6 +153,7 @@ func _ennemis(n: int, seuil_ko: float) -> void:
 	# chauffe : 6 cycles (36 ennemis : premières variantes, caches de modèles et d'armes, pools) — mesuré le 2026-12-05 : +8,4 Mo
 	# sur les 30 premiers ennemis, puis +1,1 Mo sur les 150 suivants
 	var chauffe := int(LT.arg("chauffe", "6"))
+	_sans_mort = LT.arg("sans-mort") != ""
 	for c in chauffe:
 		await _un_cycle_ennemis(c)
 	await LT.secondes(self, 3.0)
@@ -170,4 +183,43 @@ func _ennemis(n: int, seuil_ko: float) -> void:
 	var ok := ko <= seuil_ko
 	print("LM VERDICT %s (seuil %.0f Ko par ennemi ; registre du Replicateur %s)" % ["OK" if ok and rep_ok else "ECHEC", seuil_ko, "borné" if rep_ok else "EN HAUSSE"])
 	ok = ok and rep_ok
+	quit(0 if ok else 1)
+
+## (lot M2) Jours de jeu accélérés : l'heure du cycle avance de --pas-h heures par image (0,02 h : une journée ≈ 20 s au lieu de
+## 40 min), joueur immobile au point de départ, rien d'autre. Mesure ce qui grossit PAR JOUR / PAR HEURE de jeu (emplois du temps,
+## marchands, sommeil, quêtes du jour…) : une session de 8 h = 12 jours, qu'aucun isolement de 25 min ne couvrait.
+## Verdict : coût moyen par jour ≤ --seuil-ko (défaut 20 ; 12 jours × 5 Mo feraient la pente des sessions de 8 h).
+func _jours(n: int, seuil_ko: float) -> void:
+	var cyc: Node = m.cycle
+	var pas := float(LT.arg("pas-h", "0.02"))
+	var chauffe := int(LT.arg("chauffe", "2"))
+	var liste: Array = []
+	var a: Dictionary = {}
+	var cont0 := {}
+	var inv0 := {}
+	var jour0 := int(cyc.jour)
+	for d in chauffe + n:
+		if d == chauffe:
+			a = await _releve("après chauffe (%d jours)" % chauffe)
+			cont0 = LT.conteneurs(self, liste)
+			inv0 = LT.inventaire(self)
+		var j_avant := int(cyc.jour)
+		while int(cyc.jour) == j_avant:
+			cyc.heure = cyc.heure + pas
+			if cyc.heure >= 24.0:
+				cyc.heure -= 24.0
+				cyc.jour += 1
+			j.vie = j.vie_max
+			await process_frame
+		if d >= chauffe and (d - chauffe + 1) % 3 == 0:
+			await _releve("%d jours (jour de jeu %d)" % [d - chauffe + 1, int(cyc.jour)])
+	await LT.secondes(self, 3.0)
+	var b := await _releve("fin")
+	LT.inventaire_ecarts(inv0, LT.inventaire(self), 15, "LM INV")
+	LT.inventaire_ecarts(cont0, LT.conteneurs(self, liste), 25, "LM CONT")
+	var d_mem: float = b["mem"] - a["mem"]
+	var ko := d_mem * 1024.0 / maxf(n, 1)
+	print("LM BILAN %d jours de jeu (jour %d → %d) : mémoire statique %+.2f Mo (%.0f Ko par jour), objets %+d, ressources %+d, nœuds %+d" % [n, jour0, int(cyc.jour), d_mem, ko, int(b["objets"]) - int(a["objets"]), int(b["res"]) - int(a["res"]), int(b["noeuds"]) - int(a["noeuds"])])
+	var ok := ko <= seuil_ko
+	print("LM VERDICT %s (seuil %.0f Ko par jour)" % ["OK" if ok else "ECHEC", seuil_ko])
 	quit(0 if ok else 1)

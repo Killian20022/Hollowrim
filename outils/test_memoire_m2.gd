@@ -7,6 +7,8 @@ extends SceneTree
 ##     intérieurs et de la crypte, puis libérés ; `PixelFxFeux._anciens` doit rester borné par les flammes VIVANTES (≤ +2).
 ##   surface : N maillages de formes toutes différentes (morceaux tranchés) passés par SurfaceCorps.preparer_un ; le cache
 ##     `SurfaceCorps._cache` ne dépasse pas CACHE_MAX (borne existante du lot J, vérifiée ici).
+##   annonces : 3 × SEUIL_MIN hostiles factices, chacun annoncé « danger » près d'un civil par Vie._annoncer puis libéré (ennemi
+##     tué) ; `Vie._annonce_t` (une entrée par hostile annoncé) reste sous 2 × Bornes.SEUIL_MIN.
 
 var _echecs := 0
 
@@ -32,6 +34,7 @@ func _go() -> void:
 	var n := int(_arg("n", "200"))
 	await _feux(n)
 	await _surface(SurfaceCorps.CACHE_MAX + 100)
+	await _annonces(3 * Bornes.SEUIL_MIN)
 	print("M2 VERDICT %s (%d échec(s))" % ["OK" if _echecs == 0 else "ECHEC", _echecs])
 	quit(0 if _echecs == 0 else 1)
 
@@ -80,3 +83,19 @@ func _surface(n: int) -> void:
 	var taille := (SurfaceCorps._cache as Dictionary).size()
 	_verdict(taille <= SurfaceCorps.CACHE_MAX, "surface : SurfaceCorps._cache %d entrées après %d formes uniques (≤ CACHE_MAX %d ; %d ms)" % [taille, n, SurfaceCorps.CACHE_MAX, Time.get_ticks_msec() - t0])
 	porteur.free()
+
+func _annonces(n: int) -> void:
+	var vie := Vie.new()            # hors de l'arbre : ni _ready ni horloge, seul _annoncer est appelé
+	var civil := Node3D.new()
+	root.add_child(civil)
+	vie.civils = [{"n": civil}]
+	for k in n:
+		var e := Node3D.new()
+		root.add_child(e)
+		e.global_position = Vector3(3, 0, 0)
+		vie.call("_annoncer", [e])
+		e.free()                    # l'ennemi meurt et sa dépouille est retirée
+	var taille := (vie.get("_annonce_t") as Dictionary).size()
+	_verdict(taille < 2 * Bornes.SEUIL_MIN, "annonces : Vie._annonce_t %d entrées après %d hostiles annoncés puis libérés (< %d)" % [taille, n, 2 * Bornes.SEUIL_MIN])
+	civil.free()
+	vie.free()
