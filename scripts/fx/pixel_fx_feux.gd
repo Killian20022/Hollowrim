@@ -167,6 +167,8 @@ func _process(dt: float) -> void:
 	var neuves := _en_attente.duplicate()
 	_en_attente.clear()
 	_verrou.unlock()
+	if not neuves.is_empty():
+		_oublier_liberes()
 	for n in neuves:
 		if is_instance_valid(n) and n is VisualInstance3D:
 			var vi := n as VisualInstance3D
@@ -186,6 +188,15 @@ func _process(dt: float) -> void:
 		return
 	_t = 0.0
 	_classer(on)
+
+## (lot M2) Les anciennes flammes des lieux bâtis puis libérés (intérieurs, crypte : chaque visite en inscrit de nouvelles)
+## restaient dans `_anciens` jusqu'au prochain changement d'état du masque, c.-à-d. presque à vie (+~1 400 entrées en 8 h).
+## Purge à l'arrivée de nouvelles flammes (une fois par lieu bâti) : la liste reste bornée par les flammes vivantes. L'ordre
+## des entrées restantes est gardé (une flamme inscrite deux fois retrouve toujours les calques de sa PREMIÈRE inscription).
+static func _oublier_liberes() -> void:
+	for i in range(_anciens.size() - 1, -1, -1):
+		if not is_instance_valid(_anciens[i][0]):
+			_anciens.remove_at(i)
 
 func _classer(on: bool) -> void:
 	var cam := get_viewport().get_camera_3d()
