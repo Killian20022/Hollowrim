@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # LOT T — lanceur de la SESSION LONGUE SOLO (outils/session_longue_solo.gd). Usage :
 #   bash outils/session_longue_solo.sh [--duree=1800] [--graine=1] [--fenetre] [--config-joueur] [--meteo=neige] [--dossier=<dir>]
-#        [--strict] [--sans=crypte,grotte] [--avec-f9] [--periode=60] [--] [autres options du jeu]
+#        [--strict] [--sans=crypte,grotte] [--avec-f9] [--periode=60] [--sans-test-butin] [--] [autres options du jeu]
+# --sans-test-butin : partie normale (sans le sac plein d'armures, tomes et pièces de --test-butin, ajouté par défaut).
 # Durées de la campagne : 1800 (30 min), 3600 (1 h), 14400 (4 h), 28800 (8 h). Délai du slot = durée + 20 min (chargement + bilan).
 # --fenetre : Godot à fenêtre HORS ÉCRAN (godot_slot.sh) : VRAM, appels de dessin et FPS réels ; sinon --headless (RAM, nœuds,
 #   erreurs, logique ; VIDEO = 0, FPS = cadence de la boucle limitée à 60 par --max-fps).
@@ -17,13 +18,14 @@
 set -u
 G="${GODOT:-/mnt/c/Users/lopezk19/Outils/godot/Godot_v4.7.2-stable_win64_console.exe}"
 ICI="$(cd "$(dirname "$0")/.." && pwd)"; P="$(wslpath -m "$ICI")"
-DUREE=1800; GRAINE=1; FENETRE=0; CJ=0; METEO=""; DOSSIER=""; EXTRA=()
+DUREE=1800; GRAINE=1; FENETRE=0; CJ=0; METEO=""; DOSSIER=""; EXTRA=(); TB=1
 for a in "$@"; do case "$a" in
 	--duree=*) DUREE=${a#*=};; --graine=*) GRAINE=${a#*=};; --fenetre) FENETRE=1;; --config-joueur) CJ=1;;
-	--meteo=*) METEO=${a#*=};; --dossier=*) DOSSIER=${a#*=};; --) ;; *) EXTRA+=("$a");; esac; done
+	--meteo=*) METEO=${a#*=};; --dossier=*) DOSSIER=${a#*=};; --sans-test-butin) TB=0;; --) ;; *) EXTRA+=("$a");; esac; done
 [[ -z "$DOSSIER" ]] && DOSSIER="$ICI/captures/session_longue/$(date +%Y%m%d_%H%M%S)_d${DUREE}_g${GRAINE}$([[ $CJ = 1 ]] && echo _joueur)$([[ $FENETRE = 1 ]] && echo _fenetre)"
 mkdir -p "$DOSSIER"; W="$(wslpath -m "$DOSSIER")"
-OPTS=(--nouvelle --test-butin --duree="$DUREE" --graine="$GRAINE" --csv="$W/session.csv" --pid="$W/pid.txt")
+OPTS=(--nouvelle --duree="$DUREE" --graine="$GRAINE" --csv="$W/session.csv" --pid="$W/pid.txt")
+[[ $TB = 1 ]] && OPTS+=(--test-butin)
 if [[ $CJ = 1 ]]; then OPTS+=(--config-joueur --env-maison --critters); [[ -z "$METEO" ]] && METEO=auto; fi
 [[ -n "$METEO" ]] && OPTS+=(--meteo="$METEO")
 OPTS+=("${EXTRA[@]}")

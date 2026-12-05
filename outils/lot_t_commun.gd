@@ -329,3 +329,89 @@ static func inventaire_ecarts(a: Dictionary, b: Dictionary, n := 40, prefixe := 
 	for i in mini(n, ecarts.size()):
 		print("%s %+d %s (%d → %d)" % [prefixe, ecarts[i][0], ecarts[i][1], int(a.get(ecarts[i][1], 0)), int(b.get(ecarts[i][1], 0))])
 	return ecarts
+
+# ------------------------------------------------------------------------------------------------ conteneurs (lot M)
+## Lot M (NEW-M1, croissance de MEMORY_STATIC sans hausse du nombre d'objets) : poids des CONTENEURS GDScript (Array, Dictionary,
+## Packed*Array, String) — ce que Performance.OBJECT_COUNT ne voit pas. Deux familles :
+##  « S <script>.<var> » : les `static var` de tous les scripts de res://scripts (lus par Script.get) ;
+##  « I <script>.<var> » : les membres des nœuds de l'arbre (somme sur tous les nœuds portant ce script ; « #n » = nombre de nœuds) ;
+##  « I O:<script>.<var> » : idem pour les nœuds hors de l'arbre encore vivants (sous-arbres des racines de Node.get_orphan_node_ids).
+## Poids = nombre d'éléments en profondeur (4 niveaux ; une chaîne compte longueur/16, un Packed*Array son size()) : un indice de
+## croissance, pas des octets.
+
+static func _poids(v: Variant, prof := 0) -> int:
+	match typeof(v):
+		TYPE_ARRAY:
+			var a: Array = v
+			var s := a.size()
+			if prof < 4:
+				for e in a:
+					s += _poids(e, prof + 1)
+			return s
+		TYPE_DICTIONARY:
+			var d: Dictionary = v
+			var s := d.size()
+			if prof < 4:
+				for k in d:
+					s += _poids(k, prof + 1) + _poids(d[k], prof + 1)
+			return s
+		TYPE_STRING, TYPE_STRING_NAME:
+			return String(v).length() / 16
+		TYPE_PACKED_BYTE_ARRAY, TYPE_PACKED_INT32_ARRAY, TYPE_PACKED_INT64_ARRAY, TYPE_PACKED_FLOAT32_ARRAY, TYPE_PACKED_FLOAT64_ARRAY, \
+		TYPE_PACKED_STRING_ARRAY, TYPE_PACKED_VECTOR2_ARRAY, TYPE_PACKED_VECTOR3_ARRAY, TYPE_PACKED_COLOR_ARRAY, TYPE_PACKED_VECTOR4_ARRAY:
+			return v.size()
+	return 0
+
+static func _lister_statiques(dossier: String, liste: Array) -> void:
+	var re := RegEx.create_from_string("(?m)^static var ([A-Za-z_][A-Za-z0-9_]*)")
+	for f in DirAccess.get_files_at(dossier):
+		if not f.ends_with(".gd"):
+			continue
+		var chemin := dossier.path_join(f)
+		var txt := FileAccess.get_file_as_string(chemin)
+		var noms := re.search_all(txt)
+		if noms.is_empty():
+			continue
+		var sc := load(chemin) as Script
+		if sc == null:
+			continue
+		for r in noms:
+			liste.append([sc, r.get_string(1)])
+	for d in DirAccess.get_directories_at(dossier):
+		_lister_statiques(dossier.path_join(d), liste)
+
+## `statiques` : liste [[Script, nom]] gardée par l'appelant (remplie au 1er appel ; pas de static var ici).
+static func conteneurs(arbre: SceneTree, statiques: Array) -> Dictionary:
+	if statiques.is_empty():
+		_lister_statiques("res://scripts", statiques)
+	var c := {}
+	for e in statiques:
+		var p := _poids((e[0] as Script).get(e[1]))
+		if p > 0:
+			c["S %s.%s" % [(e[0] as Script).resource_path.get_file(), e[1]]] = p
+	var pile: Array[Node] = [arbre.root]
+	for id in Node.get_orphan_node_ids():      # racines des sous-arbres hors de l'arbre (gabarits, contenu de lieu retiré…) : préfixe « O: »
+		var o := instance_from_id(id) as Node
+		if o != null and o.get_parent() == null:
+			pile.append(o)
+	while not pile.is_empty():
+		var n: Node = pile.pop_back()
+		var hors := not n.is_inside_tree()
+		for e in n.get_children(true):
+			pile.append(e)
+		var sc: Script = n.get_script()
+		if sc == null:
+			continue
+		var f := ("O:" if hors else "") + sc.resource_path.get_file()
+		c["#n " + f] = int(c.get("#n " + f, 0)) + 1
+		for pr in sc.get_script_property_list():
+			if not (pr["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE):
+				continue
+			var t: int = pr["type"]
+			if t != TYPE_ARRAY and t != TYPE_DICTIONARY and t != TYPE_STRING and t < TYPE_PACKED_BYTE_ARRAY and t != TYPE_NIL:
+				continue
+			var p := _poids(n.get(pr["name"]))
+			if p > 0:
+				var k := "I %s.%s" % [f, pr["name"]]
+				c[k] = int(c.get(k, 0)) + p
+	return c
