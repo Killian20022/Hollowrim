@@ -330,7 +330,7 @@ var _cheveux_visibles := {}   # MeshInstance3D -> visibilité d'origine
 var _mats_originaux := {}
 var _fps_origine := {}        # [MeshInstance3D, surface] -> matériau d'origine
 var _fps_id := ""
-static var _mats := {}        # chemin du glb -> {nom_matière: ShaderMaterial}
+static var _mats := {}        # chemin du glb (+ variante, preset) -> {surface: WeakRef(ShaderMaterial)} (lot M2 : copies vivantes seulement)
 static var _filtres := {}     # clé (maillage + zones) -> ArrayMesh filtré
 
 static func equiper(parent: Node, sq: Skeleton3D, eq: EquipementCorps, bras: Node = null) -> ArmureVisible:
@@ -568,18 +568,42 @@ static func _habiller_maillage(mi: MeshInstance3D, chemin: String, var_mat := ""
 	# LOD automatiques de l'import (generate_lods) : en 480x270 le moteur choisissait des niveaux très simplifiés qui mangeaient les
 	# plaques fines et la pelisse posées sur la coque (charte HD : la géométrie détaillée doit rester visible)
 	mi.lod_bias = 64.0
-	if not _mats.has(cle):
+	# (lot M2) matières partagées par les copies VIVANTES d'une pièce, tenues par WeakRef : le cache gardait à vie les matières de
+	# chaque glb déjà vu (étals réassortis, butin, PNJ) et avec elles leurs textures HD (~1,2 Mo par glb, 36 glb = 43 Mo au bout de
+	# 20 réassorts). Une pièce revue après la libération de toutes ses copies reçoit des matières neuves, identiques (même
+	# materiau(), réglages globaux de Palette appliqués à la création comme avant).
+	var mats := _mats_vivantes(cle)
+	if mats.is_empty():
 		var d := {}
 		for s in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(s)
 			var nom := nom_preset(preset if preset != "" else (m.resource_name if m else "cuir"), var_mat)
 			var tex: Texture2D = (m as BaseMaterial3D).albedo_texture if m is BaseMaterial3D else null
-			d[s] = materiau(nom, tex, var_mat)
+			mats[s] = materiau(nom, tex, var_mat)
+			d[s] = weakref(mats[s])
 		_mats[cle] = d
-	var mats: Dictionary = _mats[cle]
+		if _mats.size() >= _seuil_mats:
+			for k in _mats.keys():
+				if _mats_vivantes(k).is_empty():
+					_mats.erase(k)
+			_seuil_mats = Bornes.seuil_suivant(_mats.size(), 64)
 	for s in mi.mesh.get_surface_count():
 		if mats.has(s):
 			mi.set_surface_override_material(s, mats[s])
+
+static var _seuil_mats := 64
+
+## Matières encore vivantes de l'entrée `cle` de _mats ({surface: ShaderMaterial}) ; vide si l'entrée manque ou si une matière
+## a été libérée (l'entrée est alors refaite en entier).
+static func _mats_vivantes(cle: String) -> Dictionary:
+	var res := {}
+	var d: Dictionary = _mats.get(cle, {})
+	for s in d:
+		var mat: Variant = (d[s] as WeakRef).get_ref()
+		if mat == null:
+			return {}
+		res[s] = mat
+	return res
 
 ## Shader des PIERRES (rubis / saphir) : faux translucide SANS alpha (pas de tri, le corps ne transparaît pas). Le masque « pierre » est
 ## porté par l'alpha de la texture (>= 0,6 : incrustation de grenat / de saphir nuit ou éclat ; < 0,5 : structure de métal, qui garde la
