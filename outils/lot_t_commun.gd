@@ -399,6 +399,11 @@ static func conteneurs(arbre: SceneTree, statiques: Array) -> Dictionary:
 		var hors := not n.is_inside_tree()
 		for e in n.get_children(true):
 			pile.append(e)
+		for mk in n.get_meta_list():      # (lot M2) métadonnées des nœuds : « M <classe ou script>.<méta> »
+			var pm := _poids(n.get_meta(mk))
+			if pm > 0:
+				var km := "M %s%s.%s" % ["O:" if hors else "", _nom_court(n), mk]
+				c[km] = int(c.get(km, 0)) + pm
 		var sc: Script = n.get_script()
 		if sc == null:
 			continue
@@ -408,10 +413,33 @@ static func conteneurs(arbre: SceneTree, statiques: Array) -> Dictionary:
 			if not (pr["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE):
 				continue
 			var t: int = pr["type"]
-			if t != TYPE_ARRAY and t != TYPE_DICTIONARY and t != TYPE_STRING and t < TYPE_PACKED_BYTE_ARRAY and t != TYPE_NIL:
+			if t != TYPE_ARRAY and t != TYPE_DICTIONARY and t != TYPE_STRING and t < TYPE_PACKED_BYTE_ARRAY and t != TYPE_NIL and t != TYPE_OBJECT:
 				continue
-			var p := _poids(n.get(pr["name"]))
+			var v: Variant = n.get(pr["name"])
+			if t == TYPE_OBJECT or (t == TYPE_NIL and typeof(v) == TYPE_OBJECT):
+				_poids_refcounted(v, f + "." + String(pr["name"]), c)   # (lot M2) un niveau dans les RefCounted tenus par un nœud
+				continue
+			var p := _poids(v)
 			if p > 0:
 				var k := "I %s.%s" % [f, pr["name"]]
 				c[k] = int(c.get(k, 0)) + p
 	return c
+
+## (lot M2) Conteneurs des membres d'un RefCounted scripté tenu par un nœud (SurfaceCorps, états d'IA…) : « R <nœud>.<membre>:<var> ».
+static func _poids_refcounted(v: Variant, prefixe: String, c: Dictionary) -> void:
+	if not is_instance_valid(v) or not (v is RefCounted):
+		return
+	var sc: Script = (v as Object).get_script()
+	if sc == null:
+		return
+	for pr in sc.get_script_property_list():
+		if not (pr["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE):
+			continue
+		var p := _poids((v as Object).get(pr["name"]))
+		if p > 0:
+			var k := "R %s:%s" % [prefixe, pr["name"]]
+			c[k] = int(c.get(k, 0)) + p
+
+static func _nom_court(n: Node) -> String:
+	var sc: Script = n.get_script()
+	return sc.resource_path.get_file() if sc != null else n.get_class()

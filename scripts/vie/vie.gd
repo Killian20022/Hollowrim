@@ -45,7 +45,8 @@ var _frappe_t := 0.0
 var _portes := {}                    # id bâtiment -> {"pos": Vector3 devant la porte, "dir": Vector3 sortant}
 var _repliques := {}
 var _menaces_prec := {}              # instance_id -> true : danger déjà annoncé sur le bus
-var _annonce_t := {}
+var _annonce_t := {}                 # instance_id d'un hostile -> horloge de sa dernière annonce « danger »
+var _seuil_annonce := Bornes.SEUIL_MIN   # (lot M2) purge amortie des hostiles libérés (une entrée à vie par ennemi vu près d'un civil)
 var tick_ms := 0.0                   # dernière durée d'un tick (perf)
 var conversations: ConversationsVie  # lot vie/metiers : causeries entre deux PNJ proches (data/vie/conversations.json)
 const _Graphe := preload("res://scripts/vie/graphe_village.gd")
@@ -207,6 +208,9 @@ func _annoncer(menaces: Array) -> void:
 			var n: Node3D = c["n"]
 			if is_instance_valid(n) and n.global_position.distance_to(e.global_position) < 25.0:
 				_annonce_t[id] = _horloge
+				if _annonce_t.size() >= _seuil_annonce:
+					Bornes.purger_ids(_annonce_t)
+					_seuil_annonce = Bornes.seuil_suivant(_annonce_t.size())
 				emettre("danger", e.global_position, 25.0, e)
 				break
 
