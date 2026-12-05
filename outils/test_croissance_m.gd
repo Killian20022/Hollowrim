@@ -9,6 +9,9 @@ extends SceneTree
 ##     rétention cachée.
 ##   sauvegarde : N fois (sauvegarde manuelle synchrone m.sauvegarder() + autosauvegarde asynchrone m.autosauvegarder(true), comme
 ##     l'action « sauvegarde » du bot et les entrées/sorties de donjon) ; verdict : coût moyen par paire ≤ --seuil-ko (défaut 20 Ko).
+##   ennemis : N cycles (6 draugrs guerrier/sbire créés à 8 m par monde.creer_draugr comme le bot, tués par recevoir_coup, dépouilles
+##     retirées par Butin.retirer_depouille comme l'entretien) ; verdict : coût moyen par ennemi ≤ --seuil-ko (défaut 20 Ko).
+##     8 h de bot = ~1 800 ennemis : 50 Ko retenus par ennemi feraient les ~90 Mo de NEW-M1.
 
 const LT := preload("res://outils/lot_t_commun.gd")
 
@@ -46,6 +49,9 @@ func _go() -> void:
 	await LT.secondes(self, 20.0)
 	if sc == "sauvegarde":
 		await _sauvegardes(n, seuil_ko)
+		return
+	if sc == "ennemis":
+		await _ennemis(n, seuil_ko)
 		return
 	var p0 := j.global_position
 	# chauffe : 5 sacs (premier usage : invite, lueur, shaders, sons), hors mesure
@@ -107,4 +113,61 @@ func _sauvegardes(n: int, seuil_ko: float) -> void:
 	print("LM BILAN %d paires sauvegarde + autosauvegarde : mémoire statique %+.2f Mo (%.1f Ko par paire), objets %+d, ressources %+d" % [n, d_mem, ko, int(b["objets"]) - int(a["objets"]), int(b["res"]) - int(a["res"])])
 	var ok := ko <= seuil_ko
 	print("LM VERDICT %s (seuil %.0f Ko par paire)" % ["OK" if ok else "ECHEC", seuil_ko])
+	quit(0 if ok else 1)
+
+var _nb_ennemis := 0
+
+func _un_cycle_ennemis(c: int) -> void:
+	var p0 := j.global_position
+	for i in 6:
+		var a := TAU * float(i) / 6.0 + 0.3 * float(c % 5)
+		var p := p0 + Vector3(cos(a) * 8.0, 0.0, sin(a) * 8.0)
+		var e: Node = m.creer_draugr(["guerrier", "sbire", "sbire"][i % 3], p, a + PI, false, {"ident": "lm_c%d_%d" % [c, i]})
+		e.set_meta("exterieur", true)
+		_nb_ennemis += 1
+		await process_frame
+	await LT.secondes(self, 2.0)
+	j.vie = j.vie_max
+	await LT.achever_ennemis(self, m, j, "lm_", 2, 1)
+	await LT.secondes(self, 3.0)
+	for b in get_nodes_in_group("depouille_butin"):
+		LT.BUTIN.retirer_depouille(b)
+	for b in get_nodes_in_group("corps_butin"):
+		LT.BUTIN.retirer_depouille(b)
+	await LT.secondes(self, 1.0)
+	j.vie = j.vie_max
+
+func _ennemis(n: int, seuil_ko: float) -> void:
+	# chauffe : 6 cycles (36 ennemis : premières variantes, caches de modèles et d'armes, pools) — mesuré le 2026-12-05 : +8,4 Mo
+	# sur les 30 premiers ennemis, puis +1,1 Mo sur les 150 suivants
+	var chauffe := int(LT.arg("chauffe", "6"))
+	for c in chauffe:
+		await _un_cycle_ennemis(c)
+	await LT.secondes(self, 3.0)
+	var a := await _releve("après chauffe (%d cycles)" % chauffe)
+	var liste: Array = []
+	var cont0 := LT.conteneurs(self, liste)
+	var inv0 := LT.inventaire(self)
+	var rep := root.get_node_or_null("Replicateur")
+	var rep0: int = (rep.get("_ent") as Dictionary).size() if rep != null else 0
+	var e0 := _nb_ennemis
+	for c in n:
+		await _un_cycle_ennemis(chauffe + c)
+		if (c + 1) % 5 == 0:
+			await _releve("%d cycles (%d ennemis)" % [c + 1, _nb_ennemis - e0])
+	await LT.secondes(self, 3.0)
+	var b := await _releve("fin")
+	LT.inventaire_ecarts(inv0, LT.inventaire(self), 15, "LM INV")
+	LT.inventaire_ecarts(cont0, LT.conteneurs(self, liste), 15, "LM CONT")
+	var ne := _nb_ennemis - e0
+	var d_mem: float = b["mem"] - a["mem"]
+	var ko := d_mem * 1024.0 / maxf(ne, 1)
+	print("LM BILAN %d ennemis créés, tués, retirés : mémoire statique %+.2f Mo (%.1f Ko par ennemi), objets %+d, ressources %+d, nœuds %+d" % [ne, d_mem, ko, int(b["objets"]) - int(a["objets"]), int(b["res"]) - int(a["res"]), int(b["noeuds"]) - int(a["noeuds"])])
+	# registre du Replicateur (lot CORR M) : une entrée par ennemi VIVANT, aucune pour les ennemis libérés
+	var rep1: int = (rep.get("_ent") as Dictionary).size() if rep != null else 0
+	var rep_ok := rep1 - rep0 <= 2
+	print("LM %s Replicateur._ent %d → %d pour %d ennemis libérés (≤ +2)" % ["OK    " if rep_ok else "ECHEC ", rep0, rep1, ne])
+	var ok := ko <= seuil_ko
+	print("LM VERDICT %s (seuil %.0f Ko par ennemi ; registre du Replicateur %s)" % ["OK" if ok and rep_ok else "ECHEC", seuil_ko, "borné" if rep_ok else "EN HAUSSE"])
+	ok = ok and rep_ok
 	quit(0 if ok else 1)
