@@ -981,6 +981,8 @@ func _vers_but(dt: float) -> Vector3:
 		_bloque = 0.0
 		_prog_t = 0.0
 		_prog_d = INF
+		if coince and EvitementActeur.laisser_passer(self):      # face à face avec un autre acteur (pont) : ils se croisent, la route reste la même
+			return Vector3.ZERO
 		if coince and (EvitementActeur.vu(self, global_position) or EvitementActeur.vu(self, p)):
 			# vu par un joueur : jamais de saut à travers le décor ; repos 1,5 s puis nouvel essai de l'autre côté
 			# lot corr V (NEW-V1) : aux REPLANS_MAX premiers blocages du trajet, Vie replanifie un détour par le graphe du village

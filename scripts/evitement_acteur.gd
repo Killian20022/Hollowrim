@@ -120,6 +120,36 @@ static func vu(corps: Node, p: Vector3) -> bool:
 		return (cam as Camera3D).is_position_in_frustum(p + Vector3(0, 1.0, 0))
 	return true
 
+## Deux acteurs se font face dans un passage étroit (pont, ruelle, escalier) : move_and_slide les arrête l'un contre l'autre et aucun
+## ne cède (le garde ne cède qu'au joueur ; un villageois vu d'un joueur n'est jamais replacé d'un coup) : impasse sans fin
+## (test_vie « réveil à pied », 2026-12-06 : ronde de la rue contre deux villageois sur le pont). Les corps vivants qui touchent
+## `corps` (dernier move_and_slide) cessent de se bloquer mutuellement pendant DUREE_PASSAGE s : ils se croisent comme deux
+## passants, puis redeviennent solides. Renvoie vrai si au moins un corps a été traversé.
+const DUREE_PASSAGE := 3.0
+
+static func laisser_passer(corps: CharacterBody3D) -> bool:
+	if not corps.is_inside_tree():
+		return false
+	var fait := false
+	for k in corps.get_slide_collision_count():
+		var autre := corps.get_slide_collision(k).get_collider() as CharacterBody3D
+		if autre == null or autre == corps or autre.is_in_group("joueur_local"):      # jamais à travers le joueur
+			continue
+		corps.add_collision_exception_with(autre)
+		autre.add_collision_exception_with(corps)
+		var r1: WeakRef = weakref(corps)
+		var r2: WeakRef = weakref(autre)
+		corps.get_tree().create_timer(DUREE_PASSAGE).timeout.connect(func() -> void: _rendre_solides(r1, r2))
+		fait = true
+	return fait
+
+static func _rendre_solides(r1: WeakRef, r2: WeakRef) -> void:
+	var a: CharacterBody3D = r1.get_ref()
+	var b: CharacterBody3D = r2.get_ref()
+	if a != null and b != null:
+		a.remove_collision_exception_with(b)
+		b.remove_collision_exception_with(a)
+
 ## Pilotage d'un PNJ (villageois, garde) vers un point : direction directe si la capsule y passe, sinon la plus proche des
 ## directions tournées (±30°, ±57°, ±92°) qui passe, côté mémorisé ; réévalué tous les 0,1 s (coût : une sonde par PNJ en marche).
 class Pilote:
