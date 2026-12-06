@@ -19,3 +19,10 @@ coup_t6 flexion -21..45, inclinaison -32..-18, fil 73 ; coup_a6 -28..-11 / -32..
 ## Preuves
 `Jeux/captures/coups_1206/{avant,apres}/` : planche 16 images + film .avi/.mp4 (30 i/s) + _ralenti.mp4 (x0,25), 1re personne et 3e personne (derrière l'épaule), pour épée coup 3, claymore c2_a, Coeur de braise sprint ; `planche_avant_apres_*.png` (AVANT en haut). Outil : `outils/captures_coups_1206.gd`.
 Relecture par un agent neuf : non faite (pas d'outil de sous-agent disponible dans ce fil) ; à lancer par Max.
+
+## COUP-1 : essai de recadrage du viewmodel (2026-12-06, soir) — NON RETENU
+Essai : décalage lissé du viewmodel (AvantBras.reculer, meta `recadre_vm`, actif seulement pendant le clip `coup_t6`, cible = main gardée à 0,10 m du bord, vitesse bornée, entrée/sortie lissées ; la cible de l'IK gauche le suivait). Patch conservé hors dépôt : /tmp/coup1_recadrage_essai.patch (code revenu à l'état de 026f269e).
+Mesure (outils/mesure_main_combo.gd --seq=epee, images hors champ du coup 3, attaque 16 / récupération 12) :
+- avant : 16 / 12 ; décalage y <= 0,05 m : 13 / 12 ; y <= 0,14 m : 8 / 12 ; y <= 0,25 m : 7 / 11 ; y <= 0,45 m : 4 / 2.
+- Le coup 3 emmène la main vers le BAS de l'écran (jusqu'à 60 % de la hauteur sous le bord) : la ramener demande de monter le viewmodel de ~0,45 m, ce qui fait entrer l'épaule/la manche de maille qui remplit l'écran (planche essai à 0,45 m : manche plein cadre, illisible). Un décalage plus modeste ne tient pas la main (critère 90 % hors d'atteinte).
+- Conclusion : le recadrage du viewmodel seul ne suffit pas pour ce geste sans dégrader la vue ; il faudrait soit un clip moins ample vers le bas (hors consigne), soit accepter la main hors champ à la récupération. À arbitrer par l'utilisateur.
