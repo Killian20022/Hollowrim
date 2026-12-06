@@ -9,6 +9,7 @@ nom = "Claymore rubis"
 categorie = 1
 deux_mains = true
 ecart_mains = 0.2
+deviation_poignet_g_2m = 25.0
 fusee_bas = -0.23
 modele = "res://assets/modeles/armes/deux_mains/claymore_v4.glb"
 milieu_poignee = 0.03
