@@ -265,9 +265,13 @@ func _briser_dessus(avec_effets: bool) -> void:
 		if Vector2(o.global_position.x - global_position.x, o.global_position.z - global_position.z).length() > rayon + o.rayon:
 			continue
 		if avec_effets:      # elle perd son appui : un instant, puis elle tombe en morceaux
+			var o_ref: WeakRef = weakref(o)      # références faibles (objet ou tablier libérés avant la minuterie : « Lambda capture … was freed »)
+			var moi_ref: WeakRef = weakref(self)
 			get_tree().create_timer(0.18).timeout.connect(func() -> void:
-				if is_instance_valid(o) and not o.casse:
-					o.casser(true, global_position + Vector3(0, haut, 0)))
+				var oo: Node = o_ref.get_ref()
+				var moi: Node3D = moi_ref.get_ref()
+				if oo != null and moi != null and not oo.casse:
+					oo.casser(true, moi.global_position + Vector3(0, haut, 0)))
 		else:
 			o.casser(false, global_position + Vector3(0, haut, 0))
 
@@ -317,9 +321,12 @@ func casser(avec_effets: bool, origine: Vector3) -> void:
 	PixelFxMonde.poussiere(global_position + Vector3(0, 0.05, 0), 0.9)
 	Sons.jouer_a(self, ["impactWood_heavy_000"] if genre in ["tonneau", "caisse", "tabouret"] else ["impactPlate_medium_000", "impactPlate_medium_001"], centre, 2.0)
 	# coop : le contenu va au premier arrivé (l'hôte arbitre) ; hors ligne : pillé et versé tout de suite, comme avant
+	var moi_ref: WeakRef = weakref(self)      # coop : la réponse de l'hôte peut arriver après la libération du contenant
 	ReseauLieux.reclamer(ident, func() -> void:
 		ButinTables.piller(ident)
-		_butin(centre), Callable(), "contenant")
+		var moi: Cassable = moi_ref.get_ref()
+		if moi != null:
+			moi._butin(centre), Callable(), "contenant")
 
 ## Éclats : les triangles de chaque surface sont rangés par secteur (angle autour de l'axe) et par moitié (haut / bas).
 func _eclater(avec_effets: bool, centre: Vector3, origine: Vector3) -> void:

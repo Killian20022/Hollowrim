@@ -109,7 +109,9 @@ func endormi() -> bool:
 
 ## Réveil : corps dynamique. `force` passe outre le contrôle « coincé dans le décor » (objet saisi).
 func reveiller(force := false) -> bool:
-	if tenu or not is_inside_tree():
+	# brisé ou pris (process_mode DISABLED : corps retiré de l'espace physique) : rien à réveiller ; une impulsion différée sur un tel
+	# corps donne « Failed to apply central impulse … without a physics space » (Jolt)
+	if tenu or not is_inside_tree() or casse or has_meta("pris") or process_mode == Node.PROCESS_MODE_DISABLED:
 		return false
 	if not freeze:
 		return true
@@ -185,6 +187,10 @@ func veiller(dt: float) -> bool:
 	actualiser_visuel()
 	_v_prec = linear_velocity
 	if elan != Vector3.ZERO or couple != Vector3.ZERO:
+		if not is_inside_tree() or process_mode == Node.PROCESS_MODE_DISABLED:      # sorti de l'espace physique depuis la mise en attente
+			elan = Vector3.ZERO
+			couple = Vector3.ZERO
+			return true
 		apply_central_impulse(elan)
 		apply_torque_impulse(couple)
 		elan = Vector3.ZERO
@@ -238,7 +244,7 @@ func legerete() -> float:
 
 ## Coup de lame (TraceLame, mains._resoudre_impact « cassable ») : l'objet est projeté, la lame continue (vrai).
 func frapper(puissant: bool, origine: Vector3) -> bool:
-	if casse:
+	if casse or has_meta("pris"):      # un objet pris n'est plus dans le monde (corps hors de l'espace physique)
 		return false
 	if seuil_casse < INF and (CasseObjets.COUP_PUISSANT if puissant else CasseObjets.COUP_LEGER) >= seuil_casse:
 		casser(true, origine, (global_position - origine).normalized() * 3.0)
@@ -351,11 +357,14 @@ func casser(avec_effets: bool, point: Vector3, vitesse := Vector3.ZERO, distant 
 	if proprio != "" and not distant:      # bien d'un PNJ brisé : comme un vol (témoins, prime), règles du lot crime ; à l'image suivante
 		var crime := get_tree().get_first_node_in_group("crime")      # (le calcul des témoins ne s'ajoute pas au coût de la casse)
 		if crime != null and crime.has_method("signaler_vol"):
-			var moi := self
+			var moi_ref: WeakRef = weakref(self)      # références faibles : un nœud libéré avant l'image suivante donne « Lambda capture … was freed »
+			var crime_ref: WeakRef = weakref(crime)
 			get_tree().process_frame.connect(func() -> void:
 				var t := Time.get_ticks_usec()
-				if is_instance_valid(crime):
-					crime.signaler_vol(moi, proprio, centre)
+				var cr: Node = crime_ref.get_ref()
+				var moi: Node = moi_ref.get_ref()
+				if cr != null and moi != null:
+					cr.signaler_vol(moi, proprio, centre)
 				CasseObjets.derniere_mesure["crime_ms"] = (Time.get_ticks_usec() - t) / 1000.0, CONNECT_ONE_SHOT)
 	var t3 := Time.get_ticks_usec()
 	if not distant:

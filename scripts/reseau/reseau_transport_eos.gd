@@ -15,6 +15,8 @@ const CFG_EXE := "eos.cfg"                     # variante : fichier posé À CÔ
 const CLES_OBLIGATOIRES := ["product_name", "product_version", "product_id", "sandbox_id", "deployment_id", "client_id", "client_secret"]
 const SOCKET_DEFAUT := "hollowrim"
 
+## Isolation des tests : si non vide, remplace tout autre fichier de réglages (jamais le vrai eos.cfg du joueur).
+static var cfg_force := ""
 var chemin_cfg := chemin_cfg_defaut()
 ## Nom affiché du joueur dans EOS (écran Multijoueur) ; vide = « nom_joueur » de eos.cfg.
 var nom_joueur := ""
@@ -35,6 +37,8 @@ static func plugin_present() -> bool:
 
 ## Fichier de réglages à utiliser : `eos.cfg` à côté de l'exe s'il existe, sinon `user://eos.cfg` (%APPDATA%\\Hollowrim).
 static func chemin_cfg_defaut() -> String:
+	if cfg_force != "":
+		return cfg_force
 	if not OS.has_feature("editor"):
 		var a_cote := OS.get_executable_path().get_base_dir().path_join(CFG_EXE)
 		if FileAccess.file_exists(a_cote):

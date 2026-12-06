@@ -166,6 +166,14 @@ func _tester() -> void:
 		"signaler_vol(objet, « chef », position) appelé sur le nœud du groupe « crime »")
 	var cachee := DisplayServer.get_name() == "headless" or cible.mm.get_instance_transform(cible.idx).basis.get_scale().length() < 0.001   # serveur de rendu factice : instances non stockées
 	_verif(cible.has_meta("pris") and cible.collision_layer == 0 and not cible.visible and cachee, "la chope a disparu du décor (plus de collision, instance effacée)")
+	# CORR E : un objet pris (corps retiré de l'espace physique) ne se réveille plus et ne reçoit aucune impulsion (Jolt : « without a
+	# physics space ») ; coup de lame, souffle et poussée du joueur le laissent en paix, et un élan déjà en attente est abandonné.
+	_verif(not cible.reveiller() and not cible.frapper(false, cible.global_position + Vector3(0.5, 0, 0)) and cible.elan == Vector3.ZERO,
+		"objet pris : ni réveil ni élan (coup de lame)")
+	cible.souffle(cible.global_position + Vector3(0.5, 0, 0), 5.0, 2.0)
+	cible.pousser(Vector3(1, 0, 0))
+	cible.elan = Vector3(0, 1, 0)      # élan déjà en attente au moment de la prise
+	_verif(cible.veiller(0.016) and cible.elan == Vector3.ZERO and cible.couple == Vector3.ZERO, "objet pris : l'élan en attente est abandonné sans impulsion")
 	# objet sans propriétaire : « Prendre », pas de vol
 	var libre := _premier(halle, "q_pain")
 	libre.set_meta("proprietaire", "")

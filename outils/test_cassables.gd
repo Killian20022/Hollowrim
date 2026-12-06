@@ -209,6 +209,30 @@ func _tester() -> void:
 	_verif(haut_c.casse and not haut_c.is_in_group("cassables") and haut_c.collision_layer == 0, "A2 : la caisse empilée se brise aussi (plus d'appui)")
 	sc.free()
 	ButinTables.reinitialiser()
+	# ---------------------------------------------------------------- A3 (CORR E) : caisse du dessus LIBÉRÉE avant la fin de sa minuterie
+	# (0,18 s) : la lambda ne doit rien capturer de libéré (sinon « ERROR: Lambda capture at index 0 was freed » dans le journal du moteur)
+	var sc3 := Node3D.new()
+	root.add_child(sc3)
+	var rc3 := Node3D.new()
+	sc3.add_child(rc3)
+	var cc3 := StaticBody3D.new()
+	rc3.add_child(cc3)
+	var dc3 := GrotteDecor.new(rc3, cc3)
+	dc3.cass_actif = true
+	dc3.caisse(Vector3(0, 0, 0), Vector3(0.8, 0.55, 0.6), 0.0)
+	dc3.caisse(Vector3(0.05, 0.55, 0), Vector3(0.6, 0.45, 0.5), 0.3)
+	dc3.finir()
+	var l3: Array = rc3.find_children("*", "Cassable", false, false)
+	l3.sort_custom(func(x: Node3D, y: Node3D) -> bool: return x.global_position.y < y.global_position.y)
+	if l3.size() == 2:
+		(l3[0] as Cassable).frapper(true, (l3[0] as Cassable).global_position + Vector3(1, 0.3, 0))
+		(l3[1] as Cassable).free()
+		await _attendre(0.5)
+		_verif(is_instance_valid(l3[0]), "A3 : caisse du dessus libérée avant la minuterie : rien ne plante (journal du moteur sans erreur de capture libérée)")
+	else:
+		_verif(false, "A3 : deux caisses empilées attendues (%d)" % l3.size())
+	sc3.free()
+	ButinTables.reinitialiser()
 	# ---------------------------------------------------------------- B
 	var m: Node3D = SCENE.instantiate()
 	m.set_meta("test", true)
