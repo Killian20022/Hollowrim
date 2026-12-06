@@ -2,7 +2,7 @@ extends SceneTree
 ## Lot CORR K (2026-12-06) : preuves AVANT / APRÈS des coups épée coup 3, claymore coup 1 (c2_a) et sprint à deux mains.
 ## Un seul script, mêmes entrées avant et après (il ne cite rien de propre aux correctifs).
 ##   godot --path . --fixed-fps 60 --resolution 1280x720 [--write-movie f.avi] --script res://outils/captures_coups_1206.gd --
-##         --nouvelle --seq=combo|poses --arme=<id> --vue=fps|tps --sortie=<dossier> --nom=<fichier> [--coup=3] [--titre=AVANT]
+##         --nouvelle --seq=combo|combo4|poses --arme=<id> --vue=fps|tps --sortie=<dossier> --nom=<fichier> [--coup=3] [--titre=AVANT]
 ## combo : n clics espacés de 0,75 s sur le mannequin à 1,7 m ; planche de 16 images (une toutes les 3 images de jeu) du coup `coup`.
 ## poses : repos / garde / sprint tenus (pose figée), planche 3 vignettes + écart des poings (mesure comme test_arme_deux_mains).
 const SCENE := preload("res://scenes/test_combat.tscn")
@@ -119,6 +119,21 @@ func _go() -> void:
 					await _images(40)
 				else:
 					await _images(int(0.75 / DT) - 3)
+			await _planche(4, "%s/%s.png" % [sortie, nom])
+		"combo4":
+			# LOT CORR K3 : le combo complet (4 clics espacés de 0,75 s) ; 4 vignettes par coup (à 0,10 / 0,23 / 0,37 / 0,57 s du clic),
+			# une ligne par coup -> planche 4 colonnes x 4 lignes
+			for k in 4:
+				_texte = "coup %d" % (k + 1)
+				mains.entrees.appuyer()
+				await _images(3)
+				mains.entrees.relacher()
+				var passe := 3
+				for cible_img in [6, 14, 22, 34]:
+					await _images(cible_img - passe)
+					passe = cible_img
+					_prendre("%s coup %d t=%.2f s clip %s" % [_arg("titre", ""), k + 1, passe * DT, mains._clip])
+				await _images(int(0.75 / DT) - passe)
 			await _planche(4, "%s/%s.png" % [sortie, nom])
 		"poses":
 			for p in ["repos_2m:0.0", "garde_2m:0.0", "sprint_2m:0.0"]:
