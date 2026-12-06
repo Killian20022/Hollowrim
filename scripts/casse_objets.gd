@@ -871,7 +871,11 @@ func _physics_process(dt: float) -> void:
 	if actifs == 0:
 		set_physics_process(false)
 		if not _eclats.is_empty():
-			get_tree().create_timer(4.0).timeout.connect(func() -> void: set_physics_process(true))
+			var moi_ref: WeakRef = weakref(self)      # référence faible : le nœud peut être libéré (changement de scène) avant la fin de la minuterie
+			get_tree().create_timer(4.0).timeout.connect(func() -> void:
+				var moi: Node = moi_ref.get_ref()
+				if moi != null:
+					moi.set_physics_process(true))
 
 # ------------------------------------------------------------------------------------------------ effets
 
@@ -925,20 +929,24 @@ static func verser_liquide(n: Node3D, centre: Vector3, dir: Vector3, rayon: floa
 	var rr := _rayon_sans_vide(espace, p, nrm, rayon)
 	var arbre := n.get_tree()
 	var chute := sqrt(2.0 * maxf(centre.y - p.y, 0.0) / 9.8)      # le temps que le liquide atteigne la surface
+	var n_ref: WeakRef = weakref(n)      # références faibles : `n` peut être libéré avant la minuterie (capture libérée = erreur à l'appel)
 	if rr >= 0.12:
 		arbre.create_timer(chute).timeout.connect(func() -> void:
-			if is_instance_valid(n) and n.is_inside_tree():
-				Flaque.poser(n, p, rr, nrm))
+			var nn: Node3D = n_ref.get_ref()
+			if nn != null and nn.is_inside_tree():
+				Flaque.poser(nn, p, rr, nrm))
 	var dessous := _rayon_bas(espace, p - Vector3(0, 0.04, 0), PORTEE_LIQUIDE)      # ce qui déborde coule plus bas
 	if not dessous.is_empty() and p.y - float((dessous["position"] as Vector3).y) > 0.3 and (dessous["normal"] as Vector3).y > 0.6:
 		var q: Vector3 = dessous["position"]
 		var rq := _rayon_sans_vide(espace, q, dessous["normal"], clampf(rayon * 0.45, 0.15, 0.5))
 		var t2 := chute + sqrt(2.0 * (p.y - q.y) / 9.8) + 0.5
+		var nrm_dessous: Vector3 = dessous["normal"]
 		arbre.create_timer(t2).timeout.connect(func() -> void:
-			if is_instance_valid(n) and n.is_inside_tree():
-				GerbePixels.emettre(n, q + Vector3(0, 0.3, 0), Vector3.DOWN, "goutte", 1.0)
+			var nn: Node3D = n_ref.get_ref()
+			if nn != null and nn.is_inside_tree():
+				GerbePixels.emettre(nn, q + Vector3(0, 0.3, 0), Vector3.DOWN, "goutte", 1.0)
 				if rq >= 0.1:
-					Flaque.poser(n, q, rq, dessous["normal"]))
+					Flaque.poser(nn, q, rq, nrm_dessous))
 
 static func _rayon_bas(espace: PhysicsDirectSpaceState3D, de: Vector3, portee: float) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(de, de - Vector3(0, portee, 0), 1)

@@ -357,11 +357,14 @@ func casser(avec_effets: bool, point: Vector3, vitesse := Vector3.ZERO, distant 
 	if proprio != "" and not distant:      # bien d'un PNJ brisé : comme un vol (témoins, prime), règles du lot crime ; à l'image suivante
 		var crime := get_tree().get_first_node_in_group("crime")      # (le calcul des témoins ne s'ajoute pas au coût de la casse)
 		if crime != null and crime.has_method("signaler_vol"):
-			var moi := self
+			var moi_ref: WeakRef = weakref(self)      # références faibles : un nœud libéré avant l'image suivante donne « Lambda capture … was freed »
+			var crime_ref: WeakRef = weakref(crime)
 			get_tree().process_frame.connect(func() -> void:
 				var t := Time.get_ticks_usec()
-				if is_instance_valid(crime):
-					crime.signaler_vol(moi, proprio, centre)
+				var cr: Node = crime_ref.get_ref()
+				var moi: Node = moi_ref.get_ref()
+				if cr != null and moi != null:
+					cr.signaler_vol(moi, proprio, centre)
 				CasseObjets.derniere_mesure["crime_ms"] = (Time.get_ticks_usec() - t) / 1000.0, CONNECT_ONE_SHOT)
 	var t3 := Time.get_ticks_usec()
 	if not distant:
