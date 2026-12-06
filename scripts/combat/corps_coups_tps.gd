@@ -63,9 +63,12 @@ const CLIPS := {
 	# 2 revers horizontal gauche -> droite (« Sword And Shield Slash (2) » tournait sur lui-même : coupé au milieu du tour à
 	# l'image 23, le corps revenait de 150° en 0,2 s. Remplacé par l'« inward slash » : armé sur l'épaule gauche, taille vers la droite)
 	"coup_b6": {"src": "interieur", "im": [22, 31, 33, 39, 50], "retour": 62},
-	# 3 taille horizontale droite -> gauche (UAL2 « Sword_Regular_Combo », 3e coup, faisait un tour complet sur lui-même pendant la
-	# frappe : saut de 137° d'une image à l'autre. Remplacé par l'« outward slash » : épée levée à droite, balayage vers la gauche)
-	"coup_t6": {"src": "revers", "im": [14, 22, 24, 30, 40], "retour": 56},
+	# 3 coup MONTANT bas-gauche -> haut-droite (« Sword And Shield Slash (3) », lot CORR K3 : le coup 3 d'avant, la taille horizontale,
+	# emmenait la main sous le bas de l'écran en 1re personne ; mêmes images que le clip FPS (18 -> 28), armé réparti depuis l'image 12)
+	"coup_t6": {"src": "ss_slash_3", "im": [12, 19, 21, 27, 40], "retour": 46},
+	# ancien coup 3 (taille horizontale droite -> gauche, UAL2 « Sword_Regular_Combo » faisait un tour complet sur lui-même : remplacé
+	# par l'« outward slash » : épée levée à droite, balayage vers la gauche), gardé pour retour arrière
+	"coup_t6_ancien": {"src": "revers", "im": [14, 22, 24, 30, 40], "retour": 56},
 	# 4 estoc (« Stabbing ») : jusqu'au retrait de la lame (la plage s'arrêtait bras tendu, image 30)
 	"coup_c6": {"src": "estoc", "im": [2, 8, 10, 15, 33], "retour": 45},
 	# coups v5 (mêmes captures)
