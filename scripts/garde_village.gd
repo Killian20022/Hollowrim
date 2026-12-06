@@ -460,6 +460,8 @@ func _vers_point(dt: float) -> Vector3:
 		# coincé (le joueur en travers, un autre garde) : il renonce à ce point et vise le suivant
 		_bloque = 0.0
 		_t = 0.0
+		if EvitementActeur.laisser_passer(self):      # face à face sur un pont avec des villageois : ils se croisent, il garde son point
+			return Vector3.ZERO
 		if not _gene_par_un_corps():
 			blocages += 1
 			dernier_blocage = p
