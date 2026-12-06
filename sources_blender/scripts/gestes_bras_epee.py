@@ -402,4 +402,9 @@ CLIPS_MIXAMO["coup_t6"].update(poignet=((-28, 45), (-29, -18)), arc=(0.13, 0.23,
 # (lame au-delà de l'horizontale, pointe près de l'œil).
 # Les finishers (décapitation) gardent le cadrage d'avant : COUP_T6_AVANT_CADRAGE.
 COUP_T6_AVANT_CADRAGE = dict(CLIPS_MIXAMO["coup_t6"])
-CLIPS_MIXAMO["coup_t6"].update(cadrage=(5, 48, -25), plein=(0.02, 0.52), amplitude=0.3, main=(25, 10, 45))  # COMBO3
+# LOT CORR K (COUP-1, 2026-12-06) : le cadrage COMBO3 (passes 1 et 2 ci-dessus) est RETIRÉ du clip du combo : il faisait mener le PLAT
+# (fil 59° passe 1, 31° passe 2, seuil 70° de test_combat_epee) ; recherche mesurée (Blender --fouet puis outils/mesure_main_combo.gd) :
+# aucun réglage de cadrage / balayage / amplitude / repère de main ne tient à la fois fil >= 70° et main visible au coup 3 (les réglages
+# à fil >= 72° envoient la main contre l'œil ou hors de l'écran). Le clip validé (fil 70°) est rétabli ; la main hors champ au coup 3 en
+# 1re personne (défaut A de l'exe 8) est un défaut CONNU, à traiter par le cadrage du viewmodel et non par le geste.
+# CLIPS_MIXAMO["coup_t6"].update(cadrage=(5, 48, -25), plein=(0.02, 0.52), amplitude=0.3, main=(25, 10, 45))  # COMBO3 (retiré)

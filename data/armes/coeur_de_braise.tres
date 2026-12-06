@@ -9,6 +9,7 @@ nom = "Cœur-de-Braise"
 categorie = 1
 deux_mains = true
 ecart_mains = 0.095
+deviation_poignet_g_2m = 25.0
 fusee_bas = -0.21
 modele = "res://assets/modeles/armes/hybrides/hd/h6_coeur_de_braise.glb"
 milieu_poignee = 0.03
