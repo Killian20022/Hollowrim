@@ -408,3 +408,19 @@ COUP_T6_AVANT_CADRAGE = dict(CLIPS_MIXAMO["coup_t6"])
 # à fil >= 72° envoient la main contre l'œil ou hors de l'écran). Le clip validé (fil 70°) est rétabli ; la main hors champ au coup 3 en
 # 1re personne (défaut A de l'exe 8) est un défaut CONNU, à traiter par le cadrage du viewmodel et non par le geste.
 # CLIPS_MIXAMO["coup_t6"].update(cadrage=(5, 48, -25), plein=(0.02, 0.52), amplitude=0.3, main=(25, 10, 45))  # COMBO3 (retiré)
+
+# COUP 3 EN CAPTURE, NOUVEAU GESTE (LOT CORR K3, 2026-12-06) : le coup 3 « taille horizontale » (q_Sword_Regular_Combo, ci-dessus)
+# emmenait la main jusqu'à 60 % de la hauteur sous le bas de l'écran en 1re personne (16/16 images d'attaque et 12/12 de
+# récupération hors champ ; le recadrage du clip puis celui du viewmodel ont échoué). Il est remplacé par une AUTRE capture, passée
+# par la même chaîne v6 (poignet verrouillé, arc guidé, creux, fondu en S depuis / vers la garde) : « Sword And Shield Slash (3) »
+# (sword_and_shield_pack, images 18 -> 28 : la lame passe bas à gauche puis REMONTE en diagonale vers la droite = coup montant ;
+# le coup 1 descend en diagonale, le coup 2 balaie à l'horizontale, le coup 4 est l'estoc). La main reste entre 0 et +0,85 de
+# l'écran en vertical (balayage Blender --fouet) au lieu de plonger. Réglages cherchés sur ~800 essais (--fouet : fil, poignet,
+# main à l'écran) : cadrage (-20, 25, -20), amplitude 0,45 ; fil 72°, poignet flexion -11..30, inclinaison -32..-29.
+# L'ancien clip reste disponible sous « coup_t6_ancien » (taille horizontale), les finishers gardent COUP_T6_AVANT_CADRAGE.
+CLIPS_MIXAMO["coup_t6_ancien"] = dict(CLIPS_MIXAMO["coup_t6"])
+MARQUEURS["coup_t6_ancien"] = dict(MARQUEURS["coup_t6"])
+CLIPS_MIXAMO["coup_t6"] = dict(
+    source="ss_slash_3", ref=0, temps=[(18, 0.0), (20, 0.10), (21, 0.13), (27, 0.23), (28, 0.30), (28, 0.54)], fondu=(0.09, 0.26),
+    cadrage=(-20, 25, -20), decalage=(0.0, 0.06, -0.15), plein=(0.09, 0.32), amplitude=0.45, centre=24, main=(0, 0, 0),
+    poignet=((-28, 30), (-29, -18)), arc=(0.13, 0.23, 0.6), creux=0.03)
