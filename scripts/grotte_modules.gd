@@ -781,6 +781,10 @@ const G_RESERVE := [["pq_caisse", 0.0, 0.0, 8.0, 0.0, true], ["pq_caisse_fer", 0
 const G_RATELIER := [["pq_rack_armes", 0.0, 0.35, 0.0, 0.0, true], ["pq_epee_mur", -0.42, 0.35, 0.0, 0.08, false], ["pq_hache_outil", 0.0, 0.35, 0.0, 0.08, false], ["pq_epee_mur", 0.42, 0.35, 6.0, 0.08, false], 
 	["pq_caisse_fer", 1.35, 0.1, -12.0, 0.0, true], ["pq_bouclier_bois", 1.35, 0.1, -6.0, 0.7, false],
 	["pq_epee_mur", -1.05, -0.2, 0.0, 0.0, false]]
+## Version étroite du râtelier (CORR E) : le campement T2 est dense (tables, râteliers fixes, sacs) ; la grande composition (râtelier + caisse
+## de fer + épée au mur) n'y tenait nulle part (« refusée partout ») ; le râtelier seul garni de ses armes, lui, a une chance.
+const G_RATELIER_ETROIT := [["pq_rack_armes", 0.0, 0.35, 0.0, 0.0, true], ["pq_epee_mur", -0.42, 0.35, 0.0, 0.08, false], ["pq_hache_outil", 0.0, 0.35, 0.0, 0.08, false],
+	["pq_epee_mur", 0.42, 0.35, 6.0, 0.08, false]]
 const G_GARDE_MANGER := [["pq_support_tonneau", 0.0, 0.0, 0.0, 0.0, true], ["pq_caisse", 1.2, 0.05, 8.0, 0.0, true], ["pq_cageot_vide", 1.2, 0.05, -5.0, 0.71, false],
 	["pq_sac", -1.1, 0.2, 30.0, 0.0, false], ["pq_sac", -0.75, 0.75, -40.0, 0.0, false]]
 const G_GUET := [["pq_tonneau", 0.0, 0.0, 0.0, 0.0, true], ["pq_caisse", 0.95, 0.0, 15.0, 0.0, true], ["pq_tabouret", -0.6, 0.55, 0.0, 0.0, true],
@@ -987,7 +991,7 @@ static func _repaire(g: Grotte, z: Dictionary, r: RandomNumberGenerator, role: S
 	d.solide(tp + Vector3(0, 0.4, 0), Vector3(1.2, 0.8, 0.8))
 	d.ratelier(_p(g, id, 14.8, -5.65), -PI * 0.5)
 	d.ratelier(_p(g, id, 2.0, -5.65), -PI * 0.5)
-	differer(g, id, [[5.5, 1.0], [4.5, 1.0], [11.5, -1.0]] + _cands(1.5, 16.0), G_RATELIER)      # props/maximum : râtelier garni des bandits
+	differer(g, id, [[5.5, 1.0], [4.5, 1.0], [11.5, -1.0]] + _cands(1.5, 16.0), G_RATELIER, G_RATELIER_ETROIT)      # props/maximum : râtelier garni des bandits
 	differer(g, id, [[11.0, -1.0], [6.0, 1.0], [16.0, -1.0]] + (_cands(1.5, 16.0) if PropsQuaternius.v3 else []), G_GARDE_MANGER)      # props/maximum : vivres du camp
 	# props/maximum v3 : le poste de guet (couloir d'accès trop étroit partout, |lat| < voie + rayon) passe à l'entrée du camp
 	if PropsQuaternius.v3:
