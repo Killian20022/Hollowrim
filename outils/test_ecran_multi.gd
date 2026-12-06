@@ -13,6 +13,8 @@ var _lancements: Array = []
 var _R: Node
 
 func _init() -> void:
+	# isolation : tout fichier eos.cfg de ce test est un fichier à part (jamais le vrai user://eos.cfg ni celui posé à côté de l'exe)
+	ReseauTransportEOS.cfg_force = "user://eos_test_p%d.cfg" % OS.get_process_id()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--port="):
 			_port = int(a.substr(7))
@@ -102,8 +104,8 @@ func _scenario() -> void:
 	_v(_fermes == 1, "Échap : le panneau se referme (retour au menu principal)")
 
 	# --- jeu par Internet (EOS) : sans eos.cfg, message clair et on reste au choix
-	# (ignoré si un VRAI eos.cfg existe dans user:// ou à côté de l'exe : ce test ne l'écrase jamais)
-	if ReseauTransportEOS.chemin_cfg_defaut() == ReseauTransportEOS.CFG and not FileAccess.file_exists(ReseauTransportEOS.CFG):
+	# (fichier de test cfg_force : le vrai eos.cfg du joueur n'est ni lu ni écrit)
+	if not FileAccess.file_exists(ReseauTransportEOS.cfg_force):
 		_panneau.ouvrir()
 		await _images(3)
 		var vue_avant := _panneau.vue
@@ -121,7 +123,7 @@ func _scenario() -> void:
 			var c := ConfigFile.new()
 			for k in ReseauTransportEOS.CLES_OBLIGATOIRES:
 				c.set_value("eos", k, "x")
-			c.save("user://eos.cfg")
+			c.save(ReseauTransportEOS.cfg_force)
 			(_panneau.find_child("BoutonRejoindreCode", true, false) as Button).pressed.emit()
 			await _images(2)
 			_v(_panneau.vue == "rejoindre" and (_panneau.find_child("Adresse", true, false) as LineEdit).placeholder_text.contains("K7PQ4X"), "mode code : champ « code du salon »")
@@ -131,7 +133,7 @@ func _scenario() -> void:
 			_panneau.retour()
 			await _images(2)
 			_v(_panneau.vue == "choix" and _R.transport is ReseauTransportENet, "retour : ENet rétabli")
-			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://eos.cfg"))
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(ReseauTransportEOS.cfg_force))
 		_panneau.vue = vue_avant
 
 	# --- manette

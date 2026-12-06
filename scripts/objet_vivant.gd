@@ -109,7 +109,9 @@ func endormi() -> bool:
 
 ## Réveil : corps dynamique. `force` passe outre le contrôle « coincé dans le décor » (objet saisi).
 func reveiller(force := false) -> bool:
-	if tenu or not is_inside_tree():
+	# brisé ou pris (process_mode DISABLED : corps retiré de l'espace physique) : rien à réveiller ; une impulsion différée sur un tel
+	# corps donne « Failed to apply central impulse … without a physics space » (Jolt)
+	if tenu or not is_inside_tree() or casse or has_meta("pris") or process_mode == Node.PROCESS_MODE_DISABLED:
 		return false
 	if not freeze:
 		return true
@@ -185,6 +187,10 @@ func veiller(dt: float) -> bool:
 	actualiser_visuel()
 	_v_prec = linear_velocity
 	if elan != Vector3.ZERO or couple != Vector3.ZERO:
+		if not is_inside_tree() or process_mode == Node.PROCESS_MODE_DISABLED:      # sorti de l'espace physique depuis la mise en attente
+			elan = Vector3.ZERO
+			couple = Vector3.ZERO
+			return true
 		apply_central_impulse(elan)
 		apply_torque_impulse(couple)
 		elan = Vector3.ZERO
