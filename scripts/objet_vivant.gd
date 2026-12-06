@@ -244,7 +244,7 @@ func legerete() -> float:
 
 ## Coup de lame (TraceLame, mains._resoudre_impact « cassable ») : l'objet est projeté, la lame continue (vrai).
 func frapper(puissant: bool, origine: Vector3) -> bool:
-	if casse:
+	if casse or has_meta("pris"):      # un objet pris n'est plus dans le monde (corps hors de l'espace physique)
 		return false
 	if seuil_casse < INF and (CasseObjets.COUP_PUISSANT if puissant else CasseObjets.COUP_LEGER) >= seuil_casse:
 		casser(true, origine, (global_position - origine).normalized() * 3.0)
