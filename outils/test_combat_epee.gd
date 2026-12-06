@@ -135,9 +135,9 @@ func _tester() -> void:
 		res[fps] = await _suite(fps)
 	var ref: Array = res[60][0]
 	_verif(ref.size() == 5, "5 coups (combo de 4 + lourd) -> 5 touches sur le mannequin à 60 i/s (une seule par coup) : %d" % ref.size())
-	_verif(res[60][1] == CoupsUneMain.COMBO, "combo de base : diagonale, revers gauche → droite, taille droite → gauche, estoc %s" % [res[60][1]])
+	_verif(res[60][1] == CoupsUneMain.COMBO, "combo de base : diagonale, revers gauche → droite, coup montant, estoc %s" % [res[60][1]])
 	if ref.size() == 5:
-		_verif(absf(ref[2]["degats"] - 14.0 * 1.1) < 0.05, "le coup 3 (taille horizontale) : %.1f" % ref[2]["degats"])
+		_verif(absf(ref[2]["degats"] - 14.0 * 1.1) < 0.05, "le coup 3 (coup montant) : %.1f" % ref[2]["degats"])
 		_verif(absf(ref[3]["degats"] - 14.0 * 1.25) < 0.05, "le coup 4 (estoc) est le plus fort : %.1f" % ref[3]["degats"])
 	_geometrie_combo()
 	_verif(absf(float(res[60][2]) - 1.0) < 1e-6 and res[60][3] == EtatCombat.CHARGE_LOURDE, "charge plafonnée à 1 en HeavyCharge")
@@ -360,7 +360,10 @@ func _geometrie_combo() -> void:
 				_verif(d.x > 0.5 and absf(d.y) < 0.2, "coup 2 : horizontal GAUCHE → DROITE (%s -> %s)" % [a, b])
 				_verif(moy >= 70.0, "coup 2 : le tranchant mène, lame à plat (fil moyen %.0f° ≥ 70)" % moy)
 			"taille_dg":
-				_verif(d.x < -0.6 and absf(d.y) < 0.3, "coup 3 : taille HORIZONTALE droite → gauche (%s -> %s)" % [a, b])
+				# LOT CORR K3 : le coup 3 est un coup MONTANT (« Sword And Shield Slash (3) ») : bas-gauche -> haut-droite, qui remonte
+				# (la taille horizontale d'avant envoyait la main sous le bas de l'écran). Différent de la diagonale descendante (1),
+				# du revers horizontal (2) et de l'estoc (4).
+				_verif(d.x > 0.4 and d.y > 0.4 and a.y < 0.0, "coup 3 : coup MONTANT bas-gauche → haut-droite (%s -> %s)" % [a, b])
 				_verif(moy >= 70.0, "coup 3 : le tranchant mène (fil moyen %.0f° ≥ 70)" % moy)
 			"estoc_combo":
 				var p0: Transform3D = cam_mains * mains.anim.pose_arme(clip, t0)
